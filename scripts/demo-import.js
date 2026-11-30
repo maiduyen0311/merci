@@ -43,6 +43,15 @@ const prefix = content.storeName ? content.storeName.toLowerCase() : demo;
 // ---------------------------------------------------------------------------
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'demo-import-'));
 let n = 0;
+// Sold out: every XL / 40, plus the catalogue's soldOut (true = whole product, [colours] = those colours);
+// the catalogue's stock { 'Colour/Size': qty } overrides one variant (a size sold out in one colour only)
+function stockOf(p, c, s, i, preorder) {
+  const key = [c && c.name, s].filter(Boolean).join('/');
+  if (p.stock && key in p.stock) return p.stock[key];
+  if (preorder || s === 'XL' || s === '40' || p.soldOut === true || (Array.isArray(p.soldOut) && c && p.soldOut.includes(c.name))) return 0;
+  return 12 + ((i * 7) % 30);
+}
+
 function gql(query, variables = {}) {
   n += 1;
   const q = path.join(tmp, `q${n}.graphql`);
@@ -228,7 +237,7 @@ if (step('products') || step('collections')) {
         inventoryItem: { tracked: true },
         // Sold out: every XL / 40, plus the catalogue's soldOut (true = whole product, [colours] = those colours)
         // so the crossed-out option state and the back-in-stock form show up
-        inventoryQuantities: [{ locationId: location.id, name: 'available', quantity: preorder || s === 'XL' || s === '40' || p.soldOut === true || (Array.isArray(p.soldOut) && c && p.soldOut.includes(c.name)) ? 0 : 12 + ((i * 7) % 30) }],
+        inventoryQuantities: [{ locationId: location.id, name: 'available', quantity: stockOf(p, c, s, i, preorder) }],
       };
       if (p.compare) v.compareAtPrice = String(p.compare);
       if (c) v.file = { originalSource: imageUrl(c.image), contentType: 'IMAGE' };

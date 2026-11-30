@@ -250,6 +250,14 @@ const PREORDER = {
   'Cable Knit Cardigan': ['Sage'],
 };
 
+// Per colour/size stock overrides (user 2026-11-30): a size sold out in one colour but in stock in another,
+// so the card / product page show the size switching back on when another colour is picked. 0 = sold out.
+// productSet does not overwrite stock of variants that already exist: on a live store set it once with
+// inventorySetQuantities (done 2026-11-30 for the demo store).
+const STOCK = {
+  'Camp Collar Shirt': { 'Sky/M': 0, 'Ecru/S': 0, 'Green/XL': 16 },
+};
+
 const slug = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const products = rows.map((r, i) => {
   const p = {
@@ -277,6 +285,7 @@ const products = rows.map((r, i) => {
   }
   if (SOLD_OUT[r.title]) p.soldOut = SOLD_OUT[r.title];
   if (PREORDER[r.title]) p.preorder = PREORDER[r.title];
+  if (STOCK[r.title]) p.stock = STOCK[r.title];
   if (r.compare) p.compare = r.compare;
   if (r.badge) p.badge = r.badge;
   else if (r.compare) p.badge = 'sale';
