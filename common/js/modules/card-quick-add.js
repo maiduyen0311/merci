@@ -3,11 +3,11 @@
 // Markup (snippets/card-product.liquid, Merci card, theme setting card_quick_add):
 //   <script type="application/json" data-card-variants>[{"id":1,"o":["Blush","S"],"a":true,"m":"…/img.jpg"}, …]</script>
 //   [data-quick-sizes data-color-index data-size-index data-default-color]
-//       > button[data-quick-size="S"]           SELECTS that size (aria-pressed) + shows that variant — never adds
-//   button[data-quick-strip …labels]           the hover box button: "Select options" → the product page (with the
-//                                              picked colour + size preselected, the shopper adds there); "Sold out"
-//                                              (disabled) when the picked size is sold out in the picked colour
-//                                              (user 2026-11-30: a colour can still be chosen, so no add from the card)
+//       > button[data-quick-size="S"]           SELECTS that size (aria-pressed) + shows that variant
+//   button[data-quick-strip …labels]           the hover box button: no size picked → "Select options" (product
+//                                              page); size picked → "Add to cart" / "Pre-order", click adds the
+//                                              picked colour + size; "Sold out" (disabled) when that one is sold out
+//                                              (user 2026-11-30, final: colour dots + size chips pick the variant)
 //   button[data-quick-color-add …labels]       colour-only products: adds the picked colour, "Sold out" when it is
 // The colour = the active colour dot (.card-product__swatch-item.is-active[data-value]), else the card's
 // first available variant. Picking a size (or a colour) shows that variant's image.
@@ -70,8 +70,19 @@ function refresh(card) {
     const size = pickedSize(card);
     if (strip) {
       const v = size == null ? null : find(card, holder, size);
-      if (size != null && !(v && v.a)) setButton(strip, strip.dataset.soldOutLabel, true);
-      else setButton(strip, strip.dataset.selectLabel, false);
+      let label = strip.dataset.selectLabel;
+      if (size != null) {
+        if (!(v && v.a)) label = strip.dataset.soldOutLabel;
+        else label = (v.p && strip.dataset.preorderLabel) || strip.dataset.addLabel || label;
+      }
+      setButton(strip, label, size != null && !(v && v.a));
+      // aria-label "<label>: <product title>"
+      if (strip.dataset.ariaSuffix == null) {
+        const al = strip.getAttribute('aria-label') || '';
+        const i = al.indexOf(': ');
+        strip.dataset.ariaSuffix = i >= 0 ? al.slice(i) : '';
+      }
+      strip.setAttribute('aria-label', label + strip.dataset.ariaSuffix);
     }
   }
   const colourBtn = card.querySelector('[data-quick-color-add]');
@@ -117,19 +128,21 @@ function onClick(e) {
     refresh(card);
     return;
   }
-  // 2. the hover box button: the product page, with the picked colour + size preselected
+  // 2. the hover box button: size picked → add that variant (colour = active dot); none → the product page
   const strip = e.target.closest('[data-quick-strip]');
   if (strip) {
     e.preventDefault();
     e.stopPropagation();
-    if (strip.disabled) return;
+    if (strip.disabled || strip.classList.contains('is-loading')) return;
     const card = strip.closest(CARD);
     const holder = card && card.querySelector('[data-quick-sizes]');
     const size = card && pickedSize(card);
     const v = holder && size != null ? find(card, holder, size) : null;
-    const url = new URL(strip.dataset.productUrl, window.location.origin);
-    if (v) url.searchParams.set('variant', v.id);
-    window.location.href = url.pathname + url.search;
+    if (v) {
+      if (v.a) add(strip, v, card);
+      return;
+    }
+    window.location.href = new URL(strip.dataset.productUrl, window.location.origin).pathname;
     return;
   }
   // 3. colour-only products: add the picked colour
