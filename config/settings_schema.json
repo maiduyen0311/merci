@@ -874,6 +874,56 @@
     ]
   },
   {
+    "name": "Back to top",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "back_to_top_enable",
+        "label": "Show a back-to-top button",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "back_to_top_offset",
+        "label": "Show after scrolling",
+        "min": 200,
+        "max": 2000,
+        "step": 100,
+        "unit": "px",
+        "default": 800
+      },
+      {
+        "type": "select",
+        "id": "back_to_top_position",
+        "label": "Position",
+        "options": [
+          {
+            "value": "right",
+            "label": "Bottom right"
+          },
+          {
+            "value": "left",
+            "label": "Bottom left"
+          }
+        ],
+        "default": "right",
+        "info": "Pick the other side from the sales popup."
+      },
+      {
+        "type": "checkbox",
+        "id": "back_to_top_progress",
+        "label": "Show scroll progress ring",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "back_to_top_mobile",
+        "label": "Show on mobile",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "Merci — Colors",
     "settings": [
       {

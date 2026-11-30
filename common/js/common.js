@@ -24,6 +24,7 @@ import CardQuickAdd from './modules/card-quick-add.js';
 import MobileBottomBar from './modules/mobile-bottom-bar.js';
 import SizeFinder from './modules/size-finder.js';
 import AnnouncementBar from './modules/announcement-bar.js';
+import BackToTop from './modules/back-to-top.js';
 // DEMO-ONLY (not packaged): shop the look hotspots
 import McShopTheLook from './modules/mc-shop-the-look.js';
 import McVideoReels from './modules/mc-video-reels.js'; // demo-only
@@ -69,6 +70,7 @@ const initThemeScripts = () => {
   MobileBottomBar.init();
   SizeFinder.init();
   AnnouncementBar.init();
+  BackToTop.init();
   McShopTheLook.init(); // demo-only
   McVideoReels.init(); // demo-only
   CollectionView.init();

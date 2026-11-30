@@ -3,10 +3,11 @@
 // Markup (snippets/card-product.liquid, Merci card, theme setting card_quick_add):
 //   <script type="application/json" data-card-variants>[{"id":1,"o":["Blush","S"],"a":true,"m":"…/img.jpg"}, …]</script>
 //   [data-quick-sizes data-color-index data-size-index data-default-color]
-//       > button[data-quick-size="S"]           SELECTS that size (aria-pressed) — never adds on its own
-//   button[data-quick-strip …labels]           the hover box button: "Select options" (quick view) until a size
-//                                              is picked, then "Add to cart" / "Pre-order" / "Sold out" (disabled)
-//                                              for the picked colour + size
+//       > button[data-quick-size="S"]           SELECTS that size (aria-pressed) + shows that variant — never adds
+//   button[data-quick-strip …labels]           the hover box button: "Select options" → the product page (with the
+//                                              picked colour + size preselected, the shopper adds there); "Sold out"
+//                                              (disabled) when the picked size is sold out in the picked colour
+//                                              (user 2026-11-30: a colour can still be chosen, so no add from the card)
 //   button[data-quick-color-add …labels]       colour-only products: adds the picked colour, "Sold out" when it is
 // The colour = the active colour dot (.card-product__swatch-item.is-active[data-value]), else the card's
 // first available variant. Picking a size (or a colour) shows that variant's image.
@@ -68,13 +69,9 @@ function refresh(card) {
     const strip = card.querySelector('[data-quick-strip]');
     const size = pickedSize(card);
     if (strip) {
-      if (size == null) {
-        setButton(strip, strip.dataset.selectLabel, false);
-      } else {
-        const v = find(card, holder, size);
-        if (v && v.a) setButton(strip, v.p ? strip.dataset.preorderLabel : strip.dataset.addLabel, false);
-        else setButton(strip, strip.dataset.soldOutLabel, true);
-      }
+      const v = size == null ? null : find(card, holder, size);
+      if (size != null && !(v && v.a)) setButton(strip, strip.dataset.soldOutLabel, true);
+      else setButton(strip, strip.dataset.selectLabel, false);
     }
   }
   const colourBtn = card.querySelector('[data-quick-color-add]');
@@ -120,16 +117,19 @@ function onClick(e) {
     refresh(card);
     return;
   }
-  // 2. the hover box button once a size is picked: add that colour + size (otherwise quick view runs)
+  // 2. the hover box button: the product page, with the picked colour + size preselected
   const strip = e.target.closest('[data-quick-strip]');
   if (strip) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (strip.disabled) return;
     const card = strip.closest(CARD);
     const holder = card && card.querySelector('[data-quick-sizes]');
     const size = card && pickedSize(card);
-    if (!holder || size == null) return; // → quick view
-    e.preventDefault();
-    e.stopPropagation();
-    add(strip, find(card, holder, size), card);
+    const v = holder && size != null ? find(card, holder, size) : null;
+    const url = new URL(strip.dataset.productUrl, window.location.origin);
+    if (v) url.searchParams.set('variant', v.id);
+    window.location.href = url.pathname + url.search;
     return;
   }
   // 3. colour-only products: add the picked colour

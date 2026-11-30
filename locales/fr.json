@@ -660,6 +660,9 @@
     "preorder": {
       "from_date": "à partir du {{ date }}",
       "ships": "Expédition {{ when }}"
+    },
+    "back_to_top": {
+      "label": "Haut de page"
     }
   },
   "localization": {

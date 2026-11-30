@@ -1,0 +1,24 @@
+{%- comment -%}
+  Back to top (user 2026-11-30: "pages are long"). Rendered once by layout/theme.liquid.
+  Round button bottom-right (or left), shown after the shopper scrolls past Theme settings → Back to top →
+  "Show after"; the ring fills with the scroll progress. Steps above the mobile bottom bar and the sticky
+  add-to-cart bar. Logic: common/js/modules/back-to-top.js · styles: common/scss/section/_back-to-top.scss.
+{%- endcomment -%}
+{%- if settings.back_to_top_enable -%}
+  <button
+    type="button"
+    class="back-to-top back-to-top--{{ settings.back_to_top_position | default: 'right' }}{% unless settings.back_to_top_mobile %} back-to-top--no-mobile{% endunless %}"
+    data-back-to-top
+    data-offset="{{ settings.back_to_top_offset | default: 800 }}"
+    aria-label="{{ 'sections.back_to_top.label' | t }}"
+    hidden
+  >
+    {%- if settings.back_to_top_progress -%}
+      <svg class="back-to-top__ring" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle class="back-to-top__track" cx="24" cy="24" r="22"/>
+        <circle class="back-to-top__bar" cx="24" cy="24" r="22" pathLength="100" data-back-to-top-progress/>
+      </svg>
+    {%- endif -%}
+    <svg class="back-to-top__icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+  </button>
+{%- endif -%}

@@ -277,19 +277,16 @@
                   </button>
                 {%- elsif qa_mode == 'size' -%}
                   {%- comment -%}
-                    Size chips above only SELECT (user 2026-11-30); this button then adds the picked colour + size,
-                    or reads "Sold out". Before a size is picked it opens quick view as usual.
+                    Size chips above only SELECT + show that variant (user 2026-11-30). This button stays "Select options"
+                    and opens the product page with the picked colour + size; "Sold out" when that size is sold out.
                   {%- endcomment -%}
                   <button
                     type="button"
                     class="mc-card__strip-label"
                     data-quick-strip
-                    data-quick-view-trigger
                     data-product-url="{{ card_product.url }}"
                     data-select-label="{{ 'products.product.select_options' | t | escape }}"
-                    data-add-label="{{ 'products.product.add_to_cart' | t | escape }}"
                     data-sold-out-label="{{ 'products.product.sold_out' | t | escape }}"
-                    data-preorder-label="{{ settings.preorder_button | default: 'Pre-order' | escape }}"
                     aria-label="{{ 'products.product.select_options' | t }}: {{ card_product.title | escape }}"
                   >
                     {{- 'products.product.select_options' | t -}}

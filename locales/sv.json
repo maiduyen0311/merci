@@ -648,6 +648,9 @@
     "preorder": {
       "from_date": "from {{ date }}",
       "ships": "Ships {{ when }}"
+    },
+    "back_to_top": {
+      "label": "Back to top"
     }
   },
   "localization": {
