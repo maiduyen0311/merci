@@ -193,3 +193,36 @@ test('pre-order: the variant switches the button, the note and the order line pr
   await expect(page.locator('[data-preorder-prop]')).toBeDisabled();
   await expect(page.locator('[data-preorder-hide]')).toBeVisible();
 });
+
+// Card quick add (user 2026-11-30): a size chip only SELECTS; the hover box button then adds that
+// colour + size, or reads "Sold out" for a sold-out combination
+test('card: picking a size does not add to cart; the button adds the picked size or says sold out', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'size chips show on hover only');
+  await visit(page, PAGES.collection);
+  const card = page.locator('main .card-wrapper').filter({ has: page.locator('[data-quick-sizes]') }).first();
+  test.skip(!(await card.count()), 'no card with size chips');
+  await card.scrollIntoViewIfNeeded();
+  await card.hover();
+  const strip = card.locator('[data-quick-strip]');
+  await expect(strip).toHaveText(/select options/i);
+  const count = () => page.evaluate(async () => (await (await fetch('/cart.js')).json()).item_count);
+  const before = await count();
+
+  const inStock = card.locator('[data-quick-size]:not(.is-sold-out)').first();
+  const size = await inStock.getAttribute('data-quick-size');
+  await inStock.click();
+  await expect(inStock).toHaveAttribute('aria-pressed', 'true');
+  await expect(strip).toHaveText(/add to cart|pre-?order/i);
+  await page.waitForTimeout(800);
+  expect(await count()).toBe(before); // selecting is not adding
+
+  const soldOut = card.locator('[data-quick-size].is-sold-out').first();
+  if (await soldOut.count()) {
+    await soldOut.click();
+    await expect(strip).toHaveText(/sold out/i);
+    await expect(strip).toBeDisabled();
+    await card.locator(`[data-quick-size="${size}"]`).click();
+  }
+  await strip.click();
+  await expect.poll(count).toBeGreaterThan(before);
+});

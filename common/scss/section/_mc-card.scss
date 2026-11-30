@@ -70,6 +70,9 @@
 
   &--disabled { color: var(--color-text-muted, #666); }
   &.is-loading { opacity: 0.45; pointer-events: none; }
+  // picked colour + size sold out (card-quick-add.js)
+  &.is-sold-out,
+  &:disabled { color: var(--color-text-muted, #666); cursor: not-allowed; }
 }
 
 .mc-card__strip-icon {
@@ -211,10 +214,18 @@
     color: #fff;
   }
 
+  // sold out in this colour: still selectable — the button below then reads "Sold out"
   &.is-sold-out {
     color: #9a9a9a;
     text-decoration: line-through;
-    cursor: not-allowed;
+  }
+
+  // picked size (aria-pressed): stays dark while the card is hovered
+  &.is-selected,
+  &.is-selected.is-sold-out {
+    background: #231e17;
+    border-color: #231e17;
+    color: #fff;
   }
 
   &.is-loading { opacity: 0.5; cursor: progress; }

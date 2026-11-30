@@ -1,12 +1,15 @@
-// Quick add on product cards (user 2026-11-25, "Nhóm 1 #1").
+// Quick add on product cards (user 2026-11-25 "Nhóm 1 #1", reworked 2026-11-30).
 //
 // Markup (snippets/card-product.liquid, Merci card, theme setting card_quick_add):
-//   <script type="application/json" data-card-variants>[{"id":1,"o":["Blush","S"],"a":true}, …]</script>
+//   <script type="application/json" data-card-variants>[{"id":1,"o":["Blush","S"],"a":true,"m":"…/img.jpg"}, …]</script>
 //   [data-quick-sizes data-color-index data-size-index data-default-color]
-//       > button[data-quick-size="S"]           one click = add that size in the picked colour
-//   button[data-quick-color-add data-color-index data-default-color]   colour-only products
-// The colour is the active colour dot (.card-product__swatch-item.is-active[data-value]),
-// else the card's first available variant. Size buttons are marked sold out per colour.
+//       > button[data-quick-size="S"]           SELECTS that size (aria-pressed) — never adds on its own
+//   button[data-quick-strip …labels]           the hover box button: "Select options" (quick view) until a size
+//                                              is picked, then "Add to cart" / "Pre-order" / "Sold out" (disabled)
+//                                              for the picked colour + size
+//   button[data-quick-color-add …labels]       colour-only products: adds the picked colour, "Sold out" when it is
+// The colour = the active colour dot (.card-product__swatch-item.is-active[data-value]), else the card's
+// first available variant. Picking a size (or a colour) shows that variant's image.
 
 import { addToCart, toast } from './mini-cart.js';
 
@@ -31,16 +34,54 @@ function find(card, holder, size) {
   return variantsOf(card).find((v) => (ci < 0 || v.o[ci] === colour) && (size == null || si < 0 || v.o[si] === size));
 }
 
-// Grey out sizes that are sold out in the current colour
+const pickedSize = (card) => {
+  const btn = card.querySelector('[data-quick-size][aria-pressed="true"]');
+  return btn ? btn.dataset.quickSize : null;
+};
+
+// the card image follows the picked variant (same contract as swatch-hover.js: later hovers revert here)
+function showImage(card, variant) {
+  if (!variant || !variant.m) return;
+  const img = card.querySelector('[data-card-image] img') || card.querySelector('.card__media img');
+  if (!img) return;
+  img.setAttribute('src', variant.m);
+  img.removeAttribute('srcset');
+  img.dataset.swatchOrigSrc = variant.m;
+  delete img.dataset.swatchOrigSrcset;
+  if (img.parentElement) img.parentElement.classList.add('is-swatch-picked');
+}
+
+function setButton(btn, label, disabled) {
+  btn.textContent = label;
+  btn.disabled = disabled;
+  btn.classList.toggle('is-sold-out', disabled);
+}
+
+// size chips marked sold out per colour; the hover box button follows the picked colour + size
 function refresh(card) {
   const holder = card.querySelector('[data-quick-sizes]');
-  if (!holder) return;
-  holder.querySelectorAll('[data-quick-size]').forEach((btn) => {
-    const v = find(card, holder, btn.dataset.quickSize);
-    const ok = !!(v && v.a);
-    btn.disabled = !ok;
-    btn.classList.toggle('is-sold-out', !ok);
-  });
+  if (holder) {
+    holder.querySelectorAll('[data-quick-size]').forEach((btn) => {
+      const v = find(card, holder, btn.dataset.quickSize);
+      btn.classList.toggle('is-sold-out', !(v && v.a));
+    });
+    const strip = card.querySelector('[data-quick-strip]');
+    const size = pickedSize(card);
+    if (strip) {
+      if (size == null) {
+        setButton(strip, strip.dataset.selectLabel, false);
+      } else {
+        const v = find(card, holder, size);
+        if (v && v.a) setButton(strip, v.p ? strip.dataset.preorderLabel : strip.dataset.addLabel, false);
+        else setButton(strip, strip.dataset.soldOutLabel, true);
+      }
+    }
+  }
+  const colourBtn = card.querySelector('[data-quick-color-add]');
+  if (colourBtn && colourBtn.dataset.addLabel) {
+    const v = find(card, colourBtn, null);
+    setButton(colourBtn, v && v.a ? colourBtn.dataset.addLabel : colourBtn.dataset.soldOutLabel, !(v && v.a));
+  }
 }
 
 async function add(btn, variant, card) {
@@ -62,35 +103,68 @@ async function add(btn, variant, card) {
 }
 
 function onClick(e) {
+  // 1. a size chip: select it (toggle), show that variant — no add
   const sizeBtn = e.target.closest('[data-quick-size]');
-  const colourBtn = !sizeBtn && e.target.closest('[data-quick-color-add]');
-  if (sizeBtn || colourBtn) {
+  if (sizeBtn) {
     e.preventDefault();
     e.stopPropagation();
-    const btn = sizeBtn || colourBtn;
-    const card = btn.closest(CARD);
+    const card = sizeBtn.closest(CARD);
     if (!card) return;
-    const holder = sizeBtn ? btn.closest('[data-quick-sizes]') : btn;
-    add(btn, find(card, holder, sizeBtn ? btn.dataset.quickSize : null), card);
+    const on = sizeBtn.getAttribute('aria-pressed') !== 'true';
+    card.querySelectorAll('[data-quick-size]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === sizeBtn && on));
+      b.classList.toggle('is-selected', b === sizeBtn && on);
+    });
+    const holder = sizeBtn.closest('[data-quick-sizes]');
+    if (on) showImage(card, find(card, holder, sizeBtn.dataset.quickSize));
+    refresh(card);
     return;
   }
-  // a colour dot was picked → update which sizes are available
+  // 2. the hover box button once a size is picked: add that colour + size (otherwise quick view runs)
+  const strip = e.target.closest('[data-quick-strip]');
+  if (strip) {
+    const card = strip.closest(CARD);
+    const holder = card && card.querySelector('[data-quick-sizes]');
+    const size = card && pickedSize(card);
+    if (!holder || size == null) return; // → quick view
+    e.preventDefault();
+    e.stopPropagation();
+    add(strip, find(card, holder, size), card);
+    return;
+  }
+  // 3. colour-only products: add the picked colour
+  const colourBtn = e.target.closest('[data-quick-color-add]');
+  if (colourBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const card = colourBtn.closest(CARD);
+    if (card) add(colourBtn, find(card, colourBtn, null), card);
+    return;
+  }
+  // 4. a colour dot: sold-out sizes + the button follow the new colour (swatch-hover.js swaps the image)
   const dot = e.target.closest('.card-product__swatch-item');
   if (dot) {
     const card = dot.closest(CARD);
-    if (card) setTimeout(() => refresh(card), 0);
+    if (card) {
+      setTimeout(() => {
+        refresh(card);
+        const holder = card.querySelector('[data-quick-sizes]');
+        const size = pickedSize(card);
+        if (holder && size != null) showImage(card, find(card, holder, size));
+      }, 0);
+    }
   }
 }
 
 const CardQuickAdd = {
   init() {
-    document.querySelectorAll('[data-quick-sizes]').forEach((holder) => {
-      const card = holder.closest(CARD);
+    document.querySelectorAll('[data-quick-sizes], [data-quick-color-add]').forEach((el) => {
+      const card = el.closest(CARD);
       if (card) refresh(card);
     });
     if (this.bound) return;
     this.bound = true;
-    // capture: runs before the card link / other card handlers
+    // capture: runs before the card link / quick view / other card handlers
     document.addEventListener('click', onClick, true);
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
