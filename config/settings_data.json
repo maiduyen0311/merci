@@ -108,6 +108,7 @@
       "search_popular_collection": "trending",
       "search_popular_limit": 4,
       "preorder_enable": true,
+      "mobile_bar_wishlist": false,
       "preorder_auto": true,
       "preorder_tag": "pre-order",
       "preorder_button": "Pre-order",

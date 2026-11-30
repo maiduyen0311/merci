@@ -95,7 +95,7 @@
           </div>
         </div>
       {%- else -%}
-        {%- if visible_blocks.size > 1 -%}
+        {%- if visible_blocks.size > 1 and section.settings.show_arrows -%}
           <button type="button" class="mc-announce__nav mc-announce__nav--prev" data-announce-prev aria-label="{{ 'general.slider.previous_slide' | t }}">
             <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
           </button>
@@ -103,7 +103,7 @@
         <div class="mc-announce__slides" data-announce-slides>
           {{ messages }}
         </div>
-        {%- if visible_blocks.size > 1 -%}
+        {%- if visible_blocks.size > 1 and section.settings.show_arrows -%}
           <button type="button" class="mc-announce__nav mc-announce__nav--next" data-announce-next aria-label="{{ 'general.slider.next_slide' | t }}">
             <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
           </button>
@@ -136,6 +136,7 @@
       ],
       "default": "rotate"
     },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show previous / next arrows", "default": false, "info": "Off: messages change on their own (paused while hovered).", "visible_if": "{{ section.settings.mode == 'rotate' }}" },
     { "type": "range", "id": "interval", "label": "Change message every", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 5, "visible_if": "{{ section.settings.mode == 'rotate' }}" },
     { "type": "range", "id": "marquee_speed", "label": "Ticker loop duration", "min": 10, "max": 80, "step": 5, "unit": "s", "default": 35, "visible_if": "{{ section.settings.mode == 'marquee' }}", "info": "Higher = slower." },
     { "type": "checkbox", "id": "dismissible", "label": "Show a close button", "default": false, "info": "Hidden again for the rest of the visit once closed." },

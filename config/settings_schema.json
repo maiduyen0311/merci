@@ -850,7 +850,7 @@
         "type": "checkbox",
         "id": "mobile_bar_wishlist",
         "label": "Wishlist",
-        "default": true
+        "default": false
       },
       {
         "type": "text",

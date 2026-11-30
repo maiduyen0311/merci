@@ -70,11 +70,10 @@ test('collection: quick view opens and closes with Escape', async ({ page }) => 
   // visible one: the hover box on desktop, the "Select options +" link on touch screens
   const trigger = page.locator(S.quickViewTrigger + ':visible').first();
   test.skip(!(await trigger.count()), 'no quick view');
-  // centre it first (a forced click at the bottom of a phone screen would hit the fixed bottom bar),
-  // then hover the card so the desktop hover box is open
+  // a click EVENT on the trigger, not a click at its position: on phones the fixed bottom bar can sit over it
   await trigger.evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await page.locator(S.card).first().hover().catch(() => {});
-  await trigger.click({ force: true });
+  await trigger.dispatchEvent('click');
   await expect(page.locator(S.quickViewModal)).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator(S.quickViewModal)).toHaveCount(0);
@@ -152,11 +151,18 @@ test('announcement bar: messages rotate and the countdown ticks', async ({ page 
   await expect(bar).toBeVisible();
   const active = bar.locator('.mc-announce__item.is-active');
   await expect(active).toHaveCount(1);
-  const next = bar.locator('[data-announce-next]');
-  test.skip(!(await next.count()), 'single message');
+  test.skip((await bar.locator('[data-announce-item]').count()) < 2, 'single message');
+  // rotates on its own (no arrows on the demo, user 2026-11-30) — keep the mouse away: hover pauses it
+  await page.mouse.move(5, 600);
   const first = await active.innerText();
-  await next.click();
-  await expect.poll(() => active.innerText()).not.toBe(first);
+  const interval = Number(await bar.getAttribute('data-interval')) || 5;
+  await expect.poll(() => active.innerText(), { timeout: (interval + 3) * 1000 }).not.toBe(first);
+  const next = bar.locator('[data-announce-next]');
+  if (await next.count()) {
+    const now = await active.innerText();
+    await next.click();
+    await expect.poll(() => active.innerText()).not.toBe(now);
+  }
   const timer = bar.locator('[data-announce-timer]').filter({ hasText: /\d{2}:\d{2}:\d{2}/ }).first();
   if (await timer.count()) {
     const t1 = await timer.innerText();

@@ -49,6 +49,7 @@
       ],
       "settings": {
         "mode": "rotate",
+        "show_arrows": false,
         "interval": 5,
         "marquee_speed": 35,
         "dismissible": false,
