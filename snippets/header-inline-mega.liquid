@@ -43,7 +43,8 @@
                 media_aspect_ratio: 'portrait',
                 show_secondary_image: false,
                 show_rating: true,
-                show_color_swatches: true,
+                show_color_swatches: false,
+                plain: true,
                 show_metafield_badge: true,
                 lazy_load: true,
                 skip_styles: true
@@ -52,7 +53,7 @@
           {%- endfor -%}
         {%- else -%}
           {%- for i in (1..b.products_count) -%}
-            <div class="tm-imega__product">{% render 'card-product', show_rating: true %}</div>
+            <div class="tm-imega__product">{% render 'card-product', show_rating: true, plain: true %}</div>
           {%- endfor -%}
         {%- endif -%}
       </div>
@@ -115,7 +116,8 @@
             media_aspect_ratio: 'portrait',
             show_secondary_image: false,
             show_rating: true,
-            show_color_swatches: true,
+            show_color_swatches: false,
+            plain: true,
             show_metafield_badge: true,
             skip_styles: true
           %}

@@ -25,6 +25,8 @@
   - show_metafield_badge: {Boolean} Honor product metafield `custom.badge` (new/hot/bestseller/sale). Default: false (optional)
   - show_auto_new: {Boolean} Auto-show NEW badge for products created < 30 days ago. Default: false (optional)
   - show_wishlist: {Boolean} Show wishlist heart icon top-right. Default: true (optional)
+  - plain: {Boolean} Image, badge, title, price (+ rating) only — no hover box, quick add, icons, swatches or
+    hover zoom. Used by the mega menu (user 2026-11-30: "avoid clutter"). Default: false (optional)
   - list_extras: {Boolean} Render the collection list-view extras (short description, add to cart button, quick view icon in the side column). Default: false (optional)
 
   Usage:
@@ -76,6 +78,7 @@
     if settings.card_layout == 'merci'
       assign card_merci = true
     endif
+    assign card_plain = plain | default: false
 
     assign badge_type = ''
     assign badge_text = ''
@@ -155,7 +158,7 @@
     endif
 
   -%}
-  <div class="card-wrapper product-card-wrapper underline-links-hover{% if card_minimal %} card-wrapper--minimal{% endif %}{% if card_merci %} card-wrapper--merci{% endif %}{% if card_product.available == false %} is-sold-out{% endif %}">
+  <div class="card-wrapper product-card-wrapper underline-links-hover{% if card_minimal %} card-wrapper--minimal{% endif %}{% if card_merci %} card-wrapper--merci{% endif %}{% if card_plain %} card-wrapper--plain{% endif %}{% if card_product.available == false %} is-sold-out{% endif %}">
     <div
       class="
         card card--{{ settings.card_style }}
@@ -191,7 +194,9 @@
             {%- comment -%}
               Hover icons (design/Hover-product.jpg): wishlist + compare, stacked top-left.
               Wishlist → wishlist.js ([data-wishlist-toggle]); compare → card-actions.js.
+              Plain cards (mega menu) skip all of it.
             {%- endcomment -%}
+            {%- unless card_plain -%}
             {%- if card_merci -%}
               {%- comment -%}
                 Merci hover box (v1 storefront): bordered white box over the image bottom —
@@ -412,7 +417,8 @@
                 {%- endif -%}
               </div>
             {%- endif -%}
-            <div class="media media--transparent media--hover-effect">
+            {%- endunless -%}
+            <div class="media media--transparent{% unless card_plain %} media--hover-effect{% endunless %}">
               {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
               <img
                 srcset="
@@ -576,7 +582,7 @@
               {%- endif -%}
             {%- endif -%}
 
-            {%- if card_merci -%}
+            {%- if card_merci and card_plain == false -%}
               <div class="mc-card__price-swap">
                 {% render 'price', product: card_product, use_variant: true, price_class: '', show_compare_at_price: true %}
                 {%- assign mc_variant = card_product.selected_or_first_available_variant -%}
@@ -596,7 +602,7 @@
               {% render 'price', product: card_product, use_variant: true, price_class: '', show_compare_at_price: true %}
             {%- endif -%}
 
-            {%- if show_color_swatches -%}
+            {%- if show_color_swatches and card_plain == false -%}
               {%- assign color_option = nil -%}
               {%- assign color_option_position = 0 -%}
               {%- for option in card_product.options_with_values -%}
@@ -779,7 +785,7 @@
             {%- endif -%}
           </div>
         </div>
-        {%- if settings.card_show_hover_bar and card_minimal == false and card_merci == false -%}
+        {%- if settings.card_show_hover_bar and card_minimal == false and card_merci == false and card_plain == false -%}
           {%- assign bar_variant = card_product.selected_or_first_available_variant -%}
           <div class="card-product__bar">
             <button

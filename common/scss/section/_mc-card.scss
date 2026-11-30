@@ -239,3 +239,15 @@
 @media (hover: none) {
   .mc-card__sizes { display: none; }
 }
+
+// Plain cards (card-product `plain: true` — mega menu, user 2026-11-30): just the product,
+// nothing changes or appears on hover
+.card-wrapper--plain {
+  &:hover .card__media .media img,
+  .card__media .media img { transform: none !important; }
+
+  .card-product__hover-icons,
+  .mc-card__strip,
+  .mc-card__sizes,
+  .card-product__swatches { display: none !important; }
+}
