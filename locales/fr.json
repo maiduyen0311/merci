@@ -651,7 +651,16 @@
       "clear": "Effacer",
       "popular": "Recherches populaires",
       "products": "Tendances du moment",
-      "try": "Essayez plutôt :"
+      "try": "Essayez plutôt :",
+      "collections": "Collections",
+      "category_empty": "Aucun produit de cette catégorie ne correspond à votre recherche. Essayez « Toutes les catégories ».",
+      "in_category": "dans {{ category }}",
+      "results_for": {
+        "one": "{{ count }} résultat pour « {{ terms }} »",
+        "other": "{{ count }} résultats pour « {{ terms }} »"
+      },
+      "all_categories": "Toutes les catégories",
+      "view_all": "Voir tous les résultats"
     },
     "announcement": {
       "label": "Annonces",

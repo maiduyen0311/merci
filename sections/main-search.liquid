@@ -1,9 +1,11 @@
 {%- comment -%}
-  Search results — same Bootstrap layout as the collection page
-  (sidebar filters col-lg-auto + #ProductGridContainer col-lg) so the
-  collection styles in _main-collection.scss and Dawn's facets.js apply.
-  Filters always render in the vertical sidebar; `filter_type` is kept for
-  template compatibility only.
+  Search results — Merci layout (design/merci/render/search-desktop.png, user 2026-12-01 "fix layout"):
+  centred "7 results for “tote”", one search bar (grey field · category · arrow), a rule, then a toolbar
+  (Filter button → drawer · count · sort) over a 4-column grid that fills from the left.
+  filter_type: drawer (default — a Filter button, no sidebar) or vertical (left sidebar as on collections).
+  Category: ?category=<collection handle> (header search or the select here). Shopify search cannot filter by
+  collection, so every result carries data-collections and common/js/modules/search-category.js keeps the
+  products of that collection (it also pulls the next result pages in and updates the count).
 {%- endcomment -%}
 {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
   <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
@@ -30,40 +32,71 @@
   assign terms = search.terms | escape
   assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
   assign crumb = 'templates.search.title' | t
+  assign filter_type = section.settings.filter_type
+  if filter_type != 'vertical'
+    assign filter_type = 'drawer'
+  endif
   assign show_filters = false
   if search.performed and search.filters != empty and section.settings.enable_filtering
     assign show_filters = true
   endif
+  assign category_menu = section.settings.category_menu
 -%}
 {% render 'page-breadcrumb', current: crumb %}
 
-<div class="container tm-page tm-search section-{{ section.id }}-padding">
-  <header class="tm-search__header text-center">
-    <h1 class="tm-page__title">
+<div class="container tm-page tm-search mc-search section-{{ section.id }}-padding" data-search-category-root>
+  <header class="mc-search__header">
+    <h1
+      class="mc-search__title"
+      {% if search.performed %}
+        data-search-title
+        data-one="{{ 'sections.search_discovery.results_for.one' | t: count: '[count]', terms: search.terms | escape }}"
+        data-other="{{ 'sections.search_discovery.results_for.other' | t: count: '[count]', terms: search.terms | escape }}"
+      {% endif %}
+    >
       {%- if search.performed -%}
-        {{ crumb }}: <span class="tm-search__terms">“{{ search.terms | escape }}”</span>
+        {{ 'sections.search_discovery.results_for' | t: count: search.results_count, terms: search.terms }}
       {%- else -%}
         {{ crumb }}
       {%- endif -%}
     </h1>
+    <p class="mc-search__in" data-search-in data-template="{{ 'sections.search_discovery.in_category' | t: category: '[category]' | escape }}" hidden></p>
 
-    <div class="row justify-content-center">
-      <div class="col-12 col-md-10 col-lg-7">
-        <form action="{{ routes.search_url }}" method="get" role="search" class="tm-search__form">
-          <label class="visually-hidden" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
-          <input
-            class="tm-input"
-            id="Search-In-Template"
-            type="search"
-            name="q"
-            value="{{ search.terms | escape }}"
-            placeholder="{{ section.settings.placeholder | escape }}"
-          >
-          <input name="options[prefix]" type="hidden" value="last">
-          <button type="submit" class="tm-btn">{{ 'general.search.search' | t }}</button>
-        </form>
-      </div>
-    </div>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="mc-search__form" data-search-page-form>
+      <label class="visually-hidden" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
+      <input
+        class="mc-search__input"
+        id="Search-In-Template"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ section.settings.placeholder | escape }}"
+      >
+      <input name="options[prefix]" type="hidden" value="last">
+      <label class="visually-hidden" for="Search-Category">{{ 'sections.search_discovery.all_categories' | t }}</label>
+      <span class="mc-search__category">
+        <select id="Search-Category" name="category" class="mc-search__select" data-search-category>
+          <option value="">{{ 'sections.search_discovery.all_categories' | t }}</option>
+          {%- if category_menu != blank -%}
+            {%- for link in category_menu.links -%}
+              {%- if link.type == 'collection_link' and link.object != blank -%}
+                <option value="{{ link.object.handle }}">{{ link.title | escape }}</option>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for c in collections limit: 30 -%}
+              {%- if c.all_products_count > 0 -%}
+                <option value="{{ c.handle }}">{{ c.title | escape }}</option>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </select>
+        <svg class="mc-search__caret" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
+      </span>
+      <button type="submit" class="mc-search__submit" aria-label="{{ 'general.search.search' | t }}">
+        <svg viewBox="0 0 28 24" width="26" height="22" aria-hidden="true" focusable="false"><path d="M1 1l26 11L1 23l5-11z" fill="currentColor"/></svg>
+      </button>
+    </form>
 
     {%- if search.performed and search.results_count == 0 and search.filters == empty -%}
       {%- if settings.search_discovery_enable -%}
@@ -72,15 +105,16 @@
         <p class="tm-search__empty" role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
       {%- endif -%}
     {%- endif -%}
+    <p class="tm-search__empty mc-search__category-empty" data-search-category-empty hidden>{{ 'sections.search_discovery.category_empty' | t }}</p>
   </header>
 
   {%- if search.performed -%}
-    {%- paginate search.results by 24 -%}
-      <div class="row facets-vertical mt-4">
+    {%- paginate search.results by section.settings.per_page -%}
+      <div class="{% if filter_type == 'vertical' %}row facets-vertical mt-4{% else %}mc-search__results{% endif %}">
         {%- if show_filters -%}
           <aside
             aria-labelledby="verticalTitle"
-            class="facets-wrapper col-12 col-lg-auto"
+            class="facets-wrapper{% if filter_type == 'vertical' %} col-12 col-lg-auto{% else %} mc-search__filter{% endif %}"
             id="main-search-filters"
             data-id="{{ section.id }}"
           >
@@ -88,13 +122,13 @@
               results: search,
               enable_filtering: section.settings.enable_filtering,
               enable_sorting: section.settings.enable_sorting,
-              filter_type: 'vertical',
+              filter_type: filter_type,
               paginate: paginate
             %}
           </aside>
         {%- endif -%}
 
-        <div class="product-grid-container col-12 col-lg" id="ProductGridContainer">
+        <div class="product-grid-container{% if filter_type == 'vertical' %} col-12 col-lg{% endif %}" id="ProductGridContainer">
           {%- if section.settings.enable_sorting and search.results_count > 0 -%}
             <div class="collection-toolbar">
               <facet-filters-form class="facets facets-vertical-sort collection-toolbar__form">
@@ -153,7 +187,8 @@
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
-                  <li class="grid__item tm-search__item tm-search__item--{{ item.object_type }}">
+                  {%- capture item_collections -%}{%- if item.object_type == 'product' -%},{{ item.collections | map: 'handle' | join: ',' }},{%- endif -%}{%- endcapture -%}
+                  <li class="grid__item tm-search__item tm-search__item--{{ item.object_type }}" data-collections="{{ item_collections | escape }}">
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
                         {% render 'card-product',
@@ -221,6 +256,21 @@
       "id": "placeholder",
       "label": "Search field placeholder",
       "default": "Search for products…"
+    },
+    {
+      "type": "link_list",
+      "id": "category_menu",
+      "label": "Category list",
+      "info": "Collections offered in the category box next to the search field. If empty, all collections are listed."
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 12,
+      "max": 48,
+      "step": 4,
+      "default": 24,
+      "label": "Results per page"
     },
     {
       "type": "range",
@@ -356,9 +406,9 @@
           "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
         }
       ],
-      "default": "vertical",
+      "default": "drawer",
       "label": "t:sections.main-collection-product-grid.settings.filter_type.label",
-      "info": "Merci always shows search filters in the left sidebar."
+      "info": "Drawer: a Filter button above the results (Merci design). Vertical: left sidebar. Horizontal shows as Drawer."
     },
     {
       "type": "checkbox",

@@ -143,6 +143,31 @@ test('search page: no results suggests popular terms / products', async ({ page 
   expect(await panel.locator('.search-discovery__chip, .search-discovery__product').count()).toBeGreaterThan(0);
 });
 
+// Search by category (user 2026-12-01): the dropdown hides products outside the picked collection and
+// "Search for" opens /search?category=… where only that collection's products are listed
+test('search by category: dropdown and results page keep only that collection', async ({ page }) => {
+  test.skip(page.viewportSize().width < 992, 'the category box is on the desktop header search');
+  await visit(page, PAGES.home);
+  await page.locator(S.searchToggle).first().click();
+  const select = page.locator('#HeaderMiddleSearchCategory');
+  const handle = await select.evaluate((s) => [...s.options].map((o) => o.value).find((v) => v === 'cornershops') || s.options[1]?.value || '');
+  test.skip(!handle, 'no category in the list');
+  await select.selectOption(handle);
+  const input = page.locator(S.searchInput).first();
+  await input.fill('a');
+  await expect(page.locator('.mc-ps__item').first()).toBeAttached({ timeout: 10000 });
+  const visible = page.locator('.mc-ps__item:not([hidden])');
+  for (const c of await visible.evaluateAll((ls) => ls.map((l) => l.dataset.collections))) expect(c).toContain(`,${handle},`);
+  await input.press('Enter');
+  await page.waitForURL(new RegExp(`category=${handle}`));
+  await expect(page.locator(`[data-category-ready="${handle}"]`)).toBeAttached({ timeout: 20000 });
+  const items = page.locator('#product-grid > li:not([hidden])');
+  await expect.poll(() => items.count(), { timeout: 15000 }).toBeGreaterThan(0);
+  for (const c of await items.evaluateAll((ls) => ls.map((l) => l.dataset.collections))) expect(c).toContain(`,${handle},`);
+  await expect(page.locator('.mc-search__title')).toHaveText(new RegExp(`^${await items.count()} result`));
+  await expect(page.locator('#Search-Category')).toHaveValue(handle);
+});
+
 // Nhóm 3 #12 — announcement bar (rotating messages + countdown)
 test('announcement bar: messages rotate and the countdown ticks', async ({ page }) => {
   await visit(page, PAGES.home);

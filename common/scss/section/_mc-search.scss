@@ -1,0 +1,381 @@
+// =============================================================================
+// Search (user 2026-12-01 "search xấu quá — chỉnh layout cho phù hợp design")
+//  .mc-ps      predictive dropdown (sections/predictive-search.liquid): suggestions left, product cards right
+//  .mc-search  search page (sections/main-search.liquid, design/merci/render/search-desktop.png)
+// Product cards share the look of the search suggestions (_search-discovery.scss).
+// =============================================================================
+@use '../tokens' as *;
+
+$ink: #231e17;
+$accent: #9c524c;
+$muted: rgba(0, 0, 0, 0.6);
+
+// --- predictive dropdown -----------------------------------------------------
+.mc-ps {
+  max-width: 100rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.mc-ps__body {
+  display: grid;
+  grid-template-columns: 22rem minmax(0, 1fr);
+  gap: 3.2rem;
+  padding: 2.4rem 2rem 2rem;
+
+  &--products-only { grid-template-columns: minmax(0, 1fr); }
+  &--no-products { grid-template-columns: minmax(0, 1fr); }
+}
+
+.mc-ps__side { display: grid; align-content: start; gap: 2.2rem; }
+
+.mc-ps__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.mc-ps__title {
+  margin: 0 0 1.2rem;
+  color: $accent;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.mc-ps__category {
+  color: $muted;
+  font-size: 1.3rem;
+
+  &[hidden] { display: none; }
+}
+
+.mc-ps__chips,
+.mc-ps__links,
+.mc-ps__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-ps__chips { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+.mc-ps__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  color: $ink;
+  font-size: 1.4rem;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  svg { flex: none; color: $accent; }
+  mark { background: none; color: inherit; font-weight: 600; }
+
+  &:hover,
+  [aria-selected='true'] > & { border-color: $ink; background: #faf4f2; }
+}
+
+.mc-ps__links { display: grid; gap: 0.2rem; }
+
+.mc-ps__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  color: $ink;
+  font-size: 1.45rem;
+  line-height: 1.4;
+  text-decoration: none;
+
+  &:hover,
+  [aria-selected='true'] > & { color: $accent; }
+}
+
+.mc-ps__count { color: $muted; font-size: 1.2rem; }
+
+.mc-ps__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 2rem 1.6rem;
+
+  &[hidden] { display: none; }
+}
+
+.mc-ps__item[hidden] { display: none; }
+
+.mc-ps__product {
+  display: grid;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover .mc-ps__name,
+  [aria-selected='true'] > & .mc-ps__name { color: $accent; }
+  [aria-selected='true'] > & .mc-ps__img { outline: 2px solid $ink; outline-offset: 2px; }
+}
+
+.mc-ps__img {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #faf6f4;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+  }
+}
+
+.mc-ps__product:hover .mc-ps__img img { transform: scale(1.04); }
+
+.mc-ps__vendor { color: $muted; font-size: 1.15rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.mc-ps__name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: $ink;
+  font-size: 1.4rem;
+  line-height: 1.35;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.mc-ps__price {
+  color: $accent;
+  font-size: 1.35rem;
+  font-weight: 600;
+
+  s { margin-left: 0.4rem; color: #767676; font-weight: 400; }
+}
+
+.mc-ps__category-empty {
+  margin: 0;
+  color: $muted;
+  font-size: 1.45rem;
+  line-height: 1.5;
+
+  &[hidden] { display: none; }
+}
+
+.mc-ps__footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 0 2rem;
+}
+
+.mc-ps__all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 1.4rem 0;
+  border: 0;
+  background: none;
+  color: $ink;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-selected='true'] { color: $accent; }
+  svg { transition: transform 0.2s ease; }
+  &:hover svg { transform: translateX(3px); }
+}
+
+// Dawn's styles for the old list markup that do not apply any more
+.predictive-search .mc-ps .predictive-search__item--term { padding: 1.4rem 0; }
+
+@media (max-width: 767.98px) {
+  .mc-ps__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.6rem;
+  }
+  .mc-ps__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.2rem; }
+  .mc-ps__links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.6rem; }
+}
+
+// --- search page -------------------------------------------------------------
+.mc-search__header {
+  max-width: 76rem;
+  margin: 0 auto 3.2rem;
+  padding-bottom: 3.2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.mc-search__title {
+  margin: 0;
+  color: $ink;
+  font-family: var(--font-heading, inherit);
+  font-size: 2.4rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.mc-search__in {
+  margin: 0.6rem 0 0;
+  color: $accent;
+  font-size: 1.5rem;
+
+  &[hidden] { display: none; }
+}
+
+.mc-search__form {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  max-width: 64rem;
+  margin: 2.6rem auto 0;
+}
+
+.mc-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 5rem;
+  padding: 0 1.8rem;
+  border: 0;
+  border-radius: 0;
+  background: #f7f7f7;
+  color: $ink;
+  font: inherit;
+  font-size: 1.5rem;
+
+  &::placeholder { color: rgba(0, 0, 0, 0.45); }
+  &:focus { outline: none; box-shadow: inset 0 -2px 0 $ink; }
+  &::-webkit-search-cancel-button { cursor: pointer; }
+}
+
+.mc-search__category {
+  position: relative;
+  flex: 0 0 18rem;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  background: #f7f7f7;
+}
+
+.mc-search__select {
+  width: 100%;
+  height: 100%;
+  padding: 0 3.4rem 0 1.6rem;
+  border: 0;
+  background: transparent;
+  color: $ink;
+  font: inherit;
+  font-size: 1.4rem;
+  text-overflow: ellipsis;
+  appearance: none;
+  cursor: pointer;
+
+  &:focus-visible { outline: 2px solid $ink; outline-offset: -2px; }
+}
+
+.mc-search__caret {
+  position: absolute;
+  top: 50%;
+  right: 1.4rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.mc-search__submit {
+  display: grid;
+  flex: 0 0 6.4rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $ink;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  &:hover { color: $accent; transform: translateX(3px); }
+  &:focus-visible { outline: 2px solid $ink; outline-offset: 2px; }
+}
+
+.mc-search__category-empty[hidden] { display: none; }
+
+// results: [Filter] … [count · sort] on one line, then the grid (fills from the left)
+.mc-search__results {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'filter toolbar'
+    'grid grid';
+  align-items: center;
+  column-gap: 2rem;
+
+  > .mc-search__filter { grid-area: filter; }
+  > #ProductGridContainer { display: contents; }
+  #ProductGridContainer > .collection-toolbar { grid-area: toolbar; }
+  #ProductGridContainer > .collection { grid-area: grid; }
+  // no filters: the toolbar takes the whole line
+  > #ProductGridContainer:first-child > .collection-toolbar { grid-column: 1 / -1; }
+}
+
+.mc-search .collection-toolbar { margin-bottom: 2.4rem; }
+
+.mc-search #product-grid {
+  justify-content: start;
+
+  > li[hidden] { display: none; }
+}
+
+.mc-search.is-category-empty .mc-search__filter,
+.mc-search.is-category-empty .collection-toolbar { display: none; }
+
+.mc-search__filter {
+  margin-bottom: 2.4rem;
+
+  .facets-container { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 0; padding: 0; }
+  // the drawer mode's own sort box: the toolbar next to it already has one
+  facet-filters-form:has(#FacetSortDrawerForm) { display: none; }
+  .facets-pill { margin: 0; }
+  .mobile-facets__wrapper { display: block !important; margin: 0; }
+  .mobile-facets__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.8rem;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 999px;
+    color: $ink;
+    font-size: 1.4rem;
+    cursor: pointer;
+
+    &:hover { border-color: $ink; }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .mc-search__header { margin-bottom: 2.4rem; padding-bottom: 2.4rem; }
+  .mc-search__title { font-size: 2rem; }
+  .mc-search__form { flex-wrap: wrap; row-gap: 0.8rem; }
+  .mc-search__input { flex-basis: calc(100% - 5.6rem); height: 4.6rem; }
+  .mc-search__submit { flex-basis: 5.6rem; }
+  .mc-search__category { flex: 1 1 100%; order: 3; height: 4.6rem; border-left: 0; }
+  .mc-search__results {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'filter'
+      'toolbar'
+      'grid';
+  }
+}

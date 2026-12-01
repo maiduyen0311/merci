@@ -663,7 +663,16 @@
       "clear": "Clear",
       "popular": "Popular searches",
       "products": "Trending now",
-      "try": "Try one of these instead:"
+      "try": "Try one of these instead:",
+      "collections": "Collections",
+      "category_empty": "No products in this category match your search. Try \"All Categories\".",
+      "in_category": "in {{ category }}",
+      "results_for": {
+        "one": "{{ count }} result for “{{ terms }}”",
+        "other": "{{ count }} results for “{{ terms }}”"
+      },
+      "all_categories": "All Categories",
+      "view_all": "View all results"
     },
     "announcement": {
       "label": "Announcements",

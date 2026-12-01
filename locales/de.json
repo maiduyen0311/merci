@@ -639,7 +639,16 @@
       "clear": "Löschen",
       "popular": "Beliebte Suchen",
       "products": "Gerade angesagt",
-      "try": "Versuche stattdessen:"
+      "try": "Versuche stattdessen:",
+      "collections": "Kollektionen",
+      "category_empty": "Keine Produkte dieser Kategorie passen zu deiner Suche. Versuche „Alle Kategorien“.",
+      "in_category": "in {{ category }}",
+      "results_for": {
+        "one": "{{ count }} Ergebnis für „{{ terms }}“",
+        "other": "{{ count }} Ergebnisse für „{{ terms }}“"
+      },
+      "all_categories": "Alle Kategorien",
+      "view_all": "Alle Ergebnisse ansehen"
     },
     "announcement": {
       "label": "Ankündigungen",

@@ -27,6 +27,15 @@ class PredictiveSearch extends SearchForm {
       PredictiveSearch.saveRecent(link.dataset.searchTerm || this.getQuery());
     });
 
+    // category picked next to the box (header-middle-search): filter the open results, keep the box focused
+    this.categorySelect = this.input.form.querySelector('[data-category-select]');
+    if (this.categorySelect) {
+      this.categorySelect.addEventListener('change', () => {
+        if (this.getAttribute('results') === 'true') this.applyCategory();
+        if (this.getQuery().length) this.input.focus();
+      });
+    }
+
     this.input.addEventListener('focus', this.onFocus.bind(this));
     this.addEventListener('focusout', this.onFocusOut.bind(this));
     this.addEventListener('keyup', this.onKeyup.bind(this));
@@ -331,9 +340,35 @@ class PredictiveSearch extends SearchForm {
     this.removeAttribute('discovery');
     this.predictiveSearchResults.innerHTML = resultsMarkup;
     this.setAttribute('results', true);
+    this.applyCategory();
 
     this.setLiveRegionResults();
     this.open();
+  }
+
+  // Category filter (user 2026-12-01): products carry data-collections=",handle,handle,"; the ones outside the
+  // picked collection are hidden (the arrow keys skip hidden options). "View all" submits the form with
+  // ?category=<handle>, filtered the same way on the search page (common/js/modules/search-category.js).
+  applyCategory() {
+    const select = this.categorySelect;
+    const handle = select ? select.value : '';
+    const items = this.predictiveSearchResults.querySelectorAll('[data-collections]');
+    let shown = 0;
+    items.forEach((item) => {
+      const hide = !!handle && !item.dataset.collections.includes(`,${handle},`);
+      item.hidden = hide;
+      if (!hide) shown++;
+    });
+    const label = this.predictiveSearchResults.querySelector('[data-ps-category-label]');
+    if (label) {
+      const name = handle && select.options[select.selectedIndex] ? select.options[select.selectedIndex].text.trim() : '';
+      label.textContent = name ? (label.dataset.template || '[category]').replace('[category]', name) : '';
+      label.hidden = !name;
+    }
+    const empty = this.predictiveSearchResults.querySelector('[data-ps-category-empty]');
+    if (empty) empty.hidden = !(handle && items.length && shown === 0);
+    const grid = this.predictiveSearchResults.querySelector('.mc-ps__grid');
+    if (grid) grid.hidden = items.length > 0 && shown === 0;
   }
 
   setLiveRegionResults() {

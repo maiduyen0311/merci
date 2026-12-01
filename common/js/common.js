@@ -25,6 +25,7 @@ import MobileBottomBar from './modules/mobile-bottom-bar.js';
 import SizeFinder from './modules/size-finder.js';
 import AnnouncementBar from './modules/announcement-bar.js';
 import BackToTop from './modules/back-to-top.js';
+import SearchCategory from './modules/search-category.js';
 // DEMO-ONLY (not packaged): shop the look hotspots
 import McShopTheLook from './modules/mc-shop-the-look.js';
 import McVideoReels from './modules/mc-video-reels.js'; // demo-only
@@ -71,6 +72,7 @@ const initThemeScripts = () => {
   SizeFinder.init();
   AnnouncementBar.init();
   BackToTop.init();
+  SearchCategory.init();
   McShopTheLook.init(); // demo-only
   McVideoReels.init(); // demo-only
   CollectionView.init();

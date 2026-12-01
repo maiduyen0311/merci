@@ -101,7 +101,7 @@
       "social_vimeo_link": "",
       "predictive_search_enabled": true,
       "predictive_search_show_vendor": false,
-      "predictive_search_show_price": false,
+      "predictive_search_show_price": true,
       "search_discovery_enable": true,
       "search_recent_enable": true,
       "search_popular_terms": "Straw hat, Tote bag, Denim jacket, Cardigan, Sandals",
