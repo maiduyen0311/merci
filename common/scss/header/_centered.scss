@@ -336,6 +336,31 @@
     &:hover::before { width: 0.8rem; }
   }
 
+  // link columns (user 2026-12-01 "cột categories lớn 1 xíu, 2 cột"): two even columns filling the left
+  // part of the panel, a hairline between them, larger links
+  .tm-imega--columns .tm-imega__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.2rem 0;
+  }
+
+  .tm-imega--columns .tm-imega__col {
+    padding-inline: 0 3.2rem;
+
+    + .tm-imega__col { padding-inline: 3.2rem 0; border-inline-start: 1px solid var(--color-border, #ececec); }
+    &:nth-child(odd) { padding-inline: 0 3.2rem; border-inline-start: 0; }
+  }
+
+  .tm-imega--columns .header-inline-nav__heading {
+    margin-bottom: 1.8rem;
+    font-size: 1.4rem;
+  }
+
+  .tm-imega--columns .header-inline-nav__sublink {
+    padding: 0.75rem 0;
+    font-size: 1.6rem;
+    line-height: 1.4;
+  }
+
   .tm-imega__banner { overflow: hidden; }
 
   .tm-imega__banner-content {
