@@ -109,7 +109,15 @@ const SearchCategory = {
     const form = root.querySelector('[data-search-page-form]');
     const select = root.querySelector('[data-search-category]');
     if (form && select) {
-      form.addEventListener('submit', () => {
+      form.addEventListener('submit', (event) => {
+        // no keyword but a category picked: open that collection
+        const q = form.querySelector('input[name="q"]');
+        const opt = select.value ? select.options[select.selectedIndex] : null;
+        if (q && !q.value.trim() && opt && opt.dataset.url) {
+          event.preventDefault();
+          window.location.href = opt.dataset.url;
+          return;
+        }
         select.disabled = !select.value;
         setTimeout(() => { select.disabled = false; }, 0);
       });

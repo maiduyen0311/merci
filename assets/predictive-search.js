@@ -70,6 +70,14 @@ class PredictiveSearch extends SearchForm {
   }
 
   onFormSubmit(event) {
+    // no keyword but a category picked (user 2026-12-01): open that collection
+    const cat = this.categorySelect;
+    const opt = cat && cat.value ? cat.options[cat.selectedIndex] : null;
+    if (!this.getQuery().length && opt && opt.dataset.url) {
+      event.preventDefault();
+      window.location.href = opt.dataset.url;
+      return;
+    }
     if (!this.getQuery().length || this.querySelector('[aria-selected="true"] a')) event.preventDefault();
     else PredictiveSearch.saveRecent(this.getQuery());
   }

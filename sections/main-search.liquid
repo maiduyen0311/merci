@@ -80,13 +80,13 @@
           {%- if category_menu != blank -%}
             {%- for link in category_menu.links -%}
               {%- if link.type == 'collection_link' and link.object != blank -%}
-                <option value="{{ link.object.handle }}">{{ link.title | escape }}</option>
+                <option value="{{ link.object.handle }}" data-url="{{ link.object.url }}">{{ link.title | escape }}</option>
               {%- endif -%}
             {%- endfor -%}
           {%- else -%}
             {%- for c in collections limit: 30 -%}
               {%- if c.all_products_count > 0 -%}
-                <option value="{{ c.handle }}">{{ c.title | escape }}</option>
+                <option value="{{ c.handle }}" data-url="{{ c.url }}">{{ c.title | escape }}</option>
               {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
