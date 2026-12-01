@@ -123,6 +123,7 @@
     {% sections 'header-group' %}
 
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {%- if request.page_type == 'index' -%}<h1 class="visually-hidden">{{ settings.store_display_name | default: shop.name | escape }}</h1>{%- endif -%}
       {{ content_for_layout }}
     </main>
 

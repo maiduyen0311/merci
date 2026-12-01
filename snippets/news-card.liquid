@@ -1,7 +1,7 @@
 {%- comment -%}
   Blog article card (styles: .news-card in common/scss/section/_home-latest-news.scss).
   Used by home-latest-news, main-blog, main-search and main-article (related posts).
-  Outputs role="listitem" — wrap cards in a role="list" container.
+  An <article> (no list role — put role="listitem" on the wrapper when the cards form a list).
 
   Accepts:
     - article: {Object} Article (required)
@@ -24,7 +24,7 @@
   assign first_tag = first_tag_raw | downcase | handleize
   assign blog_url = article.url | remove_last: article.handle
 -%}
-<article class="news-card news-card--{{ card_style }}{% if card_style == 'merci' %} mc-hover{% endif %}" role="listitem">
+<article class="news-card news-card--{{ card_style }}{% if card_style == 'merci' %} mc-hover{% endif %}">
   {%- unless show_image == false -%}
     <a href="{{ article.url }}" class="news-card__image-wrap{% if card_style == 'merci' %} mc-media mc-frame{% endif %}" tabindex="-1" aria-hidden="true">
       {%- if article.image != blank -%}

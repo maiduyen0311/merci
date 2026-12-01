@@ -146,7 +146,7 @@
     font-size: 17px;
     font-weight: 500;
 
-    &.is-sale { color: var(--color-price, var(--color-accent)); }
+    &.is-sale { color: var(--color-price, var(--color-accent-ink, color-mix(in srgb, var(--color-accent) 82%, #000))); }
   }
 
   s { color: #767676; }

@@ -61,7 +61,7 @@
                   assign featured = true
                 endif
               -%}
-              <div class="{% if featured %}col-12 w-100 tm-blog__featured{% else %}col{% endif %}">
+              <div class="{% if featured %}col-12 w-100 tm-blog__featured{% else %}col{% endif %}" role="listitem">
                 {% render 'news-card',
                   article: article,
                   card_style: section.settings.card_style,

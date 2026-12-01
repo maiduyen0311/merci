@@ -421,7 +421,7 @@
     margin: 0;
     font-size: 17px;
     font-weight: 500;
-    color: var(--color-price, var(--color-accent));
+    color: var(--color-price, var(--color-accent-ink, color-mix(in srgb, var(--color-accent) 82%, #000)));
   }
 
   &__mega-swatches {

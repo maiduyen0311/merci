@@ -130,7 +130,7 @@
 
     &-card-price {
       font-size: 14px;
-      color: var(--color-price, var(--color-accent));
+      color: var(--color-price, var(--color-accent-ink, color-mix(in srgb, var(--color-accent) 82%, #000)));
       font-weight: 700;
     }
   }
@@ -265,7 +265,7 @@
 }
 
 .lookbook__item-price {
-  color: var(--color-price, var(--color-accent));
+  color: var(--color-price, var(--color-accent-ink, color-mix(in srgb, var(--color-accent) 82%, #000)));
   font-weight: 500;
 
   s {

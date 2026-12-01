@@ -173,7 +173,7 @@
     color: #222;
     font-size: 17px;
 
-    .is-sale { color: var(--color-price, var(--color-accent)); font-weight: 500; }
+    .is-sale { color: var(--color-price, var(--color-accent-ink, color-mix(in srgb, var(--color-accent) 82%, #000))); font-weight: 500; }
     s { margin-left: 8px; color: #767676; font-size: 15px; }
   }
 

@@ -142,7 +142,7 @@
             {%- if post.id == article.id -%}{%- continue -%}{%- endif -%}
             {%- if shown >= section.settings.related_count -%}{%- break -%}{%- endif -%}
             {%- assign shown = shown | plus: 1 -%}
-            <div class="col">
+            <div class="col" role="listitem">
               {% render 'news-card', article: post, show_excerpt: false, sizes: '(min-width: 992px) 33vw, (min-width: 750px) 50vw, 100vw' %}
             </div>
           {%- endfor -%}

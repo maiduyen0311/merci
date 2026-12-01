@@ -270,7 +270,7 @@
 }
 
 .quick-view__price-current {
-  color: var(--color-price, var(--color-accent));
+  color: var(--color-price, var(--color-accent-ink, color-mix(in srgb, var(--color-accent) 82%, #000)));
   font-size: 25px;
   font-weight: 500;
 }
@@ -446,6 +446,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none; // kept 38px wide (was squeezed to 23px — WCAG 2.2 target size)
   width: 38px;
   height: 100%;
   padding: 0;

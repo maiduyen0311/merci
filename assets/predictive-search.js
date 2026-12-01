@@ -3,6 +3,11 @@ class PredictiveSearch extends SearchForm {
     super();
     this.cachedResults = {};
     this.predictiveSearchResults = this.querySelector('[data-predictive-search]');
+    // the combobox controls this instance's own results box (the header has a desktop and a mobile search)
+    if (this.predictiveSearchResults && this.input) {
+      if (!this.predictiveSearchResults.id) this.predictiveSearchResults.id = `${this.input.id || 'PredictiveSearch'}-results`;
+      this.input.setAttribute('aria-controls', this.predictiveSearchResults.id);
+    }
     this.allPredictiveSearchInstances = document.querySelectorAll('predictive-search');
     this.isOpen = false;
     this.abortController = new AbortController();
@@ -78,7 +83,7 @@ class PredictiveSearch extends SearchForm {
       window.location.href = opt.dataset.url;
       return;
     }
-    if (!this.getQuery().length || this.querySelector('[aria-selected="true"] a')) event.preventDefault();
+    if (!this.getQuery().length || this.querySelector('a[aria-selected="true"]')) event.preventDefault();
     else PredictiveSearch.saveRecent(this.getQuery());
   }
 
@@ -165,7 +170,7 @@ class PredictiveSearch extends SearchForm {
 
     // Filter out hidden elements (duplicated page and article resources) thanks
     // to this https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetParent
-    const allVisibleElements = Array.from(this.querySelectorAll('li, button.predictive-search__item')).filter(
+    const allVisibleElements = Array.from(this.querySelectorAll('[role="option"]')).filter(
       (element) => element.offsetParent !== null
     );
     let activeElementIndex = 0;
@@ -201,7 +206,7 @@ class PredictiveSearch extends SearchForm {
   }
 
   selectOption() {
-    const selectedOption = this.querySelector('[aria-selected="true"] a, button[aria-selected="true"]');
+    const selectedOption = this.querySelector('a[aria-selected="true"], button[aria-selected="true"]');
 
     if (selectedOption) selectedOption.click();
   }
@@ -306,10 +311,11 @@ class PredictiveSearch extends SearchForm {
     list.replaceChildren(
       ...recent.map((term, i) => {
         const li = document.createElement('li');
-        li.id = `SearchRecent-${i}`;
-        li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', 'false');
+        li.setAttribute('role', 'none');
         const a = document.createElement('a');
+        a.id = `SearchRecent-${i}`;
+        a.setAttribute('role', 'option');
+        a.setAttribute('aria-selected', 'false');
         a.className = 'search-discovery__chip';
         a.tabIndex = -1;
         a.href = list.dataset.searchBase + encodeURIComponent(term);

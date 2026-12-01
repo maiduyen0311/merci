@@ -18,6 +18,17 @@
   assign popular_collection = settings.search_popular_collection
   assign limit = settings.search_popular_limit | default: 4
   assign search_base = routes.search_url | append: '?type=product&options%5Bprefix%5D=last&q='
+  # dropdown: the links are the listbox options (role on the link itself, so nothing interactive is nested);
+  # search page: plain lists of links
+  if context == 'dropdown'
+    assign list_role = 'group'
+    assign item_role = 'role="none"'
+    assign opt_attrs = 'role="option" aria-selected="false" tabindex="-1"'
+  else
+    assign list_role = 'list'
+    assign item_role = ''
+    assign opt_attrs = ''
+  endif
 -%}
 
 <div class="search-discovery search-discovery--{{ mode }} search-discovery--{{ context }}" data-search-discovery>
@@ -32,22 +43,22 @@
     {%- if mode == 'empty' and settings.search_recent_enable -%}
       <div class="search-discovery__group" data-search-recent hidden>
         <div class="search-discovery__head">
-          <p class="search-discovery__title">{{ 'sections.search_discovery.recent' | t }}</p>
+          <p class="search-discovery__title" id="SearchRecentTitle-{{ context }}">{{ 'sections.search_discovery.recent' | t }}</p>
           <button type="button" class="search-discovery__clear" data-search-recent-clear>{{ 'sections.search_discovery.clear' | t }}</button>
         </div>
-        <ul class="search-discovery__chips" role="list" data-search-recent-list data-search-base="{{ search_base }}"></ul>
+        <ul class="search-discovery__chips" role="{{ list_role }}" aria-labelledby="SearchRecentTitle-{{ context }}" data-search-recent-list data-search-base="{{ search_base }}"></ul>
       </div>
     {%- endif -%}
 
     {%- if popular_terms.size > 0 -%}
       <div class="search-discovery__group">
-        <p class="search-discovery__title">{{ 'sections.search_discovery.popular' | t }}</p>
-        <ul class="search-discovery__chips" role="list">
+        <p class="search-discovery__title" id="SearchPopularTitle-{{ mode }}-{{ context }}">{{ 'sections.search_discovery.popular' | t }}</p>
+        <ul class="search-discovery__chips" role="{{ list_role }}" aria-labelledby="SearchPopularTitle-{{ mode }}-{{ context }}">
           {%- for term in popular_terms -%}
             {%- assign pt = term | strip -%}
             {%- if pt != blank -%}
-              <li id="SearchPopular-{{ mode }}-{{ forloop.index }}" role="option" aria-selected="false">
-                <a href="{{ search_base }}{{ pt | url_encode }}" class="search-discovery__chip" tabindex="-1" data-search-term="{{ pt | escape }}">
+              <li {{ item_role }}>
+                <a id="SearchPopular-{{ mode }}-{{ context }}-{{ forloop.index }}" href="{{ search_base }}{{ pt | url_encode }}" class="search-discovery__chip" {{ opt_attrs }} data-search-term="{{ pt | escape }}">
                   <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 11l4-4 3 3 5-5M10 5h4v4"/></svg>
                   {{- pt | escape -}}
                 </a>
@@ -61,11 +72,11 @@
 
   {%- if popular_collection != blank and popular_collection.products_count > 0 -%}
     <div class="search-discovery__group search-discovery__products">
-      <p class="search-discovery__title">{{ 'sections.search_discovery.products' | t }}</p>
-      <ul class="search-discovery__grid" role="list">
+      <p class="search-discovery__title" id="SearchPopularProducts-{{ mode }}-{{ context }}">{{ 'sections.search_discovery.products' | t }}</p>
+      <ul class="search-discovery__grid" role="{{ list_role }}" aria-labelledby="SearchPopularProducts-{{ mode }}-{{ context }}">
         {%- for product in popular_collection.products limit: limit -%}
-          <li id="SearchPopularProduct-{{ mode }}-{{ forloop.index }}" role="option" aria-selected="false">
-            <a href="{{ product.url }}" class="search-discovery__product" tabindex="-1">
+          <li {{ item_role }}>
+            <a id="SearchPopularProduct-{{ mode }}-{{ context }}-{{ forloop.index }}" href="{{ product.url }}" class="search-discovery__product" {{ opt_attrs }}>
               <span class="search-discovery__img">
                 {%- if product.featured_image -%}
                   {{ product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', width: 120, height: 150 }}

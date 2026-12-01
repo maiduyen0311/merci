@@ -43,7 +43,7 @@
     {%- assign blog_obj = section.settings.blog -%}
     {%- assign card_style = section.settings.card_style | default: 'classic' -%}
     {%- if blog_obj != blank and blog_obj.articles_count > 0 -%}
-      <div class="home-latest-news__grid" role="list">
+      <div class="home-latest-news__grid">
         {%- for article in blog_obj.articles limit: section.settings.articles_to_show -%}
           {% render 'news-card',
             article: article,
@@ -56,9 +56,9 @@
         {%- endfor -%}
       </div>
     {%- else -%}
-      <div class="home-latest-news__grid" role="list">
+      <div class="home-latest-news__grid">
         {%- for i in (1..section.settings.articles_to_show) -%}
-          <article class="news-card news-card--placeholder" role="listitem">
+          <article class="news-card news-card--placeholder">
             {%- if section.settings.show_image -%}
               <div class="news-card__image-wrap">
                 <div class="news-card__image news-card__image--placeholder">

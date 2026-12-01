@@ -74,7 +74,7 @@
               style="left:{{ block.settings.x }}%;top:{{ block.settings.y }}%;"
               data-quick-view-trigger
               {% if hot_product != blank %}data-product-url="{{ hot_product.url }}"{% endif %}
-              aria-label="{{ block.settings.label | default: hot_product.title | default: 'View product' | escape }}"
+              aria-label="{% if split %}{{ forloop.index }}. {% endif %}{{ block.settings.label | default: hot_product.title | default: 'View product' | escape }}"
               {{ block.shopify_attributes }}
             >
               <span class="lookbook__hotspot-dot" aria-hidden="true">{% if split %}{{ forloop.index }}{% endif %}</span>

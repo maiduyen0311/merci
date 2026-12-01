@@ -13,6 +13,8 @@
 {%- liquid
   assign b = block.settings
   assign style = b.style | default: 'columns'
+  # cards here repeat elsewhere on the page (two mega panels, the grid below) → ids need their own prefix
+  assign mega_sid = 'mega-' | append: block.id
 -%}
 
 <div class="tm-imega tm-imega--{{ style }}">
@@ -40,6 +42,7 @@
             <div class="tm-imega__product">
               {% render 'card-product',
                 card_product: product,
+                section_id: mega_sid,
                 media_aspect_ratio: 'portrait',
                 show_secondary_image: false,
                 show_rating: true,
@@ -113,6 +116,7 @@
           {%- endif -%}
           {% render 'card-product',
             card_product: b.featured_product,
+            section_id: mega_sid,
             media_aspect_ratio: 'portrait',
             show_secondary_image: false,
             show_rating: true,

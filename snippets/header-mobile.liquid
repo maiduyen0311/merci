@@ -75,7 +75,8 @@
       {%- endif -%}
 
       {%- if show_wishlist -%}
-        <a href="{{ wishlist_url }}" class="header-mobile__icon-btn header-mobile__icon-link" aria-label="{{ section.settings.wishlist_label | default: 'Wishlist' }}">
+        <a href="{{ wishlist_url }}" class="header-mobile__icon-btn header-mobile__icon-link">
+          <span class="visually-hidden">{{ section.settings.wishlist_label | default: 'Wishlist' }}</span>
           {% render 'svg', name: 'heart' %}
           <span class="header-mobile__badge" data-wishlist-count>{{ wishlist_count }}</span>
         </a>
@@ -88,7 +89,8 @@
           we use a different id here (`cart-icon-bubble-mobile`) and let
           cart-drawer.js find whichever is visible. See common.js boot.
         {%- endcomment -%}
-        <a href="{{ routes.cart_url }}" class="header-mobile__icon-btn header-mobile__icon-link" id="cart-icon-bubble-mobile" aria-label="{{ section.settings.cart_label | default: 'Cart' }}">
+        <a href="{{ routes.cart_url }}" class="header-mobile__icon-btn header-mobile__icon-link" id="cart-icon-bubble-mobile">
+          <span class="visually-hidden">{{ section.settings.cart_label | default: 'Cart' }}</span>
           {% render 'svg', name: 'cart' %}
           <span class="header-mobile__badge cart-count" data-cart-count>{{ cart.item_count }}</span>
         </a>
@@ -130,8 +132,6 @@
         {% if settings.predictive_search_enabled %}
           role="combobox"
           aria-expanded="false"
-          aria-owns="predictive-search-results"
-          aria-controls="predictive-search-results"
           aria-haspopup="listbox"
           aria-autocomplete="list"
           autocorrect="off"

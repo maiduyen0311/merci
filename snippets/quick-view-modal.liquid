@@ -19,7 +19,7 @@
     class="quick-view-modal__panel"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="QuickViewTitle"
+    aria-label="{{ settings.quick_view_button_label | default: 'Quick view' | escape }}"
     tabindex="-1"
   >
     <button

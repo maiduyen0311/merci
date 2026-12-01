@@ -80,7 +80,7 @@ $muted: rgba(0, 0, 0, 0.6);
   mark { background: none; color: inherit; font-weight: 600; }
 
   &:hover,
-  [aria-selected='true'] > & { border-color: $ink; background: #faf4f2; }
+  &[aria-selected='true'] { border-color: $ink; background: #faf4f2; }
 }
 
 .mc-ps__links { display: grid; gap: 0.2rem; }
@@ -97,7 +97,7 @@ $muted: rgba(0, 0, 0, 0.6);
   text-decoration: none;
 
   &:hover,
-  [aria-selected='true'] > & { color: $accent; }
+  &[aria-selected='true'] { color: $accent; }
 }
 
 .mc-ps__count { color: $muted; font-size: 1.2rem; }
@@ -119,8 +119,8 @@ $muted: rgba(0, 0, 0, 0.6);
   text-decoration: none;
 
   &:hover .mc-ps__name,
-  [aria-selected='true'] > & .mc-ps__name { color: $accent; }
-  [aria-selected='true'] > & .mc-ps__img { outline: 2px solid $ink; outline-offset: 2px; }
+  &[aria-selected='true'] .mc-ps__name { color: $accent; }
+  &[aria-selected='true'] .mc-ps__img { outline: 2px solid $ink; outline-offset: 2px; }
 }
 
 .mc-ps__img {

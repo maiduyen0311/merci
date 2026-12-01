@@ -68,7 +68,7 @@
             endif
           -%}
           <div class="sidebar-categories">
-            <h3 class="sidebar-categories__title">{{ 'sections.collection_template.categories' | t }}</h3>
+            <h2 class="sidebar-categories__title">{{ 'sections.collection_template.categories' | t }}</h2>
             <ul class="sidebar-categories__list" role="list">
               {%- if sidebar_use_menu -%}
                 {%- for link in sidebar_menu.links limit: sidebar_count -%}
@@ -109,7 +109,7 @@
 
           {%- comment -%} Custom price-range slider (always rendered) {%- endcomment -%}
           <div class="sidebar-price">
-            <h3 class="sidebar-price__title">{{ 'sections.cart_page.price' | t }}</h3>
+            <h2 class="sidebar-price__title">{{ 'sections.cart_page.price' | t }}</h2>
             {%- liquid
               assign price_min = section.settings.price_min | default: 0
               assign price_max = section.settings.price_max | default: 200
@@ -160,7 +160,7 @@
           {%- assign popular_collection = collections[popular_handle] -%}
           {%- if popular_collection != blank and popular_collection.products.size > 0 -%}
             <div class="sidebar-popular">
-              <h3 class="sidebar-popular__title">{{ 'sections.collection_template.popular_products' | t }}</h3>
+              <h2 class="sidebar-popular__title">{{ 'sections.collection_template.popular_products' | t }}</h2>
               <ul class="sidebar-popular__list" role="list">
                 {%- for prod in popular_collection.products limit: 4 -%}
                   <li class="sidebar-popular__item">

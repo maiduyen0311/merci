@@ -270,6 +270,10 @@ async function handleTriggerClick(event, trigger) {
     if (!root) throw new Error('No quick view markup');
     body.innerHTML = '';
     body.appendChild(document.importNode(root, true));
+    // the dialog is named by the product title once it is in (aria-label "Quick view" until then)
+    const panel = modalEl && modalEl.querySelector('.quick-view-modal__panel');
+    if (panel) panel.toggleAttribute('aria-labelledby', false);
+    if (panel && body.querySelector('#QuickViewTitle')) panel.setAttribute('aria-labelledby', 'QuickViewTitle');
     setupQuickView(body.querySelector('[data-quick-view-root]'));
     Wishlist.init(); // bind + sync the heart button that just arrived
   } catch (err) {

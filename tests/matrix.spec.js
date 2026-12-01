@@ -72,8 +72,10 @@ test('keyboard: Tab shows a visible focus ring', async ({ page, isMobile }) => {
   expect(checked, 'focusable elements reached').toBeGreaterThan(3);
 });
 
-test('keyboard: mega menu opens on focus and its links are reachable', async ({ page, viewport }) => {
+test('keyboard: mega menu opens on focus and its links are reachable', async ({ page, viewport, browserName }) => {
   test.skip(viewport.width < 992, 'inline navigation is desktop only');
+  // WebKit (like Safari's default) does not Tab to links — Tab jumps to the next button; Chromium covers this
+  test.skip(browserName === 'webkit', 'WebKit Tab skips links (Safari default)');
   await visit(page, '/');
   const item = page.locator('.header-inline-nav__item.is-mega').first();
   await item.locator('> a').focus();

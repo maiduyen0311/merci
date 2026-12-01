@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-01T07:28:32.881Z",
+  "base": "https://merci-demo.myshopify.com",
+  "themeId": null,
+  "results": [
+    {
+      "formFactor": "mobile",
+      "name": "home",
+      "url": "https://merci-demo.myshopify.com/",
+      "scores": {
+        "performance": 64,
+        "accessibility": 97,
+        "best-practices": 77,
+        "seo": 92,
+        "agentic-browsing": 75
+      },
+      "below": [
+        "best-practices"
+      ]
+    },
+    {
+      "formFactor": "mobile",
+      "name": "collection",
+      "url": "https://merci-demo.myshopify.com/collections/all",
+      "scores": {
+        "performance": 96,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 92,
+        "agentic-browsing": 75
+      },
+      "below": []
+    },
+    {
+      "formFactor": "mobile",
+      "name": "product",
+      "url": "https://merci-demo.myshopify.com/products/short-sleeve-poplin-shirt",
+      "scores": {
+        "performance": 77,
+        "accessibility": 97,
+        "best-practices": 96,
+        "seo": 100,
+        "agentic-browsing": 75
+      },
+      "below": []
+    },
+    {
+      "formFactor": "desktop",
+      "name": "home",
+      "url": "https://merci-demo.myshopify.com/",
+      "scores": {
+        "performance": 54,
+        "accessibility": 97,
+        "best-practices": 96,
+        "seo": 92,
+        "agentic-browsing": 75
+      },
+      "below": [
+        "performance"
+      ]
+    },
+    {
+      "formFactor": "desktop",
+      "name": "collection",
+      "url": "https://merci-demo.myshopify.com/collections/all",
+      "scores": {
+        "performance": 37,
+        "accessibility": 97,
+        "best-practices": 96,
+        "seo": 92,
+        "agentic-browsing": 75
+      },
+      "below": [
+        "performance"
+      ]
+    },
+    {
+      "formFactor": "desktop",
+      "name": "product",
+      "url": "https://merci-demo.myshopify.com/products/short-sleeve-poplin-shirt",
+      "scores": {
+        "performance": 60,
+        "accessibility": 97,
+        "best-practices": 96,
+        "seo": 100,
+        "agentic-browsing": 75
+      },
+      "below": []
+    }
+  ]
+}

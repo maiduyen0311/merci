@@ -77,7 +77,7 @@
   svg { color: #9c524c; }
 
   &:hover,
-  [aria-selected='true'] > & { border-color: #231e17; background: #faf4f2; }
+  &[aria-selected='true'] { border-color: #231e17; background: #faf4f2; }
 }
 
 .search-discovery__grid {
@@ -96,7 +96,7 @@
   text-decoration: none;
 
   &:hover .search-discovery__name,
-  [aria-selected='true'] > & .search-discovery__name { color: #9c524c; }
+  &[aria-selected='true'] .search-discovery__name { color: #9c524c; }
 }
 
 .search-discovery__img {

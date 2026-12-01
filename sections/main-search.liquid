@@ -41,6 +41,11 @@
     assign show_filters = true
   endif
   assign category_menu = section.settings.category_menu
+  # drawer mode: the toolbar next to the Filter button already has the sort box (one #SortBy per page)
+  assign facets_sorting = section.settings.enable_sorting
+  if filter_type == 'drawer'
+    assign facets_sorting = false
+  endif
 -%}
 {% render 'page-breadcrumb', current: crumb %}
 
@@ -113,7 +118,7 @@
       <div class="{% if filter_type == 'vertical' %}row facets-vertical mt-4{% else %}mc-search__results{% endif %}">
         {%- if show_filters -%}
           <aside
-            aria-labelledby="verticalTitle"
+            {% if filter_type == 'vertical' %}aria-labelledby="verticalTitle"{% else %}aria-label="{{ 'products.facets.filter_by_label' | t | escape }}"{% endif %}
             class="facets-wrapper{% if filter_type == 'vertical' %} col-12 col-lg-auto{% else %} mc-search__filter{% endif %}"
             id="main-search-filters"
             data-id="{{ section.id }}"
@@ -121,7 +126,7 @@
             {% render 'facets',
               results: search,
               enable_filtering: section.settings.enable_filtering,
-              enable_sorting: section.settings.enable_sorting,
+              enable_sorting: facets_sorting,
               filter_type: filter_type,
               paginate: paginate
             %}
@@ -207,7 +212,7 @@
                           lazy_load: lazy_load
                         %}
                       {%- when 'article' -%}
-                        <div role="list">
+                        <div>
                           {% render 'news-card',
                             article: item,
                             show_date: section.settings.article_show_date,

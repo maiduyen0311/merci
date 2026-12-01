@@ -64,13 +64,14 @@
               data-video-src="{{ video_src }}"
               data-video-title="{{ section.settings.video_title | escape }}"
               data-close-label="{{ 'accessibility.close' | t }}"
-              aria-label="{{ 'sections.video.load_video' | t: description: section.settings.video_title | escape }}"
+              {% if section.settings.video_button_label == blank %}aria-label="{{ 'sections.video.load_video' | t: description: section.settings.video_title | escape }}"{% endif %}
             >
               <span class="mc-video-banner__play" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
               </span>
               {%- if section.settings.video_button_label != blank -%}
                 <span class="mc-video-banner__watch-label">{{ section.settings.video_button_label | escape }}</span>
+                {%- if section.settings.video_title != blank -%}<span class="visually-hidden">: {{ section.settings.video_title | escape }}</span>{%- endif -%}
               {%- endif -%}
             </button>
           {%- endif -%}
