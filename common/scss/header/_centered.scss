@@ -356,7 +356,7 @@
   }
 
   .tm-imega--columns .header-inline-nav__sublink {
-    padding: 0.75rem 0;
+    padding-block: 0.75rem; // block only: the :hover slide above sets padding-inline-start
     font-size: 1.6rem;
     line-height: 1.4;
   }
