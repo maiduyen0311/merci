@@ -30,10 +30,11 @@ const MobileBottomBar = {
     }
 
     if (bar.hasAttribute('data-hide-on-scroll')) {
-      let last = window.scrollY;
+      let last = null; // read on the first scroll, not at start-up (reading scrollY then forces a layout)
       let ticking = false;
       const onScroll = () => {
         const y = window.scrollY;
+        if (last === null) last = y;
         const down = y > last + 4 && y > 120;
         const up = y < last - 4;
         if (down) { bar.classList.add('is-hidden'); document.body.classList.add('mobile-bar-is-hidden'); }

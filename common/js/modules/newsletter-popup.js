@@ -121,8 +121,15 @@ function bind(popup) {
 
   if (popup.hasAttribute('data-disabled') || isSuppressed()) return;
 
+  // The delay counts from the visitor's first scroll / tap / key press, not from page load: the popup never
+  // covers a page that is still loading (and a visitor who only glances at the page is not interrupted).
   const delay = (parseInt(popup.dataset.delay, 10) || 0) * 1000;
-  popup._timer = setTimeout(() => open(popup), delay);
+  const events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+  const start = () => {
+    events.forEach((type) => window.removeEventListener(type, start));
+    popup._timer = setTimeout(() => open(popup), delay);
+  };
+  events.forEach((type) => window.addEventListener(type, start, { once: true, passive: true }));
 }
 
 function popupForSection(sectionId) {

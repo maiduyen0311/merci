@@ -32,7 +32,7 @@ const BackToTop = {
     window.addEventListener('scroll', () => {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
-    update();
+    requestAnimationFrame(update); // not synchronously at start-up: scrollHeight would force a layout there
 
     btn.addEventListener('click', () => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

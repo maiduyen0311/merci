@@ -3,7 +3,7 @@
 // Design tokens (must come first so SCSS vars are available downstream)
 @use 'tokens';
 
-@use 'bootstrap/scss/bootstrap'; // resolved via --load-path=node_modules (scripts/sass-build.js)
+@use 'bootstrap-subset'; // the Bootstrap modules the theme uses (common/scss/_bootstrap-subset.scss), via --load-path=node_modules
 
 // Dawn reset + component primitives (was assets/base.css). `as dawn` avoids
 // namespace clash with Top Market `_base.scss` below (both filenames are "base").

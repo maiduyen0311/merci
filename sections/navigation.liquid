@@ -2,7 +2,10 @@
   Navigation bar: Shop by categories (mega menu) | main menu | promotion
 {% endcomment %}
 
-{% render 'header-bottom', section: section %}
+{%- comment -%} Off (e.g. Merci's centered header): not rendered at all — it was ~830 hidden elements on every page {%- endcomment -%}
+{%- if section.settings.show_desktop_bar != false -%}
+  {% render 'header-bottom', section: section %}
+{%- endif -%}
 
 {%- comment -%}
   Mobile drawer — navigation menu + categories settings.
