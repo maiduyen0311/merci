@@ -51,3 +51,6 @@ test-results/
 
 # Demo video clips (re-downloaded by scripts/demo/merci-reels.js)
 demos/merci/videos/
+
+# framed product images (71 MB) — rebuild: node scripts/demo/merci-image-tool.js (keys frame-*), already on the demo store
+demos/merci/images/derived/frame-*.png

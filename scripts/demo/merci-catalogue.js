@@ -292,4 +292,24 @@ const products = rows.map((r, i) => {
   return p;
 });
 
+// Framed product images (user 2026-11-30, /collections/cornershops): the sources come with different crops
+// (tight cut-outs vs v1 packshots with wide margins), so on the cards a beanie looked twice the size of a hat.
+// Every colour / extra cut-out is re-rendered centred on the same 4:5 transparent canvas, scaled into one box
+// (merci-image-tool.js op `frame`) → images/derived/frame-<key>.png. Gallery studio / detail shots stay as they are.
+const framed = (key) => {
+  if (!key.startsWith('cat-')) return key;
+  const k = `frame-${key.slice(4)}`;
+  if (!images[`cat-${k}`]) {
+    const img = images[key];
+    if (!img) throw new Error(`unknown image ${key}`);
+    derived.push({ key: k, src: img.url || `demos/merci/${img.file}`, ops: [{ type: 'frame' }] });
+    images[`cat-${k}`] = { file: `images/derived/${k}.png` };
+  }
+  return `cat-${k}`;
+};
+for (const p of products) {
+  p.colors = p.colors.map((col) => ({ ...col, image: framed(col.image) }));
+  p.extraImages = (p.extraImages || []).map(framed);
+}
+
 module.exports = { images, products, derived };

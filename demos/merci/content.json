@@ -931,6 +931,372 @@
     },
     "g-lipstick-discovery-trio-detail": {
       "file": "images/gallery/lipstick-discovery-trio-detail.jpg"
+    },
+    "cat-frame-beanie-brown": {
+      "file": "images/derived/frame-beanie-brown.png"
+    },
+    "cat-frame-beanie-black": {
+      "file": "images/derived/frame-beanie-black.png"
+    },
+    "cat-frame-d-beanie-brown--cream": {
+      "file": "images/derived/frame-d-beanie-brown--cream.png"
+    },
+    "cat-frame-d-beanie-brown--forest": {
+      "file": "images/derived/frame-d-beanie-brown--forest.png"
+    },
+    "cat-frame-d-beanie-brown--burgundy": {
+      "file": "images/derived/frame-d-beanie-brown--burgundy.png"
+    },
+    "cat-frame-bucket-green": {
+      "file": "images/derived/frame-bucket-green.png"
+    },
+    "cat-frame-d-bucket-green--butter": {
+      "file": "images/derived/frame-d-bucket-green--butter.png"
+    },
+    "cat-frame-bucket-denim": {
+      "file": "images/derived/frame-bucket-denim.png"
+    },
+    "cat-frame-d-bucket-denim--light-wash": {
+      "file": "images/derived/frame-d-bucket-denim--light-wash.png"
+    },
+    "cat-frame-d-bucket-denim--washed-black": {
+      "file": "images/derived/frame-d-bucket-denim--washed-black.png"
+    },
+    "cat-frame-d-bucket-green--cobalt": {
+      "file": "images/derived/frame-d-bucket-green--cobalt.png"
+    },
+    "cat-frame-d-bucket-green--pink": {
+      "file": "images/derived/frame-d-bucket-green--pink.png"
+    },
+    "cat-frame-hat-boater-2": {
+      "file": "images/derived/frame-hat-boater-2.png"
+    },
+    "cat-frame-d-hat-boater-2--black": {
+      "file": "images/derived/frame-d-hat-boater-2--black.png"
+    },
+    "cat-frame-hat-fedora-2": {
+      "file": "images/derived/frame-hat-fedora-2.png"
+    },
+    "cat-frame-d-hat-fedora-2--ivory": {
+      "file": "images/derived/frame-d-hat-fedora-2--ivory.png"
+    },
+    "cat-frame-d-hat-boater--sand": {
+      "file": "images/derived/frame-d-hat-boater--sand.png"
+    },
+    "cat-frame-hat-boater": {
+      "file": "images/derived/frame-hat-boater.png"
+    },
+    "cat-frame-d-scarf-leopard": {
+      "file": "images/derived/frame-d-scarf-leopard.png"
+    },
+    "cat-frame-bag-pompom": {
+      "file": "images/derived/frame-bag-pompom.png"
+    },
+    "cat-frame-d-crossbody-straw": {
+      "file": "images/derived/frame-d-crossbody-straw.png"
+    },
+    "cat-frame-d-crossbody-straw--black": {
+      "file": "images/derived/frame-d-crossbody-straw--black.png"
+    },
+    "cat-frame-tote-stripe": {
+      "file": "images/derived/frame-tote-stripe.png"
+    },
+    "cat-frame-d-tote-stripe--blue-stripe": {
+      "file": "images/derived/frame-d-tote-stripe--blue-stripe.png"
+    },
+    "cat-frame-tote-stripe-2": {
+      "file": "images/derived/frame-tote-stripe-2.png"
+    },
+    "cat-frame-tote-canvas": {
+      "file": "images/derived/frame-tote-canvas.png"
+    },
+    "cat-frame-d-tote-canvas--olive": {
+      "file": "images/derived/frame-d-tote-canvas--olive.png"
+    },
+    "cat-frame-d-tote-canvas--black": {
+      "file": "images/derived/frame-d-tote-canvas--black.png"
+    },
+    "cat-frame-tote-canvas-2": {
+      "file": "images/derived/frame-tote-canvas-2.png"
+    },
+    "cat-frame-bag-quilted": {
+      "file": "images/derived/frame-bag-quilted.png"
+    },
+    "cat-frame-bag-quilted-2": {
+      "file": "images/derived/frame-bag-quilted-2.png"
+    },
+    "cat-frame-bag-hobo": {
+      "file": "images/derived/frame-bag-hobo.png"
+    },
+    "cat-frame-bag-hobo-2": {
+      "file": "images/derived/frame-bag-hobo-2.png"
+    },
+    "cat-frame-d-backpack-black": {
+      "file": "images/derived/frame-d-backpack-black.png"
+    },
+    "cat-frame-sneaker-beige": {
+      "file": "images/derived/frame-sneaker-beige.png"
+    },
+    "cat-frame-d-sneaker-beige--grey": {
+      "file": "images/derived/frame-d-sneaker-beige--grey.png"
+    },
+    "cat-frame-sneaker-beige-2": {
+      "file": "images/derived/frame-sneaker-beige-2.png"
+    },
+    "cat-frame-d-sneaker-beige-2--sand": {
+      "file": "images/derived/frame-d-sneaker-beige-2--sand.png"
+    },
+    "cat-frame-d-sneaker-knit-blush": {
+      "file": "images/derived/frame-d-sneaker-knit-blush.png"
+    },
+    "cat-frame-d-sneaker-knit-blush--grey": {
+      "file": "images/derived/frame-d-sneaker-knit-blush--grey.png"
+    },
+    "cat-frame-d-sneaker-knit-blush--sky": {
+      "file": "images/derived/frame-d-sneaker-knit-blush--sky.png"
+    },
+    "cat-frame-boot-chelsea": {
+      "file": "images/derived/frame-boot-chelsea.png"
+    },
+    "cat-frame-boot-chelsea-2": {
+      "file": "images/derived/frame-boot-chelsea-2.png"
+    },
+    "cat-frame-slide-woven": {
+      "file": "images/derived/frame-slide-woven.png"
+    },
+    "cat-frame-d-slide-woven--black": {
+      "file": "images/derived/frame-d-slide-woven--black.png"
+    },
+    "cat-frame-d-slide-woven--ivory": {
+      "file": "images/derived/frame-d-slide-woven--ivory.png"
+    },
+    "cat-frame-slide-woven-2": {
+      "file": "images/derived/frame-slide-woven-2.png"
+    },
+    "cat-frame-mule-camel": {
+      "file": "images/derived/frame-mule-camel.png"
+    },
+    "cat-frame-d-mule-camel--black": {
+      "file": "images/derived/frame-d-mule-camel--black.png"
+    },
+    "cat-frame-d-mule-camel--cream": {
+      "file": "images/derived/frame-d-mule-camel--cream.png"
+    },
+    "cat-frame-mule-camel-2": {
+      "file": "images/derived/frame-mule-camel-2.png"
+    },
+    "cat-frame-d-mule-camel-2--rose": {
+      "file": "images/derived/frame-d-mule-camel-2--rose.png"
+    },
+    "cat-frame-shorts-denim": {
+      "file": "images/derived/frame-shorts-denim.png"
+    },
+    "cat-frame-d-shorts-denim--light-wash": {
+      "file": "images/derived/frame-d-shorts-denim--light-wash.png"
+    },
+    "cat-frame-d-shorts-denim--washed-black": {
+      "file": "images/derived/frame-d-shorts-denim--washed-black.png"
+    },
+    "cat-frame-d-shorts-denim-2--ecru": {
+      "file": "images/derived/frame-d-shorts-denim-2--ecru.png"
+    },
+    "cat-frame-shorts-denim-2": {
+      "file": "images/derived/frame-shorts-denim-2.png"
+    },
+    "cat-frame-shorts-denim-3": {
+      "file": "images/derived/frame-shorts-denim-3.png"
+    },
+    "cat-frame-d-shorts-denim-3--indigo": {
+      "file": "images/derived/frame-d-shorts-denim-3--indigo.png"
+    },
+    "cat-frame-jacket-denim-light": {
+      "file": "images/derived/frame-jacket-denim-light.png"
+    },
+    "cat-frame-d-jacket-denim-light--mid-blue": {
+      "file": "images/derived/frame-d-jacket-denim-light--mid-blue.png"
+    },
+    "cat-frame-d-jacket-denim-light--washed-black": {
+      "file": "images/derived/frame-d-jacket-denim-light--washed-black.png"
+    },
+    "cat-frame-jacket-denim-mid": {
+      "file": "images/derived/frame-jacket-denim-mid.png"
+    },
+    "cat-frame-d-jacket-denim-mid--light-wash": {
+      "file": "images/derived/frame-d-jacket-denim-mid--light-wash.png"
+    },
+    "cat-frame-d-jacket-denim-crop--ecru": {
+      "file": "images/derived/frame-d-jacket-denim-crop--ecru.png"
+    },
+    "cat-frame-jacket-denim-crop": {
+      "file": "images/derived/frame-jacket-denim-crop.png"
+    },
+    "cat-frame-top-denim-halter": {
+      "file": "images/derived/frame-top-denim-halter.png"
+    },
+    "cat-frame-d-top-denim-halter--rose": {
+      "file": "images/derived/frame-d-top-denim-halter--rose.png"
+    },
+    "cat-frame-shirt-green": {
+      "file": "images/derived/frame-shirt-green.png"
+    },
+    "cat-frame-d-shirt-green--navy": {
+      "file": "images/derived/frame-d-shirt-green--navy.png"
+    },
+    "cat-frame-d-shirt-green--terracotta": {
+      "file": "images/derived/frame-d-shirt-green--terracotta.png"
+    },
+    "cat-frame-d-shirt-green-2--sky": {
+      "file": "images/derived/frame-d-shirt-green-2--sky.png"
+    },
+    "cat-frame-d-shirt-green-2--ecru": {
+      "file": "images/derived/frame-d-shirt-green-2--ecru.png"
+    },
+    "cat-frame-shirt-green-2": {
+      "file": "images/derived/frame-shirt-green-2.png"
+    },
+    "cat-frame-dress-shirt-blue": {
+      "file": "images/derived/frame-dress-shirt-blue.png"
+    },
+    "cat-frame-d-dress-shirt-blue--blush": {
+      "file": "images/derived/frame-d-dress-shirt-blue--blush.png"
+    },
+    "cat-frame-d-dress-shirt-blue--sage": {
+      "file": "images/derived/frame-d-dress-shirt-blue--sage.png"
+    },
+    "cat-frame-tee-blue": {
+      "file": "images/derived/frame-tee-blue.png"
+    },
+    "cat-frame-tee-peach": {
+      "file": "images/derived/frame-tee-peach.png"
+    },
+    "cat-frame-d-tee-blue--off-white": {
+      "file": "images/derived/frame-d-tee-blue--off-white.png"
+    },
+    "cat-frame-d-tee-peach-2--sage": {
+      "file": "images/derived/frame-d-tee-peach-2--sage.png"
+    },
+    "cat-frame-d-tee-peach-2--charcoal": {
+      "file": "images/derived/frame-d-tee-peach-2--charcoal.png"
+    },
+    "cat-frame-tee-peach-2": {
+      "file": "images/derived/frame-tee-peach-2.png"
+    },
+    "cat-frame-d-tee-blue-2--lilac": {
+      "file": "images/derived/frame-d-tee-blue-2--lilac.png"
+    },
+    "cat-frame-d-tee-blue-2--butter": {
+      "file": "images/derived/frame-d-tee-blue-2--butter.png"
+    },
+    "cat-frame-tee-blue-2": {
+      "file": "images/derived/frame-tee-blue-2.png"
+    },
+    "cat-frame-knit-mustard": {
+      "file": "images/derived/frame-knit-mustard.png"
+    },
+    "cat-frame-knit-oat": {
+      "file": "images/derived/frame-knit-oat.png"
+    },
+    "cat-frame-knit-black": {
+      "file": "images/derived/frame-knit-black.png"
+    },
+    "cat-frame-tank-black-rib": {
+      "file": "images/derived/frame-tank-black-rib.png"
+    },
+    "cat-frame-d-knit-oat-2--sage": {
+      "file": "images/derived/frame-d-knit-oat-2--sage.png"
+    },
+    "cat-frame-d-knit-oat-2--rose": {
+      "file": "images/derived/frame-d-knit-oat-2--rose.png"
+    },
+    "cat-frame-knit-oat-2": {
+      "file": "images/derived/frame-knit-oat-2.png"
+    },
+    "cat-frame-d-knit-mustard-2--navy": {
+      "file": "images/derived/frame-d-knit-mustard-2--navy.png"
+    },
+    "cat-frame-d-knit-mustard-2--brick": {
+      "file": "images/derived/frame-d-knit-mustard-2--brick.png"
+    },
+    "cat-frame-knit-mustard-2": {
+      "file": "images/derived/frame-knit-mustard-2.png"
+    },
+    "cat-frame-d-knit-mustard--olive": {
+      "file": "images/derived/frame-d-knit-mustard--olive.png"
+    },
+    "cat-frame-d-knit-oat--lavender": {
+      "file": "images/derived/frame-d-knit-oat--lavender.png"
+    },
+    "cat-frame-d-knit-mustard-2--teal": {
+      "file": "images/derived/frame-d-knit-mustard-2--teal.png"
+    },
+    "cat-frame-knit-black-2": {
+      "file": "images/derived/frame-knit-black-2.png"
+    },
+    "cat-frame-d-cardigan-blush": {
+      "file": "images/derived/frame-d-cardigan-blush.png"
+    },
+    "cat-frame-d-cardigan-blush--cream": {
+      "file": "images/derived/frame-d-cardigan-blush--cream.png"
+    },
+    "cat-frame-d-cardigan-blush--sage": {
+      "file": "images/derived/frame-d-cardigan-blush--sage.png"
+    },
+    "cat-frame-dress-crochet": {
+      "file": "images/derived/frame-dress-crochet.png"
+    },
+    "cat-frame-d-dress-crochet--ivory": {
+      "file": "images/derived/frame-d-dress-crochet--ivory.png"
+    },
+    "cat-frame-d-dress-crochet--sky": {
+      "file": "images/derived/frame-d-dress-crochet--sky.png"
+    },
+    "cat-frame-skirt-black": {
+      "file": "images/derived/frame-skirt-black.png"
+    },
+    "cat-frame-d-skirt-black--navy": {
+      "file": "images/derived/frame-d-skirt-black--navy.png"
+    },
+    "cat-frame-d-skirt-black--bottle-green": {
+      "file": "images/derived/frame-d-skirt-black--bottle-green.png"
+    },
+    "cat-frame-skirt-mustard-2": {
+      "file": "images/derived/frame-skirt-mustard-2.png"
+    },
+    "cat-frame-d-skirt-mustard-2--rust": {
+      "file": "images/derived/frame-d-skirt-mustard-2--rust.png"
+    },
+    "cat-frame-d-skirt-mustard-2--sage": {
+      "file": "images/derived/frame-d-skirt-mustard-2--sage.png"
+    },
+    "cat-frame-lip-red": {
+      "file": "images/derived/frame-lip-red.png"
+    },
+    "cat-frame-lip-fuchsia": {
+      "file": "images/derived/frame-lip-fuchsia.png"
+    },
+    "cat-frame-lip-plum": {
+      "file": "images/derived/frame-lip-plum.png"
+    },
+    "cat-frame-lip-espresso": {
+      "file": "images/derived/frame-lip-espresso.png"
+    },
+    "cat-frame-lip-nude": {
+      "file": "images/derived/frame-lip-nude.png"
+    },
+    "cat-frame-lip-fuchsia-2": {
+      "file": "images/derived/frame-lip-fuchsia-2.png"
+    },
+    "cat-frame-lip-cherry": {
+      "file": "images/derived/frame-lip-cherry.png"
+    },
+    "cat-frame-lip-plum-2": {
+      "file": "images/derived/frame-lip-plum-2.png"
+    },
+    "cat-frame-lip-espresso-2": {
+      "file": "images/derived/frame-lip-espresso-2.png"
+    },
+    "cat-frame-lip-red-2": {
+      "file": "images/derived/frame-lip-red-2.png"
     }
   },
   "files": [
@@ -1082,15 +1448,15 @@
       "colors": [
         {
           "name": "Brown",
-          "image": "cat-beanie-brown"
+          "image": "cat-frame-beanie-brown"
         },
         {
           "name": "Black",
-          "image": "cat-beanie-black"
+          "image": "cat-frame-beanie-black"
         },
         {
           "name": "Cream",
-          "image": "cat-d-beanie-brown--cream"
+          "image": "cat-frame-d-beanie-brown--cream"
         }
       ],
       "sizes": [],
@@ -1118,15 +1484,15 @@
       "colors": [
         {
           "name": "Forest",
-          "image": "cat-d-beanie-brown--forest"
+          "image": "cat-frame-d-beanie-brown--forest"
         },
         {
           "name": "Burgundy",
-          "image": "cat-d-beanie-brown--burgundy"
+          "image": "cat-frame-d-beanie-brown--burgundy"
         },
         {
           "name": "Brown",
-          "image": "cat-beanie-brown"
+          "image": "cat-frame-beanie-brown"
         }
       ],
       "sizes": [],
@@ -1156,15 +1522,15 @@
       "colors": [
         {
           "name": "Green",
-          "image": "cat-bucket-green"
+          "image": "cat-frame-bucket-green"
         },
         {
           "name": "Butter",
-          "image": "cat-d-bucket-green--butter"
+          "image": "cat-frame-d-bucket-green--butter"
         },
         {
           "name": "Denim",
-          "image": "cat-bucket-denim"
+          "image": "cat-frame-bucket-denim"
         }
       ],
       "sizes": [],
@@ -1192,15 +1558,15 @@
       "colors": [
         {
           "name": "Denim",
-          "image": "cat-bucket-denim"
+          "image": "cat-frame-bucket-denim"
         },
         {
           "name": "Light Wash",
-          "image": "cat-d-bucket-denim--light-wash"
+          "image": "cat-frame-d-bucket-denim--light-wash"
         },
         {
           "name": "Washed Black",
-          "image": "cat-d-bucket-denim--washed-black"
+          "image": "cat-frame-d-bucket-denim--washed-black"
         }
       ],
       "sizes": [],
@@ -1229,15 +1595,15 @@
       "colors": [
         {
           "name": "Cobalt",
-          "image": "cat-d-bucket-green--cobalt"
+          "image": "cat-frame-d-bucket-green--cobalt"
         },
         {
           "name": "Pink",
-          "image": "cat-d-bucket-green--pink"
+          "image": "cat-frame-d-bucket-green--pink"
         },
         {
           "name": "Green",
-          "image": "cat-bucket-green"
+          "image": "cat-frame-bucket-green"
         }
       ],
       "sizes": [],
@@ -1267,11 +1633,11 @@
       "colors": [
         {
           "name": "Natural",
-          "image": "cat-hat-boater-2"
+          "image": "cat-frame-hat-boater-2"
         },
         {
           "name": "Black",
-          "image": "cat-d-hat-boater-2--black"
+          "image": "cat-frame-d-hat-boater-2--black"
         }
       ],
       "sizes": [],
@@ -1302,11 +1668,11 @@
       "colors": [
         {
           "name": "Natural",
-          "image": "cat-hat-fedora-2"
+          "image": "cat-frame-hat-fedora-2"
         },
         {
           "name": "Ivory",
-          "image": "cat-d-hat-fedora-2--ivory"
+          "image": "cat-frame-d-hat-fedora-2--ivory"
         }
       ],
       "sizes": [],
@@ -1336,11 +1702,11 @@
       "colors": [
         {
           "name": "Sand",
-          "image": "cat-d-hat-boater--sand"
+          "image": "cat-frame-d-hat-boater--sand"
         },
         {
           "name": "Natural",
-          "image": "cat-hat-boater"
+          "image": "cat-frame-hat-boater"
         }
       ],
       "sizes": [],
@@ -1370,7 +1736,7 @@
       "colors": [
         {
           "name": "Leopard",
-          "image": "cat-d-scarf-leopard"
+          "image": "cat-frame-d-scarf-leopard"
         }
       ],
       "sizes": [],
@@ -1399,7 +1765,7 @@
       "colors": [
         {
           "name": "Natural",
-          "image": "cat-bag-pompom"
+          "image": "cat-frame-bag-pompom"
         }
       ],
       "sizes": [],
@@ -1429,11 +1795,11 @@
       "colors": [
         {
           "name": "Natural",
-          "image": "cat-d-crossbody-straw"
+          "image": "cat-frame-d-crossbody-straw"
         },
         {
           "name": "Black",
-          "image": "cat-d-crossbody-straw--black"
+          "image": "cat-frame-d-crossbody-straw--black"
         }
       ],
       "sizes": [],
@@ -1463,16 +1829,16 @@
       "colors": [
         {
           "name": "Pink Stripe",
-          "image": "cat-tote-stripe"
+          "image": "cat-frame-tote-stripe"
         },
         {
           "name": "Blue Stripe",
-          "image": "cat-d-tote-stripe--blue-stripe"
+          "image": "cat-frame-d-tote-stripe--blue-stripe"
         }
       ],
       "sizes": [],
       "extraImages": [
-        "cat-tote-stripe-2",
+        "cat-frame-tote-stripe-2",
         "g-striped-straw-tote-studio",
         "g-striped-straw-tote-detail"
       ],
@@ -1497,20 +1863,20 @@
       "colors": [
         {
           "name": "Natural",
-          "image": "cat-tote-canvas"
+          "image": "cat-frame-tote-canvas"
         },
         {
           "name": "Olive",
-          "image": "cat-d-tote-canvas--olive"
+          "image": "cat-frame-d-tote-canvas--olive"
         },
         {
           "name": "Black",
-          "image": "cat-d-tote-canvas--black"
+          "image": "cat-frame-d-tote-canvas--black"
         }
       ],
       "sizes": [],
       "extraImages": [
-        "cat-tote-canvas-2",
+        "cat-frame-tote-canvas-2",
         "g-canvas-shopper-tote-studio",
         "g-canvas-shopper-tote-detail"
       ],
@@ -1534,12 +1900,12 @@
       "colors": [
         {
           "name": "Black",
-          "image": "cat-bag-quilted"
+          "image": "cat-frame-bag-quilted"
         }
       ],
       "sizes": [],
       "extraImages": [
-        "cat-bag-quilted-2",
+        "cat-frame-bag-quilted-2",
         "g-quilted-puffer-tote-studio",
         "g-quilted-puffer-tote-detail"
       ],
@@ -1566,12 +1932,12 @@
       "colors": [
         {
           "name": "Black",
-          "image": "cat-bag-hobo"
+          "image": "cat-frame-bag-hobo"
         }
       ],
       "sizes": [],
       "extraImages": [
-        "cat-bag-hobo-2",
+        "cat-frame-bag-hobo-2",
         "g-leather-hobo-shoulder-bag-studio",
         "g-leather-hobo-shoulder-bag-detail"
       ],
@@ -1597,7 +1963,7 @@
       "colors": [
         {
           "name": "Black",
-          "image": "cat-d-backpack-black"
+          "image": "cat-frame-d-backpack-black"
         }
       ],
       "sizes": [],
@@ -1628,11 +1994,11 @@
       "colors": [
         {
           "name": "Stone",
-          "image": "cat-sneaker-beige"
+          "image": "cat-frame-sneaker-beige"
         },
         {
           "name": "Grey",
-          "image": "cat-d-sneaker-beige--grey"
+          "image": "cat-frame-d-sneaker-beige--grey"
         }
       ],
       "sizes": [
@@ -1643,7 +2009,7 @@
         "40"
       ],
       "extraImages": [
-        "cat-sneaker-beige-2",
+        "cat-frame-sneaker-beige-2",
         "g-chunky-leather-trainers-studio",
         "g-chunky-leather-trainers-detail"
       ],
@@ -1668,11 +2034,11 @@
       "colors": [
         {
           "name": "Sand",
-          "image": "cat-d-sneaker-beige-2--sand"
+          "image": "cat-frame-d-sneaker-beige-2--sand"
         },
         {
           "name": "Stone",
-          "image": "cat-sneaker-beige-2"
+          "image": "cat-frame-sneaker-beige-2"
         }
       ],
       "sizes": [
@@ -1705,15 +2071,15 @@
       "colors": [
         {
           "name": "Blush",
-          "image": "cat-d-sneaker-knit-blush"
+          "image": "cat-frame-d-sneaker-knit-blush"
         },
         {
           "name": "Grey",
-          "image": "cat-d-sneaker-knit-blush--grey"
+          "image": "cat-frame-d-sneaker-knit-blush--grey"
         },
         {
           "name": "Sky",
-          "image": "cat-d-sneaker-knit-blush--sky"
+          "image": "cat-frame-d-sneaker-knit-blush--sky"
         }
       ],
       "sizes": [
@@ -1750,7 +2116,7 @@
       "colors": [
         {
           "name": "Black",
-          "image": "cat-boot-chelsea"
+          "image": "cat-frame-boot-chelsea"
         }
       ],
       "sizes": [
@@ -1761,7 +2127,7 @@
         "40"
       ],
       "extraImages": [
-        "cat-boot-chelsea-2",
+        "cat-frame-boot-chelsea-2",
         "g-leather-chelsea-boots-studio",
         "g-leather-chelsea-boots-detail"
       ],
@@ -1788,15 +2154,15 @@
       "colors": [
         {
           "name": "Taupe",
-          "image": "cat-slide-woven"
+          "image": "cat-frame-slide-woven"
         },
         {
           "name": "Black",
-          "image": "cat-d-slide-woven--black"
+          "image": "cat-frame-d-slide-woven--black"
         },
         {
           "name": "Ivory",
-          "image": "cat-d-slide-woven--ivory"
+          "image": "cat-frame-d-slide-woven--ivory"
         }
       ],
       "sizes": [
@@ -1807,7 +2173,7 @@
         "40"
       ],
       "extraImages": [
-        "cat-slide-woven-2",
+        "cat-frame-slide-woven-2",
         "g-braided-slide-sandals-studio",
         "g-braided-slide-sandals-detail"
       ],
@@ -1831,15 +2197,15 @@
       "colors": [
         {
           "name": "Camel",
-          "image": "cat-mule-camel"
+          "image": "cat-frame-mule-camel"
         },
         {
           "name": "Black",
-          "image": "cat-d-mule-camel--black"
+          "image": "cat-frame-d-mule-camel--black"
         },
         {
           "name": "Cream",
-          "image": "cat-d-mule-camel--cream"
+          "image": "cat-frame-d-mule-camel--cream"
         }
       ],
       "sizes": [
@@ -1850,7 +2216,7 @@
         "40"
       ],
       "extraImages": [
-        "cat-mule-camel-2",
+        "cat-frame-mule-camel-2",
         "g-square-toe-leather-mules-studio",
         "g-square-toe-leather-mules-detail"
       ],
@@ -1873,11 +2239,11 @@
       "colors": [
         {
           "name": "Rose",
-          "image": "cat-d-mule-camel-2--rose"
+          "image": "cat-frame-d-mule-camel-2--rose"
         },
         {
           "name": "Camel",
-          "image": "cat-mule-camel-2"
+          "image": "cat-frame-mule-camel-2"
         }
       ],
       "sizes": [
@@ -1911,15 +2277,15 @@
       "colors": [
         {
           "name": "Mid Blue",
-          "image": "cat-shorts-denim"
+          "image": "cat-frame-shorts-denim"
         },
         {
           "name": "Light Wash",
-          "image": "cat-d-shorts-denim--light-wash"
+          "image": "cat-frame-d-shorts-denim--light-wash"
         },
         {
           "name": "Washed Black",
-          "image": "cat-d-shorts-denim--washed-black"
+          "image": "cat-frame-d-shorts-denim--washed-black"
         }
       ],
       "sizes": [
@@ -1954,11 +2320,11 @@
       "colors": [
         {
           "name": "Ecru",
-          "image": "cat-d-shorts-denim-2--ecru"
+          "image": "cat-frame-d-shorts-denim-2--ecru"
         },
         {
           "name": "Mid Blue",
-          "image": "cat-shorts-denim-2"
+          "image": "cat-frame-shorts-denim-2"
         }
       ],
       "sizes": [
@@ -1993,11 +2359,11 @@
       "colors": [
         {
           "name": "Light Wash",
-          "image": "cat-shorts-denim-3"
+          "image": "cat-frame-shorts-denim-3"
         },
         {
           "name": "Indigo",
-          "image": "cat-d-shorts-denim-3--indigo"
+          "image": "cat-frame-d-shorts-denim-3--indigo"
         }
       ],
       "sizes": [
@@ -2032,15 +2398,15 @@
       "colors": [
         {
           "name": "Light Wash",
-          "image": "cat-jacket-denim-light"
+          "image": "cat-frame-jacket-denim-light"
         },
         {
           "name": "Mid Blue",
-          "image": "cat-d-jacket-denim-light--mid-blue"
+          "image": "cat-frame-d-jacket-denim-light--mid-blue"
         },
         {
           "name": "Washed Black",
-          "image": "cat-d-jacket-denim-light--washed-black"
+          "image": "cat-frame-d-jacket-denim-light--washed-black"
         }
       ],
       "sizes": [
@@ -2074,11 +2440,11 @@
       "colors": [
         {
           "name": "Mid Blue",
-          "image": "cat-jacket-denim-mid"
+          "image": "cat-frame-jacket-denim-mid"
         },
         {
           "name": "Light Wash",
-          "image": "cat-d-jacket-denim-mid--light-wash"
+          "image": "cat-frame-d-jacket-denim-mid--light-wash"
         }
       ],
       "sizes": [
@@ -2112,11 +2478,11 @@
       "colors": [
         {
           "name": "Ecru",
-          "image": "cat-d-jacket-denim-crop--ecru"
+          "image": "cat-frame-d-jacket-denim-crop--ecru"
         },
         {
           "name": "Mid Blue",
-          "image": "cat-jacket-denim-crop"
+          "image": "cat-frame-jacket-denim-crop"
         }
       ],
       "sizes": [
@@ -2153,11 +2519,11 @@
       "colors": [
         {
           "name": "Blue",
-          "image": "cat-top-denim-halter"
+          "image": "cat-frame-top-denim-halter"
         },
         {
           "name": "Rose",
-          "image": "cat-d-top-denim-halter--rose"
+          "image": "cat-frame-d-top-denim-halter--rose"
         }
       ],
       "sizes": [
@@ -2193,15 +2559,15 @@
       "colors": [
         {
           "name": "Green",
-          "image": "cat-shirt-green"
+          "image": "cat-frame-shirt-green"
         },
         {
           "name": "Navy",
-          "image": "cat-d-shirt-green--navy"
+          "image": "cat-frame-d-shirt-green--navy"
         },
         {
           "name": "Terracotta",
-          "image": "cat-d-shirt-green--terracotta"
+          "image": "cat-frame-d-shirt-green--terracotta"
         }
       ],
       "sizes": [
@@ -2237,15 +2603,15 @@
       "colors": [
         {
           "name": "Sky",
-          "image": "cat-d-shirt-green-2--sky"
+          "image": "cat-frame-d-shirt-green-2--sky"
         },
         {
           "name": "Ecru",
-          "image": "cat-d-shirt-green-2--ecru"
+          "image": "cat-frame-d-shirt-green-2--ecru"
         },
         {
           "name": "Green",
-          "image": "cat-shirt-green-2"
+          "image": "cat-frame-shirt-green-2"
         }
       ],
       "sizes": [
@@ -2268,7 +2634,12 @@
         4.3,
         83
       ],
-      "sold": 67
+      "sold": 67,
+      "stock": {
+        "Sky/M": 0,
+        "Ecru/S": 0,
+        "Green/XL": 16
+      }
     },
     {
       "handle": "cotton-poplin-shirt-dress",
@@ -2280,15 +2651,15 @@
       "colors": [
         {
           "name": "Sky Blue",
-          "image": "cat-dress-shirt-blue"
+          "image": "cat-frame-dress-shirt-blue"
         },
         {
           "name": "Blush",
-          "image": "cat-d-dress-shirt-blue--blush"
+          "image": "cat-frame-d-dress-shirt-blue--blush"
         },
         {
           "name": "Sage",
-          "image": "cat-d-dress-shirt-blue--sage"
+          "image": "cat-frame-d-dress-shirt-blue--sage"
         }
       ],
       "sizes": [
@@ -2323,15 +2694,15 @@
       "colors": [
         {
           "name": "Sky Blue",
-          "image": "cat-tee-blue"
+          "image": "cat-frame-tee-blue"
         },
         {
           "name": "Peach",
-          "image": "cat-tee-peach"
+          "image": "cat-frame-tee-peach"
         },
         {
           "name": "Off White",
-          "image": "cat-d-tee-blue--off-white"
+          "image": "cat-frame-d-tee-blue--off-white"
         }
       ],
       "sizes": [
@@ -2367,15 +2738,15 @@
       "colors": [
         {
           "name": "Sage",
-          "image": "cat-d-tee-peach-2--sage"
+          "image": "cat-frame-d-tee-peach-2--sage"
         },
         {
           "name": "Charcoal",
-          "image": "cat-d-tee-peach-2--charcoal"
+          "image": "cat-frame-d-tee-peach-2--charcoal"
         },
         {
           "name": "Peach",
-          "image": "cat-tee-peach-2"
+          "image": "cat-frame-tee-peach-2"
         }
       ],
       "sizes": [
@@ -2411,15 +2782,15 @@
       "colors": [
         {
           "name": "Lilac",
-          "image": "cat-d-tee-blue-2--lilac"
+          "image": "cat-frame-d-tee-blue-2--lilac"
         },
         {
           "name": "Butter",
-          "image": "cat-d-tee-blue-2--butter"
+          "image": "cat-frame-d-tee-blue-2--butter"
         },
         {
           "name": "Sky Blue",
-          "image": "cat-tee-blue-2"
+          "image": "cat-frame-tee-blue-2"
         }
       ],
       "sizes": [
@@ -2453,15 +2824,15 @@
       "colors": [
         {
           "name": "Mustard",
-          "image": "cat-knit-mustard"
+          "image": "cat-frame-knit-mustard"
         },
         {
           "name": "Oat",
-          "image": "cat-knit-oat"
+          "image": "cat-frame-knit-oat"
         },
         {
           "name": "Black",
-          "image": "cat-knit-black"
+          "image": "cat-frame-knit-black"
         }
       ],
       "sizes": [
@@ -2497,7 +2868,7 @@
       "colors": [
         {
           "name": "Black",
-          "image": "cat-tank-black-rib"
+          "image": "cat-frame-tank-black-rib"
         }
       ],
       "sizes": [
@@ -2532,15 +2903,15 @@
       "colors": [
         {
           "name": "Sage",
-          "image": "cat-d-knit-oat-2--sage"
+          "image": "cat-frame-d-knit-oat-2--sage"
         },
         {
           "name": "Rose",
-          "image": "cat-d-knit-oat-2--rose"
+          "image": "cat-frame-d-knit-oat-2--rose"
         },
         {
           "name": "Oat",
-          "image": "cat-knit-oat-2"
+          "image": "cat-frame-knit-oat-2"
         }
       ],
       "sizes": [
@@ -2574,15 +2945,15 @@
       "colors": [
         {
           "name": "Navy",
-          "image": "cat-d-knit-mustard-2--navy"
+          "image": "cat-frame-d-knit-mustard-2--navy"
         },
         {
           "name": "Brick",
-          "image": "cat-d-knit-mustard-2--brick"
+          "image": "cat-frame-d-knit-mustard-2--brick"
         },
         {
           "name": "Mustard",
-          "image": "cat-knit-mustard-2"
+          "image": "cat-frame-knit-mustard-2"
         }
       ],
       "sizes": [
@@ -2619,11 +2990,11 @@
       "colors": [
         {
           "name": "Olive",
-          "image": "cat-d-knit-mustard--olive"
+          "image": "cat-frame-d-knit-mustard--olive"
         },
         {
           "name": "Mustard",
-          "image": "cat-knit-mustard"
+          "image": "cat-frame-knit-mustard"
         }
       ],
       "sizes": [
@@ -2659,11 +3030,11 @@
       "colors": [
         {
           "name": "Lavender",
-          "image": "cat-d-knit-oat--lavender"
+          "image": "cat-frame-d-knit-oat--lavender"
         },
         {
           "name": "Oat",
-          "image": "cat-knit-oat"
+          "image": "cat-frame-knit-oat"
         }
       ],
       "sizes": [
@@ -2699,11 +3070,11 @@
       "colors": [
         {
           "name": "Teal",
-          "image": "cat-d-knit-mustard-2--teal"
+          "image": "cat-frame-d-knit-mustard-2--teal"
         },
         {
           "name": "Black",
-          "image": "cat-knit-black-2"
+          "image": "cat-frame-knit-black-2"
         }
       ],
       "sizes": [
@@ -2739,15 +3110,15 @@
       "colors": [
         {
           "name": "Blush",
-          "image": "cat-d-cardigan-blush"
+          "image": "cat-frame-d-cardigan-blush"
         },
         {
           "name": "Cream",
-          "image": "cat-d-cardigan-blush--cream"
+          "image": "cat-frame-d-cardigan-blush--cream"
         },
         {
           "name": "Sage",
-          "image": "cat-d-cardigan-blush--sage"
+          "image": "cat-frame-d-cardigan-blush--sage"
         }
       ],
       "sizes": [
@@ -2787,15 +3158,15 @@
       "colors": [
         {
           "name": "Tangerine",
-          "image": "cat-dress-crochet"
+          "image": "cat-frame-dress-crochet"
         },
         {
           "name": "Ivory",
-          "image": "cat-d-dress-crochet--ivory"
+          "image": "cat-frame-d-dress-crochet--ivory"
         },
         {
           "name": "Sky",
-          "image": "cat-d-dress-crochet--sky"
+          "image": "cat-frame-d-dress-crochet--sky"
         }
       ],
       "sizes": [
@@ -2832,15 +3203,15 @@
       "colors": [
         {
           "name": "Black",
-          "image": "cat-skirt-black"
+          "image": "cat-frame-skirt-black"
         },
         {
           "name": "Navy",
-          "image": "cat-d-skirt-black--navy"
+          "image": "cat-frame-d-skirt-black--navy"
         },
         {
           "name": "Bottle Green",
-          "image": "cat-d-skirt-black--bottle-green"
+          "image": "cat-frame-d-skirt-black--bottle-green"
         }
       ],
       "sizes": [
@@ -2874,15 +3245,15 @@
       "colors": [
         {
           "name": "Mustard",
-          "image": "cat-skirt-mustard-2"
+          "image": "cat-frame-skirt-mustard-2"
         },
         {
           "name": "Rust",
-          "image": "cat-d-skirt-mustard-2--rust"
+          "image": "cat-frame-d-skirt-mustard-2--rust"
         },
         {
           "name": "Sage",
-          "image": "cat-d-skirt-mustard-2--sage"
+          "image": "cat-frame-d-skirt-mustard-2--sage"
         }
       ],
       "sizes": [
@@ -2921,23 +3292,23 @@
       "colors": [
         {
           "name": "Classic Red",
-          "image": "cat-lip-red"
+          "image": "cat-frame-lip-red"
         },
         {
           "name": "Fuchsia",
-          "image": "cat-lip-fuchsia"
+          "image": "cat-frame-lip-fuchsia"
         },
         {
           "name": "Plum",
-          "image": "cat-lip-plum"
+          "image": "cat-frame-lip-plum"
         },
         {
           "name": "Espresso",
-          "image": "cat-lip-espresso"
+          "image": "cat-frame-lip-espresso"
         },
         {
           "name": "Nude",
-          "image": "cat-lip-nude"
+          "image": "cat-frame-lip-nude"
         }
       ],
       "sizes": [],
@@ -2966,15 +3337,15 @@
       "colors": [
         {
           "name": "Fuchsia",
-          "image": "cat-lip-fuchsia-2"
+          "image": "cat-frame-lip-fuchsia-2"
         },
         {
           "name": "Cherry",
-          "image": "cat-lip-cherry"
+          "image": "cat-frame-lip-cherry"
         },
         {
           "name": "Plum",
-          "image": "cat-lip-plum-2"
+          "image": "cat-frame-lip-plum-2"
         }
       ],
       "sizes": [],
@@ -3001,11 +3372,11 @@
       "colors": [
         {
           "name": "Plum",
-          "image": "cat-lip-plum-2"
+          "image": "cat-frame-lip-plum-2"
         },
         {
           "name": "Nude",
-          "image": "cat-lip-nude"
+          "image": "cat-frame-lip-nude"
         }
       ],
       "sizes": [],
@@ -3034,7 +3405,7 @@
       "colors": [
         {
           "name": "Nude",
-          "image": "cat-lip-nude"
+          "image": "cat-frame-lip-nude"
         }
       ],
       "sizes": [],
@@ -3061,7 +3432,7 @@
       "colors": [
         {
           "name": "Cherry",
-          "image": "cat-lip-cherry"
+          "image": "cat-frame-lip-cherry"
         }
       ],
       "sizes": [],
@@ -3090,11 +3461,11 @@
       "colors": [
         {
           "name": "Espresso",
-          "image": "cat-lip-espresso-2"
+          "image": "cat-frame-lip-espresso-2"
         },
         {
           "name": "Plum",
-          "image": "cat-lip-plum"
+          "image": "cat-frame-lip-plum"
         }
       ],
       "sizes": [],
@@ -3121,11 +3492,11 @@
       "colors": [
         {
           "name": "Plum",
-          "image": "cat-lip-plum"
+          "image": "cat-frame-lip-plum"
         },
         {
           "name": "Fuchsia",
-          "image": "cat-lip-fuchsia"
+          "image": "cat-frame-lip-fuchsia"
         }
       ],
       "sizes": [],
@@ -3153,11 +3524,11 @@
       "colors": [
         {
           "name": "Classic Red",
-          "image": "cat-lip-red-2"
+          "image": "cat-frame-lip-red-2"
         },
         {
           "name": "Cherry",
-          "image": "cat-lip-cherry"
+          "image": "cat-frame-lip-cherry"
         }
       ],
       "sizes": [],
@@ -3186,11 +3557,11 @@
       "colors": [
         {
           "name": "Fuchsia",
-          "image": "cat-lip-fuchsia"
+          "image": "cat-frame-lip-fuchsia"
         },
         {
           "name": "Nude",
-          "image": "cat-lip-nude"
+          "image": "cat-frame-lip-nude"
         }
       ],
       "sizes": [],
@@ -3217,15 +3588,15 @@
       "colors": [
         {
           "name": "Espresso",
-          "image": "cat-lip-espresso"
+          "image": "cat-frame-lip-espresso"
         },
         {
           "name": "Classic Red",
-          "image": "cat-lip-red"
+          "image": "cat-frame-lip-red"
         },
         {
           "name": "Fuchsia",
-          "image": "cat-lip-fuchsia-2"
+          "image": "cat-frame-lip-fuchsia-2"
         }
       ],
       "sizes": [],

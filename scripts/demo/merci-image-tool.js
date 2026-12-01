@@ -12,6 +12,7 @@
  * library is needed:
  *   cutout  — flood-fill from the border over pixels close to the backdrop colour (plain studio
  *             grey / white), soft alpha on the edge band, then trims to the product box.
+ *   frame   — centres the product on a fixed 4:5 transparent canvas, scaled into one box (same size on every card)
  *   recolor — moves the garment's dominant hue to a target colour, keeps its shading; neutral
  *             pixels (white soles, black laces, metal) and other hues are left alone.
  * User 2026-11-18: product photos must be cut-outs; colours without a real photo may be recoloured.
@@ -146,7 +147,28 @@ function pagePipeline({ dataUrl, ops }) {
       const { width: w, height: h, data: px } = id;
       let x0 = w, y0 = h, x1 = 0, y1 = 0;
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-      if (x1 > x0) {
+      const frame = ops.find((op) => op.type === 'frame');
+      if (frame && x1 > x0) {
+        // product box from solid pixels only: rows / columns with ≥ 0.5% opaque pixels (cut-out residue and
+        // faint shadows at the edges do not count — they are cropped away)
+        const rows = new Uint32Array(h), cols = new Uint32Array(w);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 140) { rows[y]++; cols[x]++; }
+        const rMin = w * 0.005, cMin = h * 0.005;
+        y0 = rows.findIndex((n) => n >= rMin); y1 = h - 1 - [...rows].reverse().findIndex((n) => n >= rMin);
+        x0 = cols.findIndex((n) => n >= cMin); x1 = w - 1 - [...cols].reverse().findIndex((n) => n >= cMin);
+      }
+      if (frame && x1 > x0) {
+        // frame (user 2026-11-30): the product centred on a fixed transparent canvas (card ratio 4:5), scaled
+        // to fit one box, so every card shows its product at the same size whatever the source crop was
+        const W = frame.w || 1000, H = frame.h || 1250;
+        const bw = W * (frame.boxW || 0.74), bh = H * (frame.boxH || 0.62);
+        const sw = x1 - x0 + 1, sh = y1 - y0 + 1, k = Math.min(bw / sw, bh / sh);
+        const dw = Math.round(sw * k), dh = Math.round(sh * k);
+        const out = document.createElement('canvas'); out.width = W; out.height = H;
+        const octx = out.getContext('2d'); octx.imageSmoothingQuality = 'high';
+        octx.drawImage(cv, x0, y0, sw, sh, Math.round((W - dw) / 2), Math.round((H - dh) / 2), dw, dh);
+        cv = out;
+      } else if (x1 > x0) {
         const m = Math.round(Math.max(x1 - x0, y1 - y0) * 0.04);
         // longest side ≤ 1000px: enough for the PDP column, keeps the repo light
         const k = Math.min(1, 1000 / Math.max(x1 - x0 + 1 + 2 * m, y1 - y0 + 1 + 2 * m));
