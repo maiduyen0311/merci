@@ -135,6 +135,10 @@ const GUIDE = [
       <p><b>Theme settings → Merci – Colors</b> holds the brand colours: accent (buttons, badges), soft accent (light panels, NEW badge),
       <i>accent text on light backgrounds</i> (links and prices written in the accent colour — keep it dark enough to read, 4.5:1 on white), price colour and the dark menu bar.
       <b>Merci – Typography</b> and <b>Typography</b> set the fonts; <b>Logo</b> sets the logo and favicon.</p>`],
+    ['mega-menu', 'Menus and the mega menu', `
+      <p>The header menu is your <b>Main menu</b> (Online Store → Navigation). Nest links under a top-level link to get a dropdown.</p>
+      <p>To turn a top-level link into a full-width <b>mega menu</b>: in Customize open the <b>Header</b> section, click <b>Add block → Mega menu (menu row)</b> and type the exact title of the link (e.g. <i>Shop</i>).
+      Pick a style: <i>link columns + featured product + banner</i>, <i>links + products from a collection</i>, or <i>image cards</i> (one per sub-link). Each sub-link with its own sub-links becomes a column.</p>`],
     ['style-switcher', 'Style panel (colour palettes for shoppers)', `
       <p>Merci can show a small round button that opens a <b>Style</b> panel. Your shoppers pick a colour palette and the whole store changes colour; their choice is saved in their browser.</p>
       <ol>
@@ -238,9 +242,47 @@ const GUIDE = [
   ]],
 ];
 
+// ---------------------------------------------------------------------------------------------------------
+// Screenshots per guide topic: documentation/images/fe-*.jpg (storefront, scripts/docs-shots.js) and admin-*.jpg
+// (Shopify admin / theme editor, themeforest/capture-admin.js). A missing image is simply left out.
+const IMG_DIR = path.join(OUT, 'images');
+const FIGS = {
+  welcome: [['fe-home', 'The Merci homepage (demo store)']],
+  install: [['admin-themes', 'Online Store → Themes: Add theme → Upload zip file'], ['admin-editor', 'Customize opens the theme editor: sections on the left, live preview on the right']],
+  'demo-setup': [['admin-add-section', 'Add section: every Merci section is listed here'], ['admin-page-template', 'Pages: choose the Theme template (e.g. page.wishlist)']],
+  colours: [['admin-colors', 'Theme settings → Merci – Colors']],
+  'mega-menu': [['fe-mega-menu', 'Mega menu on the storefront'], ['admin-navigation', 'Online Store → Navigation: the Main menu with nested links'], ['admin-mega-menu', 'Header section → Mega menu block']],
+  'style-switcher': [['fe-style-panel', 'The style panel your shoppers see'], ['admin-style-switcher', 'Theme settings → Style switcher']],
+  layouts: [['admin-header', 'Header section: layout and options'], ['admin-collection-grid', 'Collection page → Product grid section: sidebar, filters, columns, card style'],
+    ['admin-templates', 'Switch templates from the top bar of the theme editor'], ['admin-product-template', 'Products → product: Theme template'],
+    ['fe-header-inline', 'index.header-inline: inline header'], ['fe-collection-left', 'collection.sidebar-left'], ['fe-filter-drawer', 'collection.filter-drawer: filters in a drawer'],
+    ['fe-card-classic', 'collection.card-classic'], ['fe-card-minimal', 'collection.card-minimal'], ['fe-product-classic', 'product.classic']],
+  'quick-add': [['fe-card-merci', 'Quick add: sizes of the selected colour on hover'], ['admin-product-cards', 'Theme settings → Product cards']],
+  'quick-view': [['fe-quick-view', 'Quick view'], ['fe-wishlist', 'Wishlist page'], ['fe-compare', 'Compare page'], ['admin-quick-view', 'Theme settings → Merci – Quick view']],
+  'cart-drawer': [['fe-cart', 'Cart drawer with the rewards bar and recommendations'], ['admin-cart', 'Theme settings → Cart'], ['admin-cart-rewards', 'Theme settings → Trust strip → Cart rewards']],
+  delivery: [['fe-delivery', 'Estimated delivery and the dispatch countdown'], ['admin-product-section', 'Product information section: blocks and Estimated delivery settings']],
+  preorder: [['admin-preorder', 'Theme settings → Pre-order']],
+  'size-finder': [['fe-size-finder', 'Find my size'], ['admin-size-finder', 'Theme settings → Size finder']],
+  search: [['fe-search-empty', 'Search before typing: recent and popular searches, popular products'], ['fe-search', 'Live results while typing'], ['admin-search', 'Theme settings → Search behavior']],
+  announcement: [['fe-header', 'Announcement bar above the header'], ['admin-announcement', 'Announcement bar section']],
+  popups: [['fe-newsletter', 'Newsletter popup'], ['fe-cookie', 'Cookie consent banner']],
+  mobile: [['fe-mobile-home', 'Mobile bottom bar'], ['fe-mobile-menu', 'Mobile menu'], ['admin-mobile-bar', 'Theme settings → Mobile bottom bar']],
+  homepage: [['admin-editor', 'Homepage sections in the theme editor']],
+  'product-page': [['fe-product', 'Product page (Merci layout)'], ['fe-mobile-product', 'Product page on a phone']],
+  blog: [['fe-lookbook', 'Lookbook page with product hotspots']],
+  translations: [['admin-theme-content', 'Edit default theme content']],
+};
+const figure = ([name, caption]) => (fs.existsSync(path.join(IMG_DIR, `${name}.jpg`))
+  ? `<figure class="${name.startsWith('fe-mobile') ? 'phone' : ''}"><a href="images/${name}.jpg" target="_blank" rel="noopener"><img src="images/${name}.jpg" alt="${esc(caption)}" loading="lazy"></a><figcaption>${esc(caption)}</figcaption></figure>` : '');
+const figures = (id) => {
+  const list = (FIGS[id] || []).map(figure).filter(Boolean);
+  return list.length ? `<div class="figs${list.length > 1 ? ' many' : ''}">${list.join('')}</div>` : '';
+};
+const figCount = Object.values(FIGS).flat().filter(([n]) => fs.existsSync(path.join(IMG_DIR, `${n}.jpg`))).length;
+
 const nav = GUIDE.map(([chapter, items]) => `<p class="nav-h">${esc(chapter)}</p><ul>${items.map(([id, title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>`).join('')
   + `<p class="nav-h">Reference</p><ul><li><a href="#ref-theme">Theme settings</a></li><li><a href="#ref-sections">Sections</a></li></ul>`;
-const body = GUIDE.map(([chapter, items]) => `<h2 class="chapter">${esc(chapter)}</h2>${items.map(([id, title, html]) => `<section id="${id}"><h3>${esc(title)}</h3>${html}</section>`).join('')}`).join('')
+const body = GUIDE.map(([chapter, items]) => `<h2 class="chapter">${esc(chapter)}</h2>${items.map(([id, title, html]) => `<section id="${id}"><h3>${esc(title)}</h3>${html}${figures(id)}</section>`).join('')}`).join('')
   + `<h2 class="chapter" id="ref-theme">Reference — Theme settings</h2><p>Customize → <b>Theme settings</b> (gear icon). Every group in the order it appears.</p>${themeRef}`
   + `<h2 class="chapter" id="ref-sections">Reference — Sections (${sections.length})</h2><p>Click a section to see its settings and blocks.</p>${sectionRef}`;
 
@@ -295,6 +337,12 @@ const html = `<!doctype html>
   dt { margin-top: 0.8rem; font-weight: 600; }
   dd { margin: 0.2rem 0 0; color: var(--muted); }
   .muted { color: var(--muted); }
+  .figs { display: grid; gap: 1.4rem; margin: 1.2rem 0 0.6rem; }
+  .figs.many { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(35, 30, 23, 0.08); }
+  figure.phone img { max-width: 260px; margin-inline: auto; }
+  figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.88rem; text-align: center; }
   @media (max-width: 860px) {
     .wrap { grid-template-columns: 1fr; }
     nav { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -319,4 +367,4 @@ const html = `<!doctype html>
 
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
-console.log(`✔ documentation/index.html — ${GUIDE.reduce((n, [, i]) => n + i.length, 0)} guide topics, ${themeGroups.length} setting groups, ${sections.length} sections`);
+console.log(`✔ documentation/index.html — ${GUIDE.reduce((n, [, i]) => n + i.length, 0)} guide topics, ${figCount} screenshots, ${themeGroups.length} setting groups, ${sections.length} sections`);

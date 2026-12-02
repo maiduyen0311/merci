@@ -32,7 +32,7 @@ if (!fs.existsSync(path.join(SHOTS, 'home.png'))) {
   execSync(`node "${path.join(__dirname, 'capture.js')}"`, { stdio: 'inherit' });
 }
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const d of ['main-file', 'banners', 'preview', 'intro/images']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
+for (const d of ['main-file', 'banners', 'preview']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 
 const FONT = `font-family: Mandali, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;`;
 const BASE_CSS = `*{box-sizing:border-box} body{margin:0;${FONT} color:#231e17;-webkit-font-smoothing:antialiased}
@@ -176,10 +176,18 @@ ${C.customization.map(([h, p]) => `  <li><strong>${esc(h)}</strong> — ${esc(p)
 - Description: description.html (images hosted at ${C.bannerBase})
 `);
 
-  // --- intro page ----------------------------------------------------------------------------------------
-  for (const f of fs.readdirSync(path.join(OUT, 'banners'))) fs.copyFileSync(path.join(OUT, 'banners', f), path.join(OUT, 'intro/images', f));
-  for (const f of ['02_home.jpg', '03_collection.jpg', '06_product.jpg', '17_mobile.jpg']) fs.copyFileSync(path.join(OUT, 'preview', f), path.join(OUT, 'intro/images', f));
-  fs.writeFileSync(path.join(OUT, 'intro', 'index.html'), introPage());
+  // --- intro page (source/intro/, also copied to the upload folder) ------------------------------------
+  // Images: the description banners + the storefront shots of the documentation (scripts/docs-shots.js).
+  const INTRO = path.join(ROOT, 'intro');
+  fs.rmSync(path.join(INTRO, 'images'), { recursive: true, force: true });
+  fs.mkdirSync(path.join(INTRO, 'images'), { recursive: true });
+  fs.copyFileSync(path.join(OUT, 'banners', '01-hero.jpg'), path.join(INTRO, 'images', '01-hero.jpg')); // og:image
+  const DOC_IMG = path.join(ROOT, 'documentation', 'images');
+  const missing = INTRO_SHOTS.filter((f) => !fs.existsSync(path.join(DOC_IMG, `${f}.jpg`)));
+  if (missing.length) console.log(`! intro: missing ${missing.join(', ')} — run node scripts/docs-shots.js`);
+  for (const f of INTRO_SHOTS) if (!missing.includes(f)) fs.copyFileSync(path.join(DOC_IMG, `${f}.jpg`), path.join(INTRO, 'images', `${f}.jpg`));
+  fs.writeFileSync(path.join(INTRO, 'index.html'), introPage());
+  fs.cpSync(INTRO, path.join(OUT, 'intro'), { recursive: true });
 
   // --- preview zip, main file ----------------------------------------------------------------------------
   zip(path.join(OUT, 'preview'), path.join(OUT, 'theme-preview.zip'));
@@ -203,8 +211,36 @@ function zip(dir, dest) {
   } else execSync(`zip -rq "${dest}" .`, { cwd: dir });
 }
 
+
+// Storefront shots (documentation/images) used by the intro page. Read after the first await of the build,
+// so defining them down here is fine.
+const INTRO_SHOTS = ['fe-home', 'fe-card-merci', 'fe-cart', 'fe-search', 'fe-mega-menu', 'fe-size-finder', 'fe-delivery',
+  'fe-style-panel', 'fe-header-inline', 'fe-collection', 'fe-collection-left', 'fe-filter-drawer',
+  'fe-card-classic', 'fe-card-minimal', 'fe-product', 'fe-product-classic', 'fe-mobile-home', 'fe-mobile-menu', 'fe-mobile-product'];
+
+/** The intro page (iphoenixthemes.com/themes/merci/). Audience: shop owners deciding whether to buy. */
 function introPage() {
-  const list = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const list = (items) => `<ul class="ticks">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const im = (f, alt, cls = '') => `<img src="images/${f}.jpg" alt="${esc(alt)}" loading="lazy"${cls ? ` class="${cls}"` : ''}>`;
+  const FEATURES = [
+    ['fe-card-merci', 'Product cards', 'Add to cart right from the grid', 'Hover a product to see its sizes, pick one — the photo follows the colour — and add it to the cart without opening the product page.'],
+    ['fe-cart', 'Cart drawer', 'Rewards that lift the order value', 'A three-step rewards bar (free shipping, 10% off…) and “complete the look” products with quick add, right inside the mini cart.'],
+    ['fe-search', 'Smart search', 'Search that helps people buy', 'Recent and popular searches, live results with prices and images, a category filter and helpful suggestions when nothing matches.'],
+    ['fe-delivery', 'Product page', 'Delivery dates and a dispatch countdown', '“Order within 3h 20m to ship today” and an estimated delivery range, calculated in your time zone and business days. Pre-order is built in too.'],
+    ['fe-size-finder', 'Fewer returns', 'Find my size', 'Shoppers enter height, weight and preferred fit; Merci suggests a size from your own size table.'],
+    ['fe-mega-menu', 'Navigation', 'A mega menu with products and banners', 'Link columns with a featured product and a promo banner, product rows or image cards — set up from your Shopify menus.'],
+  ];
+  const LAYOUTS = [
+    ['fe-collection', 'Sidebar right', '/collections/all'],
+    ['fe-collection-left', 'Sidebar left', '/collections/all?view=sidebar-left'],
+    ['fe-filter-drawer', 'Filters in a drawer', '/collections/all?view=filter-drawer'],
+    ['fe-card-classic', 'Classic product cards', '/collections/all?view=card-classic'],
+    ['fe-card-minimal', 'Minimal product cards', '/collections/all?view=card-minimal'],
+    ['fe-header-inline', 'Inline header', '/?view=header-inline'],
+    ['fe-product', 'Product page — Merci', '/products/camp-collar-shirt'],
+    ['fe-product-classic', 'Product page — Classic', '/products/camp-collar-shirt?view=classic'],
+  ];
+  const support = C.supportContact.includes('@') ? 'mailto:' + C.supportContact : C.supportContact;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -212,62 +248,142 @@ function introPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(C.title)} · iPhoenix Themes</title>
 <meta name="description" content="${esc(C.tagline)}">
+<meta property="og:title" content="${esc(C.title)}">
+<meta property="og:description" content="${esc(C.tagline)}">
+<meta property="og:image" content="${C.intro}images/01-hero.jpg">
 <style>
-  :root{--ink:#231e17;--accent:#9c524c;--pink:#f2d0d0;--soft:#f9f1ef;--muted:#5f5955}
-  *{box-sizing:border-box} body{margin:0;color:var(--ink);font:17px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  :root{--ink:#231e17;--accent:#9c524c;--rose:#bf7069;--pink:#f2d0d0;--soft:#f9f1ef;--muted:#5f5955;--line:#eee5e2}
+  *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--ink);font:17px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:var(--accent)} img{max-width:100%;height:auto;display:block}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  header.top{display:flex;align-items:center;gap:24px;padding:18px 24px;border-bottom:1px solid #eee5e2}
-  header.top b{letter-spacing:.2em} header.top nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap} header.top a{text-decoration:none;color:var(--ink)}
-  .btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
-  .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-  .hero{background:linear-gradient(120deg,var(--soft),var(--pink));padding:72px 0}
-  .hero .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+  .logo{font-size:22px;letter-spacing:.14em;font-weight:600;text-decoration:none;color:var(--ink)} .logo small{margin-left:8px;color:var(--muted);font-size:13px;letter-spacing:0;font-weight:400}
+  .top nav{margin-left:auto;display:flex;gap:22px;align-items:center} .top nav a{color:var(--ink);text-decoration:none;font-size:15px} .top nav a:hover{color:var(--accent)}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.02em}
+  .btn:hover{background:var(--accent)} .btn.alt{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)} .btn.alt:hover{background:var(--ink);color:#fff!important}
+  .btn.sm{padding:9px 18px;font-size:14px}
   .eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-  h1{margin:.3em 0;font-size:clamp(40px,6vw,68px);font-weight:500;letter-spacing:.03em} h2{font-size:32px;font-weight:500;margin:0 0 .5em}
-  .hero p{font-size:20px;color:#3f3935} .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-  section{padding:70px 0} .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-  .num{font-size:34px;color:#bf7069;font-weight:300} .muted{color:var(--muted)}
-  .shots{display:grid;grid-template-columns:1fr 1fr;gap:28px} .shots img{border-radius:12px;box-shadow:0 18px 40px rgba(35,30,23,.14)}
-  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:34px} .cols ul{padding-left:1.1em} .cols li{margin:.35em 0}
-  .soft{background:var(--soft)} .custom{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .card{padding:24px;border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(35,30,23,.06)} .tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--pink);font-size:12px;font-weight:700;letter-spacing:.08em}
-  footer{padding:40px 0;border-top:1px solid #eee5e2;color:var(--muted);font-size:15px}
-  @media (max-width:860px){.hero .wrap,.shots,.cols,.custom,.grid4{grid-template-columns:1fr}}
+  h1{margin:.25em 0 .2em;font-size:clamp(48px,7vw,84px);font-weight:500;letter-spacing:.04em;line-height:1}
+  h2{margin:.2em 0 .5em;font-size:clamp(28px,3.4vw,40px);font-weight:500;line-height:1.2} h3{margin:.3em 0;font-size:21px;line-height:1.3}
+  .lead{font-size:20px;color:#3f3935;max-width:34em} .muted{color:var(--muted)} .center{text-align:center} .center .lead{margin-inline:auto}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px} .center .actions{justify-content:center}
+  section{padding:88px 0} .soft{background:var(--soft)}
+  .hero{padding:72px 0 80px;background:linear-gradient(120deg,var(--soft),var(--pink))}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+  .hero-shot{position:relative} .hero-shot .desk{border-radius:12px;box-shadow:0 24px 60px rgba(35,30,23,.22)}
+  .hero-shot .phone{position:absolute;right:-12px;bottom:-40px;width:24%;border:6px solid var(--ink);border-radius:24px;box-shadow:0 18px 40px rgba(35,30,23,.3)}
+  .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--muted)} .stats b{display:block;color:var(--ink);font-size:26px;font-weight:500}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:30px} .num{font-size:34px;color:var(--rose);font-weight:300}
+  .feature{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:center;margin-top:72px}
+  .feature.flip .copy{order:2}
+  .feature img,.shot{border-radius:12px;box-shadow:0 20px 50px rgba(35,30,23,.16)}
+  .layouts{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:40px}
+  .layouts a{color:var(--ink);text-decoration:none} .layouts img{aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 12px 30px rgba(35,30,23,.12);transition:transform .25s}
+  .layouts a:hover img{transform:translateY(-4px)} .layouts span{display:block;margin-top:12px;font-weight:600} .layouts small{color:var(--accent)}
+  .palette{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+  .dots{display:flex;gap:10px;margin:20px 0} .dots i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .phones{display:flex;gap:28px;justify-content:center;align-items:flex-start;margin-top:44px}
+  .phones img{width:250px;border:7px solid var(--ink);border-radius:30px;box-shadow:0 20px 44px rgba(35,30,23,.2)} .phones img:nth-child(2){margin-top:40px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}
+  .ticks{margin:0;padding:0;list-style:none} .ticks li{position:relative;margin:.55em 0;padding-left:28px}
+  .ticks li::before{content:'';position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--rose);border-bottom:2px solid var(--rose);transform:rotate(-45deg)}
+  .custom,.help{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+  .card{padding:28px;border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(35,30,23,.06)}
+  .tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--pink);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+  .help .card{background:var(--soft);box-shadow:none}
+  .cta{background:var(--ink);color:#fff} .cta .lead{color:#d9d2cd} .cta .btn{background:#fff;color:var(--ink)!important} .cta .btn:hover{background:var(--pink)}
+  .cta .btn.alt{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 1px #fff}
+  footer{padding:36px 0;color:var(--muted);font-size:14px} footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+  @media (max-width:900px){
+    .top nav a:not(.btn){display:none}
+    .hero .wrap,.feature,.palette,.cols,.custom,.help{grid-template-columns:1fr} .feature.flip .copy{order:0}
+    .grid4,.layouts{grid-template-columns:1fr 1fr} .phones img{width:30%} section{padding:64px 0}
+  }
+  @media (max-width:560px){.grid4,.layouts{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layouts img{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><b>MERCI.</b><span class="muted">by iPhoenix Themes</span>
-  <nav><a href="#features">Features</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a><a href="${C.demo}">Live demo</a></nav></header>
-<div class="hero"><div class="wrap">
-  <div><div class="eyebrow">Shopify Online Store 2.0 theme</div><h1>Merci.</h1><p>${esc(C.tagline)}</p>
-  <div class="actions"><a class="btn" href="${C.demo}">View the live demo</a><a class="btn alt" href="#buy">Get Merci</a></div></div>
-  <img src="images/01-hero.jpg" alt="Merci theme on desktop and mobile">
-</div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">MERCI.<small>by iPhoenix Themes</small></a>
+  <nav aria-label="Page"><a href="#features">Features</a><a href="#layouts">Layouts</a><a href="#included">What's included</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a>
+  <a class="btn sm" href="${C.demo}">Live demo</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Shopify Online Store 2.0 theme</div>
+    <h1>Merci.</h1>
+    <p class="lead">${esc(C.tagline)}</p>
+    <div class="actions"><a class="btn" href="${C.demo}">View the live demo</a><a class="btn alt" href="${C.buyUrl}">Buy on ThemeForest</a></div>
+    <div class="stats"><div><b>55+</b>sections</div><div><b>5</b>colour palettes</div><div><b>31</b>languages</div><div><b>0</b>Theme Check errors</div></div>
+  </div>
+  <div class="hero-shot">${im('fe-home', 'Merci homepage on desktop', 'desk')}${im('fe-mobile-home', 'Merci homepage on a phone', 'phone')}</div>
+</div></section>
+
 <section><div class="wrap"><div class="grid4">
   ${C.highlights.map(([h, p], i) => `<div><div class="num">0${i + 1}</div><h3>${esc(h)}</h3><p class="muted">${esc(p)}</p></div>`).join('')}
 </div></div></section>
-<section class="soft"><div class="wrap shots">
-  <img src="images/03-quick-add.jpg" alt="Quick add"><img src="images/04-cart.jpg" alt="Cart drawer">
-  <img src="images/05-search.jpg" alt="Smart search"><img src="images/06-palettes.jpg" alt="Style panel">
-  <img src="images/08-layouts.jpg" alt="Layouts"><img src="images/09-mobile.jpg" alt="Mobile">
+
+<section class="soft" id="features"><div class="wrap">
+  <div class="center"><div class="eyebrow">Selling tools</div><h2>The apps you would have bought, already built in</h2>
+  <p class="lead">No monthly app fees and no extra scripts slowing the store down. Every tool is a theme setting you can switch on or off.</p></div>
+  ${FEATURES.map(([f, eb, h, p], i) => `<div class="feature${i % 2 ? ' flip' : ''}"><div class="copy"><div class="eyebrow">${esc(eb)}</div><h2>${esc(h)}</h2><p class="muted">${esc(p)}</p></div>${im(f, h)}</div>`).join('\n  ')}
 </div></section>
-<section id="features"><div class="wrap"><h2>Everything in the download</h2><div class="cols">
-  ${C.included.map(([h, items]) => `<div><h3>${esc(h)}</h3>${list(items)}</div>`).join('')}
-</div></div></section>
-<section class="soft" id="customization"><div class="wrap"><h2>Customization services</h2>
-  <p class="muted">Seen on the live demo, built to order for your store — <strong>not included in the theme download</strong>.</p>
+
+<section id="palettes"><div class="wrap palette">
+  <div><div class="eyebrow">Style panel</div><h2>Let shoppers pick their colours</h2>
+    <p class="muted">Turn on the style panel and your customers can switch the whole store between five palettes you choose. Buttons, badges, panels and banners change together, and the choice is remembered on every page.
+    Prefer a fixed look? Set your brand colours once in Theme settings and keep the panel off.</p>
+    <div class="dots" aria-hidden="true"><i style="background:#bf7069"></i><i style="background:#6f8f7a"></i><i style="background:#4f6d8f"></i><i style="background:#c0714f"></i><i style="background:#3b3b3b"></i></div>
+    <a class="btn alt" href="${C.demo}">Try it on the demo</a></div>
+  ${im('fe-style-panel', 'Style panel with five colour palettes', 'shot')}
+</div></section>
+
+<section class="soft" id="layouts"><div class="wrap">
+  <div class="center"><div class="eyebrow">Layouts</div><h2>Switch the layout, not the theme</h2>
+  <p class="lead">Two headers, three collection layouts, three product cards and two product galleries. Each one is a setting, and ready-made templates are included. Click a layout to open it on the demo.</p></div>
+  <div class="layouts">
+    ${LAYOUTS.map(([f, label, url]) => `<a href="${C.demo}${url}">${im(f, label)}<span>${esc(label)}</span><small>View on the demo →</small></a>`).join('\n    ')}
+  </div>
+</div></section>
+
+<section><div class="wrap center">
+  <div class="eyebrow">Mobile first</div><h2>Made for thumbs</h2>
+  <p class="lead">Bottom navigation bar, sticky add to cart, swipe galleries and a full-screen menu, because most of your shoppers are on a phone.</p>
+  <div class="phones">${im('fe-mobile-home', 'Homepage on a phone')}${im('fe-mobile-product', 'Product page on a phone')}${im('fe-mobile-menu', 'Menu on a phone')}</div>
+</div></section>
+
+<section class="soft" id="included"><div class="wrap">
+  <div class="center"><div class="eyebrow">What's included</div><h2>Everything in the download</h2></div>
+  <div class="cols">${C.included.map(([h, items]) => `<div><h3>${esc(h)}</h3>${list(items)}</div>`).join('')}</div>
+</div></section>
+
+<section id="customization"><div class="wrap">
+  <div class="center"><div class="eyebrow">Customization services</div><h2>Want even more?</h2>
+  <p class="lead">You may see these on the live demo. We build them to order for your store. They are <strong>not included in the theme download</strong>.</p></div>
   <div class="custom">${C.customization.map(([h, p]) => `<div class="card"><span class="tag">ON REQUEST</span><h3>${esc(h)}</h3><p class="muted">${esc(p)}</p></div>`).join('')}</div>
 </div></section>
-<section id="buy"><div class="wrap" style="text-align:center"><h2>Ready to sell in style?</h2>
-  <p class="muted">One licence = one store. Free updates, 6 months of support included (ThemeForest item support).</p>
-  <div class="actions" style="justify-content:center"><a class="btn" href="${C.buyUrl}">Buy on ThemeForest</a><a class="btn alt" href="${C.docs}">Read the documentation</a></div>
+
+<section class="soft" id="support"><div class="wrap">
+  <div class="center"><div class="eyebrow">Help</div><h2>Documentation and support</h2></div>
+  <div class="help">
+    <div class="card"><h3>Step-by-step documentation</h3><p class="muted">Install, set up like the demo, and every setting and section explained, with screenshots of the store and the theme editor.</p><a href="${C.docs}">Read the documentation →</a></div>
+    <div class="card"><h3>Item support</h3><p class="muted">6 months of support come with your ThemeForest purchase. Send us your store URL and purchase code.</p><a href="${support}">Contact support →</a></div>
+    <div class="card"><h3>Free updates</h3><p class="muted">Updates are free for buyers. Download them from your ThemeForest account.</p><a href="${C.docs}#update">How to update →</a></div>
+  </div>
 </div></section>
-<section class="soft" id="support"><div class="wrap"><h2>Support</h2>
-  <p>Questions about Merci? Send us your store URL and your ThemeForest purchase code.</p>
-  <p><a class="btn" href="${C.supportContact.includes('@') ? 'mailto:' + C.supportContact : C.supportContact}">Contact support</a></p>
+
+<section class="cta" id="buy"><div class="wrap center">
+  <h2>Ready to sell in style?</h2>
+  <p class="lead">One licence, one store. Free updates and 6 months of support included.</p>
+  <div class="actions"><a class="btn" href="${C.buyUrl}">Buy Merci on ThemeForest</a><a class="btn alt" href="${C.demo}">View the live demo</a></div>
 </div></section>
-<footer><div class="wrap">© iPhoenix Themes · Merci v${C.version} · ${esc(C.imagesNote)}</div></footer>
+</main>
+
+<footer><div class="wrap"><span>© iPhoenix Themes · Merci v${C.version}</span><span>${esc(C.imagesNote)}</span></div></footer>
 </body>
 </html>
 `;

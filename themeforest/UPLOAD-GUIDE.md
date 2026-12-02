@@ -1,6 +1,6 @@
 # Hướng dẫn upload Merci lên ThemeForest
 
-Tạo lại toàn bộ thư mục này bằng `npm run release` (ảnh chụp demo: `node themeforest/capture.js`, rồi `node themeforest/build.js`).
+Tạo lại toàn bộ thư mục này bằng `npm run release` (ảnh chụp demo: `node themeforest/capture.js`, ảnh cho docs/intro: `node scripts/docs-shots.js` và `node themeforest/capture-admin.js`, rồi `node scripts/docs-build.js` và `node themeforest/build.js`).
 
 ## 0. Việc cần làm trước khi gửi duyệt
 
@@ -13,7 +13,7 @@ Tạo lại toàn bộ thư mục này bằng `npm run release` (ảnh chụp de
 
 | Thư mục trong `dist/themeforest-upload/` | Đưa lên địa chỉ |
 |---|---|
-| `intro/` (index.html + images/) | https://iphoenixthemes.com/themes/merci/ |
+| `intro/` (index.html + images/, cũng có trong `source/intro/`) | https://iphoenixthemes.com/themes/merci/ |
 | `banners/*.jpg` | https://iphoenixthemes.com/themes/merci/themeforest/ |
 | `documentation/` (trong file main zip, hoặc `source/documentation/`) | https://iphoenixthemes.com/themes/merci/documentation/ |
 

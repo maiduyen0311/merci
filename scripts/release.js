@@ -198,7 +198,8 @@ try {
 // `--theme-only`: stop after the theme zip (check the packaging without docs / ThemeForest files)
 if (process.argv.includes('--theme-only')) process.exit(0);
 
-// 4. Documentation, licences, read-me
+// 4. Documentation (rebuilt from the schemas; screenshots: scripts/docs-shots.js + themeforest/capture-admin.js), licences, read-me
+run('node scripts/docs-build.js');
 fs.cpSync(path.join(root, 'documentation'), path.join(out, 'documentation'), { recursive: true });
 fs.mkdirSync(path.join(out, 'licenses'), { recursive: true });
 fs.copyFileSync(path.join(root, 'LICENSE-DAWN.md'), path.join(out, 'licenses', 'Dawn-LICENSE.md'));

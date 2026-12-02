@@ -13,49 +13,11 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const BASE = 'https://merci-demo.myshopify.com';
+const { shot: take } = require('./shoot');
+
 const OUT = path.join(__dirname, '..', 'dist', '.shots');
-const HIDE = `
-  .shopify-section:has(.mc-reels), .shopify-section:has(.mc-look), [data-restock],
-  .tm-style-switcher:not(.keep), #preview-bar-iframe, #PBarNextFrameWrapper, .cookie-banner, [data-sales-popup], .sales-popup,
-  .shopify-section-group-overlay-group, .back-to-top { display: none !important; }
-  *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; }`;
-
-const prepare = async (ctx, palette) => {
-  await ctx.addInitScript((pal) => {
-    try {
-      localStorage.setItem('tm_newsletter_popup', JSON.stringify({ never: true }));
-      localStorage.setItem('tm_cookie_consent', JSON.stringify({ v: 1, analytics: true, marketing: true, preferences: true, ts: Date.now() }));
-      sessionStorage.setItem('tm_sales_popup_dismissed', '1');
-      if (pal) localStorage.setItem('tm_palette', pal); else localStorage.removeItem('tm_palette');
-    } catch (e) { /* sandboxed frame */ }
-  }, palette || '');
-};
-
 const ONLY = process.argv.slice(2);
-
-async function shot(browser, name, url, { vp = { width: 1440, height: 900 }, scale = 1, palette, full = false, scrollTo, act, clip } = {}) {
-  if (ONLY.length && !ONLY.includes(name)) return;
-  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: scale, isMobile: vp.width < 600, hasTouch: vp.width < 600 });
-  await prepare(ctx, palette);
-  const page = await ctx.newPage();
-  await page.goto(BASE + url, { waitUntil: 'load' });
-  await page.addStyleTag({ content: HIDE });
-  // lazy images: scroll through the page once so every image is loaded
-  await page.evaluate(async () => {
-    document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
-    for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
-    window.scrollTo(0, 0);
-    await Promise.all([...document.images].map((img) => (img.complete ? 0 : new Promise((r) => { img.onload = img.onerror = r; }))));
-  });
-  if (scrollTo) await page.evaluate((sel) => { const el = typeof sel === 'number' ? null : document.querySelector(sel); window.scrollTo(0, el ? el.getBoundingClientRect().top + window.scrollY - 90 : sel); }, scrollTo);
-  await page.waitForTimeout(600);
-  if (act) await act(page);
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: full, clip });
-  await ctx.close();
-  console.log('✔', name);
-}
+const shot = (browser, name, url, opts) => (ONLY.length && !ONLY.includes(name) ? null : take(browser, path.join(OUT, `${name}.png`), url, opts));
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
