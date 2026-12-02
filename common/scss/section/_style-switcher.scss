@@ -133,7 +133,8 @@
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--sw-a) 0 50%, var(--sw-b) 50% 100%);
+  // three parts: dark bar · accent · soft accent (the palette's whole style, not only the button colour)
+  background: conic-gradient(from -30deg, var(--sw-c, var(--sw-a)) 0 33.4%, var(--sw-a) 0 66.7%, var(--sw-b) 0);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 

@@ -16,11 +16,13 @@
         section.settings.logo_image
         | image_url: width: 240
         | image_tag:
-          class: 'header-middle__logo-image',
+          class: 'header-middle__logo-image tm-logo-main',
           widths: '120, 180, 240',
           alt: logo_alt_text,
-          loading: 'eager'
+          loading: 'eager',
+          data-logo-place: 'header'
       }}
+      {%- render 'style-switcher-logo', place: 'header', class: 'header-middle__logo-image', width: 240, widths: '120, 180, 240', alt: logo_alt_text -%}
     {%- else -%}
       <span class="header-middle__logo-text">
           <span class="header-middle__logo-top">{{ logo_top }}</span>

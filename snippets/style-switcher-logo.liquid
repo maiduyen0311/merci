@@ -1,0 +1,43 @@
+{%- comment -%}
+  Style switcher — the palette logos (Theme settings → Style switcher → Palette N → Logo / Footer logo).
+  Rendered right after the theme logo; every image is hidden (.tm-pal-logo) until its palette is on
+  (CSS in snippets/style-switcher-head.liquid), and lazy, so a hidden one is never downloaded.
+  The theme logo it replaces carries class "tm-logo-main" + data-logo-place="header|footer".
+
+  Accepts:
+  - place {String} 'header' or 'footer'
+  - class {String} classes of the theme logo image (same size rules)
+  - width {Number} largest image width
+  - widths {String} srcset widths (optional)
+  - alt {String}
+{%- endcomment -%}
+{%- if settings.style_switcher != 'off' and settings.style_switcher != blank -%}
+  {%- for i in (2..5) -%}
+    {%- liquid
+      assign key = 'style_palette_' | append: i
+      assign name_key = key | append: '_name'
+      assign accent_key = key | append: '_accent'
+      assign logo_key = key | append: '_logo'
+      assign logo_footer_key = key | append: '_logo_footer'
+      assign pal_logo = settings[logo_key]
+      assign pal_widths = widths | default: width | append: ''
+      if place == 'footer'
+        assign pal_logo = settings[logo_footer_key] | default: pal_logo
+      endif
+    -%}
+    {%- if pal_logo != blank and settings[name_key] != blank and settings[accent_key] != blank -%}
+      {%- capture pal_class -%}{{ class }} tm-pal-logo{%- endcapture -%}
+      {%- capture pal_id -%}{{ i }}-{{ place }}{%- endcapture -%}
+      {{
+        pal_logo
+        | image_url: width: width
+        | image_tag:
+          class: pal_class,
+          widths: pal_widths,
+          alt: alt,
+          loading: 'lazy',
+          data-tm-pal-logo: pal_id
+      }}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

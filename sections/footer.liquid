@@ -238,7 +238,8 @@
             <div class="footer-main__col footer-main__col--about" {{ block.shopify_attributes }}>
               {%- if block.settings.logo != blank -%}
                 <div class="footer-main__about-logo" style="max-width: {{ block.settings.logo_width }}px;">
-                  {{ block.settings.logo | image_url: width: 400 | image_tag: loading: 'lazy', alt: footer_store_name }}
+                  {{ block.settings.logo | image_url: width: 400 | image_tag: loading: 'lazy', alt: footer_store_name, class: 'tm-logo-main', data-logo-place: 'footer' }}
+                  {%- render 'style-switcher-logo', place: 'footer', width: 400, alt: footer_store_name -%}
                 </div>
               {%- elsif block.settings.heading != blank -%}
                 <h2 class="footer-main__heading">{{ block.settings.heading }}</h2>
@@ -270,7 +271,8 @@
             <div class="footer-main__col footer-main__col--brand" {{ block.shopify_attributes }}>
               {%- if settings.brand_image != blank -%}
                 <div class="footer-main__brand-image" style="max-width: {{ settings.brand_image_width }}px;">
-                  {{ settings.brand_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: footer_store_name }}
+                  {{ settings.brand_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: footer_store_name, class: 'tm-logo-main', data-logo-place: 'footer' }}
+                  {%- render 'style-switcher-logo', place: 'footer', width: 400, alt: footer_store_name -%}
                 </div>
               {%- endif -%}
               {%- if settings.brand_headline != blank -%}

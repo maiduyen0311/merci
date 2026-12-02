@@ -47,7 +47,7 @@
       <ul class="tm-style-switcher__palettes" role="list" aria-labelledby="StyleSwitcherColours">
         <li>
           <button type="button" class="tm-style-switcher__palette" data-palette="1" aria-pressed="true">
-            <span class="tm-style-switcher__swatch" style="--sw-a: {{ settings.color_primary | default: '#bf7069' }}; --sw-b: {{ settings.color_secondary | default: '#f2d0d0' }};" aria-hidden="true"></span>
+            <span class="tm-style-switcher__swatch" style="--sw-a: {{ settings.color_primary | default: '#bf7069' }}; --sw-b: {{ settings.color_secondary | default: '#f2d0d0' }}; --sw-c: {{ settings.color_nav_dark | default: '#231e17' }};" aria-hidden="true"></span>
             <span class="tm-style-switcher__name">{{ settings.style_palette_1_name | default: 'Theme' | escape }}</span>
           </button>
         </li>
@@ -56,11 +56,12 @@
             assign name_key = 'style_palette_' | append: i | append: '_name'
             assign accent_key = 'style_palette_' | append: i | append: '_accent'
             assign soft_key = 'style_palette_' | append: i | append: '_soft'
+            assign bar_key = 'style_palette_' | append: i | append: '_bar'
           -%}
           {%- if settings[name_key] != blank and settings[accent_key] != blank -%}
             <li>
               <button type="button" class="tm-style-switcher__palette" data-palette="{{ i }}" aria-pressed="false">
-                <span class="tm-style-switcher__swatch" style="--sw-a: {{ settings[accent_key] }}; --sw-b: {{ settings[soft_key] | default: settings[accent_key] }};" aria-hidden="true"></span>
+                <span class="tm-style-switcher__swatch" style="--sw-a: {{ settings[accent_key] }}; --sw-b: {{ settings[soft_key] | default: settings[accent_key] }}; --sw-c: {{ settings[bar_key] | default: settings[accent_key] }};" aria-hidden="true"></span>
                 <span class="tm-style-switcher__name">{{ settings[name_key] | escape }}</span>
               </button>
             </li>

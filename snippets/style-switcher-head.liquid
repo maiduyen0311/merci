@@ -5,6 +5,11 @@
   Every brand colour in the theme reads these variables: --color-primary / -accent / -sale / -hot (buttons, badges,
   links on dark), --color-secondary / -new / -accent-soft (light panels), --color-accent-ink / -dark (accent text
   on white).
+  A palette is a whole style (user 2026-12-02 "đổi màu cả logo, background header, footer"): dark bars
+  (announcement, menu bar, top bar), header background, footer background and an optional logo per palette.
+  Text on the bars / header / footer turns light or dark from the background brightness; on a dark footer the
+  logo turns white unless the palette has its own footer logo. Palette logos are rendered next to the theme logo
+  by snippets/style-switcher-logo.liquid (hidden until their palette is on, lazy → not downloaded until then).
 {%- endcomment -%}
 {%- if settings.style_switcher != 'off' and settings.style_switcher != blank -%}
   <script>
@@ -14,36 +19,83 @@
     } catch (e) {}
   </script>
   {%- style -%}
+    .tm-pal-logo { display: none !important; }
     {%- for i in (2..5) -%}
       {%- liquid
-        assign name_key = 'style_palette_' | append: i | append: '_name'
-        assign accent_key = 'style_palette_' | append: i | append: '_accent'
-        assign soft_key = 'style_palette_' | append: i | append: '_soft'
-        assign ink_key = 'style_palette_' | append: i | append: '_ink'
+        assign key = 'style_palette_' | append: i
+        assign name_key = key | append: '_name'
+        assign accent_key = key | append: '_accent'
+        assign soft_key = key | append: '_soft'
+        assign ink_key = key | append: '_ink'
+        assign bar_key = key | append: '_bar'
+        assign header_key = key | append: '_header'
+        assign footer_key = key | append: '_footer'
+        assign logo_key = key | append: '_logo'
+        assign logo_footer_key = key | append: '_logo_footer'
         assign accent = settings[accent_key]
-        assign soft = settings[soft_key]
+        assign soft = settings[soft_key] | default: accent
         assign ink = settings[ink_key] | default: accent
+        assign bar = settings[bar_key]
+        assign header_bg = settings[header_key]
+        assign footer_bg = settings[footer_key]
+        assign logo = settings[logo_key]
+        assign logo_footer = settings[logo_footer_key] | default: logo
+        assign sel = 'html[data-tm-palette="' | append: i | append: '"]'
+
+        assign bar_text = '#ffffff'
+        if bar != blank
+          assign bar_brightness = bar | color_brightness
+          if bar_brightness > 150
+            assign bar_text = '#231e17'
+          endif
+        endif
+
+        assign header_text = '#2d2d2d'
+        if header_bg != blank
+          assign header_brightness = header_bg | color_brightness
+          if header_brightness < 110
+            assign header_text = '#ffffff'
+          endif
+        endif
+
+        assign footer_dark = false
+        if footer_bg != blank
+          assign footer_brightness = footer_bg | color_brightness
+          if footer_brightness < 110
+            assign footer_dark = true
+          endif
+        endif
       -%}
       {%- if settings[name_key] != blank and accent != blank -%}
-        html[data-tm-palette="{{ i }}"] {
+        {{ sel }} {
           --color-primary: {{ accent }};
           --color-accent: {{ accent }};
           --color-accent-bright: {{ accent }};
           --color-sale: {{ accent }};
           --color-hot: {{ accent }};
-          --color-secondary: {{ soft | default: accent }};
-          --color-new: {{ soft | default: accent }};
-          --color-accent-soft: {{ soft | default: accent }};
+          --color-secondary: {{ soft }};
+          --color-new: {{ soft }};
+          --color-accent-soft: {{ soft }};
           --color-accent-ink: {{ ink }};
           --color-accent-dark: {{ ink }};
-          --color-accent-tint: color-mix(in srgb, {{ soft | default: accent }} 45%, #fff);
+          --color-accent-tint: color-mix(in srgb, {{ soft }} 45%, #fff);
           --color-accent-mid: color-mix(in srgb, {{ accent }} 50%, #fff);
+          {%- if bar != blank %}
+          --color-nav-dark: {{ bar }};
+          {%- endif -%}
+          {%- if footer_bg != blank %}
+          --color-footer-bg: {{ footer_bg }};
+          {%- endif -%}
+          {%- if header_bg != blank %}
+          --tm-pal-header-bg: {{ header_bg }};
+          {%- endif %}
         }
         {%- comment -%}
-          Tinted panels whose colour is a section setting (banner, video panel, tiles, USP, collection art) are set
-          inline as CSS variables; the palette re-tints them (an author !important beats an inline value).
+          Tinted panels whose colour is a section setting (banner, video panel, tiles, USP, collection art) and the
+          bar / header colours are set inline as CSS variables; the palette re-tints them (an author !important
+          beats an inline value).
         {%- endcomment -%}
-        html[data-tm-palette="{{ i }}"] * {
+        {{ sel }} * {
           --mc-banner-bg: var(--color-accent-tint) !important;
           --mc-panel-bg: var(--color-accent-tint) !important;
           --mc-tile-bg: var(--color-accent-tint) !important;
@@ -51,9 +103,58 @@
           --ctile-bg: var(--color-accent-tint) !important;
           --look-bg: var(--color-accent-tint) !important;
           --color-primary-soft-bg: var(--color-accent-tint) !important;
-          --mc-art-blob: {{ soft | default: accent }} !important;
-          --ann-accent: {{ soft | default: accent }} !important;
+          --mc-art-blob: {{ soft }} !important;
+          --ann-accent: {{ soft }} !important;
+          {%- if bar != blank %}
+          --ann-bg: {{ bar }} !important;
+          --ann-fg: {{ bar_text }} !important;
+          {%- endif -%}
+          {%- if header_bg != blank %}
+          --header-middle-bg: {{ header_bg }} !important;
+          --header-middle-text: {{ header_text }} !important;
+          --mobile-header-bg: {{ header_bg }} !important;
+          --mobile-header-text: {{ header_text }} !important;
+          {%- endif %}
         }
+        {%- if bar != blank -%}
+          {%- comment -%} centered header: menu bar on inner pages; the homepage overlay keeps its own text colour {%- endcomment -%}
+          {%- comment -%} top bar of the classic / inline header only (the centered header's pickers reuse the variable) {%- endcomment -%}
+          {{ sel }} .header-top {
+            --header-top-bg: {{ bar }} !important;
+            --header-top-text: {{ bar_text }} !important;
+          }
+          {{ sel }} .mc-header {
+            --mc-nav-bg: {{ bar }} !important;
+            --mc-nav-text: {{ bar_text }} !important;
+          }
+          {{ sel }} .mc-header:not(.mc-header--overlay) {
+            --mc-nav-active: {% if bar_text == '#ffffff' %}color-mix(in srgb, {{ accent }} 55%, #fff){% else %}{{ ink }}{% endif %} !important;
+          }
+        {%- endif -%}
+        {%- if footer_dark -%}
+          {{ sel }} .footer-main {
+            --color-text: rgba(255, 255, 255, 0.78);
+            --color-heading: #fff;
+            --color-footer-text: rgba(255, 255, 255, 0.78);
+            --color-footer-heading: #fff;
+            --color-accent-ink: {{ soft }};
+            --color-accent-dark: #fff;
+            --color-border: rgba(255, 255, 255, 0.16);
+            --color-border-strong: rgba(255, 255, 255, 0.45);
+            color: rgba(255, 255, 255, 0.78);
+          }
+          {%- if logo_footer == blank -%}
+            {{ sel }} .footer-main .tm-logo-main { filter: brightness(0) invert(1); }
+          {%- endif -%}
+        {%- endif -%}
+        {%- if logo != blank -%}
+          {{ sel }} .tm-logo-main[data-logo-place="header"] { display: none !important; }
+          {{ sel }} .tm-pal-logo[data-tm-pal-logo="{{ i }}-header"] { display: block !important; }
+        {%- endif -%}
+        {%- if logo_footer != blank -%}
+          {{ sel }} .tm-logo-main[data-logo-place="footer"] { display: none !important; }
+          {{ sel }} .tm-pal-logo[data-tm-pal-logo="{{ i }}-footer"] { display: block !important; }
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
   {%- endstyle -%}

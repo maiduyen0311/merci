@@ -156,7 +156,13 @@
       "reward_3_label": "15% off",
       "color_accent_ink": "#a95b55",
       "style_switcher": "demo",
-      "style_switcher_position": "left"
+      "style_switcher_position": "left",
+      "style_palette_2_logo": "shopify://shop_images/merci-demo-logo-sage.png",
+      "style_palette_3_logo": "shopify://shop_images/merci-demo-logo-ocean.png",
+      "style_palette_3_logo_footer": "shopify://shop_images/merci-demo-logo-ocean-light.png",
+      "style_palette_4_logo": "shopify://shop_images/merci-demo-logo-terracotta.png",
+      "style_palette_5_logo": "shopify://shop_images/merci-demo-logo-noir.png",
+      "style_palette_5_logo_footer": "shopify://shop_images/merci-demo-logo-noir-light.png"
     }
   }
 }

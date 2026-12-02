@@ -42,11 +42,13 @@
           section.settings.logo_image
           | image_url: width: 200
           | image_tag:
-            class: 'header-mobile__logo-image',
+            class: 'header-mobile__logo-image tm-logo-main',
             widths: '100, 150, 200',
             alt: logo_alt_text,
-            loading: 'eager'
+            loading: 'eager',
+            data-logo-place: 'header'
         }}
+        {%- render 'style-switcher-logo', place: 'header', class: 'header-mobile__logo-image', width: 200, widths: '100, 150, 200', alt: logo_alt_text -%}
       {%- else -%}
         <span class="header-mobile__logo-text">
           <span class="header-mobile__logo-top">{{ logo_top }}</span>

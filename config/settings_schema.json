@@ -1040,7 +1040,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "A small floating button that opens a style panel. Shoppers pick a colour palette; the choice is kept in their browser and applied on every page. Palette 1 is always your theme colours (Theme settings → Merci – Colors)."
+        "content": "A small floating button that opens a style panel. Shoppers pick a colour palette; the choice is kept in their browser and applied on every page. Palette 1 is always your theme colours (Theme settings → Merci – Colors). Each other palette re-colours buttons, badges and light panels, the dark bars, the header and footer backgrounds, and can swap the logo."
       },
       {
         "type": "select",
@@ -1121,6 +1121,38 @@
         "default": "#4c6955"
       },
       {
+        "type": "color",
+        "id": "style_palette_2_bar",
+        "label": "Dark bars (announcement, menu bar, top bar)",
+        "default": "#2f3e34",
+        "info": "Text on it turns light or dark automatically."
+      },
+      {
+        "type": "color",
+        "id": "style_palette_2_header",
+        "label": "Header background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_2_footer",
+        "label": "Footer background",
+        "default": "#e9f0ea",
+        "info": "On a dark footer the text, links and logo turn light."
+      },
+      {
+        "type": "image_picker",
+        "id": "style_palette_2_logo",
+        "label": "Logo (optional)",
+        "info": "Header and footer logo while this palette is on, e.g. your logo in the palette colours. Empty: your usual logo."
+      },
+      {
+        "type": "image_picker",
+        "id": "style_palette_2_logo_footer",
+        "label": "Footer logo (optional)",
+        "info": "For a dark footer. Empty: the logo above (shown in white on a dark footer)."
+      },
+      {
         "type": "header",
         "content": "Palette 3"
       },
@@ -1148,6 +1180,38 @@
         "id": "style_palette_3_ink",
         "label": "Accent text on white (needs 4.5:1)",
         "default": "#3c5674"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_3_bar",
+        "label": "Dark bars (announcement, menu bar, top bar)",
+        "default": "#1e2d3f",
+        "info": "Text on it turns light or dark automatically."
+      },
+      {
+        "type": "color",
+        "id": "style_palette_3_header",
+        "label": "Header background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_3_footer",
+        "label": "Footer background",
+        "default": "#1e2d3f",
+        "info": "On a dark footer the text, links and logo turn light."
+      },
+      {
+        "type": "image_picker",
+        "id": "style_palette_3_logo",
+        "label": "Logo (optional)",
+        "info": "Header and footer logo while this palette is on, e.g. your logo in the palette colours. Empty: your usual logo."
+      },
+      {
+        "type": "image_picker",
+        "id": "style_palette_3_logo_footer",
+        "label": "Footer logo (optional)",
+        "info": "For a dark footer. Empty: the logo above (shown in white on a dark footer)."
       },
       {
         "type": "header",
@@ -1179,6 +1243,38 @@
         "default": "#94492b"
       },
       {
+        "type": "color",
+        "id": "style_palette_4_bar",
+        "label": "Dark bars (announcement, menu bar, top bar)",
+        "default": "#3e2519",
+        "info": "Text on it turns light or dark automatically."
+      },
+      {
+        "type": "color",
+        "id": "style_palette_4_header",
+        "label": "Header background",
+        "default": "#fdf7f2"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_4_footer",
+        "label": "Footer background",
+        "default": "#f6e8de",
+        "info": "On a dark footer the text, links and logo turn light."
+      },
+      {
+        "type": "image_picker",
+        "id": "style_palette_4_logo",
+        "label": "Logo (optional)",
+        "info": "Header and footer logo while this palette is on, e.g. your logo in the palette colours. Empty: your usual logo."
+      },
+      {
+        "type": "image_picker",
+        "id": "style_palette_4_logo_footer",
+        "label": "Footer logo (optional)",
+        "info": "For a dark footer. Empty: the logo above (shown in white on a dark footer)."
+      },
+      {
         "type": "header",
         "content": "Palette 5"
       },
@@ -1206,6 +1302,38 @@
         "id": "style_palette_5_ink",
         "label": "Accent text on white (needs 4.5:1)",
         "default": "#2b2b2b"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_5_bar",
+        "label": "Dark bars (announcement, menu bar, top bar)",
+        "default": "#111111",
+        "info": "Text on it turns light or dark automatically."
+      },
+      {
+        "type": "color",
+        "id": "style_palette_5_header",
+        "label": "Header background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_5_footer",
+        "label": "Footer background",
+        "default": "#161616",
+        "info": "On a dark footer the text, links and logo turn light."
+      },
+      {
+        "type": "image_picker",
+        "id": "style_palette_5_logo",
+        "label": "Logo (optional)",
+        "info": "Header and footer logo while this palette is on, e.g. your logo in the palette colours. Empty: your usual logo."
+      },
+      {
+        "type": "image_picker",
+        "id": "style_palette_5_logo_footer",
+        "label": "Footer logo (optional)",
+        "info": "For a dark footer. Empty: the logo above (shown in white on a dark footer)."
       }
     ]
   },

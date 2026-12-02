@@ -1621,6 +1621,24 @@
     },
     "cat-frame-d-px-perfume-rose": {
       "file": "images/derived/frame-d-px-perfume-rose.png"
+    },
+    "logo-sage": {
+      "file": "images/logo-sage.png"
+    },
+    "logo-ocean": {
+      "file": "images/logo-ocean.png"
+    },
+    "logo-ocean-light": {
+      "file": "images/logo-ocean-light.png"
+    },
+    "logo-terracotta": {
+      "file": "images/logo-terracotta.png"
+    },
+    "logo-noir": {
+      "file": "images/logo-noir.png"
+    },
+    "logo-noir-light": {
+      "file": "images/logo-noir-light.png"
     }
   },
   "files": [
@@ -1759,6 +1777,30 @@
     {
       "key": "tile-shirt",
       "filename": "merci-demo-tile-shirt.png"
+    },
+    {
+      "key": "logo-sage",
+      "filename": "merci-demo-logo-sage.png"
+    },
+    {
+      "key": "logo-ocean",
+      "filename": "merci-demo-logo-ocean.png"
+    },
+    {
+      "key": "logo-ocean-light",
+      "filename": "merci-demo-logo-ocean-light.png"
+    },
+    {
+      "key": "logo-terracotta",
+      "filename": "merci-demo-logo-terracotta.png"
+    },
+    {
+      "key": "logo-noir",
+      "filename": "merci-demo-logo-noir.png"
+    },
+    {
+      "key": "logo-noir-light",
+      "filename": "merci-demo-logo-noir-light.png"
     }
   ],
   "products": [
