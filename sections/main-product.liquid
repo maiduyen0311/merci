@@ -278,6 +278,7 @@
           </p>
         {%- endif -%}
 
+        {%- comment -%}demo-only:restock{%- endcomment -%}
         {%- comment -%}
           Back-in-stock form: rendered once if any variant is sold out, shown/updated by JS per variant (never
           re-rendered — keeps Shopify's captcha attached). Stock line below: re-rendered per variant.
@@ -300,6 +301,7 @@
         {%- if has_sold_out -%}
           {%- render 'restock-form', product: product, variant: current_variant, section: section -%}
         {%- endif -%}
+        {%- comment -%}/demo-only:restock{%- endcomment -%}
         <div class="main-product__stock" data-stock-block>
         {%- if section.settings.show_low_stock -%}
           {%- liquid
@@ -317,7 +319,7 @@
             if inventory_qty <= 0 and in_stock
               assign urgency_state = 'untracked'
             endif
-            # sold out + back-in-stock form: the form box above already says so
+            # sold out + back-in-stock form (demo only): the form box above already says so
             if urgency_state == 'sold_out' and show_restock
               assign urgency_state = 'untracked'
             endif
@@ -907,7 +909,7 @@
         updateAvailability(variant);
         var stockBlock = root.querySelector('[data-stock-block]');
         if (stockBlock) stockBlock.hidden = !variant; // no such combination: no stale stock line
-        updateRestock(variant);
+        updateRestock(variant); // demo-only
         if (!variant) return;
         updateVariantBlocks(variant);
         var priceEl = root.querySelector('.main-product__price-current');
@@ -979,6 +981,7 @@
       }
     }
 
+    // demo-only:restock
     // Back-in-stock form: shown for sold-out variants only; hidden fields follow the selection.
     // Updated in place (not re-rendered) so Shopify's captcha stays bound to the form.
     function updateRestock(variant) {
@@ -1003,6 +1006,7 @@
       var posted = box.querySelector('[data-restock-posted]');
       if (posted) posted.remove();
     }
+    // /demo-only:restock
 
     // Unit price + pickup availability: re-render this section for the variant (Section
     // Rendering API) and copy both blocks, the same way Dawn refreshes variant data.
@@ -1419,6 +1423,7 @@
       });
     }
 
+    // demo-only:restock
     // Back-in-stock form (snippets/restock-form) posts normally (Shopify's captcha + redirect back here):
     // after a post, bring the success / error message into view.
     var restockPosted = root.querySelector('[data-restock-posted]');
@@ -1426,6 +1431,7 @@
       restockPosted.scrollIntoView({ block: 'center' });
       restockPosted.focus({ preventScroll: true });
     }
+    // /demo-only:restock
   })();
 </script>
 

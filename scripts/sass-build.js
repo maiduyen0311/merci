@@ -16,9 +16,12 @@ const root = path.join(__dirname, '..');
 const isWatch = process.argv.includes('--watch');
 const isProd = process.argv.includes('--prod');
 
+// TM_SRC: compile another copy of the sources (scripts/release.js: a copy without the demo-only code);
+// the CSS is still written to ./assets.
+const src = process.env.TM_SRC ? path.resolve(process.env.TM_SRC) : root;
 const entries = [
-  'common/scss/styles.scss:assets/styles.css',
-  'common/scss/component/localization-form.scss:assets/component-localization-form.css',
+  `"${path.join(src, 'common/scss/styles.scss')}":assets/styles.css`,
+  `"${path.join(src, 'common/scss/component/localization-form.scss')}":assets/component-localization-form.css`,
 ];
 
 const args = ['sass', ...entries];

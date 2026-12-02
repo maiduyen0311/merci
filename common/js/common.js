@@ -28,7 +28,7 @@ import BackToTop from './modules/back-to-top.js';
 import SearchCategory from './modules/search-category.js';
 import StyleSwitcher from './modules/style-switcher.js';
 // DEMO-ONLY (not packaged): shop the look hotspots
-import McShopTheLook from './modules/mc-shop-the-look.js';
+import McShopTheLook from './modules/mc-shop-the-look.js'; // demo-only
 import McVideoReels from './modules/mc-video-reels.js'; // demo-only
 import CollectionView from './modules/collection-view.js';
 import CartPage from './modules/cart-page.js';

@@ -362,6 +362,7 @@
     &[hidden] { display: none; }
   }
 
+  // demo-only:restock
   // ---------- Back-in-stock form (snippets/restock-form) ----------
   &__restock {
     display: flex;
@@ -455,6 +456,7 @@
     color: #0a6b0a;
     font-size: $fs-small;
   }
+  // /demo-only:restock
 
   // ---------- Form ----------
   &__form {
