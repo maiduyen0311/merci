@@ -71,6 +71,26 @@
     },
     "breadcrumb": {
       "home": "Startseite"
+    },
+    "style_switcher": {
+      "open": "{{ title }}-Bereich öffnen",
+      "close": "Schließen",
+      "colours": "Farben",
+      "reset": "Auf Shop-Farben zurücksetzen",
+      "header": "Kopfzeile",
+      "header_centered": "Logo mittig, Menü darunter",
+      "header_inline": "Logo links, Menü daneben",
+      "collection": "Kollektionsseite",
+      "sidebar_right": "Seitenleiste rechts",
+      "sidebar_left": "Seitenleiste links",
+      "filter_drawer": "Filter in einer Schublade",
+      "card": "Produktkarte",
+      "card_merci": "Merci (Hover-Box)",
+      "card_classic": "Klassisch, quadratische Bilder",
+      "card_minimal": "Minimal",
+      "product": "Produktseite",
+      "product_merci": "Merci-Galerie",
+      "product_classic": "Klassische Galerie"
     }
   },
   "newsletter": {

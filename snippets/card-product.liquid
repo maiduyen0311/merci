@@ -67,15 +67,17 @@
 
     # Theme settings → Product cards → Card layout "minimal" (rating, swatches,
     # title, price; centred icon row on hover; "SALE xx%" label)
+    # `card_layout` (optional param): a section's own card style overrides the theme setting (layout example templates)
+    assign card_layout_used = card_layout | default: settings.card_layout
     assign card_minimal = false
-    if settings.card_layout == 'minimal'
+    if card_layout_used == 'minimal'
       assign card_minimal = true
     endif
     # Merci layout (SPEC §3.1, design-direction memory): image cross-fade + slow zoom,
     # strip sliding up from the image bottom (wishlist | QUICK VIEW | compare),
     # price line swaps to an "Add to cart +" text link on hover.
     assign card_merci = false
-    if settings.card_layout == 'merci'
+    if card_layout_used == 'merci'
       assign card_merci = true
     endif
     assign card_plain = plain | default: false

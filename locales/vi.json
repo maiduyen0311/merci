@@ -71,6 +71,26 @@
       "next_slide": "Trượt sang phải",
       "previous_slide": "Trượt sang trái",
       "name": "Thanh trượt"
+    },
+    "style_switcher": {
+      "open": "Mở bảng {{ title }}",
+      "close": "Đóng",
+      "colours": "Màu sắc",
+      "reset": "Về màu mặc định",
+      "header": "Header",
+      "header_centered": "Logo giữa, menu bên dưới",
+      "header_inline": "Logo trái, menu cùng hàng",
+      "collection": "Trang collection",
+      "sidebar_right": "Sidebar phải",
+      "sidebar_left": "Sidebar trái",
+      "filter_drawer": "Bộ lọc dạng drawer",
+      "card": "Card sản phẩm",
+      "card_merci": "Merci (hover box)",
+      "card_classic": "Classic, ảnh vuông",
+      "card_minimal": "Tối giản",
+      "product": "Trang sản phẩm",
+      "product_merci": "Gallery Merci",
+      "product_classic": "Gallery classic"
     }
   },
   "newsletter": {

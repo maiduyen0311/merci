@@ -27,9 +27,10 @@
 -%}
 {%- assign inline_layout = false -%}
 {%- assign centered_layout = false -%}
-{%- if section.settings.header_layout == 'inline' -%}
+{%- assign header_layout = header_layout | default: section.settings.header_layout -%}
+{%- if header_layout == 'inline' -%}
   {%- assign inline_layout = true -%}
-{%- elsif section.settings.header_layout == 'centered' -%}
+{%- elsif header_layout == 'centered' -%}
   {%- comment -%} Merci: overlay is applied to the whole header (sections/header.liquid), not this row {%- endcomment -%}
   {%- assign centered_layout = true -%}
   {%- assign overlay = false -%}

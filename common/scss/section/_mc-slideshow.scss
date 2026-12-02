@@ -54,7 +54,7 @@
   transform: scale(1.06);
   transition: transform 6s ease-out;
 
-  &--placeholder { background: #f2d0d0; fill: rgba(0, 0, 0, 0.1); }
+  &--placeholder { background: var(--color-secondary, #f2d0d0); fill: rgba(0, 0, 0, 0.1); }
 
   .is-active & { transform: none; }
 }

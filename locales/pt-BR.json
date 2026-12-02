@@ -71,6 +71,26 @@
     },
     "breadcrumb": {
       "home": "Home"
+    },
+    "style_switcher": {
+      "open": "Open the {{ title }} panel",
+      "close": "Close",
+      "colours": "Colours",
+      "reset": "Reset to the store colours",
+      "header": "Header",
+      "header_centered": "Centred logo, menu below",
+      "header_inline": "Logo left, menu inline",
+      "collection": "Collection page",
+      "sidebar_right": "Sidebar right",
+      "sidebar_left": "Sidebar left",
+      "filter_drawer": "Filters in a drawer",
+      "card": "Product card",
+      "card_merci": "Merci (hover box)",
+      "card_classic": "Classic, square images",
+      "card_minimal": "Minimal",
+      "product": "Product page",
+      "product_merci": "Merci gallery",
+      "product_classic": "Classic gallery"
     }
   },
   "newsletter": {

@@ -137,7 +137,7 @@
         transition: background-color 0.2s ease, color 0.2s ease;
 
         &:hover,
-        &[aria-current='true'] { background: #f9f1ef; color: var(--color-accent-ink, #a95b55); }
+        &[aria-current='true'] { background: var(--color-accent-tint, #f9f1ef); color: var(--color-accent-ink, #a95b55); }
       }
     }
   }

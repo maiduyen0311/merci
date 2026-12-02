@@ -413,6 +413,72 @@
     "cat-d-banner-hat": {
       "file": "images/derived/banner-hat.png"
     },
+    "cat-d-px-jacket-denim-chore": {
+      "file": "images/derived/px-jacket-denim-chore.png"
+    },
+    "cat-d-px-jacket-leather-black": {
+      "file": "images/derived/px-jacket-leather-black.png"
+    },
+    "cat-d-px-knit-stripe-navy": {
+      "file": "images/derived/px-knit-stripe-navy.png"
+    },
+    "cat-d-px-jeans-float": {
+      "file": "images/derived/px-jeans-float.png"
+    },
+    "cat-d-px-shorts-denim": {
+      "file": "images/derived/px-shorts-denim.png"
+    },
+    "cat-d-px-skirt-ruffle-black": {
+      "file": "images/derived/px-skirt-ruffle-black.png"
+    },
+    "cat-d-px-bag-bowling-rose": {
+      "file": "images/derived/px-bag-bowling-rose.png"
+    },
+    "cat-d-px-bag-dome-red": {
+      "file": "images/derived/px-bag-dome-red.png"
+    },
+    "cat-d-px-bag-box-taupe": {
+      "file": "images/derived/px-bag-box-taupe.png"
+    },
+    "cat-d-px-bag-hobo-black": {
+      "file": "images/derived/px-bag-hobo-black.png"
+    },
+    "cat-d-px-bag-embroidered": {
+      "file": "images/derived/px-bag-embroidered.png"
+    },
+    "cat-d-px-sun-round-chain": {
+      "file": "images/derived/px-sun-round-chain.png"
+    },
+    "cat-d-px-sun-rect-black": {
+      "file": "images/derived/px-sun-rect-black.png"
+    },
+    "cat-d-px-sun-cat-blue": {
+      "file": "images/derived/px-sun-cat-blue.png"
+    },
+    "cat-d-px-sun-round-plum": {
+      "file": "images/derived/px-sun-round-plum.png"
+    },
+    "cat-d-px-heels-mesh-black": {
+      "file": "images/derived/px-heels-mesh-black.png"
+    },
+    "cat-d-px-flipflop-green": {
+      "file": "images/derived/px-flipflop-green.png"
+    },
+    "cat-d-px-slingback-tan": {
+      "file": "images/derived/px-slingback-tan.png"
+    },
+    "cat-d-px-sandal-black": {
+      "file": "images/derived/px-sandal-black.png"
+    },
+    "cat-d-px-boot-buckle-black": {
+      "file": "images/derived/px-boot-buckle-black.png"
+    },
+    "cat-d-px-lipstick-red": {
+      "file": "images/derived/px-lipstick-red.png"
+    },
+    "cat-d-px-perfume-rose": {
+      "file": "images/derived/px-perfume-rose.png"
+    },
     "cat-d-beanie-brown--cream": {
       "file": "images/derived/beanie-brown--cream.png"
     },
@@ -589,6 +655,36 @@
     },
     "cat-d-skirt-mustard-2--sage": {
       "file": "images/derived/skirt-mustard-2--sage.png"
+    },
+    "cat-d-px-jacket-denim-chore--washed-black": {
+      "file": "images/derived/px-jacket-denim-chore--washed-black.png"
+    },
+    "cat-d-px-jacket-leather-black--cognac": {
+      "file": "images/derived/px-jacket-leather-black--cognac.png"
+    },
+    "cat-d-px-jeans-float--dark-indigo": {
+      "file": "images/derived/px-jeans-float--dark-indigo.png"
+    },
+    "cat-d-px-shorts-denim--mid-blue": {
+      "file": "images/derived/px-shorts-denim--mid-blue.png"
+    },
+    "cat-d-px-knit-stripe-navy--rose-stripe": {
+      "file": "images/derived/px-knit-stripe-navy--rose-stripe.png"
+    },
+    "cat-d-px-bag-box-taupe--black": {
+      "file": "images/derived/px-bag-box-taupe--black.png"
+    },
+    "cat-d-px-bag-dome-red--forest": {
+      "file": "images/derived/px-bag-dome-red--forest.png"
+    },
+    "cat-d-px-flipflop-green--pink": {
+      "file": "images/derived/px-flipflop-green--pink.png"
+    },
+    "cat-d-px-slingback-tan--black": {
+      "file": "images/derived/px-slingback-tan--black.png"
+    },
+    "cat-d-px-lipstick-red--berry": {
+      "file": "images/derived/px-lipstick-red--berry.png"
     },
     "g-wool-rib-beanie-studio": {
       "file": "images/gallery/wool-rib-beanie-studio.jpg"
@@ -919,6 +1015,138 @@
     },
     "g-signature-red-lipstick-detail": {
       "file": "images/gallery/signature-red-lipstick-detail.jpg"
+    },
+    "g-denim-chore-jacket-studio": {
+      "file": "images/gallery/denim-chore-jacket-studio.jpg"
+    },
+    "g-denim-chore-jacket-detail": {
+      "file": "images/gallery/denim-chore-jacket-detail.jpg"
+    },
+    "g-cropped-leather-biker-jacket-studio": {
+      "file": "images/gallery/cropped-leather-biker-jacket-studio.jpg"
+    },
+    "g-cropped-leather-biker-jacket-detail": {
+      "file": "images/gallery/cropped-leather-biker-jacket-detail.jpg"
+    },
+    "g-straight-leg-jeans-studio": {
+      "file": "images/gallery/straight-leg-jeans-studio.jpg"
+    },
+    "g-straight-leg-jeans-detail": {
+      "file": "images/gallery/straight-leg-jeans-detail.jpg"
+    },
+    "g-rolled-hem-denim-shorts-studio": {
+      "file": "images/gallery/rolled-hem-denim-shorts-studio.jpg"
+    },
+    "g-rolled-hem-denim-shorts-detail": {
+      "file": "images/gallery/rolled-hem-denim-shorts-detail.jpg"
+    },
+    "g-striped-chunky-sweater-studio": {
+      "file": "images/gallery/striped-chunky-sweater-studio.jpg"
+    },
+    "g-striped-chunky-sweater-detail": {
+      "file": "images/gallery/striped-chunky-sweater-detail.jpg"
+    },
+    "g-tiered-fringe-mini-skirt-studio": {
+      "file": "images/gallery/tiered-fringe-mini-skirt-studio.jpg"
+    },
+    "g-tiered-fringe-mini-skirt-detail": {
+      "file": "images/gallery/tiered-fringe-mini-skirt-detail.jpg"
+    },
+    "g-printed-barrel-bag-studio": {
+      "file": "images/gallery/printed-barrel-bag-studio.jpg"
+    },
+    "g-printed-barrel-bag-detail": {
+      "file": "images/gallery/printed-barrel-bag-detail.jpg"
+    },
+    "g-structured-top-handle-bag-studio": {
+      "file": "images/gallery/structured-top-handle-bag-studio.jpg"
+    },
+    "g-structured-top-handle-bag-detail": {
+      "file": "images/gallery/structured-top-handle-bag-detail.jpg"
+    },
+    "g-croc-effect-dome-bag-studio": {
+      "file": "images/gallery/croc-effect-dome-bag-studio.jpg"
+    },
+    "g-croc-effect-dome-bag-detail": {
+      "file": "images/gallery/croc-effect-dome-bag-detail.jpg"
+    },
+    "g-slouchy-leather-tote-studio": {
+      "file": "images/gallery/slouchy-leather-tote-studio.jpg"
+    },
+    "g-slouchy-leather-tote-detail": {
+      "file": "images/gallery/slouchy-leather-tote-detail.jpg"
+    },
+    "g-embroidered-flower-tote-studio": {
+      "file": "images/gallery/embroidered-flower-tote-studio.jpg"
+    },
+    "g-embroidered-flower-tote-detail": {
+      "file": "images/gallery/embroidered-flower-tote-detail.jpg"
+    },
+    "g-cat-eye-sunglasses-studio": {
+      "file": "images/gallery/cat-eye-sunglasses-studio.jpg"
+    },
+    "g-cat-eye-sunglasses-detail": {
+      "file": "images/gallery/cat-eye-sunglasses-detail.jpg"
+    },
+    "g-square-shield-sunglasses-studio": {
+      "file": "images/gallery/square-shield-sunglasses-studio.jpg"
+    },
+    "g-square-shield-sunglasses-detail": {
+      "file": "images/gallery/square-shield-sunglasses-detail.jpg"
+    },
+    "g-round-metal-sunglasses-with-chain-studio": {
+      "file": "images/gallery/round-metal-sunglasses-with-chain-studio.jpg"
+    },
+    "g-round-metal-sunglasses-with-chain-detail": {
+      "file": "images/gallery/round-metal-sunglasses-with-chain-detail.jpg"
+    },
+    "g-oversized-round-sunglasses-studio": {
+      "file": "images/gallery/oversized-round-sunglasses-studio.jpg"
+    },
+    "g-oversized-round-sunglasses-detail": {
+      "file": "images/gallery/oversized-round-sunglasses-detail.jpg"
+    },
+    "g-mesh-stiletto-sandals-studio": {
+      "file": "images/gallery/mesh-stiletto-sandals-studio.jpg"
+    },
+    "g-mesh-stiletto-sandals-detail": {
+      "file": "images/gallery/mesh-stiletto-sandals-detail.jpg"
+    },
+    "g-two-tone-flip-flops-studio": {
+      "file": "images/gallery/two-tone-flip-flops-studio.jpg"
+    },
+    "g-two-tone-flip-flops-detail": {
+      "file": "images/gallery/two-tone-flip-flops-detail.jpg"
+    },
+    "g-leather-slingback-flats-studio": {
+      "file": "images/gallery/leather-slingback-flats-studio.jpg"
+    },
+    "g-leather-slingback-flats-detail": {
+      "file": "images/gallery/leather-slingback-flats-detail.jpg"
+    },
+    "g-leather-fisherman-sandals-studio": {
+      "file": "images/gallery/leather-fisherman-sandals-studio.jpg"
+    },
+    "g-leather-fisherman-sandals-detail": {
+      "file": "images/gallery/leather-fisherman-sandals-detail.jpg"
+    },
+    "g-buckle-ankle-boots-studio": {
+      "file": "images/gallery/buckle-ankle-boots-studio.jpg"
+    },
+    "g-buckle-ankle-boots-detail": {
+      "file": "images/gallery/buckle-ankle-boots-detail.jpg"
+    },
+    "g-creamy-satin-lipstick-studio": {
+      "file": "images/gallery/creamy-satin-lipstick-studio.jpg"
+    },
+    "g-creamy-satin-lipstick-detail": {
+      "file": "images/gallery/creamy-satin-lipstick-detail.jpg"
+    },
+    "g-rose-eau-de-parfum-studio": {
+      "file": "images/gallery/rose-eau-de-parfum-studio.jpg"
+    },
+    "g-rose-eau-de-parfum-detail": {
+      "file": "images/gallery/rose-eau-de-parfum-detail.jpg"
     },
     "g-hydra-shine-lipstick-studio": {
       "file": "images/gallery/hydra-shine-lipstick-studio.jpg"
@@ -1297,6 +1525,102 @@
     },
     "cat-frame-lip-red-2": {
       "file": "images/derived/frame-lip-red-2.png"
+    },
+    "cat-frame-d-px-jacket-denim-chore": {
+      "file": "images/derived/frame-d-px-jacket-denim-chore.png"
+    },
+    "cat-frame-d-px-jacket-denim-chore--washed-black": {
+      "file": "images/derived/frame-d-px-jacket-denim-chore--washed-black.png"
+    },
+    "cat-frame-d-px-jacket-leather-black": {
+      "file": "images/derived/frame-d-px-jacket-leather-black.png"
+    },
+    "cat-frame-d-px-jacket-leather-black--cognac": {
+      "file": "images/derived/frame-d-px-jacket-leather-black--cognac.png"
+    },
+    "cat-frame-d-px-jeans-float": {
+      "file": "images/derived/frame-d-px-jeans-float.png"
+    },
+    "cat-frame-d-px-jeans-float--dark-indigo": {
+      "file": "images/derived/frame-d-px-jeans-float--dark-indigo.png"
+    },
+    "cat-frame-d-px-shorts-denim": {
+      "file": "images/derived/frame-d-px-shorts-denim.png"
+    },
+    "cat-frame-d-px-shorts-denim--mid-blue": {
+      "file": "images/derived/frame-d-px-shorts-denim--mid-blue.png"
+    },
+    "cat-frame-d-px-knit-stripe-navy": {
+      "file": "images/derived/frame-d-px-knit-stripe-navy.png"
+    },
+    "cat-frame-d-px-knit-stripe-navy--rose-stripe": {
+      "file": "images/derived/frame-d-px-knit-stripe-navy--rose-stripe.png"
+    },
+    "cat-frame-d-px-skirt-ruffle-black": {
+      "file": "images/derived/frame-d-px-skirt-ruffle-black.png"
+    },
+    "cat-frame-d-px-bag-bowling-rose": {
+      "file": "images/derived/frame-d-px-bag-bowling-rose.png"
+    },
+    "cat-frame-d-px-bag-box-taupe": {
+      "file": "images/derived/frame-d-px-bag-box-taupe.png"
+    },
+    "cat-frame-d-px-bag-box-taupe--black": {
+      "file": "images/derived/frame-d-px-bag-box-taupe--black.png"
+    },
+    "cat-frame-d-px-bag-dome-red": {
+      "file": "images/derived/frame-d-px-bag-dome-red.png"
+    },
+    "cat-frame-d-px-bag-dome-red--forest": {
+      "file": "images/derived/frame-d-px-bag-dome-red--forest.png"
+    },
+    "cat-frame-d-px-bag-hobo-black": {
+      "file": "images/derived/frame-d-px-bag-hobo-black.png"
+    },
+    "cat-frame-d-px-bag-embroidered": {
+      "file": "images/derived/frame-d-px-bag-embroidered.png"
+    },
+    "cat-frame-d-px-sun-cat-blue": {
+      "file": "images/derived/frame-d-px-sun-cat-blue.png"
+    },
+    "cat-frame-d-px-sun-rect-black": {
+      "file": "images/derived/frame-d-px-sun-rect-black.png"
+    },
+    "cat-frame-d-px-sun-round-chain": {
+      "file": "images/derived/frame-d-px-sun-round-chain.png"
+    },
+    "cat-frame-d-px-sun-round-plum": {
+      "file": "images/derived/frame-d-px-sun-round-plum.png"
+    },
+    "cat-frame-d-px-heels-mesh-black": {
+      "file": "images/derived/frame-d-px-heels-mesh-black.png"
+    },
+    "cat-frame-d-px-flipflop-green": {
+      "file": "images/derived/frame-d-px-flipflop-green.png"
+    },
+    "cat-frame-d-px-flipflop-green--pink": {
+      "file": "images/derived/frame-d-px-flipflop-green--pink.png"
+    },
+    "cat-frame-d-px-slingback-tan": {
+      "file": "images/derived/frame-d-px-slingback-tan.png"
+    },
+    "cat-frame-d-px-slingback-tan--black": {
+      "file": "images/derived/frame-d-px-slingback-tan--black.png"
+    },
+    "cat-frame-d-px-sandal-black": {
+      "file": "images/derived/frame-d-px-sandal-black.png"
+    },
+    "cat-frame-d-px-boot-buckle-black": {
+      "file": "images/derived/frame-d-px-boot-buckle-black.png"
+    },
+    "cat-frame-d-px-lipstick-red": {
+      "file": "images/derived/frame-d-px-lipstick-red.png"
+    },
+    "cat-frame-d-px-lipstick-red--berry": {
+      "file": "images/derived/frame-d-px-lipstick-red--berry.png"
+    },
+    "cat-frame-d-px-perfume-rose": {
+      "file": "images/derived/frame-d-px-perfume-rose.png"
     }
   },
   "files": [
@@ -3548,6 +3872,750 @@
       "badge": "hot"
     },
     {
+      "handle": "denim-chore-jacket",
+      "title": "Denim Chore Jacket",
+      "vendor": "Merci Demo",
+      "type": "Jackets",
+      "price": 112,
+      "body": "<p>The denim chore jacket — a layering piece that works over a tee in spring and a knit in autumn.</p><ul><li>Relaxed fit — size down for a closer fit</li><li>Fully lined</li><li>Dry clean recommended</li></ul>",
+      "colors": [
+        {
+          "name": "Indigo",
+          "image": "cat-frame-d-px-jacket-denim-chore"
+        },
+        {
+          "name": "Washed Black",
+          "image": "cat-frame-d-px-jacket-denim-chore--washed-black"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "extraImages": [
+        "g-denim-chore-jacket-studio",
+        "g-denim-chore-jacket-detail"
+      ],
+      "collections": [
+        "new-in",
+        "jewelry",
+        "new-arrival"
+      ],
+      "rating": [
+        4.5,
+        41
+      ],
+      "sold": 63,
+      "badge": "new"
+    },
+    {
+      "handle": "cropped-leather-biker-jacket",
+      "title": "Cropped Leather Biker Jacket",
+      "vendor": "Merci Demo",
+      "type": "Jackets",
+      "price": 189,
+      "body": "<p>The cropped leather biker jacket — a layering piece that works over a tee in spring and a knit in autumn.</p><ul><li>Relaxed fit — size down for a closer fit</li><li>Fully lined</li><li>Dry clean recommended</li></ul>",
+      "colors": [
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-jacket-leather-black"
+        },
+        {
+          "name": "Cognac",
+          "image": "cat-frame-d-px-jacket-leather-black--cognac"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "extraImages": [
+        "g-cropped-leather-biker-jacket-studio",
+        "g-cropped-leather-biker-jacket-detail"
+      ],
+      "collections": [
+        "new-in",
+        "trending"
+      ],
+      "rating": [
+        4.8,
+        58
+      ],
+      "sold": 92,
+      "compare": 229,
+      "badge": "sale"
+    },
+    {
+      "handle": "straight-leg-jeans",
+      "title": "Straight Leg Jeans",
+      "vendor": "Merci Demo",
+      "type": "Jeans",
+      "price": 79,
+      "body": "<p>The straight leg jeans — rigid cotton denim that softens and moulds to you with every wear.</p><ul><li>High rise</li><li>100% organic cotton</li><li>Machine wash cold, inside out</li></ul>",
+      "colors": [
+        {
+          "name": "Mid Blue",
+          "image": "cat-frame-d-px-jeans-float"
+        },
+        {
+          "name": "Dark Indigo",
+          "image": "cat-frame-d-px-jeans-float--dark-indigo"
+        }
+      ],
+      "sizes": [
+        "24",
+        "26",
+        "28",
+        "30",
+        "32"
+      ],
+      "extraImages": [
+        "g-straight-leg-jeans-studio",
+        "g-straight-leg-jeans-detail"
+      ],
+      "collections": [
+        "jewelry",
+        "new-arrival"
+      ],
+      "rating": [
+        4.1,
+        75
+      ],
+      "sold": 121,
+      "badge": "new"
+    },
+    {
+      "handle": "rolled-hem-denim-shorts",
+      "title": "Rolled Hem Denim Shorts",
+      "vendor": "Merci Demo",
+      "type": "Jeans",
+      "price": 42,
+      "body": "<p>The rolled hem denim shorts — rigid cotton denim that softens and moulds to you with every wear.</p><ul><li>High rise</li><li>100% organic cotton</li><li>Machine wash cold, inside out</li></ul>",
+      "colors": [
+        {
+          "name": "Light Wash",
+          "image": "cat-frame-d-px-shorts-denim"
+        },
+        {
+          "name": "Mid Blue",
+          "image": "cat-frame-d-px-shorts-denim--mid-blue"
+        }
+      ],
+      "sizes": [
+        "24",
+        "26",
+        "28",
+        "30",
+        "32"
+      ],
+      "extraImages": [
+        "g-rolled-hem-denim-shorts-studio",
+        "g-rolled-hem-denim-shorts-detail"
+      ],
+      "collections": [
+        "jewelry",
+        "lorem-ipsum-dolor-1"
+      ],
+      "rating": [
+        4.4,
+        92
+      ],
+      "sold": 10
+    },
+    {
+      "handle": "striped-chunky-sweater",
+      "title": "Striped Chunky Sweater",
+      "vendor": "Merci Demo",
+      "type": "Knitwear",
+      "price": 69,
+      "body": "<p>The striped chunky sweater — fine rib knit with a close, flattering fit and a soft hand feel.</p><ul><li>Fitted</li><li>Cotton blend</li><li>Hand wash cold, dry flat</li></ul>",
+      "colors": [
+        {
+          "name": "Navy Stripe",
+          "image": "cat-frame-d-px-knit-stripe-navy"
+        },
+        {
+          "name": "Rose Stripe",
+          "image": "cat-frame-d-px-knit-stripe-navy--rose-stripe"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "extraImages": [
+        "g-striped-chunky-sweater-studio",
+        "g-striped-chunky-sweater-detail"
+      ],
+      "collections": [
+        "lorem-ipsum-dolor",
+        "lorem-ipsum-dolor-4",
+        "clothings"
+      ],
+      "rating": [
+        4.7,
+        19
+      ],
+      "sold": 39,
+      "compare": 85,
+      "badge": "sale"
+    },
+    {
+      "handle": "tiered-fringe-mini-skirt",
+      "title": "Tiered Fringe Mini Skirt",
+      "vendor": "Merci Demo",
+      "type": "Skirts",
+      "price": 58,
+      "body": "<p>The tiered fringe mini skirt — fluid fabric that moves beautifully, with a comfortable elastic waist.</p><ul><li>Elastic waistband</li><li>Midi length</li><li>Machine wash 30°C</li></ul>",
+      "colors": [
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-skirt-ruffle-black"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "extraImages": [
+        "g-tiered-fringe-mini-skirt-studio",
+        "g-tiered-fringe-mini-skirt-detail"
+      ],
+      "collections": [
+        "clothings",
+        "new-arrival",
+        "trending"
+      ],
+      "rating": [
+        4,
+        36
+      ],
+      "sold": 68
+    },
+    {
+      "handle": "printed-barrel-bag",
+      "title": "Printed Barrel Bag",
+      "vendor": "Merci Demo",
+      "type": "Bags",
+      "price": 85,
+      "body": "<p>The printed barrel bag — roomy enough for a laptop, a book and everything in between.</p><ul><li>Inner zip pocket</li><li>Reinforced handles</li><li>Wipe clean</li></ul>",
+      "colors": [
+        {
+          "name": "Rose",
+          "image": "cat-frame-d-px-bag-bowling-rose"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-printed-barrel-bag-studio",
+        "g-printed-barrel-bag-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "trending"
+      ],
+      "rating": [
+        4.3,
+        53
+      ],
+      "sold": 97
+    },
+    {
+      "handle": "structured-top-handle-bag",
+      "title": "Structured Top Handle Bag",
+      "vendor": "Merci Demo",
+      "type": "Bags",
+      "price": 129,
+      "body": "<p>The structured top handle bag — roomy enough for a laptop, a book and everything in between.</p><ul><li>Inner zip pocket</li><li>Reinforced handles</li><li>Wipe clean</li></ul>",
+      "colors": [
+        {
+          "name": "Taupe",
+          "image": "cat-frame-d-px-bag-box-taupe"
+        },
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-bag-box-taupe--black"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-structured-top-handle-bag-studio",
+        "g-structured-top-handle-bag-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "new-arrival"
+      ],
+      "rating": [
+        4.6,
+        70
+      ],
+      "sold": 126,
+      "badge": "new"
+    },
+    {
+      "handle": "croc-effect-dome-bag",
+      "title": "Croc Effect Dome Bag",
+      "vendor": "Merci Demo",
+      "type": "Bags",
+      "price": 99,
+      "body": "<p>The croc effect dome bag — roomy enough for a laptop, a book and everything in between.</p><ul><li>Inner zip pocket</li><li>Reinforced handles</li><li>Wipe clean</li></ul>",
+      "colors": [
+        {
+          "name": "Burgundy",
+          "image": "cat-frame-d-px-bag-dome-red"
+        },
+        {
+          "name": "Forest",
+          "image": "cat-frame-d-px-bag-dome-red--forest"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-croc-effect-dome-bag-studio",
+        "g-croc-effect-dome-bag-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "trending"
+      ],
+      "rating": [
+        4.9,
+        87
+      ],
+      "sold": 15,
+      "compare": 125,
+      "badge": "sale"
+    },
+    {
+      "handle": "slouchy-leather-tote",
+      "title": "Slouchy Leather Tote",
+      "vendor": "Merci Demo",
+      "type": "Bags",
+      "price": 135,
+      "body": "<p>The slouchy leather tote — roomy enough for a laptop, a book and everything in between.</p><ul><li>Inner zip pocket</li><li>Reinforced handles</li><li>Wipe clean</li></ul>",
+      "colors": [
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-bag-hobo-black"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-slouchy-leather-tote-studio",
+        "g-slouchy-leather-tote-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "merci-1"
+      ],
+      "rating": [
+        4.2,
+        14
+      ],
+      "sold": 44,
+      "badge": "bestseller"
+    },
+    {
+      "handle": "embroidered-flower-tote",
+      "title": "Embroidered Flower Tote",
+      "vendor": "Merci Demo",
+      "type": "Bags",
+      "price": 75,
+      "body": "<p>The embroidered flower tote — roomy enough for a laptop, a book and everything in between.</p><ul><li>Inner zip pocket</li><li>Reinforced handles</li><li>Wipe clean</li></ul>",
+      "colors": [
+        {
+          "name": "Natural",
+          "image": "cat-frame-d-px-bag-embroidered"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-embroidered-flower-tote-studio",
+        "g-embroidered-flower-tote-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "lorem-ipsum-dolor-1"
+      ],
+      "rating": [
+        4.5,
+        31
+      ],
+      "sold": 73
+    },
+    {
+      "handle": "cat-eye-sunglasses",
+      "title": "Cat Eye Sunglasses",
+      "vendor": "Merci Demo",
+      "type": "Sunglasses",
+      "price": 35,
+      "body": "<p>The cat eye sunglasses — light frames with full UV400 protection, made for long sunny days.</p><ul><li>UV400 lenses</li><li>Hard case and cleaning cloth included</li><li>Unisex fit</li></ul>",
+      "colors": [
+        {
+          "name": "Blue Gradient",
+          "image": "cat-frame-d-px-sun-cat-blue"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-cat-eye-sunglasses-studio",
+        "g-cat-eye-sunglasses-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "lorem-ipsum-dolor-1",
+        "new-arrival"
+      ],
+      "rating": [
+        4.8,
+        48
+      ],
+      "sold": 102,
+      "badge": "new"
+    },
+    {
+      "handle": "square-shield-sunglasses",
+      "title": "Square Shield Sunglasses",
+      "vendor": "Merci Demo",
+      "type": "Sunglasses",
+      "price": 39,
+      "body": "<p>The square shield sunglasses — light frames with full UV400 protection, made for long sunny days.</p><ul><li>UV400 lenses</li><li>Hard case and cleaning cloth included</li><li>Unisex fit</li></ul>",
+      "colors": [
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-sun-rect-black"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-square-shield-sunglasses-studio",
+        "g-square-shield-sunglasses-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "lorem-ipsum-dolor-1"
+      ],
+      "rating": [
+        4.1,
+        65
+      ],
+      "sold": 131
+    },
+    {
+      "handle": "round-metal-sunglasses-with-chain",
+      "title": "Round Metal Sunglasses with Chain",
+      "vendor": "Merci Demo",
+      "type": "Sunglasses",
+      "price": 45,
+      "body": "<p>The round metal sunglasses with chain — light frames with full UV400 protection, made for long sunny days.</p><ul><li>UV400 lenses</li><li>Hard case and cleaning cloth included</li><li>Unisex fit</li></ul>",
+      "colors": [
+        {
+          "name": "Silver",
+          "image": "cat-frame-d-px-sun-round-chain"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-round-metal-sunglasses-with-chain-studio",
+        "g-round-metal-sunglasses-with-chain-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "lorem-ipsum-dolor-1"
+      ],
+      "rating": [
+        4.4,
+        82
+      ],
+      "sold": 20,
+      "compare": 55,
+      "badge": "sale"
+    },
+    {
+      "handle": "oversized-round-sunglasses",
+      "title": "Oversized Round Sunglasses",
+      "vendor": "Merci Demo",
+      "type": "Sunglasses",
+      "price": 38,
+      "body": "<p>The oversized round sunglasses — light frames with full UV400 protection, made for long sunny days.</p><ul><li>UV400 lenses</li><li>Hard case and cleaning cloth included</li><li>Unisex fit</li></ul>",
+      "colors": [
+        {
+          "name": "Plum",
+          "image": "cat-frame-d-px-sun-round-plum"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-oversized-round-sunglasses-studio",
+        "g-oversized-round-sunglasses-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "lorem-ipsum-dolor-1",
+        "trending"
+      ],
+      "rating": [
+        4.7,
+        9
+      ],
+      "sold": 49
+    },
+    {
+      "handle": "mesh-stiletto-sandals",
+      "title": "Mesh Stiletto Sandals",
+      "vendor": "Merci Demo",
+      "type": "Shoes",
+      "price": 89,
+      "body": "<p>The mesh stiletto sandals — cushioned insole and a flexible sole made for long days on your feet.</p><ul><li>True to size</li><li>Leather lining</li><li>Non-slip rubber outsole</li></ul>",
+      "colors": [
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-heels-mesh-black"
+        }
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "extraImages": [
+        "g-mesh-stiletto-sandals-studio",
+        "g-mesh-stiletto-sandals-detail"
+      ],
+      "collections": [
+        "merci-1",
+        "trending"
+      ],
+      "rating": [
+        4,
+        26
+      ],
+      "sold": 78
+    },
+    {
+      "handle": "two-tone-flip-flops",
+      "title": "Two-Tone Flip Flops",
+      "vendor": "Merci Demo",
+      "type": "Shoes",
+      "price": 19,
+      "body": "<p>The two-tone flip flops — cushioned insole and a flexible sole made for long days on your feet.</p><ul><li>True to size</li><li>Leather lining</li><li>Non-slip rubber outsole</li></ul>",
+      "colors": [
+        {
+          "name": "Green",
+          "image": "cat-frame-d-px-flipflop-green"
+        },
+        {
+          "name": "Pink",
+          "image": "cat-frame-d-px-flipflop-green--pink"
+        }
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "extraImages": [
+        "g-two-tone-flip-flops-studio",
+        "g-two-tone-flip-flops-detail"
+      ],
+      "collections": [
+        "merci-1",
+        "lorem-ipsum-dolor-1"
+      ],
+      "rating": [
+        4.3,
+        43
+      ],
+      "sold": 107
+    },
+    {
+      "handle": "leather-slingback-flats",
+      "title": "Leather Slingback Flats",
+      "vendor": "Merci Demo",
+      "type": "Shoes",
+      "price": 79,
+      "body": "<p>The leather slingback flats — cushioned insole and a flexible sole made for long days on your feet.</p><ul><li>True to size</li><li>Leather lining</li><li>Non-slip rubber outsole</li></ul>",
+      "colors": [
+        {
+          "name": "Tan",
+          "image": "cat-frame-d-px-slingback-tan"
+        },
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-slingback-tan--black"
+        }
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "extraImages": [
+        "g-leather-slingback-flats-studio",
+        "g-leather-slingback-flats-detail"
+      ],
+      "collections": [
+        "merci-1",
+        "new-arrival"
+      ],
+      "rating": [
+        4.6,
+        60
+      ],
+      "sold": 136,
+      "badge": "new"
+    },
+    {
+      "handle": "leather-fisherman-sandals",
+      "title": "Leather Fisherman Sandals",
+      "vendor": "Merci Demo",
+      "type": "Shoes",
+      "price": 69,
+      "body": "<p>The leather fisherman sandals — cushioned insole and a flexible sole made for long days on your feet.</p><ul><li>True to size</li><li>Leather lining</li><li>Non-slip rubber outsole</li></ul>",
+      "colors": [
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-sandal-black"
+        }
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "extraImages": [
+        "g-leather-fisherman-sandals-studio",
+        "g-leather-fisherman-sandals-detail"
+      ],
+      "collections": [
+        "merci-1",
+        "lorem-ipsum-dolor-1"
+      ],
+      "rating": [
+        4.9,
+        77
+      ],
+      "sold": 25
+    },
+    {
+      "handle": "buckle-ankle-boots",
+      "title": "Buckle Ankle Boots",
+      "vendor": "Merci Demo",
+      "type": "Shoes",
+      "price": 139,
+      "body": "<p>The buckle ankle boots — cushioned insole and a flexible sole made for long days on your feet.</p><ul><li>True to size</li><li>Leather lining</li><li>Non-slip rubber outsole</li></ul>",
+      "colors": [
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-boot-buckle-black"
+        }
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "extraImages": [
+        "g-buckle-ankle-boots-studio",
+        "g-buckle-ankle-boots-detail"
+      ],
+      "collections": [
+        "merci-1",
+        "trending"
+      ],
+      "rating": [
+        4.2,
+        94
+      ],
+      "sold": 54,
+      "compare": 165,
+      "badge": "sale"
+    },
+    {
+      "handle": "creamy-satin-lipstick",
+      "title": "Creamy Satin Lipstick",
+      "vendor": "Merci Demo",
+      "type": "Lipstick",
+      "price": 22,
+      "body": "<p>The creamy satin lipstick — rich colour in a single swipe with a comfortable, non-drying finish.</p><ul><li>3.5 g</li><li>Vegan & cruelty free</li><li>Enriched with shea butter</li></ul>",
+      "colors": [
+        {
+          "name": "Rouge",
+          "image": "cat-frame-d-px-lipstick-red"
+        },
+        {
+          "name": "Berry",
+          "image": "cat-frame-d-px-lipstick-red--berry"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-creamy-satin-lipstick-studio",
+        "g-creamy-satin-lipstick-detail"
+      ],
+      "collections": [
+        "lorem-ipsum-dolor-2",
+        "new-arrival"
+      ],
+      "rating": [
+        4.5,
+        21
+      ],
+      "sold": 83,
+      "badge": "new"
+    },
+    {
+      "handle": "rose-eau-de-parfum",
+      "title": "Rose Eau de Parfum",
+      "vendor": "Merci Demo",
+      "type": "Fragrance",
+      "price": 68,
+      "body": "<p>The rose eau de parfum — a soft floral scent with warm musk that lingers close to the skin all day.</p><ul><li>50 ml eau de parfum</li><li>Notes: rose, peony, white musk</li><li>Made in France</li></ul>",
+      "colors": [
+        {
+          "name": "50 ml",
+          "image": "cat-frame-d-px-perfume-rose"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-rose-eau-de-parfum-studio",
+        "g-rose-eau-de-parfum-detail"
+      ],
+      "collections": [
+        "lorem-ipsum-dolor-2",
+        "trending"
+      ],
+      "rating": [
+        4.8,
+        38
+      ],
+      "sold": 112
+    },
+    {
       "handle": "hydra-shine-lipstick",
       "title": "Hydra Shine Lipstick",
       "vendor": "Merci Demo",
@@ -3573,10 +4641,10 @@
         "lorem-ipsum-dolor-2"
       ],
       "rating": [
-        4.5,
-        41
+        4.1,
+        55
       ],
-      "sold": 63
+      "sold": 141
     },
     {
       "handle": "lipstick-discovery-trio",
@@ -3609,10 +4677,10 @@
         "new-arrival"
       ],
       "rating": [
-        4.8,
-        58
+        4.4,
+        72
       ],
-      "sold": 92,
+      "sold": 30,
       "compare": 66,
       "badge": "sale"
     }

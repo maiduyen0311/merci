@@ -7,7 +7,7 @@
 @use '../tokens' as *;
 
 $ink: #231e17;
-$accent: #9c524c;
+$accent: var(--color-accent-ink, #9c524c);
 $muted: rgba(0, 0, 0, 0.6);
 
 // --- predictive dropdown -----------------------------------------------------
@@ -80,7 +80,7 @@ $muted: rgba(0, 0, 0, 0.6);
   mark { background: none; color: inherit; font-weight: 600; }
 
   &:hover,
-  &[aria-selected='true'] { border-color: $ink; background: #faf4f2; }
+  &[aria-selected='true'] { border-color: $ink; background: var(--color-accent-tint, #faf4f2); }
 }
 
 .mc-ps__links { display: grid; gap: 0.2rem; }

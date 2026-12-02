@@ -1164,3 +1164,37 @@
 
   .collection-hero__banner-image { height: auto; }
 }
+
+// Filters in a drawer (filter_type "drawer", e.g. templates/collection.filter-drawer.json, 2026-12-02):
+// one row — [Filter and sort] button … sort box — instead of the sidebar. Dawn hides its drawer button on
+// desktop; here it is the way into the filters at every width.
+.mc-facets-bar--drawer {
+  margin-bottom: 2.4rem;
+
+  .facets-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.6rem;
+    margin: 0;
+    padding: 0;
+  }
+  .mobile-facets__wrapper { display: block !important; margin: 0; }
+  .mobile-facets__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.8rem;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 999px;
+    color: var(--color-heading, #231e17);
+    font-size: 1.4rem;
+    cursor: pointer;
+
+    &:hover { border-color: var(--color-heading, #231e17); }
+  }
+  facet-filters-form.facets:has(#FacetSortDrawerForm) { margin-left: auto; }
+  .facet-filters__field { display: flex; align-items: center; gap: 0.8rem; }
+  .facet-filters__label { margin: 0; font-size: 1.4rem; }
+  .facets-pill { flex-basis: 100%; margin: 0; }
+}

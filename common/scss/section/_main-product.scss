@@ -545,7 +545,7 @@
           content: '';
           position: absolute;
           inset: 0;
-          background: linear-gradient(to top right, transparent calc(50% - 0.5px), #e8a2a2 calc(50% - 0.5px), #e8a2a2 calc(50% + 0.5px), transparent calc(50% + 0.5px));
+          background: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--color-accent-mid, #e8a2a2) calc(50% - 0.5px), var(--color-accent-mid, #e8a2a2) calc(50% + 0.5px), transparent calc(50% + 0.5px));
           pointer-events: none;
         }
 
@@ -1321,13 +1321,13 @@
   margin: 0 0 1.6rem;
   padding: 1rem 1.4rem;
   border-radius: 6px;
-  background: #faf4f2;
+  background: var(--color-accent-tint, #faf4f2);
   color: #231e17;
   font-size: 1.4rem;
   font-weight: 600;
   line-height: 1.4;
 
-  svg { flex-shrink: 0; color: #9c524c; }
+  svg { flex-shrink: 0; color: var(--color-accent-ink, #9c524c); }
 
   &[hidden] { display: none; }
 }

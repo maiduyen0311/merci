@@ -1,0 +1,112 @@
+{%- comment -%}
+  Style switcher panel (Theme settings → Style switcher, user 2026-12-02 "chuyển đổi màu sắc từ front end").
+  - palettes: shoppers pick a colour palette (localStorage `tm_palette`, applied in <head> by
+    snippets/style-switcher-head.liquid; logic in common/js/modules/style-switcher.js).
+  - demo: also lists the layout example templates (`?view=<suffix>`): header, collection page, product card and
+    product page variants. The links point at the page the visitor is on when it has that template type,
+    otherwise at a sample collection / product.
+{%- endcomment -%}
+{%- if settings.style_switcher == 'palettes' or settings.style_switcher == 'demo' -%}
+  {%- liquid
+    assign title = settings.style_switcher_title | default: 'Style'
+    assign sample_collection = collections['all']
+    if template.name == 'collection' and collection
+      assign sample_collection = collection
+    endif
+    assign sample_product = sample_collection.products.first
+    if template.name == 'product' and product
+      assign sample_product = product
+    endif
+    assign current_view = template.suffix | default: ''
+  -%}
+  <div
+    class="tm-style-switcher tm-style-switcher--{{ settings.style_switcher_position | default: 'left' }}"
+    data-style-switcher
+  >
+    <button
+      type="button"
+      class="tm-style-switcher__toggle"
+      aria-expanded="false"
+      aria-controls="StyleSwitcherPanel"
+      data-style-switcher-toggle
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h1.9A4.7 4.7 0 0 0 21 11c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.3" r="1.2"/><circle cx="15" cy="7.6" r="1.2"/></svg>
+      <span class="visually-hidden">{{ 'general.style_switcher.open' | t: title: title }}</span>
+    </button>
+
+    <div class="tm-style-switcher__panel" id="StyleSwitcherPanel" role="region" aria-label="{{ title | escape }}" hidden data-style-switcher-panel>
+      <div class="tm-style-switcher__head">
+        <p class="tm-style-switcher__title">{{ title | escape }}</p>
+        <button type="button" class="tm-style-switcher__close" data-style-switcher-close>
+          <span class="visually-hidden">{{ 'general.style_switcher.close' | t }}</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <p class="tm-style-switcher__label" id="StyleSwitcherColours">{{ 'general.style_switcher.colours' | t }}</p>
+      <ul class="tm-style-switcher__palettes" role="list" aria-labelledby="StyleSwitcherColours">
+        <li>
+          <button type="button" class="tm-style-switcher__palette" data-palette="1" aria-pressed="true">
+            <span class="tm-style-switcher__swatch" style="--sw-a: {{ settings.color_primary | default: '#bf7069' }}; --sw-b: {{ settings.color_secondary | default: '#f2d0d0' }};" aria-hidden="true"></span>
+            <span class="tm-style-switcher__name">{{ settings.style_palette_1_name | default: 'Theme' | escape }}</span>
+          </button>
+        </li>
+        {%- for i in (2..5) -%}
+          {%- liquid
+            assign name_key = 'style_palette_' | append: i | append: '_name'
+            assign accent_key = 'style_palette_' | append: i | append: '_accent'
+            assign soft_key = 'style_palette_' | append: i | append: '_soft'
+          -%}
+          {%- if settings[name_key] != blank and settings[accent_key] != blank -%}
+            <li>
+              <button type="button" class="tm-style-switcher__palette" data-palette="{{ i }}" aria-pressed="false">
+                <span class="tm-style-switcher__swatch" style="--sw-a: {{ settings[accent_key] }}; --sw-b: {{ settings[soft_key] | default: settings[accent_key] }};" aria-hidden="true"></span>
+                <span class="tm-style-switcher__name">{{ settings[name_key] | escape }}</span>
+              </button>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if settings.style_switcher == 'demo' -%}
+        <div class="tm-style-switcher__layouts">
+          <p class="tm-style-switcher__label">{{ 'general.style_switcher.header' | t }}</p>
+          <ul class="tm-style-switcher__links" role="list">
+            <li><a href="{{ routes.root_url }}" {% if template.name == 'index' and current_view == '' %}aria-current="page"{% endif %}>{{ 'general.style_switcher.header_centered' | t }}</a></li>
+            <li><a href="{{ routes.root_url }}?view=header-inline" {% if current_view == 'header-inline' %}aria-current="page"{% endif %}>{{ 'general.style_switcher.header_inline' | t }}</a></li>
+          </ul>
+
+          {%- if sample_collection -%}
+            {%- assign on_collection = false -%}
+            {%- if template.name == 'collection' -%}{%- assign on_collection = true -%}{%- endif -%}
+            <p class="tm-style-switcher__label">{{ 'general.style_switcher.collection' | t }}</p>
+            <ul class="tm-style-switcher__links" role="list">
+              <li><a href="{{ sample_collection.url }}" {% if on_collection and current_view == '' %}aria-current="page"{% endif %}>{{ 'general.style_switcher.sidebar_right' | t }}</a></li>
+              <li><a href="{{ sample_collection.url }}?view=sidebar-left" {% if on_collection and current_view == 'sidebar-left' %}aria-current="page"{% endif %}>{{ 'general.style_switcher.sidebar_left' | t }}</a></li>
+              <li><a href="{{ sample_collection.url }}?view=filter-drawer" {% if on_collection and current_view == 'filter-drawer' %}aria-current="page"{% endif %}>{{ 'general.style_switcher.filter_drawer' | t }}</a></li>
+            </ul>
+
+            <p class="tm-style-switcher__label">{{ 'general.style_switcher.card' | t }}</p>
+            <ul class="tm-style-switcher__links" role="list">
+              <li><a href="{{ sample_collection.url }}">{{ 'general.style_switcher.card_merci' | t }}</a></li>
+              <li><a href="{{ sample_collection.url }}?view=card-classic" {% if on_collection and current_view == 'card-classic' %}aria-current="page"{% endif %}>{{ 'general.style_switcher.card_classic' | t }}</a></li>
+              <li><a href="{{ sample_collection.url }}?view=card-minimal" {% if on_collection and current_view == 'card-minimal' %}aria-current="page"{% endif %}>{{ 'general.style_switcher.card_minimal' | t }}</a></li>
+            </ul>
+          {%- endif -%}
+
+          {%- if sample_product -%}
+            {%- assign on_product = false -%}
+            {%- if template.name == 'product' -%}{%- assign on_product = true -%}{%- endif -%}
+            <p class="tm-style-switcher__label">{{ 'general.style_switcher.product' | t }}</p>
+            <ul class="tm-style-switcher__links" role="list">
+              <li><a href="{{ sample_product.url }}" {% if on_product and current_view == '' %}aria-current="page"{% endif %}>{{ 'general.style_switcher.product_merci' | t }}</a></li>
+              <li><a href="{{ sample_product.url }}?view=classic" {% if on_product and current_view == 'classic' %}aria-current="page"{% endif %}>{{ 'general.style_switcher.product_classic' | t }}</a></li>
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <button type="button" class="tm-style-switcher__reset" data-style-switcher-reset>{{ 'general.style_switcher.reset' | t }}</button>
+    </div>
+  </div>
+{%- endif -%}

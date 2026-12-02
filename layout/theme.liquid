@@ -68,6 +68,7 @@
       at :root in styles.css. Same specificity → later source wins.
     {%- endcomment -%}
     {%- render 'theme-styles' -%}
+    {%- render 'style-switcher-head' -%}
 
     {%- if settings.font_source == 'merci' -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
@@ -137,6 +138,7 @@
 
     {%- render 'mobile-bottom-bar' -%}
     {%- render 'back-to-top' -%}
+    {%- render 'style-switcher' -%}
 
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>

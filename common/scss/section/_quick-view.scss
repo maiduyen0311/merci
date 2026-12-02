@@ -356,8 +356,8 @@
       background: linear-gradient(
         to top right,
         transparent calc(50% - 0.5px),
-        #e8a2a2 calc(50% - 0.5px),
-        #e8a2a2 calc(50% + 0.5px),
+        var(--color-accent-mid, #e8a2a2) calc(50% - 0.5px),
+        var(--color-accent-mid, #e8a2a2) calc(50% + 0.5px),
         transparent calc(50% + 0.5px)
       );
       pointer-events: none;

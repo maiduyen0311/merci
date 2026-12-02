@@ -11,7 +11,17 @@
   {% endcomment %}
   {% render 'header-mobile', section: section %}
 
-  {%- if section.settings.header_layout == 'centered' -%}
+  {%- liquid
+    # Header layout. A page template whose name ends in "header-inline" or "header-centered" (e.g.
+    # index.header-inline.json, opened with ?view=header-inline) uses that layout instead — layout examples.
+    assign header_layout = section.settings.header_layout
+    if template.suffix contains 'header-inline'
+      assign header_layout = 'inline'
+    elsif template.suffix contains 'header-centered'
+      assign header_layout = 'centered'
+    endif
+  -%}
+  {%- if header_layout == 'centered' -%}
     {%- comment -%}
       Merci centered layout (SPEC §2 Header): logo row + centred menu row, no top bar.
       Homepage + "Header over the homepage hero": both rows float over the first section
@@ -26,7 +36,7 @@
       assign nav_bg = section.settings.nav_row_background | default: settings.color_nav_dark | default: '#231e17'
     -%}
     <div class="mc-header{% if mc_overlay %} mc-header--overlay{% endif %}" style="--mc-nav-bg: {{ nav_bg }}; --mc-nav-text: {{ section.settings.nav_row_text | default: '#ffffff' }}; --mc-overlay-text: {{ section.settings.overlay_text | default: '#2d2d2d' }}; --mc-logo-width: {{ section.settings.logo_width_desktop | default: 125 }}px;">
-      {% render 'header-middle', section: section %}
+      {% render 'header-middle', section: section, header_layout: header_layout %}
       <div class="mc-header__nav">
         <div class="container">
           {% render 'header-inline-nav', section: section %}
@@ -36,7 +46,7 @@
   {%- else -%}
     {% render 'header-top', section: section %}
 
-    {% render 'header-middle', section: section %}
+    {% render 'header-middle', section: section, header_layout: header_layout %}
   {%- endif -%}
 </header>
 

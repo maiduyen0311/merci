@@ -24,6 +24,29 @@ const entries = [
   // homepage video banner panel (sections/mc-video-banner): product cut-outs already transparent → trim + resize only
   { key: 'banner-dress', src: CDN + '8.png', ops: [] },
   { key: 'banner-hat', src: CDN + '17_e3da8542-535b-4b7e-b15e-c4659a3b9d3b.png', ops: [] },
+  // Pexels photos (free licence, demo store only — design/IMAGE-CREDITS.md), user 2026-12-02 "collection đầy đặn hơn"
+  cut('px-jacket-denim-chore', 'px/16428589.jpg', { step: 3, maxd: 45, keep: 0.6 }),
+  cut('px-jacket-leather-black', 'px/6044143.jpg', { keep: 0.15 }),
+  cut('px-knit-stripe-navy', 'px/45982.jpg', { step: 4, maxd: 60, keep: 0.15 }),
+  cut('px-jeans-float', 'px/7764613.jpg', { step: 6, maxd: 110, keep: 0.15 }),
+  cut('px-shorts-denim', 'px/4554337.jpg', { keep: 0.15 }),
+  cut('px-skirt-ruffle-black', 'px/6044015.jpg', { keep: 0.15 }),
+  cut('px-bag-bowling-rose', 'px/22434757.jpg', { step: 6, maxd: 110, keep: 0.15 }),
+  cut('px-bag-dome-red', 'px/22434764.jpg', { step: 6, maxd: 110, keep: 0.15 }),
+  cut('px-bag-box-taupe', 'px/22434782.jpg', { step: 2, maxd: 30, keep: 0.15 }),
+  cut('px-bag-hobo-black', 'px/26736140.jpg', { step: 6, maxd: 110, keep: 0.15 }),
+  cut('px-bag-embroidered', 'px/26610519.jpg', { keep: 0.15 }),
+  cut('px-sun-round-chain', 'px/10220086.jpg', { keep: 0.15 }),
+  cut('px-sun-rect-black', 'px/25389285.jpg', { keep: 0.15 }),
+  cut('px-sun-cat-blue', 'px/38321611.jpg', { keep: 0.15 }),
+  cut('px-sun-round-plum', 'px/40474279.jpg', { keep: 0.15 }),
+  cut('px-heels-mesh-black', 'px/10827097.jpg', { keep: 0.15 }),
+  cut('px-flipflop-green', 'px/19837530.jpg', { keep: 0.15 }),
+  cut('px-slingback-tan', 'px/36581188.jpg', { step: 6, maxd: 110, keep: 0.15 }),
+  cut('px-sandal-black', 'px/26965812.jpg', { step: 6, maxd: 110, keep: 0.15 }),
+  cut('px-boot-buckle-black', 'px/26851201.jpg', { keep: 0.15 }),
+  cut('px-lipstick-red', 'px/15545362.jpg', { keep: 0.15 }),
+  cut('px-perfume-rose', 'px/32645088.jpg', { step: 6, maxd: 110, keep: 0.15 }),
   // colour variants are declared next to each product in merci-catalogue.js ([name, photo, '#hex'])
 ];
 

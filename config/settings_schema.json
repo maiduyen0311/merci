@@ -1036,6 +1036,180 @@
     ]
   },
   {
+    "name": "Style switcher",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A small floating button that opens a style panel. Shoppers pick a colour palette; the choice is kept in their browser and applied on every page. Palette 1 is always your theme colours (Theme settings → Merci – Colors)."
+      },
+      {
+        "type": "select",
+        "id": "style_switcher",
+        "label": "Show the style panel",
+        "options": [
+          {
+            "value": "off",
+            "label": "Off"
+          },
+          {
+            "value": "palettes",
+            "label": "Colour palettes for shoppers"
+          },
+          {
+            "value": "demo",
+            "label": "Theme demo — palettes + layout examples"
+          }
+        ],
+        "default": "off",
+        "info": "Theme demo also lists links to the layout example templates (header, collection, product page)."
+      },
+      {
+        "type": "select",
+        "id": "style_switcher_position",
+        "label": "Button position",
+        "options": [
+          {
+            "value": "left",
+            "label": "Bottom left"
+          },
+          {
+            "value": "right",
+            "label": "Bottom right"
+          }
+        ],
+        "default": "left"
+      },
+      {
+        "type": "text",
+        "id": "style_switcher_title",
+        "label": "Panel title",
+        "default": "Style"
+      },
+      {
+        "type": "text",
+        "id": "style_palette_1_name",
+        "label": "Palette 1 name (theme colours)",
+        "default": "Rose"
+      },
+      {
+        "type": "header",
+        "content": "Palette 2"
+      },
+      {
+        "type": "text",
+        "id": "style_palette_2_name",
+        "label": "Name",
+        "default": "Sage",
+        "info": "Leave empty to hide this palette."
+      },
+      {
+        "type": "color",
+        "id": "style_palette_2_accent",
+        "label": "Accent (buttons, badges)",
+        "default": "#6f8f7a"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_2_soft",
+        "label": "Soft accent (light panels, NEW badge)",
+        "default": "#dde7df"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_2_ink",
+        "label": "Accent text on white (needs 4.5:1)",
+        "default": "#4c6955"
+      },
+      {
+        "type": "header",
+        "content": "Palette 3"
+      },
+      {
+        "type": "text",
+        "id": "style_palette_3_name",
+        "label": "Name",
+        "default": "Ocean",
+        "info": "Leave empty to hide this palette."
+      },
+      {
+        "type": "color",
+        "id": "style_palette_3_accent",
+        "label": "Accent (buttons, badges)",
+        "default": "#4f6d8f"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_3_soft",
+        "label": "Soft accent (light panels, NEW badge)",
+        "default": "#dce5ef"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_3_ink",
+        "label": "Accent text on white (needs 4.5:1)",
+        "default": "#3c5674"
+      },
+      {
+        "type": "header",
+        "content": "Palette 4"
+      },
+      {
+        "type": "text",
+        "id": "style_palette_4_name",
+        "label": "Name",
+        "default": "Terracotta",
+        "info": "Leave empty to hide this palette."
+      },
+      {
+        "type": "color",
+        "id": "style_palette_4_accent",
+        "label": "Accent (buttons, badges)",
+        "default": "#c0714f"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_4_soft",
+        "label": "Soft accent (light panels, NEW badge)",
+        "default": "#f4ddd0"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_4_ink",
+        "label": "Accent text on white (needs 4.5:1)",
+        "default": "#94492b"
+      },
+      {
+        "type": "header",
+        "content": "Palette 5"
+      },
+      {
+        "type": "text",
+        "id": "style_palette_5_name",
+        "label": "Name",
+        "default": "Noir",
+        "info": "Leave empty to hide this palette."
+      },
+      {
+        "type": "color",
+        "id": "style_palette_5_accent",
+        "label": "Accent (buttons, badges)",
+        "default": "#3b3b3b"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_5_soft",
+        "label": "Soft accent (light panels, NEW badge)",
+        "default": "#e8e5e1"
+      },
+      {
+        "type": "color",
+        "id": "style_palette_5_ink",
+        "label": "Accent text on white (needs 4.5:1)",
+        "default": "#2b2b2b"
+      }
+    ]
+  },
+  {
     "name": "Merci — Typography",
     "settings": [
       {

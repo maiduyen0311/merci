@@ -156,6 +156,8 @@ const BODY = {
   Dresses: ['Easy to throw on, hard to take off — our favourite piece of the season.', ['Relaxed fit', 'Midi length', 'Machine wash 30°C']],
   Skirts: ['Fluid fabric that moves beautifully, with a comfortable elastic waist.', ['Elastic waistband', 'Midi length', 'Machine wash 30°C']],
   Lipstick: ['Rich colour in a single swipe with a comfortable, non-drying finish.', ['3.5 g', 'Vegan & cruelty free', 'Enriched with shea butter']],
+  Sunglasses: ['Light frames with full UV400 protection, made for long sunny days.', ['UV400 lenses', 'Hard case and cleaning cloth included', 'Unisex fit']],
+  Fragrance: ['A soft floral scent with warm musk that lingers close to the skin all day.', ['50 ml eau de parfum', 'Notes: rose, peony, white musk', 'Made in France']],
 };
 const body = (type, title) => {
   const [lead, facts] = BODY[type];
@@ -230,6 +232,29 @@ const rows = [
   P('Espresso Matte Lipstick', 'Lipstick', 24, null, c(['Espresso', 'lip-espresso-2'], ['Plum', 'lip-plum']), [], [], [BEAUTY]),
   P('Berry Stain Lipstick', 'Lipstick', 24, null, c(['Plum', 'lip-plum'], ['Fuchsia', 'lip-fuchsia']), [], [], [BEAUTY, TREND]),
   P('Signature Red Lipstick', 'Lipstick', 26, 32, c(['Classic Red', 'lip-red-2'], ['Cherry', 'lip-cherry']), [], [], [BEAUTY], 'hot'),
+  // Pexels photos (free licence, demo store only), user 2026-12-02 "collection đầy đặn hơn" — cut-outs in merci-derived.js
+  P('Denim Chore Jacket', 'Jackets', 112, null, c(['Indigo', 'd-px-jacket-denim-chore'], ['Washed Black', 'd-px-jacket-denim-chore', '#34363c']), CLOTHING, [], [JACKETS, JEANS, NEW], 'new'),
+  P('Cropped Leather Biker Jacket', 'Jackets', 189, 229, c(['Black', 'd-px-jacket-leather-black'], ['Cognac', 'd-px-jacket-leather-black', '#7a4a2c', NEUTRAL]), CLOTHING, [], [JACKETS, TREND]),
+  P('Straight Leg Jeans', 'Jeans', 79, null, c(['Mid Blue', 'd-px-jeans-float'], ['Dark Indigo', 'd-px-jeans-float', '#2f3f63']), DENIM, [], [JEANS, NEW], 'new'),
+  P('Rolled Hem Denim Shorts', 'Jeans', 42, null, c(['Light Wash', 'd-px-shorts-denim'], ['Mid Blue', 'd-px-shorts-denim', '#4f6f9a']), DENIM, [], [JEANS, SWIM]),
+  P('Striped Chunky Sweater', 'Knitwear', 69, 85, c(['Navy Stripe', 'd-px-knit-stripe-navy'], ['Rose Stripe', 'd-px-knit-stripe-navy', '#b56f7e']), CLOTHING, [], [KNIT, LOUNGE]),
+  P('Tiered Fringe Mini Skirt', 'Skirts', 58, null, c(['Black', 'd-px-skirt-ruffle-black']), CLOTHING, [], [TOPS, NEW, TREND]),
+  P('Printed Barrel Bag', 'Bags', 85, null, c(['Rose', 'd-px-bag-bowling-rose']), [], [], [ACC, TREND]),
+  P('Structured Top Handle Bag', 'Bags', 129, null, c(['Taupe', 'd-px-bag-box-taupe'], ['Black', 'd-px-bag-box-taupe', '#2c2b29', NEUTRAL]), [], [], [ACC, NEW], 'new'),
+  P('Croc Effect Dome Bag', 'Bags', 99, 125, c(['Burgundy', 'd-px-bag-dome-red'], ['Forest', 'd-px-bag-dome-red', '#3f5b47']), [], [], [ACC, TREND]),
+  P('Slouchy Leather Tote', 'Bags', 135, null, c(['Black', 'd-px-bag-hobo-black']), [], [], [ACC, SHOES], 'bestseller'),
+  P('Embroidered Flower Tote', 'Bags', 75, null, c(['Natural', 'd-px-bag-embroidered']), [], [], [ACC, SWIM]),
+  P('Cat Eye Sunglasses', 'Sunglasses', 35, null, c(['Blue Gradient', 'd-px-sun-cat-blue']), [], [], [ACC, SWIM, NEW], 'new'),
+  P('Square Shield Sunglasses', 'Sunglasses', 39, null, c(['Black', 'd-px-sun-rect-black']), [], [], [ACC, SWIM]),
+  P('Round Metal Sunglasses with Chain', 'Sunglasses', 45, 55, c(['Silver', 'd-px-sun-round-chain']), [], [], [ACC, SWIM]),
+  P('Oversized Round Sunglasses', 'Sunglasses', 38, null, c(['Plum', 'd-px-sun-round-plum']), [], [], [ACC, SWIM, TREND]),
+  P('Mesh Stiletto Sandals', 'Shoes', 89, null, c(['Black', 'd-px-heels-mesh-black']), SHOE, [], [SHOES, TREND]),
+  P('Two-Tone Flip Flops', 'Shoes', 19, null, c(['Green', 'd-px-flipflop-green'], ['Pink', 'd-px-flipflop-green', '#e8a7b6']), SHOE, [], [SHOES, SWIM]),
+  P('Leather Slingback Flats', 'Shoes', 79, null, c(['Tan', 'd-px-slingback-tan'], ['Black', 'd-px-slingback-tan', '#2b2a29']), SHOE, [], [SHOES, NEW], 'new'),
+  P('Leather Fisherman Sandals', 'Shoes', 69, null, c(['Black', 'd-px-sandal-black']), SHOE, [], [SHOES, SWIM]),
+  P('Buckle Ankle Boots', 'Shoes', 139, 165, c(['Black', 'd-px-boot-buckle-black']), SHOE, [], [SHOES, TREND]),
+  P('Creamy Satin Lipstick', 'Lipstick', 22, null, c(['Rouge', 'd-px-lipstick-red'], ['Berry', 'd-px-lipstick-red', '#8c2f4f']), [], [], [BEAUTY, NEW], 'new'),
+  P('Rose Eau de Parfum', 'Fragrance', 68, null, c(['50 ml', 'd-px-perfume-rose']), [], [], [BEAUTY, TREND]),
   P('Hydra Shine Lipstick', 'Lipstick', 20, null, c(['Fuchsia', 'lip-fuchsia'], ['Nude', 'lip-nude']), [], [], [BEAUTY]),
   P('Lipstick Discovery Trio', 'Lipstick', 49, 66, c(['Espresso', 'lip-espresso'], ['Classic Red', 'lip-red'], ['Fuchsia', 'lip-fuchsia-2']), [], [], [BEAUTY, NEW]),
 ];

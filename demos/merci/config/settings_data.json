@@ -154,7 +154,9 @@
       "reward_2_label": "10% off",
       "reward_3_threshold": 25000,
       "reward_3_label": "15% off",
-      "color_accent_ink": "#a95b55"
+      "color_accent_ink": "#a95b55",
+      "style_switcher": "demo",
+      "style_switcher_position": "left"
     }
   }
 }

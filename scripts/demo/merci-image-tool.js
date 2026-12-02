@@ -80,19 +80,42 @@ function pagePipeline({ dataUrl, ops }) {
           // flood fill from every border pixel through "close to backdrop" pixels (≤ t2)
           const state = new Uint8Array(w * h); // 1 = backdrop
           const stack = [];
-          const push = (i) => { if (!state[i] && dist(i * 4) <= t2) { state[i] = 1; stack.push(i); } };
-          for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
-          for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+          // `step` (gradient / vignetted studio backdrops, 2026-12-02 Pexels photos): grow by the difference to the
+          // neighbouring backdrop pixel instead of to one backdrop colour, capped by `maxd` from the border median
+          const step = op.step || 0, maxd = op.maxd || 90;
+          const near = (a, b) => Math.max(Math.abs(px[a] - px[b]), Math.abs(px[a + 1] - px[b + 1]), Math.abs(px[a + 2] - px[b + 2]));
+          const push = step
+            ? (i, from) => { if (!state[i] && (from < 0 ? dist(i * 4) <= maxd : near(i * 4, from * 4) <= step && dist(i * 4) <= maxd)) { state[i] = 1; stack.push(i); } }
+            : (i) => { if (!state[i] && dist(i * 4) <= t2) { state[i] = 1; stack.push(i); } };
+          for (let x = 0; x < w; x++) { push(x, -1); push((h - 1) * w + x, -1); }
+          for (let y = 0; y < h; y++) { push(y * w, -1); push(y * w + w - 1, -1); }
           while (stack.length) {
             const i = stack.pop(), x = i % w, y = (i / w) | 0;
-            if (x > 0) push(i - 1); if (x < w - 1) push(i + 1);
-            if (y > 0) push(i - w); if (y < h - 1) push(i + w);
+            if (x > 0) push(i - 1, i); if (x < w - 1) push(i + 1, i);
+            if (y > 0) push(i - w, i); if (y < h - 1) push(i + w, i);
           }
           for (let i = 0; i < w * h; i++) {
             if (!state[i]) continue;
             const o = i * 4, d = dist(o);
             // ≤ t1: backdrop → transparent; t1..t2: shadow / anti-aliased edge → partial alpha
-            px[o + 3] = d <= t1 ? 0 : Math.round(255 * Math.min(1, (d - t1) / (t2 - t1)) * (op.shadow ?? 0.55));
+            px[o + 3] = step || d <= t1 ? 0 : Math.round(255 * Math.min(1, (d - t1) / (t2 - t1)) * (op.shadow ?? 0.55));
+          }
+          // `keep`: drop loose specks / floor-shadow bands — keep only the connected pieces at least `keep` × the
+          // largest one (so both shoes of a pair stay)
+          if (op.keep) {
+            const lab = new Int32Array(w * h); const sizes = [0]; let next = 1; const st = [];
+            for (let i = 0; i < w * h; i++) {
+              if (lab[i] || px[i * 4 + 3] < 40) continue;
+              lab[i] = next; st.push(i); let n = 0;
+              while (st.length) {
+                const j = st.pop(); n++; const x = j % w, y = (j / w) | 0;
+                const nb = [x > 0 ? j - 1 : -1, x < w - 1 ? j + 1 : -1, y > 0 ? j - w : -1, y < h - 1 ? j + w : -1];
+                for (const k of nb) if (k >= 0 && !lab[k] && px[k * 4 + 3] >= 40) { lab[k] = next; st.push(k); }
+              }
+              sizes.push(n); next++;
+            }
+            const big = Math.max(...sizes);
+            for (let i = 0; i < w * h; i++) if (px[i * 4 + 3] && (!lab[i] || sizes[lab[i]] < big * op.keep)) px[i * 4 + 3] = 0;
           }
           // 1px feather on the product edge against removed backdrop
           const a = new Uint8ClampedArray(w * h); for (let i = 0; i < w * h; i++) a[i] = px[i * 4 + 3];

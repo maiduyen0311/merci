@@ -71,6 +71,26 @@
     },
     "breadcrumb": {
       "home": "Accueil"
+    },
+    "style_switcher": {
+      "open": "Ouvrir le panneau {{ title }}",
+      "close": "Fermer",
+      "colours": "Couleurs",
+      "reset": "Revenir aux couleurs de la boutique",
+      "header": "En-tête",
+      "header_centered": "Logo centré, menu dessous",
+      "header_inline": "Logo à gauche, menu en ligne",
+      "collection": "Page collection",
+      "sidebar_right": "Barre latérale à droite",
+      "sidebar_left": "Barre latérale à gauche",
+      "filter_drawer": "Filtres dans un tiroir",
+      "card": "Carte produit",
+      "card_merci": "Merci (encadré au survol)",
+      "card_classic": "Classique, images carrées",
+      "card_minimal": "Minimal",
+      "product": "Page produit",
+      "product_merci": "Galerie Merci",
+      "product_classic": "Galerie classique"
     }
   },
   "newsletter": {
