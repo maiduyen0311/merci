@@ -126,7 +126,7 @@
     color: $color-text;
     text-align: center;
 
-    strong { color: var(--color-accent-ink, #9c524c); font-weight: 600; } // ink accent: AA on the pale panel
+    strong { color: var(--color-accent-dark, #9c524c); font-weight: 600; } // ink accent: AA on the pale panel
   }
 
   // the milestones sit on the track; their labels hang below it

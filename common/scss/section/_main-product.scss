@@ -1329,7 +1329,7 @@
   font-weight: 600;
   line-height: 1.4;
 
-  svg { flex-shrink: 0; color: var(--color-accent-ink, #9c524c); }
+  svg { flex-shrink: 0; color: var(--color-accent-dark, #9c524c); }
 
   &[hidden] { display: none; }
 }

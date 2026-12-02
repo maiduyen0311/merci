@@ -32,7 +32,7 @@
 
 .search-discovery__title {
   margin: 0 0 1rem;
-  color: var(--color-accent-ink, #9c524c);
+  color: var(--color-accent-dark, #9c524c);
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -74,7 +74,7 @@
   text-decoration: none;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 
-  svg { color: var(--color-accent-ink, #9c524c); }
+  svg { color: var(--color-accent-dark, #9c524c); }
 
   &:hover,
   &[aria-selected='true'] { border-color: #231e17; background: var(--color-accent-tint, #faf4f2); }
@@ -96,7 +96,7 @@
   text-decoration: none;
 
   &:hover .search-discovery__name,
-  &[aria-selected='true'] .search-discovery__name { color: var(--color-accent-ink, #9c524c); }
+  &[aria-selected='true'] .search-discovery__name { color: var(--color-accent-dark, #9c524c); }
 }
 
 .search-discovery__img {
@@ -118,7 +118,7 @@
   -webkit-box-orient: vertical;
 }
 
-.search-discovery__price { font-size: 1.3rem; font-weight: 600; color: var(--color-accent-ink, #9c524c); }
+.search-discovery__price { font-size: 1.3rem; font-weight: 600; color: var(--color-accent-dark, #9c524c); }
 
 // header dropdown: the panel spans the viewport → keep the suggestions as wide as the search box,
 // small product cards

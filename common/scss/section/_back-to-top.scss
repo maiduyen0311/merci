@@ -52,7 +52,7 @@
 .back-to-top__track { stroke: rgba(35, 30, 23, 0.1); }
 
 .back-to-top__bar {
-  stroke: var(--color-accent-ink, #9c524c); // accent ink
+  stroke: var(--color-accent-dark, #9c524c); // accent ink
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
   transition: stroke-dashoffset 0.1s linear;
