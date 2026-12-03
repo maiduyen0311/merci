@@ -19,6 +19,9 @@ const path = require('path');
 const { execSync } = require('child_process');
 const { chromium } = require('playwright');
 const C = require('./content');
+const VIDEOS = require('./videos');
+const ADDON_IMG = path.join(__dirname, '..', 'documentation-addons', 'images');
+const jpg = (file) => 'data:image/jpeg;base64,' + fs.readFileSync(file).toString('base64');
 
 const ROOT = path.join(__dirname, '..');
 const SHOTS = path.join(ROOT, 'dist', '.shots');
@@ -118,11 +121,22 @@ async function render(page, html, file, { width, height, type = 'jpeg' }) {
     <div style="margin-top:14px;font-size:15px;line-height:1.6;color:#4b4541">Bottom navigation bar, sticky add to cart, swipe galleries and a full-screen menu.</div></div>
     ${['mobile-home', 'mobile-collection', 'mobile-product'].map((s, i) => `<img class="phone" src="${img(s)}" style="position:absolute;left:${320 + i * 190}px;top:${40 + (i % 2) * 30}px;width:170px;height:400px">`).join('')}`);
 
+  // customization add-ons: clearly labelled as a service, not part of the download
+  if (C.customization.every((a) => fs.existsSync(path.join(ADDON_IMG, `${a.img}.jpg`)))) {
+    await banner('10-addons', 470, `<div style="position:absolute;inset:0;background:#231e17"></div>
+      <div style="position:absolute;left:40px;top:34px;right:40px;display:flex;align-items:baseline;gap:16px;color:#fff">
+        <div style="font-size:28px;font-weight:500">Add-ons on request</div>
+        <div style="padding:4px 12px;border-radius:99px;background:#f2d0d0;color:#9c524c;font-size:12px;font-weight:700;letter-spacing:.08em">CUSTOMIZATION SERVICE · NOT IN THE DOWNLOAD</div></div>
+      <div style="position:absolute;left:40px;right:40px;top:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+      ${C.customization.map((a) => `<div><img src="${jpg(path.join(ADDON_IMG, `${a.img}.jpg`))}" style="display:block;width:100%;height:250px;object-fit:cover;object-position:top;border-radius:8px">
+        <div style="margin-top:10px;color:#fff;font-size:16px;font-weight:600">${esc(a.title)}</div></div>`).join('')}</div>`);
+  }
+
   // --- description.html ----------------------------------------------------------------------------------
   const bImg = (n, alt) => `<p><img src="${C.bannerBase}${n}.jpg" alt="${esc(alt)}" width="900"></p>`;
   const description = `${bImg('01-hero', 'Merci Shopify theme')}
 <h2>${esc(C.tagline)}</h2>
-<p><a href="${C.demo}">Live demo</a> · <a href="${C.docs}">Documentation</a> · <a href="${C.support}">Support</a></p>
+<p><a href="${C.demo}">Live demo</a> · <a href="${C.docs}">Documentation</a> · <a href="${C.intro}">Feature tour</a>${VIDEOS.watchUrl('tour') ? ` · <a href="${VIDEOS.watchUrl('tour')}">Video tour</a>` : ''} · <a href="${C.support}">Support</a></p>
 ${bImg('02-highlights', 'Highlights')}
 ${bImg('03-quick-add', 'Quick add on product cards')}
 ${bImg('04-cart', 'Cart drawer with rewards and recommendations')}
@@ -131,11 +145,16 @@ ${bImg('06-palettes', 'Style panel with colour palettes')}
 ${bImg('07-palettes-row', 'Colour palettes')}
 ${bImg('08-layouts', 'Layout options')}
 ${bImg('09-mobile', 'Mobile')}
-${C.included.map(([h, list]) => `<h3>${esc(h)}</h3>\n<ul>\n${list.map((x) => `  <li>${esc(x)}</li>`).join('\n')}\n</ul>`).join('\n')}
-<h3>Customization services (not included in the download)</h3>
-<p>The live demo also shows features we build to order. They are <strong>not part of the theme files</strong>:</p>
+<h3>Included features — see each one on the live demo</h3>
 <ul>
-${C.customization.map(([h, p]) => `  <li><strong>${esc(h)}</strong> — ${esc(p)}</li>`).join('\n')}
+${C.features.map((f) => `  <li><strong>${esc(f.title)}</strong> — ${esc(f.text)} <a href="${C.demo}${f.demo}">See it live</a> · <a href="${C.docs}#${f.doc}">Guide</a>${f.video && VIDEOS.watchUrl(f.video) ? ` · <a href="${VIDEOS.watchUrl(f.video)}">Video</a>` : ''}</li>`).join('\n')}
+</ul>
+${C.included.map(([h, list]) => `<h3>${esc(h)}</h3>\n<ul>\n${list.map((x) => `  <li>${esc(x)}</li>`).join('\n')}\n</ul>`).join('\n')}
+<h3>Add-ons — customization service (NOT included in the download)</h3>
+${banners.includes('10-addons') ? bImg('10-addons', 'Add-ons available as a customization service') : ''}
+<p>The live demo also shows these add-ons. They are <strong>not part of the theme files</strong>: we install them for you, or send an add-on pack with a <a href="${C.addonsManual}">step-by-step install guide</a>.</p>
+<ul>
+${C.customization.map((a) => `  <li><strong>${esc(a.title)}</strong> — ${esc(a.text)} <a href="${C.demo}${a.demo}">See it on the demo</a>${a.video && VIDEOS.watchUrl(a.video) ? ` · <a href="${VIDEOS.watchUrl(a.video)}">Video</a>` : ''}</li>`).join('\n')}
 </ul>
 <p>Contact us through the <a href="${C.support}">support page</a> for a quote.</p>
 <h3>Notes</h3>
@@ -186,6 +205,11 @@ ${C.customization.map(([h, p]) => `  <li><strong>${esc(h)}</strong> — ${esc(p)
   const missing = INTRO_SHOTS.filter((f) => !fs.existsSync(path.join(DOC_IMG, `${f}.jpg`)));
   if (missing.length) console.log(`! intro: missing ${missing.join(', ')} — run node scripts/docs-shots.js`);
   for (const f of INTRO_SHOTS) if (!missing.includes(f)) fs.copyFileSync(path.join(DOC_IMG, `${f}.jpg`), path.join(INTRO, 'images', `${f}.jpg`));
+  for (const a of C.customization) {
+    const src = path.join(ADDON_IMG, `${a.img}.jpg`);
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(INTRO, 'images', `addon-${a.img}.jpg`));
+    else console.log(`! intro: missing add-on image ${a.img} — run node scripts/addons-shots.js`);
+  }
   fs.writeFileSync(path.join(INTRO, 'index.html'), introPage());
   fs.cpSync(INTRO, path.join(OUT, 'intro'), { recursive: true });
 
@@ -214,9 +238,10 @@ function zip(dir, dest) {
 
 // Storefront shots (documentation/images) used by the intro page. Read after the first await of the build,
 // so defining them down here is fine.
-const INTRO_SHOTS = ['fe-home', 'fe-card-merci', 'fe-cart', 'fe-search', 'fe-mega-menu', 'fe-size-finder', 'fe-delivery',
+const INTRO_SHOTS = [...new Set(['fe-home', 'fe-card-merci', 'fe-cart', 'fe-search', 'fe-mega-menu', 'fe-size-finder', 'fe-delivery',
   'fe-style-panel', 'fe-header-inline', 'fe-collection', 'fe-collection-left', 'fe-filter-drawer',
-  'fe-card-classic', 'fe-card-minimal', 'fe-product', 'fe-product-classic', 'fe-mobile-home', 'fe-mobile-menu', 'fe-mobile-product'];
+  'fe-card-classic', 'fe-card-minimal', 'fe-product', 'fe-product-classic', 'fe-mobile-home', 'fe-mobile-menu', 'fe-mobile-product',
+  ...C.features.map((f) => f.img)])];
 
 /** The intro page (iphoenixthemes.com/themes/merci/). Audience: shop owners deciding whether to buy. */
 function introPage() {
@@ -294,20 +319,31 @@ function introPage() {
   .help .card{background:var(--soft);box-shadow:none}
   .cta{background:var(--ink);color:#fff} .cta .lead{color:#d9d2cd} .cta .btn{background:#fff;color:var(--ink)!important} .cta .btn:hover{background:var(--pink)}
   .cta .btn.alt{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 1px #fff}
+  .narrow{max-width:900px;margin-inline:auto}
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+  .fcard{display:flex;flex-direction:column;border-radius:14px;background:#fff;box-shadow:0 6px 22px rgba(35,30,23,.08);overflow:hidden}
+  .fcard img{aspect-ratio:16/10;object-fit:cover;object-position:top} .fcard>div{padding:20px 22px 22px} .fcard h3{font-size:19px} .fcard p{margin:.4em 0}
+  .flinks{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;font-weight:600} .flinks a{text-decoration:none}
+  .dark{background:var(--ink);color:#fff} .dark .lead,.dark .muted{color:#d9d2cd} .dark .eyebrow{color:var(--pink)}
+  .card.addon{display:flex;flex-direction:column;gap:6px;padding:0 0 22px;overflow:hidden;background:#2f2923;box-shadow:none}
+  .card.addon img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;margin-bottom:12px} .card.addon .tag{white-space:nowrap;font-size:11px} .card.addon>:not(img){margin-inline:22px} .card.addon .tag{align-self:flex-start}
+  .card.addon a{color:var(--pink)} .dark .btn{background:#fff;color:var(--ink)!important} .dark .btn:hover{background:var(--pink)}
+  .vids{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px} .dark .video figcaption{color:#d9d2cd}
+  ${VIDEOS.VIDEO_CSS}
   footer{padding:36px 0;color:var(--muted);font-size:14px} footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   @media (max-width:900px){
     .top nav a:not(.btn){display:none}
-    .hero .wrap,.feature,.palette,.cols,.custom,.help{grid-template-columns:1fr} .feature.flip .copy{order:0}
+    .hero .wrap,.feature,.palette,.cols,.custom,.help,.vids{grid-template-columns:1fr} .feature.flip .copy{order:0} .fgrid{grid-template-columns:1fr 1fr}
     .grid4,.layouts{grid-template-columns:1fr 1fr} .phones img{width:30%} section{padding:64px 0}
   }
-  @media (max-width:560px){.grid4,.layouts{grid-template-columns:1fr}}
+  @media (max-width:560px){.grid4,.layouts,.fgrid{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layouts img{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#">MERCI.<small>by iPhoenix Themes</small></a>
-  <nav aria-label="Page"><a href="#features">Features</a><a href="#layouts">Layouts</a><a href="#included">What's included</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a>
+  <nav aria-label="Page"><a href="#features">Features</a><a href="#layouts">Layouts</a><a href="#all-features">All features</a><a href="#customization">Add-ons</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a>
   <a class="btn sm" href="${C.demo}">Live demo</a></nav>
 </div></header>
 
@@ -317,7 +353,7 @@ function introPage() {
     <div class="eyebrow">Shopify Online Store 2.0 theme</div>
     <h1>Merci.</h1>
     <p class="lead">${esc(C.tagline)}</p>
-    <div class="actions"><a class="btn" href="${C.demo}">View the live demo</a><a class="btn alt" href="${C.buyUrl}">Buy on ThemeForest</a></div>
+    <div class="actions"><a class="btn" href="${C.demo}">View the live demo</a><a class="btn alt" href="${C.buyUrl}">Buy on ThemeForest</a>${VIDEOS.embed('tour') ? '<a class="btn alt" href="#tour">Watch the tour</a>' : ''}</div>
     <div class="stats"><div><b>55+</b>sections</div><div><b>5</b>colour palettes</div><div><b>31</b>languages</div><div><b>0</b>Theme Check errors</div></div>
   </div>
   <div class="hero-shot">${im('fe-home', 'Merci homepage on desktop', 'desk')}${im('fe-mobile-home', 'Merci homepage on a phone', 'phone')}</div>
@@ -327,13 +363,25 @@ function introPage() {
   ${C.highlights.map(([h, p], i) => `<div><div class="num">0${i + 1}</div><h3>${esc(h)}</h3><p class="muted">${esc(p)}</p></div>`).join('')}
 </div></div></section>
 
+${VIDEOS.embed('tour') ? `<section id="tour"><div class="wrap narrow"><div class="center"><div class="eyebrow">Video tour</div><h2>Merci in one minute</h2></div>${VIDEOS.embed('tour', { caption: false })}</div></section>` : ''}
+
 <section class="soft" id="features"><div class="wrap">
   <div class="center"><div class="eyebrow">Selling tools</div><h2>The apps you would have bought, already built in</h2>
   <p class="lead">No monthly app fees and no extra scripts slowing the store down. Every tool is a theme setting you can switch on or off.</p></div>
   ${FEATURES.map(([f, eb, h, p], i) => `<div class="feature${i % 2 ? ' flip' : ''}"><div class="copy"><div class="eyebrow">${esc(eb)}</div><h2>${esc(h)}</h2><p class="muted">${esc(p)}</p></div>${im(f, h)}</div>`).join('\n  ')}
 </div></section>
 
-<section id="palettes"><div class="wrap palette">
+<section id="all-features"><div class="wrap">
+  <div class="center"><div class="eyebrow">All included</div><h2>Every feature, live on the demo</h2>
+  <p class="lead">Open any feature on the demo store, or jump to its set-up guide in the documentation.</p></div>
+  <div class="fgrid">
+    ${C.features.map((f) => `<article class="fcard">${im(f.img, f.title)}<div><h3>${esc(f.title)}</h3><p class="muted">${esc(f.text)}</p>
+      <p class="flinks"><a href="${C.demo}${f.demo}">See it live →</a><a href="${C.docs}#${f.doc}">Set-up guide</a></p></div></article>`).join('\n    ')}
+  </div>
+  ${VIDEOS.embed('transitions') ? `<div class="narrow" style="margin-top:56px">${VIDEOS.embed('transitions')}</div>` : ''}
+</div></section>
+
+<section id="palettes" class="soft"><div class="wrap palette">
   <div><div class="eyebrow">Style panel</div><h2>Let shoppers pick their colours</h2>
     <p class="muted">Turn on the style panel and your customers can switch the whole store between five palettes you choose. Buttons, badges, panels and banners change together, and the choice is remembered on every page.
     Prefer a fixed look? Set your brand colours once in Theme settings and keep the panel off.</p>
@@ -342,7 +390,7 @@ function introPage() {
   ${im('fe-style-panel', 'Style panel with five colour palettes', 'shot')}
 </div></section>
 
-<section class="soft" id="layouts"><div class="wrap">
+<section id="layouts"><div class="wrap">
   <div class="center"><div class="eyebrow">Layouts</div><h2>Switch the layout, not the theme</h2>
   <p class="lead">Two headers, three collection layouts, three product cards and two product galleries. Each one is a setting, and ready-made templates are included. Click a layout to open it on the demo.</p></div>
   <div class="layouts">
@@ -350,21 +398,24 @@ function introPage() {
   </div>
 </div></section>
 
-<section><div class="wrap center">
+<section class="soft"><div class="wrap center">
   <div class="eyebrow">Mobile first</div><h2>Made for thumbs</h2>
   <p class="lead">Bottom navigation bar, sticky add to cart, swipe galleries and a full-screen menu, because most of your shoppers are on a phone.</p>
   <div class="phones">${im('fe-mobile-home', 'Homepage on a phone')}${im('fe-mobile-product', 'Product page on a phone')}${im('fe-mobile-menu', 'Menu on a phone')}</div>
 </div></section>
 
-<section class="soft" id="included"><div class="wrap">
+<section id="included"><div class="wrap">
   <div class="center"><div class="eyebrow">What's included</div><h2>Everything in the download</h2></div>
   <div class="cols">${C.included.map(([h, items]) => `<div><h3>${esc(h)}</h3>${list(items)}</div>`).join('')}</div>
 </div></section>
 
-<section id="customization"><div class="wrap">
-  <div class="center"><div class="eyebrow">Customization services</div><h2>Want even more?</h2>
-  <p class="lead">You may see these on the live demo. We build them to order for your store. They are <strong>not included in the theme download</strong>.</p></div>
-  <div class="custom">${C.customization.map(([h, p]) => `<div class="card"><span class="tag">ON REQUEST</span><h3>${esc(h)}</h3><p class="muted">${esc(p)}</p></div>`).join('')}</div>
+<section id="customization" class="dark"><div class="wrap">
+  <div class="center"><div class="eyebrow">Add-ons · customization service</div><h2>Want even more?</h2>
+  <p class="lead">You will see these on the live demo. They are <strong>not included in the theme download</strong>: we install them on your store, or send an add-on pack with a step-by-step guide.</p></div>
+  <div class="custom">${C.customization.map((a) => `<article class="card addon">${im('addon-' + a.img, a.title)}<span class="tag">ON REQUEST · NOT INCLUDED</span><h3>${esc(a.title)}</h3><p class="muted">${esc(a.text)}</p>
+    <p class="flinks"><a href="${C.demo}${a.demo}">See it on the demo →</a><a href="${C.addonsManual}#${a.anchor}">Install guide</a></p></article>`).join('')}</div>
+  ${['tryon', 'addons'].map((k) => VIDEOS.embed(k)).filter(Boolean).length ? `<div class="vids">${['tryon', 'addons'].map((k) => VIDEOS.embed(k)).join('')}</div>` : ''}
+  <div class="actions" style="justify-content:center"><a class="btn" href="${C.support}">Ask for a quote</a></div>
 </div></section>
 
 <section class="soft" id="support"><div class="wrap">

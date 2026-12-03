@@ -46,6 +46,7 @@ const SHOTS = {
   'fe-card-classic': ['/collections/all?view=card-classic', { scrollTo: '#product-grid' }],
   'fe-card-minimal': ['/collections/all?view=card-minimal', { scrollTo: '#product-grid' }],
   'fe-product': [product, {}],
+  'fe-preorder': ['/products/chunky-knit-beanie', { scrollTo: '.main-product__preorder', clip: { x: 726, y: 40, width: 680, height: 470 }, act: async (p) => { await p.addStyleTag({ content: '.shopify-section-group-header-group { visibility: hidden !important; }' }); } }],
   'fe-product-classic': [`${product}?view=classic`, {}],
   'fe-delivery': [product, { scrollTo: '.main-product__add-to-cart', clip: { x: 726, y: 70, width: 680, height: 470 }, act: async (p) => { await p.addStyleTag({ content: '.shopify-section-group-header-group { visibility: hidden !important; }' }); } }],
   'fe-size-finder': [product, { act: async (p) => { await p.click('[data-size-finder-open]'); await p.waitForTimeout(600); } }],

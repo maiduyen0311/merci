@@ -8,7 +8,7 @@
 const path = require('path');
 
 const BASE = 'https://merci-demo.myshopify.com';
-const HIDE_DEMO = `.shopify-section:has(.mc-reels), .shopify-section:has(.mc-look), [data-restock],
+const HIDE_DEMO = `.shopify-section:has(.mc-reels), .shopify-section:has(.mc-look), [data-restock], .try-on__open,
   #preview-bar-iframe, #PBarNextFrameWrapper { display: none !important; }
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; }`;
 const HIDE_POPUPS = `.tm-style-switcher:not(.keep), .cookie-banner, [data-sales-popup], .sales-popup,
@@ -38,14 +38,15 @@ async function prepare(ctx, { palette, popups } = {}) {
  *   el              selector: screenshot only this element (with `pad` px around it, clipped to the viewport)
  *   clip            explicit clip rectangle
  *   type, quality   'png' (default) or 'jpeg'
+ *   addons          show the customization add-ons (add-on manual only)
  */
-async function shot(browser, file, url, { vp = { width: 1440, height: 900 }, scale = 1, palette, popups = false, full = false, scrollTo, act, el, pad = 16, clip, type = 'png', quality = 82 } = {}) {
+async function shot(browser, file, url, { vp = { width: 1440, height: 900 }, scale = 1, palette, popups = false, full = false, scrollTo, act, el, pad = 16, clip, type = 'png', quality = 82, addons = false } = {}) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: scale, isMobile: vp.width < 600, hasTouch: vp.width < 600 });
   await prepare(ctx, { palette, popups });
   const page = await ctx.newPage();
   try {
     await page.goto(BASE + url, { waitUntil: 'load' });
-    await page.addStyleTag({ content: HIDE_DEMO + (popups ? '' : HIDE_POPUPS) });
+    await page.addStyleTag({ content: (addons ? HIDE_DEMO.replace(/^[\s\S]*?\}/, '#preview-bar-iframe, #PBarNextFrameWrapper { display: none !important; }') : HIDE_DEMO) + (popups ? '' : HIDE_POPUPS) });
     // lazy images: scroll through the page once so every image is loaded
     await page.evaluate(async () => {
       document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });

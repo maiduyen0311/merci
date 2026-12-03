@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci add-ons — install guide · iPhoenix Themes</title>
+<meta name="description" content="How to install the Merci customization add-ons: back-in-stock form, shoppable videos, shop the look and virtual try-on.">
+<style>
+  :root { --ink: #231e17; --accent: #9c524c; --soft: #f9f1ef; --line: #ece6e3; --muted: #6b6461; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); }
+  code { padding: .1em .35em; border-radius: 4px; background: #f4f0ee; font-size: .9em; }
+  pre { overflow-x: auto; margin: .6rem 0; padding: .9rem 1rem; border-radius: 8px; background: #231e17; color: #f9f1ef; }
+  pre code { padding: 0; background: none; color: inherit; font-size: .88rem; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1rem; padding: .9rem 1.5rem; border-bottom: 1px solid var(--line); background: #fff; }
+  .top b { letter-spacing: .18em; font-size: 1.15rem; } .top span { color: var(--muted); } .top a { margin-left: auto; text-decoration: none; }
+  .wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1200px; margin: 0 auto; }
+  nav { position: sticky; top: 56px; align-self: start; padding: 1.5rem 1.2rem; border-right: 1px solid var(--line); font-size: .93rem; }
+  nav ul { margin: 0 0 1rem; padding: 0; list-style: none; } nav a { display: block; padding: .3rem 0; color: var(--ink); text-decoration: none; } nav a:hover { color: var(--accent); }
+  .nav-h { margin: 1rem 0 .3rem; color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  main { min-width: 0; padding: 1.5rem 2.5rem 6rem; }
+  h1 { margin: .5rem 0 .3rem; font-size: 2.2rem; font-weight: 500; }
+  h2 { display: flex; align-items: center; gap: .7rem; margin: 3.5rem 0 .4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 1.7rem; font-weight: 500; }
+  h2 .num { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.1rem; }
+  h3 { margin: 1.8rem 0 .5rem; font-size: 1.2rem; } h4 { margin: 1.2rem 0 .3rem; }
+  section { scroll-margin-top: 70px; }
+  .lead { color: var(--muted); font-size: 1.08rem; }
+  .demo span { color: var(--muted); }
+  .callout { padding: .9rem 1.1rem; border-left: 3px solid var(--accent); background: var(--soft); }
+  .steps > li { margin-bottom: .7rem; }
+  .checks { list-style: none; padding-left: 0; } .checks li { position: relative; padding-left: 1.6rem; } .checks li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  table.ref { width: 100%; margin: .6rem 0; border-collapse: collapse; font-size: .92rem; }
+  table.ref th, table.ref td { padding: .5rem .6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.ref thead th { color: var(--muted); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+  table.ref td:first-child { white-space: nowrap; }
+  .figs { display: grid; gap: 1.4rem; margin: 1.2rem 0; } .figs.many { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  figure { margin: 0; } figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(35, 30, 23, .08); }
+  figure.phone img { max-width: 260px; margin-inline: auto; }
+  figcaption { margin-top: .5rem; color: var(--muted); font-size: .88rem; text-align: center; }
+  .video { margin: 1.2rem 0; } .video__frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #000; }
+  .video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video figcaption { margin-top: .5rem; color: #6b6461; font-size: .88rem; text-align: center; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav { position: static; border-right: 0; border-bottom: 1px solid var(--line); } main { padding: 1rem 1.2rem 4rem; } }
+</style>
+</head>
+<body>
+<header class="top"><b>MERCI</b><span>add-ons · v1.0.0 · install guide</span><a href="https://iphoenixthemes.com/themes/merci/#support">Support</a></header>
+<div class="wrap">
+  <nav aria-label="Add-ons">
+    <p class="nav-h">Start here</p><ul><li><a href="#about">About the add-ons</a></li><li><a href="#before">Before you install</a></li><li><a href="#slot">The add-on slot</a></li></ul>
+    <p class="nav-h">Add-ons</p><ul><li><a href="#restock">Back-in-stock “Notify me” form</a></li><li><a href="#video-reels">Shoppable videos</a></li><li><a href="#shop-the-look">Shop the look</a></li><li><a href="#try-on">Virtual try-on (lipstick and glasses)</a></li></ul>
+    <p class="nav-h">More</p><ul><li><a href="#updates">Theme updates</a></li><li><a href="#help">Help</a></li></ul>
+  </nav>
+  <main>
+    <h1>Merci add-ons — install guide</h1>
+    <p class="lead">Four extra features for the Merci Shopify theme, sold as a customization service and shown on the <a href="https://merci-demo.myshopify.com">live demo</a>. Each one installs in a few minutes from the Shopify admin — no app, no monthly fee.</p>
+    <section id="about">
+      <h3>About the add-ons</h3>
+      <p class="callout">The add-ons are <b>not part of the Merci theme download</b> from ThemeForest. You receive them as a separate download (one zip per add-on) when you order the customization — or we install them for you. Contact us on the <a href="https://iphoenixthemes.com/themes/merci/#support">support page</a>.</p>
+      <table class="ref"><thead><tr><th>Add-on</th><th>What it does</th><th>Demo</th></tr></thead><tbody>
+        <tr><td><a href="#restock"><b>Back-in-stock “Notify me” form</b></a></td><td>Shoppers leave their email on a sold-out size or colour; you get the request (or a tagged customer) and email them when it is back.</td><td><a href="https://merci-demo.myshopify.com/products/ribbed-knit-tank" target="_blank" rel="noopener">View</a></td></tr><tr><td><a href="#video-reels"><b>Shoppable videos</b></a></td><td>A row of short vertical videos (like social reels). Shoppers open a video, watch it with sound and add the products shown to the cart.</td><td><a href="https://merci-demo.myshopify.com/#shopify-section-template--23713441349703__reels" target="_blank" rel="noopener">View</a></td></tr><tr><td><a href="#shop-the-look"><b>Shop the look</b></a></td><td>A styled photo with numbered dots on the products; shoppers add one item or the whole look to the cart.</td><td><a href="https://merci-demo.myshopify.com/#shopify-section-template--23713441349703__look" target="_blank" rel="noopener">View</a></td></tr><tr><td><a href="#try-on"><b>Virtual try-on (lipstick and glasses)</b></a></td><td>A “Try it on” button on the product page opens the camera (or a photo): the lipstick shade is painted on the lips, or the glasses are placed on the face — live, on the shopper’s device.</td><td><a href="https://merci-demo.myshopify.com/products/velvet-matte-lipstick" target="_blank" rel="noopener">View</a></td></tr>
+      </tbody></table>
+    </section>
+    <section id="before">
+      <h3>Before you install</h3>
+      <ul>
+        <li>You need the <b>Merci theme 1.0.0 or later</b> (it has the add-on slot <code>snippets/merci-addons.liquid</code>).</li>
+        <li>Work on a copy: <b>Online Store → Themes → … → Duplicate</b> your theme, install and test on the copy (<b>Preview</b>), then <b>Publish</b> it.</li>
+        <li>Files are added in <b>Online Store → Themes → … → Edit code</b>. Liquid files (<code>.liquid</code>) are created with <i>Add a new section / snippet</i> and their content pasted in; JavaScript and CSS files are uploaded with <i>Add a new asset</i>.</li>
+        <li>Developers can upload a pack with Shopify CLI instead: unzip it into the theme folder and run <code>shopify theme push --only sections/* --only snippets/addon-* --only assets/addon-*</code> (plus the slot line).</li>
+      </ul>
+      <div class="figs"><figure class=" "><a href="images/admin-code.jpg" target="_blank" rel="noopener"><img src="images/admin-code.jpg" alt="Edit code: the add-on slot snippet and the add-on files" loading="lazy"></a><figcaption>Edit code: the add-on slot snippet and the add-on files</figcaption></figure></div>
+    </section>
+    <section id="slot">
+      <h3>The add-on slot</h3>
+      <p>Merci's product page renders <code>snippets/merci-addons.liquid</code> under the variant picker, above the stock line and at the end of the section. In the theme package this file is empty (it only has a comment). Add-ons that live on the product page ask you to paste one <code>render</code> line into it — the order of the lines does not matter. When every add-on is installed it ends like this:</p>
+      <pre><code>{%- render 'addon-restock', position: position, product: product, variant: variant, section: section -%}
+{%- render 'addon-try-on', position: position, product: product, section: section -%}</code></pre>
+      <p>Section add-ons (Shoppable videos, Shop the look) need no line: they appear under <b>Add section</b>.</p>
+    </section>
+    
+  <section id="restock">
+    <h2><span class="num">1</span>Back-in-stock “Notify me” form</h2>
+    <p class="lead">Shoppers leave their email on a sold-out size or colour; you get the request (or a tagged customer) and email them when it is back.</p>
+    <p class="demo">See it live: <a href="https://merci-demo.myshopify.com/products/ribbed-knit-tank" target="_blank" rel="noopener">merci-demo.myshopify.com/products/ribbed-knit-tank</a> <span>(pick the crossed-out size XL)</span></p>
+    
+    <div class="figs many"><figure class=" "><a href="images/restock-form.jpg" target="_blank" rel="noopener"><img src="images/restock-form.jpg" alt="The form appears when a sold-out variant is selected" loading="lazy"></a><figcaption>The form appears when a sold-out variant is selected</figcaption></figure><figure class="phone "><a href="images/restock-mobile.jpg" target="_blank" rel="noopener"><img src="images/restock-mobile.jpg" alt="On a phone" loading="lazy"></a><figcaption>On a phone</figcaption></figure></div>
+    <h3>Install</h3>
+    <ol class="steps">
+      <li>Download <code>merci-addon-restock-v1.0.0.zip</code> and unzip it on your computer.</li>
+      <li>In Shopify admin go to <b>Online Store → Themes</b>, click <b>…</b> next to your Merci theme → <b>Edit code</b>. (Tip: install on a <b>duplicate</b> of your live theme first — <b>…</b> → <b>Duplicate</b> — then publish it.)</li>
+      <li>Add the files:
+        <table class="ref"><thead><tr><th>File</th><th>How</th></tr></thead><tbody><tr><td><code>snippets/addon-restock.liquid</code></td><td><b>Snippets → Add a new snippet</b>, name it <code>addon-restock</code>, replace the sample code with the file's content, <b>Save</b></td></tr><tr><td><code>assets/addon-restock.js</code></td><td><b>Assets → Add a new asset → Upload file</b></td></tr><tr><td><code>assets/addon-restock.css</code></td><td><b>Assets → Add a new asset → Upload file</b></td></tr></tbody></table></li>
+      <li>Open <code>snippets/merci-addons.liquid</code> and paste this line at the very end, then <b>Save</b>:
+        <pre><code>{%- render 'addon-restock', position: position, product: product, variant: variant, section: section -%}</code></pre></li>
+    </ol>
+    <h3>Set up</h3>
+    
+      <p>No theme editor setting is needed: the form shows on every product that has at least one sold-out variant (sold-out sizes stay selectable, crossed out).</p>
+      <p><b>Texts and mode</b> are at the top of <code>snippets/addon-restock.liquid</code> (Edit code), between the <i>Settings</i> lines — change the words between the quotes and save:</p>
+      <ul>
+        <li><code>mode</code> — <code>'contact'</code> (default): each request is emailed to your store email with the product, variant, SKU and link, like the contact form.
+          <code>'customer'</code>: the shopper is added to <b>Customers</b> with the tags <code>restock</code>, <code>restock-&lt;variant ID&gt;</code> and <code>restock-&lt;product handle&gt;</code> (Shopify subscribes them to email marketing, so the consent note is shown).</li>
+        <li><code>subline</code>, <code>placeholder</code>, <code>button_label</code>, <code>success_text</code>, <code>consent_note</code> — the texts shoppers see. The heading uses the product section's <i>Sold-out heading</i> setting.</li>
+      </ul>
+      <p><b>When stock is back</b>: Shopify cannot email shoppers automatically from a theme. In <i>customer</i> mode, filter <b>Customers</b> by the tag <code>restock-&lt;variant ID&gt;</code> and send them an email with Shopify Email (or your email app). In <i>contact</i> mode, reply to the requests from your inbox.</p>
+    
+    <h3>Check that it works</h3>
+    <ul class="checks"><li>Open a product with a sold-out size and select it: the form appears; select an in-stock size: it disappears.</li><li>Send the form with your email: a green “Thanks!” message shows, and the request arrives in your store inbox (or in Customers).</li></ul>
+    <h3>Remove</h3>
+    <p>Delete the line from <code>snippets/merci-addons.liquid</code>, then the files listed above.</p>
+  </section>
+  <section id="video-reels">
+    <h2><span class="num">2</span>Shoppable videos</h2>
+    <p class="lead">A row of short vertical videos (like social reels). Shoppers open a video, watch it with sound and add the products shown to the cart.</p>
+    <p class="demo">See it live: <a href="https://merci-demo.myshopify.com/#shopify-section-template--23713441349703__reels" target="_blank" rel="noopener">merci-demo.myshopify.com/#shopify-section-template--23713441349703__reels</a> <span>(homepage, “Seen on you”)</span></p>
+    
+    <div class="figs many"><figure class=" "><a href="images/reels-section.jpg" target="_blank" rel="noopener"><img src="images/reels-section.jpg" alt="The section on the homepage" loading="lazy"></a><figcaption>The section on the homepage</figcaption></figure><figure class=" "><a href="images/reels-viewer.jpg" target="_blank" rel="noopener"><img src="images/reels-viewer.jpg" alt="The viewer: video with sound, products and add to cart" loading="lazy"></a><figcaption>The viewer: video with sound, products and add to cart</figcaption></figure><figure class="phone "><a href="images/reels-mobile.jpg" target="_blank" rel="noopener"><img src="images/reels-mobile.jpg" alt="On a phone" loading="lazy"></a><figcaption>On a phone</figcaption></figure></div>
+    <h3>Install</h3>
+    <ol class="steps">
+      <li>Download <code>merci-addon-video-reels-v1.0.0.zip</code> and unzip it on your computer.</li>
+      <li>In Shopify admin go to <b>Online Store → Themes</b>, click <b>…</b> next to your Merci theme → <b>Edit code</b>. (Tip: install on a <b>duplicate</b> of your live theme first — <b>…</b> → <b>Duplicate</b> — then publish it.)</li>
+      <li>Add the files:
+        <table class="ref"><thead><tr><th>File</th><th>How</th></tr></thead><tbody><tr><td><code>sections/mc-video-reels.liquid</code></td><td><b>Sections → Add a new section</b>, name it <code>mc-video-reels</code>, replace the sample code with the file's content, <b>Save</b></td></tr><tr><td><code>assets/addon-video-reels.js</code></td><td><b>Assets → Add a new asset → Upload file</b></td></tr><tr><td><code>assets/addon-video-reels.css</code></td><td><b>Assets → Add a new asset → Upload file</b></td></tr></tbody></table></li>
+      <li>Nothing to paste: the section is now listed under <b>Add section</b> in the theme editor.</li>
+    </ol>
+    <h3>Set up</h3>
+    
+      <ol>
+        <li>Upload your videos in <b>Content → Files</b> (portrait 9:16, 5–15 seconds, MP4, ideally under 10 MB each).</li>
+        <li>In <b>Online Store → Themes → Customize</b>, open the page (e.g. the homepage), click <b>Add section</b> and choose <b>Shoppable videos</b>.</li>
+        <li>Click <b>Add block → Video</b> for each clip (up to 12): choose the video, an optional caption and the <b>Products in the video</b> (the first product shows on the card).</li>
+        <li>Section settings: eyebrow, heading, text, videos per row on desktop / mobile, <i>Play videos while they are on screen</i>, button labels and spacing.</li>
+      </ol>
+      <p>Clips play muted while visible and pause off-screen; visitors who ask their device for reduced motion get still covers until they press play.</p>
+    
+    <h3>Check that it works</h3>
+    <ul class="checks"><li>The cards play muted when you scroll to them.</li><li>Click Shop: the viewer opens with sound, arrows / swipe go to the next video, Escape closes it.</li><li>Add a product from the viewer: the cart drawer opens with it.</li></ul>
+    <h3>Remove</h3>
+    <p>Remove the section from your pages in the theme editor, then delete the files listed above.</p>
+  </section>
+  <section id="shop-the-look">
+    <h2><span class="num">3</span>Shop the look</h2>
+    <p class="lead">A styled photo with numbered dots on the products; shoppers add one item or the whole look to the cart.</p>
+    <p class="demo">See it live: <a href="https://merci-demo.myshopify.com/#shopify-section-template--23713441349703__look" target="_blank" rel="noopener">merci-demo.myshopify.com/#shopify-section-template--23713441349703__look</a> <span>(homepage, “Sunny day edit”)</span></p>
+    
+    <div class="figs many"><figure class=" "><a href="images/look-section.jpg" target="_blank" rel="noopener"><img src="images/look-section.jpg" alt="Dots on the photo and the product list with “Add the whole look”" loading="lazy"></a><figcaption>Dots on the photo and the product list with “Add the whole look”</figcaption></figure><figure class="phone "><a href="images/look-mobile.jpg" target="_blank" rel="noopener"><img src="images/look-mobile.jpg" alt="On a phone" loading="lazy"></a><figcaption>On a phone</figcaption></figure></div>
+    <h3>Install</h3>
+    <ol class="steps">
+      <li>Download <code>merci-addon-shop-the-look-v1.0.0.zip</code> and unzip it on your computer.</li>
+      <li>In Shopify admin go to <b>Online Store → Themes</b>, click <b>…</b> next to your Merci theme → <b>Edit code</b>. (Tip: install on a <b>duplicate</b> of your live theme first — <b>…</b> → <b>Duplicate</b> — then publish it.)</li>
+      <li>Add the files:
+        <table class="ref"><thead><tr><th>File</th><th>How</th></tr></thead><tbody><tr><td><code>sections/mc-shop-the-look.liquid</code></td><td><b>Sections → Add a new section</b>, name it <code>mc-shop-the-look</code>, replace the sample code with the file's content, <b>Save</b></td></tr><tr><td><code>assets/addon-shop-the-look.js</code></td><td><b>Assets → Add a new asset → Upload file</b></td></tr><tr><td><code>assets/addon-shop-the-look.css</code></td><td><b>Assets → Add a new asset → Upload file</b></td></tr></tbody></table></li>
+      <li>Nothing to paste: the section is now listed under <b>Add section</b> in the theme editor.</li>
+    </ol>
+    <h3>Set up</h3>
+    
+      <ol>
+        <li>In <b>Customize</b>, click <b>Add section → Shop the look</b> on any page.</li>
+        <li>Choose the <b>Image</b> (a flat lay or a styled photo works best), image position (left / right) and the colours of the panel.</li>
+        <li><b>Add block → Hotspot</b> for each product (up to 8): pick the <b>Product</b>, then move the dot with <b>Left (%)</b> and <b>Top (%)</b> until it sits on the item in the preview.</li>
+        <li>Texts: eyebrow, heading, text and the <i>Add all</i> button label.</li>
+      </ol>
+    
+    <h3>Check that it works</h3>
+    <ul class="checks"><li>Hover a dot: its product is highlighted in the list; click it: a small product card opens on the photo.</li><li>Choose a size in the list and press +: the product is added.</li><li>“Add the whole look” adds every product (in the selected variants) at once.</li></ul>
+    <h3>Remove</h3>
+    <p>Remove the section from your pages in the theme editor, then delete the files listed above.</p>
+  </section>
+  <section id="try-on">
+    <h2><span class="num">4</span>Virtual try-on (lipstick and glasses)</h2>
+    <p class="lead">A “Try it on” button on the product page opens the camera (or a photo): the lipstick shade is painted on the lips, or the glasses are placed on the face — live, on the shopper’s device.</p>
+    <p class="demo">See it live: <a href="https://merci-demo.myshopify.com/products/velvet-matte-lipstick" target="_blank" rel="noopener">merci-demo.myshopify.com/products/velvet-matte-lipstick</a> <span>(lipstick; glasses: <a href="https://merci-demo.myshopify.com/products/square-shield-sunglasses" target="_blank" rel="noopener">https://merci-demo.myshopify.com/products/square-shield-sunglasses</a>)</span></p>
+    
+    <div class="figs many"><figure class=" "><a href="images/tryon-button.jpg" target="_blank" rel="noopener"><img src="images/tryon-button.jpg" alt="The button under the variant picker" loading="lazy"></a><figcaption>The button under the variant picker</figcaption></figure><figure class=" "><a href="images/tryon-lips.jpg" target="_blank" rel="noopener"><img src="images/tryon-lips.jpg" alt="Lipstick: shades, intensity, hold to compare" loading="lazy"></a><figcaption>Lipstick: shades, intensity, hold to compare</figcaption></figure><figure class=" "><a href="images/tryon-glasses.jpg" target="_blank" rel="noopener"><img src="images/tryon-glasses.jpg" alt="Glasses on the face" loading="lazy"></a><figcaption>Glasses on the face</figcaption></figure><figure class="phone "><a href="images/tryon-mobile.jpg" target="_blank" rel="noopener"><img src="images/tryon-mobile.jpg" alt="On a phone" loading="lazy"></a><figcaption>On a phone</figcaption></figure></div>
+    <h3>Install</h3>
+    <ol class="steps">
+      <li>Download <code>merci-addon-try-on-v1.0.0.zip</code> and unzip it on your computer.</li>
+      <li>In Shopify admin go to <b>Online Store → Themes</b>, click <b>…</b> next to your Merci theme → <b>Edit code</b>. (Tip: install on a <b>duplicate</b> of your live theme first — <b>…</b> → <b>Duplicate</b> — then publish it.)</li>
+      <li>Add the files:
+        <table class="ref"><thead><tr><th>File</th><th>How</th></tr></thead><tbody><tr><td><code>snippets/addon-try-on.liquid</code></td><td><b>Snippets → Add a new snippet</b>, name it <code>addon-try-on</code>, replace the sample code with the file's content, <b>Save</b></td></tr><tr><td><code>assets/addon-try-on.js</code></td><td><b>Assets → Add a new asset → Upload file</b></td></tr><tr><td><code>assets/addon-try-on.css</code></td><td><b>Assets → Add a new asset → Upload file</b></td></tr></tbody></table></li>
+      <li>Open <code>snippets/merci-addons.liquid</code> and paste this line at the very end, then <b>Save</b>:
+        <pre><code>{%- render 'addon-try-on', position: position, product: product, section: section -%}</code></pre></li>
+    </ol>
+    <h3>Set up</h3>
+    
+      <h4>Lipstick</h4>
+      <ul>
+        <li>Products whose <b>Type</b> contains <i>Lipstick</i>, or that have the tag <code>try-on-lips</code>, get the button.</li>
+        <li>The shade colours come from the <b>Color</b> (or Colour / Shade) option: set a swatch colour on each option value (Products → product → Variants → click the option → the colour circle). Without a swatch the colour name is used (Cherry, Plum, Nude…).</li>
+      </ul>
+      <h4>Glasses</h4>
+      <ol>
+        <li>Make a <b>front-view PNG</b> of each frame with a transparent background: the frame seen straight on, temples (arms) removed, about 700–900 px wide, cropped tight to the frame. A product photo taken from the front can be cut out with any background remover.</li>
+        <li>Add the tag <code>try-on-glasses</code> to the product.</li>
+        <li>Give it the PNG, either way:
+          <ul>
+            <li><b>Product metafield</b> (recommended): in <b>Settings → Custom data → Products → Add definition</b> create <i>Try-on image</i> — namespace and key <code>custom.try_on_image</code>, type <b>File</b> (images). Then upload the PNG in the product's <i>Metafields</i> box.</li>
+            <li>or a <b>theme asset</b>: Edit code → Assets → Add a new asset → upload it named <code>tryon-glasses-&lt;product handle&gt;.png</code> (e.g. <code>tryon-glasses-cat-eye-sunglasses.png</code>).</li>
+          </ul></li>
+        <li>Optional fine-tuning (two more product metafields, type <b>Decimal</b>): <code>custom.try_on_eye_line</code> — where the pupils are in the PNG, 0 = top edge, 1 = bottom edge (default 0.47); <code>custom.try_on_width</code> — frame width compared with the face width (default 1.0; 1.1 = 10% wider).</li>
+      </ol>
+      <h4>Good to know</h4>
+      <ul>
+        <li><b>Privacy</b>: the picture never leaves the shopper's browser — nothing is uploaded or stored. Face tracking uses Google's MediaPipe (Apache-2.0), downloaded from a CDN (about 7 MB) only when a shopper opens the try-on.</li>
+        <li>The camera needs HTTPS (every Shopify store has it) and the shopper's permission; without a camera, <i>Use a photo instead</i> works everywhere.</li>
+        <li>Works in current Chrome, Edge, Safari (macOS, iPhone, iPad) and Firefox.</li>
+      </ul>
+    <div class="figs many"><figure class=" "><a href="images/admin-product.jpg" target="_blank" rel="noopener"><img src="images/admin-product.jpg" alt="A pair of glasses with the try-on-glasses tag" loading="lazy"></a><figcaption>A pair of glasses with the try-on-glasses tag</figcaption></figure><figure class=" "><a href="images/admin-metafields.jpg" target="_blank" rel="noopener"><img src="images/admin-metafields.jpg" alt="Settings → Custom data → Products: the try-on metafield definitions" loading="lazy"></a><figcaption>Settings → Custom data → Products: the try-on metafield definitions</figcaption></figure></div>
+    <h3>Check that it works</h3>
+    <ul class="checks"><li>Open a lipstick: the Try it on button shows under the colours; allow the camera: your lips take the shade; switch shades and move the intensity slider.</li><li>Open a pair of glasses: the frame sits on your eyes and follows your head; adjust the metafields if it sits too high / low or too wide.</li><li>“Add to cart” in the try-on adds the selected shade / product.</li></ul>
+    <h3>Remove</h3>
+    <p>Delete the line from <code>snippets/merci-addons.liquid</code>, then the files listed above.</p>
+  </section>
+    <section id="updates">
+      <h2>Theme updates</h2>
+      <p>A new Merci version arrives as a new theme in your library. Copy the add-on files to it again and paste the lines into its <code>snippets/merci-addons.liquid</code> (that file is empty in every new version), then move your settings over as described in the theme documentation.</p>
+    </section>
+    <section id="help">
+      <h2>Help</h2>
+      <p>Stuck, or want us to install an add-on for you? Open a ticket on the <a href="https://iphoenixthemes.com/themes/merci/#support">support page</a> with your store URL and the add-on name.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

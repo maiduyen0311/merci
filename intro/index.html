@@ -45,26 +45,39 @@
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}
   .ticks{margin:0;padding:0;list-style:none} .ticks li{position:relative;margin:.55em 0;padding-left:28px}
   .ticks li::before{content:'';position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--rose);border-bottom:2px solid var(--rose);transform:rotate(-45deg)}
-  .custom,.help{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+  .custom,.help{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px} .custom{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
   .card{padding:28px;border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(35,30,23,.06)}
   .tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--pink);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
   .help .card{background:var(--soft);box-shadow:none}
   .cta{background:var(--ink);color:#fff} .cta .lead{color:#d9d2cd} .cta .btn{background:#fff;color:var(--ink)!important} .cta .btn:hover{background:var(--pink)}
   .cta .btn.alt{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 1px #fff}
+  .narrow{max-width:900px;margin-inline:auto}
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+  .fcard{display:flex;flex-direction:column;border-radius:14px;background:#fff;box-shadow:0 6px 22px rgba(35,30,23,.08);overflow:hidden}
+  .fcard img{aspect-ratio:16/10;object-fit:cover;object-position:top} .fcard>div{padding:20px 22px 22px} .fcard h3{font-size:19px} .fcard p{margin:.4em 0}
+  .flinks{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;font-weight:600} .flinks a{text-decoration:none}
+  .dark{background:var(--ink);color:#fff} .dark .lead,.dark .muted{color:#d9d2cd} .dark .eyebrow{color:var(--pink)}
+  .card.addon{display:flex;flex-direction:column;gap:6px;padding:0 0 22px;overflow:hidden;background:#2f2923;box-shadow:none}
+  .card.addon img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;margin-bottom:12px} .card.addon .tag{white-space:nowrap;font-size:11px} .card.addon>:not(img){margin-inline:22px} .card.addon .tag{align-self:flex-start}
+  .card.addon a{color:var(--pink)} .dark .btn{background:#fff;color:var(--ink)!important} .dark .btn:hover{background:var(--pink)}
+  .vids{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px} .dark .video figcaption{color:#d9d2cd}
+  .video { margin: 1.2rem 0; } .video__frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #000; }
+  .video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video figcaption { margin-top: .5rem; color: #6b6461; font-size: .88rem; text-align: center; }
   footer{padding:36px 0;color:var(--muted);font-size:14px} footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   @media (max-width:900px){
     .top nav a:not(.btn){display:none}
-    .hero .wrap,.feature,.palette,.cols,.custom,.help{grid-template-columns:1fr} .feature.flip .copy{order:0}
+    .hero .wrap,.feature,.palette,.cols,.custom,.help,.vids{grid-template-columns:1fr} .feature.flip .copy{order:0} .fgrid{grid-template-columns:1fr 1fr}
     .grid4,.layouts{grid-template-columns:1fr 1fr} .phones img{width:30%} section{padding:64px 0}
   }
-  @media (max-width:560px){.grid4,.layouts{grid-template-columns:1fr}}
+  @media (max-width:560px){.grid4,.layouts,.fgrid{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layouts img{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#">MERCI.<small>by iPhoenix Themes</small></a>
-  <nav aria-label="Page"><a href="#features">Features</a><a href="#layouts">Layouts</a><a href="#included">What's included</a><a href="https://iphoenixthemes.com/themes/merci/documentation/">Documentation</a><a href="#support">Support</a>
+  <nav aria-label="Page"><a href="#features">Features</a><a href="#layouts">Layouts</a><a href="#all-features">All features</a><a href="#customization">Add-ons</a><a href="https://iphoenixthemes.com/themes/merci/documentation/">Documentation</a><a href="#support">Support</a>
   <a class="btn sm" href="https://merci-demo.myshopify.com">Live demo</a></nav>
 </div></header>
 
@@ -84,6 +97,8 @@
   <div><div class="num">01</div><h3>Sells like it has apps</h3><p class="muted">Quick add with size chips, cart recommendations, a 3-step rewards bar, delivery dates with a dispatch countdown, pre-order and Find my size — built into the theme, no monthly app fees.</p></div><div><div class="num">02</div><h3>Shopper colour palettes</h3><p class="muted">An optional style panel lets your customers switch the store between five colour palettes you choose. Their pick is remembered on every page.</p></div><div><div class="num">03</div><h3>Layouts you can switch</h3><p class="muted">Two header styles, sidebar left or right or filters in a drawer, three product card styles, two product galleries — plus ready-made layout templates.</p></div><div><div class="num">04</div><h3>Built for Online Store 2.0</h3><p class="muted">Sections and blocks on every page, app blocks, metafields, Shopify Search &amp; Discovery filters, 31 languages, no jQuery.</p></div>
 </div></div></section>
 
+
+
 <section class="soft" id="features"><div class="wrap">
   <div class="center"><div class="eyebrow">Selling tools</div><h2>The apps you would have bought, already built in</h2>
   <p class="lead">No monthly app fees and no extra scripts slowing the store down. Every tool is a theme setting you can switch on or off.</p></div>
@@ -95,7 +110,45 @@
   <div class="feature flip"><div class="copy"><div class="eyebrow">Navigation</div><h2>A mega menu with products and banners</h2><p class="muted">Link columns with a featured product and a promo banner, product rows or image cards — set up from your Shopify menus.</p></div><img src="images/fe-mega-menu.jpg" alt="A mega menu with products and banners" loading="lazy"></div>
 </div></section>
 
-<section id="palettes"><div class="wrap palette">
+<section id="all-features"><div class="wrap">
+  <div class="center"><div class="eyebrow">All included</div><h2>Every feature, live on the demo</h2>
+  <p class="lead">Open any feature on the demo store, or jump to its set-up guide in the documentation.</p></div>
+  <div class="fgrid">
+    <article class="fcard"><img src="images/fe-card-merci.jpg" alt="Quick add on product cards" loading="lazy"><div><h3>Quick add on product cards</h3><p class="muted">Pick a size on hover — the photo follows the colour — and add to cart without leaving the grid.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/collections/all">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#quick-add">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-cart.jpg" alt="Cart drawer with rewards" loading="lazy"><div><h3>Cart drawer with rewards</h3><p class="muted">A three-step rewards bar (free shipping, % off) and “complete the look” products with quick add.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/products/camp-collar-shirt">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#cart-drawer">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-delivery.jpg" alt="Delivery dates &amp; dispatch countdown" loading="lazy"><div><h3>Delivery dates &amp; dispatch countdown</h3><p class="muted">“Order within 3h 20m — ships today” and a delivery date range, in your time zone and business days.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/products/camp-collar-shirt">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#delivery">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-preorder.jpg" alt="Pre-order" loading="lazy"><div><h3>Pre-order</h3><p class="muted">Sold-out variants that keep selling become pre-orders, with a ship date note on the page and in the order.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/products/chunky-knit-beanie">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#preorder">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-size-finder.jpg" alt="Find my size" loading="lazy"><div><h3>Find my size</h3><p class="muted">Height, weight and fit in, a size out — from your own size table.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/products/camp-collar-shirt">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#size-finder">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-search.jpg" alt="Smart search" loading="lazy"><div><h3>Smart search</h3><p class="muted">Recent and popular searches, live results, a category filter and suggestions when nothing matches.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/search?q=dress">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#search">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-mega-menu.jpg" alt="Mega menu" loading="lazy"><div><h3>Mega menu</h3><p class="muted">Link columns with a featured product and a banner, product rows or image cards.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#mega-menu">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-quick-view.jpg" alt="Quick view, wishlist, compare" loading="lazy"><div><h3>Quick view, wishlist, compare</h3><p class="muted">A product window from any card, plus wishlist and compare pages kept on the shopper’s device.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/collections/all">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#quick-view">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-style-panel.jpg" alt="Style panel with 5 palettes" loading="lazy"><div><h3>Style panel with 5 palettes</h3><p class="muted">Shoppers switch the whole store between colour palettes you choose (optional).</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#style-switcher">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-filter-drawer.jpg" alt="Layouts you can switch" loading="lazy"><div><h3>Layouts you can switch</h3><p class="muted">Two headers, sidebar left / right or a filter drawer, three card styles, two product galleries.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/collections/all?view=filter-drawer">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#layouts">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-collection.jpg" alt="Smooth page transitions" loading="lazy"><div><h3>Smooth page transitions</h3><p class="muted">The product photo flies into the product page, pages cross-fade, and the next page loads while you hover.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/collections/all">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#transitions">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-header.jpg" alt="Announcement bar with countdown" loading="lazy"><div><h3>Announcement bar with countdown</h3><p class="muted">Rotating messages or a ticker, with a live countdown to a date or a daily cut-off.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#announcement">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-lookbook.jpg" alt="Lookbook with hotspots" loading="lazy"><div><h3>Lookbook with hotspots</h3><p class="muted">A large photo with product dots and the product list beside it (page template).</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/pages/lookbook">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#blog">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-newsletter.jpg" alt="Popups and cookie consent" loading="lazy"><div><h3>Popups and cookie consent</h3><p class="muted">Newsletter popup, Customer Privacy cookie banner, sales and social-proof popups.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#popups">Set-up guide</a></p></div></article>
+    <article class="fcard"><img src="images/fe-mobile-home.jpg" alt="Mobile bottom bar" loading="lazy"><div><h3>Mobile bottom bar</h3><p class="muted">Home · Menu · Search · Cart at the bottom of the screen, sticky add to cart, swipe galleries.</p>
+      <p class="flinks"><a href="https://merci-demo.myshopify.com/">See it live →</a><a href="https://iphoenixthemes.com/themes/merci/documentation/#mobile">Set-up guide</a></p></div></article>
+  </div>
+  
+</div></section>
+
+<section id="palettes" class="soft"><div class="wrap palette">
   <div><div class="eyebrow">Style panel</div><h2>Let shoppers pick their colours</h2>
     <p class="muted">Turn on the style panel and your customers can switch the whole store between five palettes you choose. Buttons, badges, panels and banners change together, and the choice is remembered on every page.
     Prefer a fixed look? Set your brand colours once in Theme settings and keep the panel off.</p>
@@ -104,7 +157,7 @@
   <img src="images/fe-style-panel.jpg" alt="Style panel with five colour palettes" loading="lazy" class="shot">
 </div></section>
 
-<section class="soft" id="layouts"><div class="wrap">
+<section id="layouts"><div class="wrap">
   <div class="center"><div class="eyebrow">Layouts</div><h2>Switch the layout, not the theme</h2>
   <p class="lead">Two headers, three collection layouts, three product cards and two product galleries. Each one is a setting, and ready-made templates are included. Click a layout to open it on the demo.</p></div>
   <div class="layouts">
@@ -119,21 +172,27 @@
   </div>
 </div></section>
 
-<section><div class="wrap center">
+<section class="soft"><div class="wrap center">
   <div class="eyebrow">Mobile first</div><h2>Made for thumbs</h2>
   <p class="lead">Bottom navigation bar, sticky add to cart, swipe galleries and a full-screen menu, because most of your shoppers are on a phone.</p>
   <div class="phones"><img src="images/fe-mobile-home.jpg" alt="Homepage on a phone" loading="lazy"><img src="images/fe-mobile-product.jpg" alt="Product page on a phone" loading="lazy"><img src="images/fe-mobile-menu.jpg" alt="Menu on a phone" loading="lazy"></div>
 </div></section>
 
-<section class="soft" id="included"><div class="wrap">
+<section id="included"><div class="wrap">
   <div class="center"><div class="eyebrow">What's included</div><h2>Everything in the download</h2></div>
-  <div class="cols"><div><h3>Design &amp; layout</h3><ul class="ticks"><li>Centered or inline header, transparent over the homepage slideshow, sticky</li><li>Mega menu: link columns with a featured product and a banner, product rows or image cards</li><li>Collection page: sidebar left or right, or filters in a drawer; 1–6 columns; promo tile in the grid</li><li>Product cards: Merci (hover box), Classic or Minimal; colour swatches that switch the photo</li><li>Product page: Merci or Classic gallery, zoom, swipe, sticky add to cart, size guide</li><li>Style panel with 5 colour palettes for shoppers (optional)</li><li>Ready-made layout templates: inline header, sidebar left, filter drawer, Classic / Minimal cards, Classic product page</li><li>55+ sections to add anywhere: slideshow, video banner, layered banners, parallax, image tiles, lookbook with hotspots, deal of the week, flash deals, brand logos, Instagram strip, testimonials, FAQ, comparison table…</li></ul></div><div><h3>Selling tools</h3><ul class="ticks"><li>Quick add on cards: pick a size, add to cart without leaving the page</li><li>Quick view, wishlist, compare and recently viewed</li><li>Cart drawer with “complete the look” recommendations and quick add</li><li>Cart rewards bar with up to three goals (free shipping, % off…)</li><li>Estimated delivery dates and same-day dispatch countdown (store time zone, business days)</li><li>Pre-order: automatic for sold-out variants that keep selling, or by product tag; ship date from a metafield</li><li>Find my size from height and weight, with your own size table</li><li>Smart search: recent searches, popular terms and products, search by category, no-result suggestions</li><li>Announcement bar with rotating messages and countdown timers</li><li>Newsletter popup, cookie consent (Shopify Customer Privacy API), sales / social-proof popup, trust strip</li><li>Currency and language selectors; display currency converter for single-currency stores</li><li>Mobile bottom navigation bar and back-to-top button</li></ul></div><div><h3>Quality</h3><ul class="ticks"><li>Shopify Theme Check: no errors</li><li>Accessibility checked against WCAG 2.2 AA (keyboard navigation, focus, labels, contrast)</li><li>Fast: one CSS and one JS bundle, lazy images with exact sizes, no jQuery</li><li>31 storefront languages (English, German and French complete)</li><li>Detailed documentation and support</li></ul></div></div>
+  <div class="cols"><div><h3>Design &amp; layout</h3><ul class="ticks"><li>Centered or inline header, transparent over the homepage slideshow, sticky</li><li>Mega menu: link columns with a featured product and a banner, product rows or image cards</li><li>Collection page: sidebar left or right, or filters in a drawer; 1–6 columns; promo tile in the grid</li><li>Product cards: Merci (hover box), Classic or Minimal; colour swatches that switch the photo</li><li>Product page: Merci or Classic gallery, zoom, swipe, sticky add to cart, size guide</li><li>Style panel with 5 colour palettes for shoppers (optional)</li><li>Ready-made layout templates: inline header, sidebar left, filter drawer, Classic / Minimal cards, Classic product page</li><li>55+ sections to add anywhere: slideshow, video banner, layered banners, parallax, image tiles, lookbook with hotspots, deal of the week, flash deals, brand logos, Instagram strip, testimonials, FAQ, comparison table…</li></ul></div><div><h3>Selling tools</h3><ul class="ticks"><li>Quick add on cards: pick a size, add to cart without leaving the page</li><li>Quick view, wishlist, compare and recently viewed</li><li>Cart drawer with “complete the look” recommendations and quick add</li><li>Cart rewards bar with up to three goals (free shipping, % off…)</li><li>Estimated delivery dates and same-day dispatch countdown (store time zone, business days)</li><li>Pre-order: automatic for sold-out variants that keep selling, or by product tag; ship date from a metafield</li><li>Find my size from height and weight, with your own size table</li><li>Smart search: recent searches, popular terms and products, search by category, no-result suggestions</li><li>Announcement bar with rotating messages and countdown timers</li><li>Newsletter popup, cookie consent (Shopify Customer Privacy API), sales / social-proof popup, trust strip</li><li>Currency and language selectors; display currency converter for single-currency stores</li><li>Mobile bottom navigation bar and back-to-top button</li></ul></div><div><h3>Quality</h3><ul class="ticks"><li>Shopify Theme Check: no errors</li><li>Accessibility checked against WCAG 2.2 AA (keyboard navigation, focus, labels, contrast)</li><li>Smooth page transitions (the product photo flies into the product page) and instant page loads on hover — View Transitions + Speculation Rules</li><li>Fast: one CSS and one JS bundle, lazy images with exact sizes, no jQuery</li><li>31 storefront languages (English, German and French complete)</li><li>Detailed documentation and support</li></ul></div></div>
 </div></section>
 
-<section id="customization"><div class="wrap">
-  <div class="center"><div class="eyebrow">Customization services</div><h2>Want even more?</h2>
-  <p class="lead">You may see these on the live demo. We build them to order for your store. They are <strong>not included in the theme download</strong>.</p></div>
-  <div class="custom"><div class="card"><span class="tag">ON REQUEST</span><h3>Back-in-stock “Notify me” form</h3><p class="muted">Shoppers leave their email on sold-out variants.</p></div><div class="card"><span class="tag">ON REQUEST</span><h3>Shoppable videos</h3><p class="muted">Short vertical videos with products and add to cart.</p></div><div class="card"><span class="tag">ON REQUEST</span><h3>Shop the look</h3><p class="muted">A styled photo with hotspots and “add the whole look”.</p></div></div>
+<section id="customization" class="dark"><div class="wrap">
+  <div class="center"><div class="eyebrow">Add-ons · customization service</div><h2>Want even more?</h2>
+  <p class="lead">You will see these on the live demo. They are <strong>not included in the theme download</strong>: we install them on your store, or send an add-on pack with a step-by-step guide.</p></div>
+  <div class="custom"><article class="card addon"><img src="images/addon-restock-mobile.jpg" alt="Back-in-stock “Notify me” form" loading="lazy"><span class="tag">ON REQUEST · NOT INCLUDED</span><h3>Back-in-stock “Notify me” form</h3><p class="muted">Shoppers leave their email on a sold-out size or colour; you get the request and email them when it is back.</p>
+    <p class="flinks"><a href="https://merci-demo.myshopify.com/products/ribbed-knit-tank">See it on the demo →</a><a href="https://iphoenixthemes.com/themes/merci/addons/#restock">Install guide</a></p></article><article class="card addon"><img src="images/addon-reels-viewer.jpg" alt="Shoppable videos" loading="lazy"><span class="tag">ON REQUEST · NOT INCLUDED</span><h3>Shoppable videos</h3><p class="muted">Short vertical videos with the products in them; shoppers watch with sound and add to cart from the video.</p>
+    <p class="flinks"><a href="https://merci-demo.myshopify.com/#shopify-section-template--23713441349703__reels">See it on the demo →</a><a href="https://iphoenixthemes.com/themes/merci/addons/#video-reels">Install guide</a></p></article><article class="card addon"><img src="images/addon-look-section.jpg" alt="Shop the look" loading="lazy"><span class="tag">ON REQUEST · NOT INCLUDED</span><h3>Shop the look</h3><p class="muted">A styled photo with dots on each product, a quick add per item and “add the whole look”.</p>
+    <p class="flinks"><a href="https://merci-demo.myshopify.com/#shopify-section-template--23713441349703__look">See it on the demo →</a><a href="https://iphoenixthemes.com/themes/merci/addons/#shop-the-look">Install guide</a></p></article><article class="card addon"><img src="images/addon-tryon-glasses.jpg" alt="Virtual try-on" loading="lazy"><span class="tag">ON REQUEST · NOT INCLUDED</span><h3>Virtual try-on</h3><p class="muted">Shoppers see a lipstick shade on their lips, or a pair of glasses on their face, with the live camera or a photo. Runs on the device; no photo is uploaded.</p>
+    <p class="flinks"><a href="https://merci-demo.myshopify.com/products/square-shield-sunglasses">See it on the demo →</a><a href="https://iphoenixthemes.com/themes/merci/addons/#try-on">Install guide</a></p></article></div>
+  
+  <div class="actions" style="justify-content:center"><a class="btn" href="https://iphoenixthemes.com/themes/merci/#support">Ask for a quote</a></div>
 </div></section>
 
 <section class="soft" id="support"><div class="wrap">

@@ -8,6 +8,14 @@ Tạo lại toàn bộ thư mục này bằng `npm run release` (ảnh chụp de
 2. **Giấy phép Dawn.** Code nền Dawn có điều kiện về kênh phân phối (`LICENSE-DAWN.md`). Kiểm tra lại điều kiện này trước khi bán trên ThemeForest.
 3. **Demo phải mở công khai.** Store `merci-demo.myshopify.com` không được có trang mật khẩu trong lúc Envato duyệt và trong lúc bán. Demo đang bật panel đổi màu ở chế độ "Theme demo".
 4. **Trang intro.** Trong `themeforest/content.js`, điền `supportContact` (email hoặc link form hỗ trợ) và `buyUrl` (link item sau khi được duyệt), rồi chạy lại `build.js`.
+5. **Video.** Quay bằng `node themeforest/record-videos.js` → `dist/videos/*.webm` (không tiếng, có con trỏ và chú thích). Upload lên YouTube (nên để *Unlisted* hoặc *Public*), dán ID video (phần sau `watch?v=`) vào `themeforest/videos.js`, rồi chạy lại `node scripts/docs-build.js`, `node scripts/addons-build.js`, `node themeforest/build.js`. Video có ID mới hiện trong docs, manual add-on, trang intro; mô tả ThemeForest chỉ có link (Envato không cho nhúng iframe).
+
+   | File | Tiêu đề gợi ý | Dùng ở |
+   |---|---|---|
+   | `merci-theme-tour.webm` | Merci Shopify theme — quick tour | docs (Welcome), intro (Video tour), mô tả |
+   | `merci-page-transitions.webm` | Merci — smooth page transitions and instant navigation | docs (Page transitions), intro |
+   | `merci-virtual-try-on.webm` | Merci add-on — virtual try-on for lipstick and glasses | manual add-on, intro (Add-ons) |
+   | `merci-addons.webm` | Merci add-ons — shoppable videos, shop the look, back-in-stock form | manual add-on, intro (Add-ons) |
 
 ## 1. Đưa trang intro, banner và docs lên iphoenixthemes.com
 
@@ -16,6 +24,9 @@ Tạo lại toàn bộ thư mục này bằng `npm run release` (ảnh chụp de
 | `intro/` (index.html + images/, cũng có trong `source/intro/`) | https://iphoenixthemes.com/themes/merci/ |
 | `banners/*.jpg` | https://iphoenixthemes.com/themes/merci/themeforest/ |
 | `documentation/` (trong file main zip, hoặc `source/documentation/`) | https://iphoenixthemes.com/themes/merci/documentation/ |
+| `source/documentation-addons/` (manual cài add-on, `node scripts/addons-build.js`) | https://iphoenixthemes.com/themes/merci/addons/ |
+
+Gói add-on để gửi cho khách mua dịch vụ: `dist/merci-addons-v<version>/` (mỗi add-on một zip + `documentation/`). **Không** đưa vào form ThemeForest.
 
 Banner phải có mặt ở đúng địa chỉ trên, vì `description.html` gọi ảnh từ đó.
 

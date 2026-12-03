@@ -62,11 +62,33 @@ module.exports = {
       'Detailed documentation and support',
     ]],
   ],
+  // Included features with a picture (documentation/images), where to see them on the demo and the guide topic
+  // (documentation/index.html#<doc>). Used by the documentation overview, the intro page and the description.
+  features: [
+    { title: 'Quick add on product cards', text: 'Pick a size on hover — the photo follows the colour — and add to cart without leaving the grid.', img: 'fe-card-merci', demo: '/collections/all', doc: 'quick-add' },
+    { title: 'Cart drawer with rewards', text: 'A three-step rewards bar (free shipping, % off) and “complete the look” products with quick add.', img: 'fe-cart', demo: '/products/camp-collar-shirt', doc: 'cart-drawer' },
+    { title: 'Delivery dates & dispatch countdown', text: '“Order within 3h 20m — ships today” and a delivery date range, in your time zone and business days.', img: 'fe-delivery', demo: '/products/camp-collar-shirt', doc: 'delivery' },
+    { title: 'Pre-order', text: 'Sold-out variants that keep selling become pre-orders, with a ship date note on the page and in the order.', img: 'fe-preorder', demo: '/products/chunky-knit-beanie', doc: 'preorder' },
+    { title: 'Find my size', text: 'Height, weight and fit in, a size out — from your own size table.', img: 'fe-size-finder', demo: '/products/camp-collar-shirt', doc: 'size-finder' },
+    { title: 'Smart search', text: 'Recent and popular searches, live results, a category filter and suggestions when nothing matches.', img: 'fe-search', demo: '/search?q=dress', doc: 'search' },
+    { title: 'Mega menu', text: 'Link columns with a featured product and a banner, product rows or image cards.', img: 'fe-mega-menu', demo: '/', doc: 'mega-menu' },
+    { title: 'Quick view, wishlist, compare', text: 'A product window from any card, plus wishlist and compare pages kept on the shopper’s device.', img: 'fe-quick-view', demo: '/collections/all', doc: 'quick-view' },
+    { title: 'Style panel with 5 palettes', text: 'Shoppers switch the whole store between colour palettes you choose (optional).', img: 'fe-style-panel', demo: '/', doc: 'style-switcher' },
+    { title: 'Layouts you can switch', text: 'Two headers, sidebar left / right or a filter drawer, three card styles, two product galleries.', img: 'fe-filter-drawer', demo: '/collections/all?view=filter-drawer', doc: 'layouts' },
+    { title: 'Smooth page transitions', text: 'The product photo flies into the product page, pages cross-fade, and the next page loads while you hover.', img: 'fe-collection', demo: '/collections/all', doc: 'transitions', video: 'transitions' },
+    { title: 'Announcement bar with countdown', text: 'Rotating messages or a ticker, with a live countdown to a date or a daily cut-off.', img: 'fe-header', demo: '/', doc: 'announcement' },
+    { title: 'Lookbook with hotspots', text: 'A large photo with product dots and the product list beside it (page template).', img: 'fe-lookbook', demo: '/pages/lookbook', doc: 'blog' },
+    { title: 'Popups and cookie consent', text: 'Newsletter popup, Customer Privacy cookie banner, sales and social-proof popups.', img: 'fe-newsletter', demo: '/', doc: 'popups' },
+    { title: 'Mobile bottom bar', text: 'Home · Menu · Search · Cart at the bottom of the screen, sticky add to cart, swipe galleries.', img: 'fe-mobile-home', demo: '/', doc: 'mobile' },
+  ],
+  // Customization add-ons: on the demo only, sold as a service, installed from separate packs
+  // (scripts/addons-build.js → documentation-addons/, images in documentation-addons/images).
+  addonsManual: 'https://iphoenixthemes.com/themes/merci/addons/',
   customization: [
-    ['Back-in-stock “Notify me” form', 'Shoppers leave their email on sold-out variants.'],
-    ['Shoppable videos', 'Short vertical videos with products and add to cart.'],
-    ['Shop the look', 'A styled photo with hotspots and “add the whole look”.'],
-    ['Virtual try-on', 'Shoppers see a lipstick shade on their lips, or a pair of glasses on their face, with the live camera or a photo. Runs on the device; no photo is uploaded.'],
+    { title: 'Back-in-stock “Notify me” form', text: 'Shoppers leave their email on a sold-out size or colour; you get the request and email them when it is back.', img: 'restock-mobile', demo: '/products/ribbed-knit-tank', anchor: 'restock' },
+    { title: 'Shoppable videos', text: 'Short vertical videos with the products in them; shoppers watch with sound and add to cart from the video.', img: 'reels-viewer', demo: '/#shopify-section-template--23713441349703__reels', anchor: 'video-reels', video: 'addons' },
+    { title: 'Shop the look', text: 'A styled photo with dots on each product, a quick add per item and “add the whole look”.', img: 'look-section', demo: '/#shopify-section-template--23713441349703__look', anchor: 'shop-the-look' },
+    { title: 'Virtual try-on', text: 'Shoppers see a lipstick shade on their lips, or a pair of glasses on their face, with the live camera or a photo. Runs on the device; no photo is uploaded.', img: 'tryon-glasses', demo: '/products/square-shield-sunglasses', anchor: 'try-on', video: 'tryon' },
   ],
   imagesNote: 'Demo images are for preview only and are not included in the download.',
 };

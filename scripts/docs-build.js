@@ -7,8 +7,9 @@
  *
  * Written for store owners, not developers. The guide chapters are written here (GUIDE); the reference
  * chapters (every Theme setting, every section with its settings and blocks) are generated from the theme's
- * schemas, so they always match the code that ships. Demo-only pieces (Notify me, Shoppable videos, Shop the
- * look — not in the download) are left out.
+ * schemas, so they always match the code that ships. The customization add-ons (Notify me, Shoppable videos, Shop
+ * the look, Virtual try-on — not in the download) are only listed, as such; their install guide is
+ * documentation-addons/ (scripts/addons-build.js). Videos: themeforest/videos.js (YouTube ids).
  */
 const fs = require('fs');
 const path = require('path');
@@ -23,8 +24,12 @@ const schema = load('config/settings_schema.json');
 const tr = load('locales/en.default.schema.json');
 const info = schema.find((g) => g.name === 'theme_info') || {};
 const VERSION = info.theme_version || '1.0.0';
-const DEMO_ONLY_SECTIONS = ['mc-video-reels', 'mc-shop-the-look'];
-const DEMO_ONLY_SETTINGS = ['show_restock_form', 'restock_mode', 'restock_consent', 'notify_me_sub', 'notify_me_placeholder', 'notify_me_label', 'notify_me_success'];
+const DEMO_ONLY_SECTIONS = ['mc-video-reels', 'mc-shop-the-look']; // customization add-ons (documentation-addons/)
+const DEMO_ONLY_SETTINGS = [];
+const C = require('../themeforest/content');
+const VIDEOS = require('../themeforest/videos');
+const DEMO = C.demo;
+const ext = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const t = (v) => {
@@ -106,7 +111,18 @@ const GUIDE = [
         <li><b>Languages</b> 31 storefront languages included (English, German and French complete; others ready to translate)</li>
         <li><b>Browsers</b> latest Chrome, Edge, Firefox, Safari (macOS + iOS), Samsung Internet</li>
       </ul>
+      ${VIDEOS.embed('tour')}
       <p>Need help? Open a ticket at <a href="https://iphoenixthemes.com/themes/merci/#support">iphoenixthemes.com/themes/merci/#support</a> — please add your store URL and the item purchase code.</p>`],
+    ['overview', 'Features at a glance', `
+      <p>Everything below is <b>included in the theme</b>. Click <i>Set up</i> for the guide, or <i>Demo</i> to see it on the live store.</p>
+      <table class="ref feat"><thead><tr><th>Feature</th><th>What it does</th><th></th></tr></thead><tbody>
+        ${C.features.map((f) => `<tr><td><b>${esc(f.title)}</b></td><td>${esc(f.text)}</td><td class="links"><a href="#${f.doc}">Set up</a> · ${ext(DEMO + f.demo, 'Demo')}</td></tr>`).join('')}
+      </tbody></table>
+      <h4>Add-ons (customization service, not in the download)</h4>
+      <p>The live demo also shows these extras. They are installed separately — see the ${ext(C.addonsManual, 'add-on install guide')} and <a href="#customization">Customization services</a>.</p>
+      <table class="ref feat"><tbody>
+        ${C.customization.map((a) => `<tr><td><b>${esc(a.title)}</b> <span class="pill">Add-on</span></td><td>${esc(a.text)}</td><td class="links">${ext(C.addonsManual + '#' + a.anchor, 'Guide')} · ${ext(DEMO + a.demo, 'Demo')}</td></tr>`).join('')}
+      </tbody></table>`],
     ['package', 'What is in the download', `
       <ul>
         <li><code>merci-theme-v${VERSION}.zip</code> — the theme. Upload this file to Shopify (do not unzip it).</li>
@@ -205,7 +221,8 @@ const GUIDE = [
       <ul>
         <li><b>Smooth page transitions</b> — pages cross-fade instead of flashing white, and the photo of the product card the shopper clicked grows into the product page (and back when they press Back). Works in Chrome, Edge and Safari 18.2+; other browsers load pages as usual. Visitors who ask their device for reduced motion get normal page loads.</li>
         <li><b>Instant navigation</b> — when the shopper hovers or presses a link, the next page is loaded in the background so it opens immediately (Chrome, Edge). <i>Prefetch</i> (recommended) downloads the page; <i>Prerender</i> also renders it — the fastest, but it uses more data and may count a page view before the shopper arrives. Cart, checkout and account pages are never preloaded. Add <code>data-no-instant</code> to a link to skip it.</li>
-      </ul>`],
+      </ul>
+      ${VIDEOS.embed('transitions')}`],
     ['mobile', 'Mobile bottom bar and back to top', `
       <p><b>Theme settings → Mobile bottom bar</b>: Home · Menu · Search · Cart (and optional wishlist / account) fixed at the bottom on phones, hidden while scrolling down.
       <b>Back to top</b>: a round button with a progress ring after the visitor scrolls 800px.</p>`],
@@ -236,7 +253,10 @@ const GUIDE = [
         <dt>Cart rewards say I unlocked a discount but checkout does not apply it.</dt><dd>Create the automatic discount in Admin → Discounts with the same minimum amount.</dd>
         <dt>Can I use the theme on several stores?</dt><dd>A Regular licence covers one store (one end product). Buy a licence per store.</dd>
       </dl>`],
-    ['customization', 'Customization services', `<p>Want something the theme does not do yet — for example a back-in-stock “Notify me” form, shoppable videos, a “Shop the look” section or the virtual try-on for lipstick and glasses like on our demo? These are available as paid customization work and are <b>not included in the download</b>. Contact us through the support page.</p>`],
+    ['customization', 'Customization services and add-ons', `
+      <p>The live demo shows four extras that are <b>not included in the theme download</b>. They are available as paid customization work: we send you an add-on pack with a step-by-step install guide, or install it for you.</p>
+      <ul>${C.customization.map((a) => `<li><b>${esc(a.title)}</b> — ${esc(a.text)} ${ext(DEMO + a.demo, 'See it on the demo')}</li>`).join('')}</ul>
+      <p>Merci is ready for them: the product page has an empty add-on slot (<code>snippets/merci-addons.liquid</code>) where an add-on pack adds one line. Install guide: ${ext(C.addonsManual, C.addonsManual.replace('https://', ''))}. Ask for a quote on the <a href="https://iphoenixthemes.com/themes/merci/#support">support page</a>.</p>`],
     ['credits', 'Credits and changelog', `
       <ul>
         <li>Based on Shopify's Dawn theme — © Shopify Inc., licence in <code>licenses/Dawn-LICENSE.md</code>.</li>
@@ -267,7 +287,7 @@ const FIGS = {
   'quick-view': [['fe-quick-view', 'Quick view'], ['fe-wishlist', 'Wishlist page'], ['fe-compare', 'Compare page'], ['admin-quick-view', 'Theme settings → Merci – Quick view']],
   'cart-drawer': [['fe-cart', 'Cart drawer with the rewards bar and recommendations'], ['admin-cart', 'Theme settings → Cart'], ['admin-cart-rewards', 'Theme settings → Trust strip → Cart rewards']],
   delivery: [['fe-delivery', 'Estimated delivery and the dispatch countdown'], ['admin-product-section', 'Product information section: blocks and Estimated delivery settings']],
-  preorder: [['admin-preorder', 'Theme settings → Pre-order']],
+  preorder: [['fe-preorder', 'A pre-order product: button, ship date note'], ['admin-preorder', 'Theme settings → Pre-order']],
   'size-finder': [['fe-size-finder', 'Find my size'], ['admin-size-finder', 'Theme settings → Size finder']],
   search: [['fe-search-empty', 'Search before typing: recent and popular searches, popular products'], ['fe-search', 'Live results while typing'], ['admin-search', 'Theme settings → Search behavior']],
   announcement: [['fe-header', 'Announcement bar above the header'], ['admin-announcement', 'Announcement bar section']],
@@ -288,7 +308,11 @@ const figCount = Object.values(FIGS).flat().filter(([n]) => fs.existsSync(path.j
 
 const nav = GUIDE.map(([chapter, items]) => `<p class="nav-h">${esc(chapter)}</p><ul>${items.map(([id, title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>`).join('')
   + `<p class="nav-h">Reference</p><ul><li><a href="#ref-theme">Theme settings</a></li><li><a href="#ref-sections">Sections</a></li></ul>`;
-const body = GUIDE.map(([chapter, items]) => `<h2 class="chapter">${esc(chapter)}</h2>${items.map(([id, title, html]) => `<section id="${id}"><h3>${esc(title)}</h3>${html}${figures(id)}</section>`).join('')}`).join('')
+// "See it live" link per guide topic (themeforest/content.js features + a few pages)
+const DEMO_LINKS = Object.fromEntries(C.features.map((f) => [f.doc, f.demo]));
+Object.assign(DEMO_LINKS, { welcome: '/', 'demo-setup': '/', layouts: '/collections/all?view=sidebar-left', homepage: '/', 'product-page': '/products/camp-collar-shirt', reviews: '/products/camp-collar-shirt', currency: '/', colours: '/' });
+const demoLink = (id) => (DEMO_LINKS[id] ? `<p class="demo-link">${ext(DEMO + DEMO_LINKS[id], 'See it live on the demo →')}</p>` : '');
+const body = GUIDE.map(([chapter, items]) => `<h2 class="chapter">${esc(chapter)}</h2>${items.map(([id, title, html]) => `<section id="${id}"><h3>${esc(title)}</h3>${html}${demoLink(id)}${figures(id)}</section>`).join('')}`).join('')
   + `<h2 class="chapter" id="ref-theme">Reference — Theme settings</h2><p>Customize → <b>Theme settings</b> (gear icon). Every group in the order it appears.</p>${themeRef}`
   + `<h2 class="chapter" id="ref-sections">Reference — Sections (${sections.length})</h2><p>Click a section to see its settings and blocks.</p>${sectionRef}`;
 
@@ -343,6 +367,10 @@ const html = `<!doctype html>
   dt { margin-top: 0.8rem; font-weight: 600; }
   dd { margin: 0.2rem 0 0; color: var(--muted); }
   .muted { color: var(--muted); }
+  .demo-link { margin: .8rem 0 0; font-weight: 600; }
+  table.ref.feat td:nth-child(2) { width: auto; color: inherit; } table.ref.feat td:first-child { width: 15rem; } table.ref.feat td.links { width: 8.5rem; white-space: nowrap; }
+  .pill { display: inline-block; margin-left: .3rem; padding: 0 .5rem; border-radius: 99px; background: var(--soft); color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  ${VIDEOS.VIDEO_CSS}
   .figs { display: grid; gap: 1.4rem; margin: 1.2rem 0 0.6rem; }
   .figs.many { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
   figure { margin: 0; }
