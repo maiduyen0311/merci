@@ -208,7 +208,10 @@ const SCRIPTS = {
     const cam = path.join(OUT, '.camera.y4m');
     if (!fs.existsSync(cam)) {
       fs.mkdirSync(OUT, { recursive: true });
-      require('child_process').execFileSync('python', [path.join(FACES, 'make-camera.py'), path.join(FACES, '415829.jpg'), cam], { stdio: 'inherit' });
+      const { execFileSync } = require('child_process');
+      const args = [path.join(FACES, '415829.jpg'), cam];
+      try { execFileSync('python', ['-c', 'import PIL'], { stdio: 'ignore' }); execFileSync('python', [path.join(FACES, 'make-camera.py'), ...args], { stdio: 'inherit' }); }
+      catch (e) { execFileSync(process.execPath, [path.join(FACES, 'make-camera.js'), ...args], { stdio: 'inherit' }); } // no Python/Pillow: same clip via headless Chromium
     }
     const b = await chromium.launch({ channel: 'chrome', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${cam}`] });
     const v = await start(b, 'tryon');
