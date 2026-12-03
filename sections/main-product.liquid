@@ -168,7 +168,7 @@
       </div>
 
       {%- comment -%} ============ INFO COLUMN ============ {%- endcomment -%}
-      <div class="col-12 col-lg-7 main-product__info">
+      <div class="col-12 col-lg-7 main-product__info" id="MainProductInfo">
         {%- if section.settings.show_stock_badge and mc_style == false -%}
           <span class="main-product__info-pill {% if in_stock %}is-in{% else %}is-out{% endif %}">
             <svg width="6" height="6" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>

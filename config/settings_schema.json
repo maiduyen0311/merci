@@ -236,6 +236,29 @@
         "default": "default",
         "label": "t:settings_schema.animations.settings.animations_hover_elements.label",
         "info": "t:settings_schema.animations.settings.animations_hover_elements.info"
+      },
+      {
+        "type": "header",
+        "content": "Page transitions"
+      },
+      {
+        "type": "checkbox",
+        "id": "page_transitions",
+        "label": "Smooth page transitions",
+        "info": "Pages cross-fade and the product photo of the clicked card grows into the product page. Chrome, Edge and Safari 18.2+; other browsers load pages as usual. Off for visitors who prefer reduced motion.",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "instant_navigation",
+        "label": "Instant navigation",
+        "info": "Loads a page in the background when the shopper hovers or taps a link (Chrome, Edge). Prerender opens pages instantly but uses more data. Cart, checkout and account pages are never preloaded.",
+        "options": [
+          { "value": "off", "label": "Off" },
+          { "value": "prefetch", "label": "Prefetch (recommended)" },
+          { "value": "prerender", "label": "Prerender (fastest)" }
+        ],
+        "default": "prefetch"
       }
     ]
   },

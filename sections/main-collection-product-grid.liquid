@@ -461,6 +461,8 @@
                 {%- assign skip_card_product_styles = true -%}
               {%- endfor -%}
             </ul>
+            {%- comment -%} page transitions: the first frame waits for this (snippets/page-transitions.liquid) {%- endcomment -%}
+            <span id="ProductGridEnd" hidden></span>
 
             {%- if paginate.pages > 1 -%}
               {% render 'pagination', paginate: paginate, anchor: '' %}

@@ -1,0 +1,100 @@
+{%- comment -%}
+  Smooth page transitions + instant navigation (Theme settings → Animations), rendered in <head>.
+
+  - View Transitions API (cross-document): pages cross-fade instead of flashing white; the product photo of the
+    clicked card grows into the product page gallery (and back on Back). Browsers without support
+    (Firefox / older Safari) simply load pages as usual. Off with prefers-reduced-motion.
+  - Speculation Rules API: Chrome / Edge fetch (prefetch) or fully render (prerender) a page when the shopper
+    hovers or presses a link, so it opens instantly. Cart, checkout, account and logout links are never fetched.
+
+  Must stay inline and render-blocking: `pagereveal` fires before the first frame of the new page.
+{%- endcomment -%}
+{%- if settings.page_transitions -%}
+  {%- comment -%}
+    Hold the first frame of the new page until the photo the card flies to has been parsed (Chrome 124+), otherwise
+    `pagereveal` runs before it exists: the product info column comes right after the gallery, the marker right
+    after the product grid. Parsing continues; only painting waits (it is already blocked by styles.css).
+  {%- endcomment -%}
+  {%- if template.name == 'product' -%}
+    <link rel="expect" href="#MainProductInfo" blocking="render">
+  {%- elsif template.name == 'collection' -%}
+    <link rel="expect" href="#ProductGridEnd" blocking="render">
+  {%- endif -%}
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+      ::view-transition-group(mc-product-media) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+      ::view-transition-old(mc-product-media), ::view-transition-new(mc-product-media) { height: 100%; object-fit: contain; }
+      /* the header and the announcement bar move as one piece (no double header when the old page was scrolled) */
+      .shopify-section.section-header { view-transition-name: mc-header; }
+      .shopify-section.section-mc-announce { view-transition-name: mc-announce; }
+      ::view-transition-group(mc-header), ::view-transition-group(mc-announce) { animation-duration: 0.28s; }
+    }
+  </style>
+  <script>
+    (function () {
+      if (!('onpagereveal' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var NAME = 'mc-product-media';
+      var KEY = 'mc_vt_product';
+      var CARD_IMG = '.card__media img';
+      var PRODUCT_IMG = '.main-product__media-main img, .main-product__media img';
+      var handleOf = function (url) { var m = /\/products\/([^/?#]+)/.exec(url || ''); return m ? decodeURIComponent(m[1]) : null; };
+      var inView = function (el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight; };
+      var cardImg = function (handle) {
+        var links = document.querySelectorAll('a[href*="/products/' + handle + '"]');
+        for (var i = 0; i < links.length; i++) {
+          var card = links[i].closest('.card-wrapper, .card, li');
+          var img = card && card.querySelector(CARD_IMG);
+          if (img && inView(img)) return img;
+        }
+        return null;
+      };
+      var productImg = function () { var img = document.querySelector(PRODUCT_IMG); return img && inView(img) ? img : null; };
+      var tag = function (img, vt) {
+        if (!img) return;
+        img.style.viewTransitionName = NAME;
+        vt.finished.finally(function () { img.style.viewTransitionName = ''; });
+      };
+
+      // old page, just before it is replaced
+      window.addEventListener('pageswap', function (e) {
+        if (!e.viewTransition || !e.activation) return;
+        var to = handleOf(e.activation.entry.url);
+        var here = handleOf(location.pathname);
+        try { sessionStorage.removeItem(KEY); } catch (err) {}
+        if (to && !here) {
+          var img = cardImg(to); // card → product page
+          if (img) { tag(img, e.viewTransition); try { sessionStorage.setItem(KEY, 'in:' + to); } catch (err) {} }
+        } else if (here && !to) {
+          var main = productImg(); // product page → back to a listing
+          if (main) { tag(main, e.viewTransition); try { sessionStorage.setItem(KEY, 'out:' + here); } catch (err) {} }
+        }
+      });
+
+      // new page, before its first frame
+      window.addEventListener('pagereveal', function (e) {
+        var flag = null;
+        try { flag = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (err) {}
+        if (!e.viewTransition || !flag) return;
+        var handle = flag.slice(flag.indexOf(':') + 1);
+        var img = flag.indexOf('in:') === 0 ? (handleOf(location.pathname) === handle ? productImg() : null) : cardImg(handle);
+        if (img) tag(img, e.viewTransition);
+      });
+    })();
+  </script>
+{%- endif -%}
+{%- if settings.instant_navigation != 'off' and request.design_mode == false -%}
+  <script type="speculationrules">
+    {
+      "{{ settings.instant_navigation | default: 'prefetch' }}": [{
+        "where": { "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": ["/cart*", "/checkout*", "/checkouts/*", "/account*", "/*/cart*", "/*/account*", "/services/*", "/apps/*", "/password*", "/*?*add=*", "/*logout*"] } },
+          { "not": { "selector_matches": "[target=_blank], [download], [rel~=nofollow], [data-no-instant]" } }
+        ] },
+        "eagerness": "moderate"
+      }]
+    }
+  </script>
+{%- endif -%}
