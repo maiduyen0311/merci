@@ -1,0 +1,142 @@
+// =============================================================================
+// DEMO ONLY — virtual lipstick try-on (snippets/try-on.liquid). Not packaged (scripts/release.js drops this file).
+// Reuses .main-product-modal (dialog shell, title, close button) from _main-product.scss.
+// =============================================================================
+@use '../tokens' as *;
+
+.try-on__open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: $space-md 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--color-accent-dark, #9c524c);
+  border-radius: $radius-card-sm;
+  background: var(--color-accent-tint, #f9f1ef);
+  color: $color-text;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  svg { flex: none; color: var(--color-accent-dark, #9c524c); }
+  strong { display: block; font-size: 1.5rem; }
+  small { color: $color-text-muted; font-size: 1.3rem; }
+  &:hover { border-style: solid; }
+  &:focus-visible { outline: 2px solid $color-text; outline-offset: 2px; }
+}
+
+.try-on {
+  max-width: 980px;
+
+  &__inner { padding: $space-lg; }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: $space-lg;
+    align-items: start;
+  }
+
+  &__stage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: $radius-card-sm;
+    background: #1d1a17;
+  }
+
+  &__video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  &__canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+  &__stage.is-photo &__canvas { object-fit: contain; }
+
+  &__status {
+    position: absolute;
+    inset: auto 12px 12px;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.4rem;
+    text-align: center;
+
+    &[hidden] { display: none; }
+  }
+
+  &__compare {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: $color-text;
+    font: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+  }
+
+  &__product { margin: 0 0 $space-sm; font-weight: 600; }
+
+  &__label {
+    display: block;
+    margin: $space-md 0 $space-sm;
+    color: $color-text-muted;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    span { color: $color-text; text-transform: none; letter-spacing: 0; }
+  }
+
+  &__shades { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  &__shade {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 4px 12px 4px 4px;
+    border: 1px solid $color-border;
+    border-radius: 999px;
+    background: #fff;
+    color: $color-text;
+    font: inherit;
+    font-size: 1.4rem;
+    cursor: pointer;
+
+    &[aria-pressed='true'] { border-color: $color-text; box-shadow: inset 0 0 0 1px $color-text; }
+    &:focus-visible { outline: 2px solid $color-text; outline-offset: 2px; }
+  }
+
+  &__dot { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+
+  &__range { width: 100%; accent-color: var(--color-accent-dark, #9c524c); }
+
+  &__actions { display: grid; gap: $space-sm; margin-top: $space-lg; }
+
+  &__add { width: 100%; }
+
+  &__photo {
+    color: var(--color-accent-dark, #9c524c);
+    font-size: 1.4rem;
+    text-align: center;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:focus-within { outline: 2px solid $color-text; outline-offset: 2px; }
+  }
+
+  &__note { margin: $space-md 0 0; color: $color-text-muted; font-size: 1.3rem; line-height: 1.5; }
+
+  @media (max-width: 767.98px) {
+    &__inner { padding: $space-md; }
+    &__layout { grid-template-columns: 1fr; }
+    &__stage { aspect-ratio: 3 / 4; }
+  }
+}

@@ -288,7 +288,7 @@ function introPage() {
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}
   .ticks{margin:0;padding:0;list-style:none} .ticks li{position:relative;margin:.55em 0;padding-left:28px}
   .ticks li::before{content:'';position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--rose);border-bottom:2px solid var(--rose);transform:rotate(-45deg)}
-  .custom,.help{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+  .custom,.help{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px} .custom{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
   .card{padding:28px;border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(35,30,23,.06)}
   .tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--pink);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
   .help .card{background:var(--soft);box-shadow:none}

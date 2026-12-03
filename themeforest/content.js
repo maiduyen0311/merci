@@ -56,6 +56,7 @@ module.exports = {
     ['Quality', [
       'Shopify Theme Check: no errors',
       'Accessibility checked against WCAG 2.2 AA (keyboard navigation, focus, labels, contrast)',
+      'Smooth page transitions (the product photo flies into the product page) and instant page loads on hover — View Transitions + Speculation Rules',
       'Fast: one CSS and one JS bundle, lazy images with exact sizes, no jQuery',
       '31 storefront languages (English, German and French complete)',
       'Detailed documentation and support',
@@ -65,6 +66,7 @@ module.exports = {
     ['Back-in-stock “Notify me” form', 'Shoppers leave their email on sold-out variants.'],
     ['Shoppable videos', 'Short vertical videos with products and add to cart.'],
     ['Shop the look', 'A styled photo with hotspots and “add the whole look”.'],
+    ['Virtual try-on', 'Shoppers see a lipstick shade on their own lips with the live camera (glasses next). Runs on the device; no photo is uploaded.'],
   ],
   imagesNote: 'Demo images are for preview only and are not included in the download.',
 };

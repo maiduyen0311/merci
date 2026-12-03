@@ -200,6 +200,12 @@ const GUIDE = [
         <li><b>Cookie consent</b> (Theme settings): banner with Accept / Reject / Customise, connected to Shopify's Customer Privacy API.</li>
         <li><b>Sales popup</b> (section) and <b>Social proof popup</b> (Theme settings): “Someone in Paris bought …” messages.</li>
       </ul>`],
+    ['transitions', 'Page transitions and instant navigation', `
+      <p><b>Theme settings → Animations</b>:</p>
+      <ul>
+        <li><b>Smooth page transitions</b> — pages cross-fade instead of flashing white, and the photo of the product card the shopper clicked grows into the product page (and back when they press Back). Works in Chrome, Edge and Safari 18.2+; other browsers load pages as usual. Visitors who ask their device for reduced motion get normal page loads.</li>
+        <li><b>Instant navigation</b> — when the shopper hovers or presses a link, the next page is loaded in the background so it opens immediately (Chrome, Edge). <i>Prefetch</i> (recommended) downloads the page; <i>Prerender</i> also renders it — the fastest, but it uses more data and may count a page view before the shopper arrives. Cart, checkout and account pages are never preloaded. Add <code>data-no-instant</code> to a link to skip it.</li>
+      </ul>`],
     ['mobile', 'Mobile bottom bar and back to top', `
       <p><b>Theme settings → Mobile bottom bar</b>: Home · Menu · Search · Cart (and optional wishlist / account) fixed at the bottom on phones, hidden while scrolling down.
       <b>Back to top</b>: a round button with a progress ring after the visitor scrolls 800px.</p>`],
@@ -230,7 +236,7 @@ const GUIDE = [
         <dt>Cart rewards say I unlocked a discount but checkout does not apply it.</dt><dd>Create the automatic discount in Admin → Discounts with the same minimum amount.</dd>
         <dt>Can I use the theme on several stores?</dt><dd>A Regular licence covers one store (one end product). Buy a licence per store.</dd>
       </dl>`],
-    ['customization', 'Customization services', `<p>Want something the theme does not do yet — for example a back-in-stock “Notify me” form, shoppable videos or a “Shop the look” section like on our demo? These are available as paid customization work and are <b>not included in the download</b>. Contact us through the support page.</p>`],
+    ['customization', 'Customization services', `<p>Want something the theme does not do yet — for example a back-in-stock “Notify me” form, shoppable videos, a “Shop the look” section or the virtual lipstick try-on like on our demo? These are available as paid customization work and are <b>not included in the download</b>. Contact us through the support page.</p>`],
     ['credits', 'Credits and changelog', `
       <ul>
         <li>Based on Shopify's Dawn theme — © Shopify Inc., licence in <code>licenses/Dawn-LICENSE.md</code>.</li>

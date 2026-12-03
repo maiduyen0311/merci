@@ -1,0 +1,128 @@
+{%- comment -%}
+  DEMO ONLY — virtual lipstick try-on (user 2026-12-03). Not in the ThemeForest package: scripts/release.js drops
+  this file, common/js/modules/try-on.js, common/scss/section/_try-on.scss and the `demo-only:try-on` blocks in
+  sections/main-product.liquid. Offered to buyers as a customization service.
+
+  Shown on lipstick products (product type contains "Lipstick", or the tag `try-on-lips`). The camera picture is
+  processed in the browser (MediaPipe Face Landmarker, Apache-2.0, loaded from a CDN only when the shopper opens
+  the try-on); nothing is uploaded.
+
+  Accepts:
+  - product {Object}
+  - section_id {String}
+  - part {String} 'button' | 'dialog'
+{%- endcomment -%}
+{%- liquid
+  assign tryon_on = false
+  if product.type contains 'Lipstick' or product.tags contains 'try-on-lips'
+    assign tryon_on = true
+  endif
+  assign tryon_option = null
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname contains 'color' or oname contains 'colour' or oname contains 'shade'
+      assign tryon_option = option
+      break
+    endif
+  endfor
+-%}
+{%- if tryon_on -%}
+  {%- if part == 'button' -%}
+    <button type="button" class="try-on__open" data-try-on-open aria-haspopup="dialog" aria-controls="TryOn-{{ section_id }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8.5 14.5c1 .8 2.2 1.2 3.5 1.2s2.5-.4 3.5-1.2c-1-.6-2.2-.9-3.5-.9s-2.5.3-3.5.9z"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+      <span><strong>Try it on</strong> <small>Live camera · see the shade on your lips</small></span>
+    </button>
+  {%- else -%}
+    <dialog id="TryOn-{{ section_id }}" class="main-product-modal try-on" aria-labelledby="TryOnTitle-{{ section_id }}" data-try-on>
+      <div class="main-product-modal__inner try-on__inner">
+        <button type="button" class="main-product-modal__close" aria-label="{{ 'accessibility.close' | t }}" data-try-on-close>×</button>
+        <h2 class="main-product-modal__title" id="TryOnTitle-{{ section_id }}">Virtual try-on</h2>
+
+        <div class="try-on__layout">
+          <div class="try-on__stage" data-try-on-stage>
+            <video class="try-on__video" playsinline muted aria-hidden="true" data-try-on-video></video>
+            <canvas class="try-on__canvas" role="img" aria-label="Your camera picture with the selected lipstick shade" data-try-on-canvas></canvas>
+            <p class="try-on__status" role="status" data-try-on-status>Starting the camera…</p>
+            <button type="button" class="try-on__compare" data-try-on-compare hidden>Hold to compare</button>
+          </div>
+
+          <div class="try-on__panel">
+            <p class="try-on__product">{{ product.title | escape }}</p>
+            {%- if tryon_option -%}
+              <p class="try-on__label" id="TryOnShades-{{ section_id }}">{{ tryon_option.name | escape }}: <span data-try-on-shade-name></span></p>
+              <div class="try-on__shades" role="group" aria-labelledby="TryOnShades-{{ section_id }}">
+                {%- for value in tryon_option.values -%}
+                  {%- liquid
+                    assign shade_variant = null
+                    for v in product.variants
+                      if v.options contains value
+                        assign shade_variant = v
+                        break
+                      endif
+                    endfor
+                    assign vn = value | downcase | strip
+                    assign hex = ''
+                    if value.swatch.color
+                      assign hex = value.swatch.color
+                    else
+                      case vn
+                        when 'cherry'
+                          assign hex = '#9b1b30'
+                        when 'classic red', 'red', 'rouge'
+                          assign hex = '#b3122e'
+                        when 'plum'
+                          assign hex = '#6b2346'
+                        when 'fuchsia'
+                          assign hex = '#c2185b'
+                        when 'espresso'
+                          assign hex = '#5a2e26'
+                        when 'nude'
+                          assign hex = '#b9786b'
+                        when 'berry'
+                          assign hex = '#8c2f4f'
+                        when 'coral'
+                          assign hex = '#e0634f'
+                        when 'pink', 'rose'
+                          assign hex = '#d16d86'
+                      endcase
+                    endif
+                    if hex == ''
+                      capture hex
+                        render 'color-name-hex', name: value, fallback: '#a8323e'
+                      endcapture
+                      assign hex = hex | strip
+                    endif
+                  -%}
+                  <button
+                    type="button"
+                    class="try-on__shade"
+                    aria-pressed="{% if value == tryon_option.selected_value %}true{% else %}false{% endif %}"
+                    data-try-on-shade="{{ hex }}"
+                    data-value="{{ value | escape }}"
+                    data-option-position="{{ tryon_option.position }}"
+                    {% if shade_variant %}data-variant-id="{{ shade_variant.id }}"{% endif %}
+                  >
+                    <span class="try-on__dot" style="background: {{ hex }}" aria-hidden="true"></span>
+                    <span>{{ value | escape }}</span>
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            <label class="try-on__label" for="TryOnIntensity-{{ section_id }}">Intensity</label>
+            <input type="range" id="TryOnIntensity-{{ section_id }}" class="try-on__range" min="20" max="100" value="65" data-try-on-intensity>
+
+            <div class="try-on__actions">
+              <button type="button" class="button try-on__add" data-try-on-add>Add this shade to cart</button>
+              <label class="try-on__photo">
+                <input type="file" accept="image/*" class="visually-hidden" data-try-on-file>
+                <span>Use a photo instead</span>
+              </label>
+            </div>
+            <p class="try-on__note">Runs on your device — the picture never leaves your browser. Colours on screen can differ from the real product.</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  {%- endif -%}
+{%- endif -%}

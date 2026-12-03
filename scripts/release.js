@@ -18,6 +18,7 @@
  * Demo-only features are cut out of the shipped theme (user 2026-11-26, .claude/memory/packaging-scope.md):
  *   - "Notify me" back-in-stock form (snippets/restock-form.liquid + code between demo-only:restock markers)
  *   - Shoppable videos (sections/mc-video-reels.liquid) and Shop the look (sections/mc-shop-the-look.liquid)
+ *   - Virtual lipstick try-on (snippets/try-on.liquid, common/js/modules/try-on.js, demo-only:try-on blocks)
  * Markers: a block between `demo-only:<name>` and `/demo-only:<name>` lines (Liquid comment, // or /* … *\/)
  * and single lines ending in `// demo-only` are removed — from the Liquid files and from a copy of common/
  * that the CSS / JS bundle is built from (TM_SRC). The working tree is never modified.
@@ -59,11 +60,12 @@ const DROP_FILES = [
   'sections/mc-video-reels.liquid',
   'sections/mc-shop-the-look.liquid',
   'snippets/restock-form.liquid',
+  'snippets/try-on.liquid', // virtual lipstick try-on (demo-only, customization service)
 ];
 const DROP_SECTION_TYPES = ['mc-video-reels', 'mc-shop-the-look'];
 const DROP_PRODUCT_SETTINGS = ['show_restock_form', 'restock_mode', 'restock_consent', 'notify_me_sub', 'notify_me_placeholder', 'notify_me_label', 'notify_me_success'];
 const DROP_LOCALE_KEYS = /^restock_/; // templates.contact.form.restock_* (the contact-form fields of the restock form)
-const LEFTOVER = /restock-form|mc-video-reels|mc-shop-the-look|McVideoReels|McShopTheLook|data-restock|show_restock_form/;
+const LEFTOVER = /restock-form|mc-video-reels|mc-shop-the-look|McVideoReels|McShopTheLook|data-restock|show_restock_form|try-on|TryOn|mediapipe/;
 
 /** Remove demo-only blocks / lines from a text file. */
 function stripDemoOnly(text) {
@@ -107,8 +109,8 @@ try {
   walk(path.join(src, 'common'), (p) => {
     if (/\.(js|scss)$/.test(p)) fs.writeFileSync(p, stripDemoOnly(fs.readFileSync(p, 'utf8')));
   });
-  for (const f of ['common/js/modules/mc-video-reels.js', 'common/js/modules/mc-shop-the-look.js',
-    'common/scss/section/_mc-video-reels.scss', 'common/scss/section/_mc-shop-the-look.scss']) {
+  for (const f of ['common/js/modules/mc-video-reels.js', 'common/js/modules/mc-shop-the-look.js', 'common/js/modules/try-on.js',
+    'common/scss/section/_mc-video-reels.scss', 'common/scss/section/_mc-shop-the-look.scss', 'common/scss/section/_try-on.scss']) {
     fs.rmSync(path.join(src, f), { force: true });
   }
   run('npm run build', { env: { ...process.env, TM_SRC: src } });

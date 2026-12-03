@@ -418,6 +418,10 @@
             </div>
           {%- endunless -%}
 
+          {%- comment -%}demo-only:try-on{%- endcomment -%}
+          {%- render 'try-on', product: product, section_id: section.id, part: 'button' -%}
+          {%- comment -%}/demo-only:try-on{%- endcomment -%}
+
           {%- if product.selling_plan_groups.size > 0 -%}
             {%- comment -%} Subscriptions / selling plans (apps such as Shopify Subscriptions) {%- endcomment -%}
             <fieldset class="main-product__selling-plans" data-selling-plans>
@@ -805,6 +809,9 @@
 
 {%- if section.settings.show_action_row -%}
   {%- render 'size-finder', product: product, section_id: section.id, part: 'dialog' -%}
+  {%- comment -%}demo-only:try-on{%- endcomment -%}
+  {%- render 'try-on', product: product, section_id: section.id, part: 'dialog' -%}
+  {%- comment -%}/demo-only:try-on{%- endcomment -%}
 {%- endif -%}
 
 {%- if section.settings.show_action_row and section.settings.action_size_guide_label != blank -%}
