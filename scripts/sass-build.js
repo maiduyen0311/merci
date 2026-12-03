@@ -23,6 +23,15 @@ const entries = [
   `"${path.join(src, 'common/scss/styles.scss')}":assets/styles.css`,
   `"${path.join(src, 'common/scss/component/localization-form.scss')}":assets/component-localization-form.css`,
 ];
+// Customization add-ons: common/scss/addons/<name>.scss → assets/addon-<name>.css, loaded by the add-on's own
+// section / snippet (not in the theme package: scripts/release.js removes them, scripts/addons-build.js packs them)
+const fs = require('fs');
+const addonDir = path.join(src, 'common/scss/addons');
+if (fs.existsSync(addonDir)) {
+  for (const f of fs.readdirSync(addonDir).filter((n) => /^[^_].*\.scss$/.test(n))) {
+    entries.push(`"${path.join(addonDir, f)}":assets/addon-${f.replace(/\.scss$/, '')}.css`);
+  }
+}
 
 const args = ['sass', ...entries];
 

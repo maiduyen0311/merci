@@ -32,6 +32,27 @@
       "key": "offer_ends",
       "type": "date_time",
       "description": "End of the limited-time offer — the product page countdown hides itself after this time."
+    },
+    {
+      "name": "Try-on image",
+      "namespace": "custom",
+      "key": "try_on_image",
+      "type": "file_reference",
+      "description": "Virtual try-on add-on: front-view PNG of the frame, transparent background (or upload it as theme asset tryon-glasses-<handle>.png)."
+    },
+    {
+      "name": "Try-on eye line",
+      "namespace": "custom",
+      "key": "try_on_eye_line",
+      "type": "number_decimal",
+      "description": "Virtual try-on add-on: height of the pupils in the try-on image, 0 = top, 1 = bottom (default 0.47)."
+    },
+    {
+      "name": "Try-on width",
+      "namespace": "custom",
+      "key": "try_on_width",
+      "type": "number_decimal",
+      "description": "Virtual try-on add-on: frame width ÷ face width (default 1.0)."
     }
   ],
   "images": {
@@ -4323,7 +4344,14 @@
         48
       ],
       "sold": 102,
-      "badge": "new"
+      "badge": "new",
+      "tags": [
+        "try-on-glasses"
+      ],
+      "tryOn": [
+        0.5,
+        1.06
+      ]
     },
     {
       "handle": "square-shield-sunglasses",
@@ -4350,7 +4378,14 @@
         4.1,
         65
       ],
-      "sold": 131
+      "sold": 131,
+      "tags": [
+        "try-on-glasses"
+      ],
+      "tryOn": [
+        0.45,
+        1.1
+      ]
     },
     {
       "handle": "round-metal-sunglasses-with-chain",
@@ -4380,7 +4415,14 @@
       ],
       "sold": 20,
       "compare": 55,
-      "badge": "sale"
+      "badge": "sale",
+      "tags": [
+        "try-on-glasses"
+      ],
+      "tryOn": [
+        0.47,
+        0.95
+      ]
     },
     {
       "handle": "oversized-round-sunglasses",
@@ -4409,7 +4451,14 @@
         4.7,
         9
       ],
-      "sold": 49
+      "sold": 49,
+      "tags": [
+        "try-on-glasses"
+      ],
+      "tryOn": [
+        0.47,
+        1.06
+      ]
     },
     {
       "handle": "mesh-stiletto-sandals",

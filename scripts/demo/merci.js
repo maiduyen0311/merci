@@ -101,6 +101,10 @@ const content = {
     { name: 'Sold count', namespace: 'custom', key: 'sold_count', type: 'number_integer', description: 'Real units sold in the period below — shown as "N sold in last H hours" when the product page setting is on.' },
     { name: 'Sold in last (hours)', namespace: 'custom', key: 'sold_hours', type: 'number_integer' },
     { name: 'Offer ends', namespace: 'custom', key: 'offer_ends', type: 'date_time', description: 'End of the limited-time offer — the product page countdown hides itself after this time.' },
+    // virtual try-on add-on (snippets/addon-try-on.liquid — demo + customization service, not in the theme package)
+    { name: 'Try-on image', namespace: 'custom', key: 'try_on_image', type: 'file_reference', description: 'Virtual try-on add-on: front-view PNG of the frame, transparent background (or upload it as theme asset tryon-glasses-<handle>.png).' },
+    { name: 'Try-on eye line', namespace: 'custom', key: 'try_on_eye_line', type: 'number_decimal', description: 'Virtual try-on add-on: height of the pupils in the try-on image, 0 = top, 1 = bottom (default 0.47).' },
+    { name: 'Try-on width', namespace: 'custom', key: 'try_on_width', type: 'number_decimal', description: 'Virtual try-on add-on: frame width ÷ face width (default 1.0).' },
   ],
   images: { ...images, ...catalogue.images },
   files,

@@ -1,13 +1,14 @@
 {%- comment -%}
-  Merci — Shoppable video reels (user 2026-11-26, "Nhóm 2 #5").
-  DEMO-ONLY: shown on merci-demo, NOT shipped in the ThemeForest package (sold as customization) —
-  see .claude/memory/packaging-scope.md. Own files only: this section,
-  common/js/modules/mc-video-reels.js, common/scss/section/_mc-video-reels.scss.
+  Merci add-on — Shoppable video reels. Not part of the theme package (a customization service, live on the demo).
+  Install guide: documentation-addons/. Files: this section, assets/addon-video-reels.js, assets/addon-video-reels.css
+  (sources: common/js/modules/mc-video-reels.js + common/js/addons/video-reels.js, common/scss/addons/video-reels.scss).
 
   A carousel of short portrait clips (muted, play while on screen). Each card shows its first
   product; "Shop" (or a click on the clip) opens the viewer: the clip large with sound, prev / next,
   and the tagged products with variant select + add to cart.
 {%- endcomment -%}
+{{ 'addon-video-reels.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'addon-video-reels.js' | asset_url }}" defer="defer"></script>
 {%- style -%}
   #McReels-{{ section.id }} {
     --mc-pt: {{ section.settings.padding_top }}px;

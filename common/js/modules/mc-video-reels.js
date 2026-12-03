@@ -1,11 +1,11 @@
 // Shoppable video reels (sections/mc-video-reels.liquid, user 2026-11-26 "Nhóm 2 #5").
-// DEMO-ONLY feature — not shipped in the ThemeForest package (see .claude/memory/packaging-scope.md).
+// Merci add-on (assets/addon-*.js via common/js/addons/) — not in the theme package, a customization service.
 //
 // Cards: muted clips play only while on screen (and not for prefers-reduced-motion).
 // Viewer (<dialog>): the clip large with a sound toggle + progress, prev / next (buttons, arrow keys,
 // swipe), and the reel's products (variant select + add to cart → closes so the cart drawer shows).
 
-import { addToCart, toast } from './mini-cart.js';
+import { addToCart, toast } from './theme-cart.js'; // the theme's mini cart (window.TmCart)
 import { formatMoney } from './money.js';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

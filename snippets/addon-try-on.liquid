@@ -1,50 +1,48 @@
 {%- comment -%}
-  DEMO ONLY — virtual try-on for lipstick and glasses (user 2026-12-03). Not in the ThemeForest package: scripts/release.js drops
-  this file, common/js/modules/try-on.js, common/scss/section/_try-on.scss and the `demo-only:try-on` blocks in
-  sections/main-product.liquid. Offered to buyers as a customization service.
+  Merci add-on: virtual try-on for lipstick and glasses. Not part of the theme package — install guide:
+  documentation-addons/ (files: this snippet, assets/addon-try-on.js, assets/addon-try-on.css; one line in
+  snippets/merci-addons.liquid). Offered as a customization service; live on the Merci demo.
 
-  Lipstick: products whose type contains "Lipstick" (or tag `try-on-lips`) — the shade colour is painted on the lips.
-  Glasses: products listed below that have a front-view PNG of the frame in assets/tryon-glasses-<handle>.png
-  (cut out from the product photo; `cy` = height of the eye line in the PNG, `scale` = frame width / face width).
-  A customer build would take the PNG from a product metafield instead of this list. The camera picture is
-  processed in the browser (MediaPipe Face Landmarker, Apache-2.0, loaded from a CDN only when the shopper opens
-  the try-on); nothing is uploaded.
+  Which products get the "Try it on" button:
+  - Lipstick: product type contains "Lipstick", or the product tag `try-on-lips`. The shade colour comes from the
+    swatch colour of each colour / shade option value (Products → variants → option values), else from its name.
+  - Glasses: the product tag `try-on-glasses` + a front-view PNG of the frame (transparent background):
+    the product metafield custom.try_on_image (File), or a theme asset named tryon-glasses-<product handle>.png.
+    Fine-tuning (optional product metafields, Decimal): custom.try_on_eye_line = height of the pupils in the PNG
+    (0 top … 1 bottom, default 0.47); custom.try_on_width = frame width ÷ face width (default 1.0).
+  The camera picture is processed in the browser (MediaPipe Face Landmarker, Apache-2.0, loaded from a CDN only
+  when the shopper opens the try-on); nothing is uploaded.
 
-  Accepts:
-  - product {Object}
-  - section_id {String}
-  - part {String} 'button' | 'dialog'
+  Accepts: position ('product-after-variants' → button, 'product-end' → dialog), product, section
 {%- endcomment -%}
 {%- liquid
+  assign section_id = section.id
+  assign part = ''
+  if position == 'product-after-variants'
+    assign part = 'button'
+  elsif position == 'product-end'
+    assign part = 'dialog'
+  endif
   assign tryon_on = false
   assign tryon_kind = 'lips'
-  assign g_cy = 0.45
-  assign g_scale = 1.0
   if product.type contains 'Lipstick' or product.tags contains 'try-on-lips'
     assign tryon_on = true
   endif
-  case product.handle
-    when 'cat-eye-sunglasses'
-      assign tryon_on = true
-      assign tryon_kind = 'glasses'
-      assign g_cy = 0.5
-      assign g_scale = 1.06
-    when 'round-metal-sunglasses-with-chain'
-      assign tryon_on = true
-      assign tryon_kind = 'glasses'
-      assign g_cy = 0.47
-      assign g_scale = 0.95
-    when 'square-shield-sunglasses'
-      assign tryon_on = true
-      assign tryon_kind = 'glasses'
-      assign g_cy = 0.45
-      assign g_scale = 1.1
-    when 'oversized-round-sunglasses'
-      assign tryon_on = true
-      assign tryon_kind = 'glasses'
-      assign g_cy = 0.47
-      assign g_scale = 1.06
-  endcase
+  if product.tags contains 'try-on-glasses'
+    assign tryon_on = true
+    assign tryon_kind = 'glasses'
+    assign mf = product.metafields.custom
+    if mf.try_on_image.value
+      assign g_overlay = mf.try_on_image.value | image_url: width: 900
+    else
+      assign g_overlay = 'tryon-glasses-' | append: product.handle | append: '.png' | asset_url
+    endif
+    assign g_cy = mf.try_on_eye_line.value | default: 0.47
+    assign g_scale = mf.try_on_width.value | default: 1.0
+  endif
+  if part == ''
+    assign tryon_on = false
+  endif
   assign tryon_option = null
   for option in product.options_with_values
     assign oname = option.name | downcase
@@ -56,12 +54,14 @@
 -%}
 {%- if tryon_on -%}
   {%- if part == 'button' -%}
+    {{ 'addon-try-on.css' | asset_url | stylesheet_tag }}
     <button type="button" class="try-on__open" data-try-on-open aria-haspopup="dialog" aria-controls="TryOn-{{ section_id }}">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8.5 14.5c1 .8 2.2 1.2 3.5 1.2s2.5-.4 3.5-1.2c-1-.6-2.2-.9-3.5-.9s-2.5.3-3.5.9z"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
       <span><strong>Try it on</strong> <small>Live camera · {% if tryon_kind == 'glasses' %}see the frame on your face{% else %}see the shade on your lips{% endif %}</small></span>
     </button>
   {%- else -%}
-    <dialog id="TryOn-{{ section_id }}" class="main-product-modal try-on" aria-labelledby="TryOnTitle-{{ section_id }}" data-try-on data-kind="{{ tryon_kind }}"{% if tryon_kind == 'glasses' %} data-overlay="{{ 'tryon-glasses-' | append: product.handle | append: '.png' | asset_url }}" data-cy="{{ g_cy }}" data-scale="{{ g_scale }}"{% endif %}>
+    <script src="{{ 'addon-try-on.js' | asset_url }}" defer="defer"></script>
+    <dialog id="TryOn-{{ section_id }}" class="main-product-modal try-on" aria-labelledby="TryOnTitle-{{ section_id }}" data-try-on data-kind="{{ tryon_kind }}"{% if tryon_kind == 'glasses' %} data-overlay="{{ g_overlay }}" data-cy="{{ g_cy }}" data-scale="{{ g_scale }}"{% endif %}>
       <div class="main-product-modal__inner try-on__inner">
         <button type="button" class="main-product-modal__close" aria-label="{{ 'accessibility.close' | t }}" data-try-on-close>×</button>
         <h2 class="main-product-modal__title" id="TryOnTitle-{{ section_id }}">Virtual try-on</h2>

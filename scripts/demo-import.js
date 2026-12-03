@@ -247,6 +247,11 @@ if (step('products') || step('collections')) {
     const metafields = [];
     if (p.badge) metafields.push({ namespace: 'custom', key: 'badge', type: 'single_line_text_field', value: p.badge });
     if (p.sold) metafields.push({ namespace: 'custom', key: 'sold_count', type: 'number_integer', value: String(p.sold) });
+    // virtual try-on add-on (snippets/addon-try-on.liquid): fine-tuning of the glasses overlay
+    if (p.tryOn) {
+      metafields.push({ namespace: 'custom', key: 'try_on_eye_line', type: 'number_decimal', value: String(p.tryOn[0]) });
+      metafields.push({ namespace: 'custom', key: 'try_on_width', type: 'number_decimal', value: String(p.tryOn[1]) });
+    }
     if (p.rating) {
       metafields.push({ namespace: 'reviews', key: 'rating', type: 'rating', value: JSON.stringify({ value: String(p.rating[0]), scale_min: '1.0', scale_max: '5.0' }) });
       metafields.push({ namespace: 'reviews', key: 'rating_count', type: 'number_integer', value: String(p.rating[1]) });
@@ -254,7 +259,7 @@ if (step('products') || step('collections')) {
 
     const input = {
       title: p.title, handle: p.handle, descriptionHtml: p.body, vendor: p.vendor, productType: p.type, status: 'ACTIVE',
-      tags: [p.type, ...(p.collections || []), `demo-${prefix}`], productOptions: options, variants, metafields,
+      tags: [p.type, ...(p.collections || []), ...(p.tags || []), `demo-${prefix}`], productOptions: options, variants, metafields,
     };
     if (files.length) input.files = files;
     const r = gql(

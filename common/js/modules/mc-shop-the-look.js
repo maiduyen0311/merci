@@ -1,10 +1,10 @@
 // Shop the look with hotspots (sections/mc-shop-the-look.liquid, user 2026-11-26 "Nhóm 2 #6").
-// DEMO-ONLY feature — not shipped in the ThemeForest package (see .claude/memory/packaging-scope.md).
+// Merci add-on (assets/addon-*.js via common/js/addons/) — not in the theme package, a customization service.
 //
 // Dot hover/focus ↔ list item highlight; dot click opens its small product card on the image;
 // quick add per product (variant select updates the id + price) and "Add the whole look".
 
-import { addToCart, toast } from './mini-cart.js';
+import { addToCart, toast } from './theme-cart.js'; // the theme's mini cart (window.TmCart)
 import { formatMoney } from './money.js';
 
 function bind(root) {

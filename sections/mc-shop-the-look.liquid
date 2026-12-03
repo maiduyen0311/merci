@@ -1,13 +1,14 @@
 {%- comment -%}
-  Merci — Shop the look with hotspots (user 2026-11-26, "Nhóm 2 #6").
-  DEMO-ONLY: shown on merci-demo, NOT shipped in the ThemeForest package (sold as customization) —
-  see .claude/memory/packaging-scope.md. Own files only: this section,
-  common/js/modules/mc-shop-the-look.js, common/scss/section/_mc-shop-the-look.scss.
+  Merci add-on — Shop the look with hotspots. Not part of the theme package (a customization service, live on the demo).
+  Install guide: documentation-addons/. Files: this section, assets/addon-shop-the-look.js, assets/addon-shop-the-look.css
+  (sources: common/js/modules/mc-shop-the-look.js + common/js/addons/shop-the-look.js, common/scss/addons/shop-the-look.scss).
 
   Image with numbered dots (blocks: product + x/y %) and the list of those products beside it:
   hovering / focusing a dot highlights its product, clicking a dot opens a small card on the image;
   each product has a quick add (variant select when needed) and "Add the whole look".
 {%- endcomment -%}
+{{ 'addon-shop-the-look.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'addon-shop-the-look.js' | asset_url }}" defer="defer"></script>
 {%- style -%}
   #McLook-{{ section.id }} {
     --mc-pt: {{ section.settings.padding_top }}px;

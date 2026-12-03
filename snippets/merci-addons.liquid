@@ -1,0 +1,22 @@
+{%- comment -%}
+  Customization add-ons slot. Empty in the theme package: it does nothing until an add-on from iPhoenix Themes
+  is installed. Each add-on's install guide says which line to paste below (one `render` per add-on).
+
+  Rendered by sections/main-product.liquid at these positions:
+  - 'product-after-variants'  under the variant picker
+  - 'product-before-stock'    above the stock line (below the price / urgency messages)
+  - 'product-end'             after the product section (dialogs)
+
+  Accepts:
+  - position {String}
+  - product {Object}
+  - variant {Object} the selected variant
+  - section {Object} the product section
+
+  The product section also fires `merci:variant-change` (bubbles; detail: { variant, sectionId }) when the
+  shopper picks another variant, so add-ons can follow the selection.
+{%- endcomment -%}
+{%- comment -%}demo-only:addons{%- endcomment -%}
+{%- render 'addon-restock', position: position, product: product, variant: variant, section: section -%}
+{%- render 'addon-try-on', position: position, product: product, section: section -%}
+{%- comment -%}/demo-only:addons{%- endcomment -%}

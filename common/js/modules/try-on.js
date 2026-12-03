@@ -1,4 +1,4 @@
-// DEMO ONLY — virtual try-on: lipstick and glasses (snippets/try-on.liquid, user 2026-12-03). Not packaged (scripts/release.js).
+// Merci add-on — virtual try-on: lipstick and glasses (snippets/addon-try-on.liquid, user 2026-12-03) → assets/addon-try-on.js. Not in the theme package.
 //
 // MediaPipe Face Landmarker (Apache-2.0) is imported from jsDelivr the first time the dialog opens — nothing is
 // added to the theme bundle and pages that never open the try-on download nothing. The camera frame is drawn

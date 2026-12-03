@@ -1,0 +1,108 @@
+{%- comment -%}
+  Merci add-on: back-in-stock "Notify me" form for sold-out variants (no app). Not part of the theme package —
+  install guide: documentation-addons/ (files: this snippet, assets/addon-restock.js, assets/addon-restock.css;
+  one line in snippets/merci-addons.liquid).
+
+  Rendered once per product page when any variant is sold out; assets/addon-restock.js shows it for sold-out
+  variants and rewrites the hidden variant fields — the form element is never replaced, so Shopify's bot
+  protection (hCaptcha on contact / customer forms) keeps working. Normal POST, no AJAX: Shopify blocks
+  contact / customer posts without the captcha token.
+  - mode 'contact':  a contact message to the store email with product, variant, SKU and link
+  - mode 'customer': adds the shopper to Customers, tagged restock, restock-<variant id>, restock-<handle>
+                     (Shopify's customer form = email marketing sign-up → consent note)
+  The theme cannot email shoppers when stock returns: the merchant sends it (Shopify Email or any email app).
+
+  Accepts: position, product, variant (selected), section (the product section)
+{%- endcomment -%}
+{%- liquid
+  # ---- Settings: edit the texts between the quotes ------------------------------------------------------------
+  assign mode = 'contact'
+  assign sold_out_heading = section.settings.sold_out_label | default: 'Currently out of stock.'
+  assign subline = "We'll email you when it's back."
+  assign placeholder = 'Enter your email'
+  assign button_label = 'Notify me'
+  assign success_text = "Thanks! We'll email you when it's back."
+  assign consent_note = "You'll also get our newsletter. Unsubscribe any time."
+  assign message_subject = 'Back-in-stock request'
+  assign field_product = 'Product'
+  assign field_variant = 'Variant'
+  assign field_sku = 'SKU'
+  assign field_link = 'Link'
+  # --------------------------------------------------------------------------------------------------------------
+
+  assign has_sold_out = false
+  for v in product.variants
+    unless v.available
+      assign has_sold_out = true
+      break
+    endunless
+  endfor
+  assign form_id = 'RestockForm-' | append: section.id
+  assign variant_link = request.origin | append: variant.url
+  assign tags = 'restock, restock-' | append: variant.id | append: ', restock-' | append: product.handle
+-%}
+{%- capture email_and_button -%}
+  <label class="visually-hidden" for="NotifyEmail-{{ section.id }}">{{ placeholder }}</label>
+  <input
+    type="email"
+    id="NotifyEmail-{{ section.id }}"
+    name="contact[email]"
+    class="main-product__notify-input"
+    placeholder="{{ placeholder }}"
+    required
+    autocomplete="email"
+    {% if customer %}value="{{ customer.email | escape }}"{% endif %}
+  >
+  <button type="submit" class="main-product__notify-btn">
+    {{ button_label }}
+  </button>
+{%- endcapture -%}
+
+
+{%- if position == 'product-before-stock' and has_sold_out -%}
+{{ 'addon-restock.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'addon-restock.js' | asset_url }}" defer="defer"></script>
+<div class="main-product__restock" data-restock {% if variant.available %}hidden{% endif %}>
+  <p class="main-product__restock-text">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span>
+      <strong>{{ sold_out_heading }}</strong>
+      {{ subline }}
+    </span>
+  </p>
+
+  {%- if mode == 'customer' -%}
+    {%- form 'customer', id: form_id, class: 'main-product__notify-form', data-notify-form: 'customer', data-handle: product.handle -%}
+      <input type="hidden" name="contact[tags]" value="{{ tags | escape }}" data-restock-field="tags">
+      {{ email_and_button }}
+      {%- if consent_note != blank -%}
+        <p class="main-product__notify-consent">{{ consent_note }}</p>
+      {%- endif -%}
+      {%- if form.posted_successfully? -%}
+        <p class="main-product__notify-success" role="status" tabindex="-1" data-restock-posted>{{ success_text }}</p>
+      {%- elsif form.errors -%}
+        <div class="main-product__notify-error" role="alert" tabindex="-1" data-restock-posted>{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+    {%- endform -%}
+  {%- else -%}
+    {%- form 'contact', id: form_id, class: 'main-product__notify-form', data-notify-form: 'contact' -%}
+      <input type="hidden" name="contact[body]" value="{{ message_subject | escape }}">
+      <input type="hidden" name="contact[{{ field_product | escape }}]" value="{{ product.title | escape }}">
+      {%- unless product.has_only_default_variant -%}
+        <input type="hidden" name="contact[{{ field_variant | escape }}]" value="{{ variant.title | escape }}" data-restock-field="title">
+      {%- endunless -%}
+      <input type="hidden" name="contact[{{ field_sku | escape }}]" value="{{ variant.sku | escape }}" data-restock-field="sku">
+      <input type="hidden" name="contact[{{ field_link | escape }}]" value="{{ variant_link | escape }}" data-restock-field="link">
+      <input type="hidden" name="contact[variant_id]" value="{{ variant.id }}" data-restock-field="id">
+      {{ email_and_button }}
+      {%- if form.posted_successfully? -%}
+        <p class="main-product__notify-success" role="status" tabindex="-1" data-restock-posted>{{ success_text }}</p>
+      {%- elsif form.errors -%}
+        <div class="main-product__notify-error" role="alert" tabindex="-1" data-restock-posted>{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+    {%- endform -%}
+  {%- endif -%}
+</div>
+{%- endif -%}

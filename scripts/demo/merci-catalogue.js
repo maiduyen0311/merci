@@ -283,6 +283,13 @@ const STOCK = {
   'Camp Collar Shirt': { 'Sky/M': 0, 'Ecru/S': 0, 'Green/XL': 16 },
 };
 
+const TRY_ON = {
+  'Cat Eye Sunglasses': [0.5, 1.06],
+  'Square Shield Sunglasses': [0.45, 1.1],
+  'Round Metal Sunglasses with Chain': [0.47, 0.95],
+  'Oversized Round Sunglasses': [0.47, 1.06],
+};
+
 const slug = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const products = rows.map((r, i) => {
   const p = {
@@ -308,6 +315,8 @@ const products = rows.map((r, i) => {
     images[`g-${p.handle}-${view}`] = { file };
     p.extraImages = [...(p.extraImages || []), `g-${p.handle}-${view}`];
   }
+  // virtual try-on add-on: glasses with a front-view overlay (assets/tryon-glasses-<handle>.png), [eye line, width]
+  if (TRY_ON[r.title]) { p.tags = ['try-on-glasses']; p.tryOn = TRY_ON[r.title]; }
   if (SOLD_OUT[r.title]) p.soldOut = SOLD_OUT[r.title];
   if (PREORDER[r.title]) p.preorder = PREORDER[r.title];
   if (STOCK[r.title]) p.stock = STOCK[r.title];

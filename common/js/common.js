@@ -27,14 +27,10 @@ import AnnouncementBar from './modules/announcement-bar.js';
 import BackToTop from './modules/back-to-top.js';
 import SearchCategory from './modules/search-category.js';
 import StyleSwitcher from './modules/style-switcher.js';
-// DEMO-ONLY (not packaged): shop the look hotspots
-import McShopTheLook from './modules/mc-shop-the-look.js'; // demo-only
-import McVideoReels from './modules/mc-video-reels.js'; // demo-only
-import TryOn from './modules/try-on.js'; // demo-only
 import CollectionView from './modules/collection-view.js';
 import CartPage from './modules/cart-page.js';
 import HeaderAccount from './modules/header-account.js';
-import MiniCart from './modules/mini-cart.js';
+import MiniCart, { addToCart, toast } from './modules/mini-cart.js';
 import DealProduct from './modules/deal-product.js';
 import ProductBundle from './modules/product-bundle.js';
 import SalesPopup from './modules/sales-popup.js';
@@ -47,6 +43,7 @@ import './modules/tm-scroller.js'; // defines <tm-scroller>
 import { formatMoney } from './modules/money.js';
 
 window.TmMoney = { formatMoney }; // for inline section scripts (PDP)
+window.TmCart = { addToCart, toast }; // for the customization add-ons (assets/addon-*.js) and inline scripts
 
 const initThemeScripts = () => {
   languageflag();
@@ -76,9 +73,6 @@ const initThemeScripts = () => {
   BackToTop.init();
   SearchCategory.init();
   StyleSwitcher.init();
-  McShopTheLook.init(); // demo-only
-  McVideoReels.init(); // demo-only
-  TryOn.init(); // demo-only
   CollectionView.init();
   CartPage.init();
   HeaderAccount.init();

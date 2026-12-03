@@ -15,11 +15,11 @@
  * Buyers are store owners, not developers: the package holds only what goes into Shopify plus the guide —
  * no source, package.json, webpack or build tooling.
  *
- * Demo-only features are cut out of the shipped theme (user 2026-11-26, .claude/memory/packaging-scope.md):
- *   - "Notify me" back-in-stock form (snippets/restock-form.liquid + code between demo-only:restock markers)
- *   - Shoppable videos (sections/mc-video-reels.liquid) and Shop the look (sections/mc-shop-the-look.liquid)
- *   - Virtual try-on, lipstick + glasses (snippets/try-on.liquid, common/js/modules/try-on.js, assets/tryon-*.png,
- *     demo-only:try-on blocks)
+ * Customization add-ons are cut out of the shipped theme (user 2026-11-26 / 2026-12-03, sold as a service, packed
+ * separately by scripts/addons-build.js): "Notify me" back-in-stock form (snippets/addon-restock.liquid), Shoppable
+ * videos (sections/mc-video-reels.liquid), Shop the look (sections/mc-shop-the-look.liquid), Virtual try-on
+ * (snippets/addon-try-on.liquid, assets/tryon-*.png demo overlays) + their assets/addon-*.js|css bundles
+ * (common/js/addons, common/scss/addons). The theme keeps only the empty slot snippets/merci-addons.liquid.
  * Markers: a block between `demo-only:<name>` and `/demo-only:<name>` lines (Liquid comment, // or /* … *\/)
  * and single lines ending in `// demo-only` are removed — from the Liquid files and from a copy of common/
  * that the CSS / JS bundle is built from (TM_SRC). The working tree is never modified.
@@ -60,13 +60,12 @@ const THEME_DIRS = ['assets', 'config', 'layout', 'locales', 'sections', 'snippe
 const DROP_FILES = [
   'sections/mc-video-reels.liquid',
   'sections/mc-shop-the-look.liquid',
-  'snippets/restock-form.liquid',
-  'snippets/try-on.liquid', // virtual try-on, lipstick + glasses (demo-only, customization service)
+  'snippets/addon-restock.liquid',
+  'snippets/addon-try-on.liquid',
 ];
+const DROP_ASSETS = /^(addon-|tryon-)/; // add-on bundles + the demo's glasses overlays
 const DROP_SECTION_TYPES = ['mc-video-reels', 'mc-shop-the-look'];
-const DROP_PRODUCT_SETTINGS = ['show_restock_form', 'restock_mode', 'restock_consent', 'notify_me_sub', 'notify_me_placeholder', 'notify_me_label', 'notify_me_success'];
-const DROP_LOCALE_KEYS = /^restock_/; // templates.contact.form.restock_* (the contact-form fields of the restock form)
-const LEFTOVER = /restock-form|mc-video-reels|mc-shop-the-look|McVideoReels|McShopTheLook|data-restock|show_restock_form|try-on|tryon-|TryOn|mediapipe/;
+const LEFTOVER = /addon-|restock-form|mc-video-reels|mc-shop-the-look|McVideoReels|McShopTheLook|data-restock|show_restock_form|try-on|tryon-|TryOn|mediapipe/;
 
 /** Remove demo-only blocks / lines from a text file. */
 function stripDemoOnly(text) {
@@ -110,9 +109,9 @@ try {
   walk(path.join(src, 'common'), (p) => {
     if (/\.(js|scss)$/.test(p)) fs.writeFileSync(p, stripDemoOnly(fs.readFileSync(p, 'utf8')));
   });
-  for (const f of ['common/js/modules/mc-video-reels.js', 'common/js/modules/mc-shop-the-look.js', 'common/js/modules/try-on.js',
-    'common/scss/section/_mc-video-reels.scss', 'common/scss/section/_mc-shop-the-look.scss', 'common/scss/section/_try-on.scss']) {
-    fs.rmSync(path.join(src, f), { force: true });
+  for (const f of ['common/js/addons', 'common/scss/addons', 'common/js/modules/mc-video-reels.js', 'common/js/modules/mc-shop-the-look.js',
+    'common/js/modules/try-on.js', 'common/js/modules/restock.js', 'common/js/modules/theme-cart.js']) {
+    fs.rmSync(path.join(src, f), { recursive: true, force: true });
   }
   run('npm run build', { env: { ...process.env, TM_SRC: src } });
 
@@ -122,8 +121,7 @@ try {
     fs.cpSync(path.join(root, dir), path.join(stage, dir), { recursive: true, filter: (p) => !/\.map$/.test(p) });
   }
   for (const f of DROP_FILES) fs.rmSync(path.join(stage, f), { force: true });
-  // try-on glasses overlays (demo-only)
-  for (const f of fs.readdirSync(path.join(stage, 'assets'))) if (/^tryon-/.test(f)) fs.rmSync(path.join(stage, 'assets', f));
+  for (const f of fs.readdirSync(path.join(stage, 'assets'))) if (DROP_ASSETS.test(f)) fs.rmSync(path.join(stage, 'assets', f));
   walk(stage, (p) => {
     if (p.endsWith('.liquid')) fs.writeFileSync(p, stripDemoOnly(fs.readFileSync(p, 'utf8')));
   });
@@ -137,32 +135,6 @@ try {
     drop.forEach((k) => delete tpl.data.sections[k]);
     tpl.data.order = (tpl.data.order || []).filter((k) => !drop.includes(k));
     writeJson(p, tpl);
-  }
-
-  // main-product: the back-in-stock settings, and sold-out values are disabled again (no form to show)
-  const pdp = path.join(stage, 'sections/main-product.liquid');
-  let liquid = fs.readFileSync(pdp, 'utf8');
-  liquid = liquid.replace('{% unless value_available or section.settings.show_restock_form %}', '{% unless value_available %}');
-  liquid = liquid.replace(/\{% schema %\}([\s\S]*?)\{% endschema %\}/, (all, json) => {
-    const s = JSON.parse(json);
-    s.settings = s.settings.filter((st) => !DROP_PRODUCT_SETTINGS.includes(st.id) && st.content !== 'Back-in-stock form');
-    return `{% schema %}\n${JSON.stringify(s, null, 2)}\n{% endschema %}`;
-  });
-  fs.writeFileSync(pdp, liquid);
-
-  // locales: the restock contact-form keys
-  for (const file of fs.readdirSync(path.join(stage, 'locales'))) {
-    if (file.includes('.schema.')) continue;
-    const p = path.join(stage, 'locales', file);
-    const loc = readJson(p);
-    const prune = (o) => {
-      for (const k of Object.keys(o)) {
-        if (DROP_LOCALE_KEYS.test(k)) delete o[k];
-        else if (o[k] && typeof o[k] === 'object') prune(o[k]);
-      }
-    };
-    prune(loc.data);
-    writeJson(p, loc);
   }
 
   // settings: the style panel ships switched off (the merchant turns it on: Theme settings → Style switcher)

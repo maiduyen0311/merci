@@ -278,30 +278,8 @@
           </p>
         {%- endif -%}
 
-        {%- comment -%}demo-only:restock{%- endcomment -%}
-        {%- comment -%}
-          Back-in-stock form: rendered once if any variant is sold out, shown/updated by JS per variant (never
-          re-rendered — keeps Shopify's captcha attached). Stock line below: re-rendered per variant.
-        {%- endcomment -%}
-        {%- liquid
-          assign has_sold_out = false
-          if section.settings.show_restock_form
-            for v in product.variants
-              unless v.available
-                assign has_sold_out = true
-                break
-              endunless
-            endfor
-          endif
-          assign show_restock = false
-          if has_sold_out and in_stock == false
-            assign show_restock = true
-          endif
-        -%}
-        {%- if has_sold_out -%}
-          {%- render 'restock-form', product: product, variant: current_variant, section: section -%}
-        {%- endif -%}
-        {%- comment -%}/demo-only:restock{%- endcomment -%}
+        {%- comment -%} Customization add-ons (snippets/merci-addons.liquid, empty in the theme package) {%- endcomment -%}
+        {%- render 'merci-addons', position: 'product-before-stock', product: product, variant: current_variant, section: section -%}
         <div class="main-product__stock" data-stock-block>
         {%- if section.settings.show_low_stock -%}
           {%- liquid
@@ -317,10 +295,6 @@
               assign urgency_state = 'low'
             endif
             if inventory_qty <= 0 and in_stock
-              assign urgency_state = 'untracked'
-            endif
-            # sold out + back-in-stock form (demo only): the form box above already says so
-            if urgency_state == 'sold_out' and show_restock
               assign urgency_state = 'untracked'
             endif
           -%}
@@ -405,8 +379,7 @@
                         name="option-{{ option.position }}"
                         value="{{ value | escape }}"
                         {% if value == option.selected_value %}checked{% endif %}
-                        {%- comment -%} back-in-stock form on: sold-out values stay selectable (crossed out) so shoppers reach the form {%- endcomment -%}
-                        {% unless value_available or section.settings.show_restock_form %}disabled{% endunless %}
+                        {% unless value_available %}disabled{% endunless %}
                       >
                       {%- if is_color -%}{% render 'swatch', swatch: value.swatch, name: value %}{%- endif -%}
                       <span>{{ value }}</span>
@@ -418,9 +391,7 @@
             </div>
           {%- endunless -%}
 
-          {%- comment -%}demo-only:try-on{%- endcomment -%}
-          {%- render 'try-on', product: product, section_id: section.id, part: 'button' -%}
-          {%- comment -%}/demo-only:try-on{%- endcomment -%}
+          {%- render 'merci-addons', position: 'product-after-variants', product: product, variant: current_variant, section: section -%}
 
           {%- if product.selling_plan_groups.size > 0 -%}
             {%- comment -%} Subscriptions / selling plans (apps such as Shopify Subscriptions) {%- endcomment -%}
@@ -809,9 +780,7 @@
 
 {%- if section.settings.show_action_row -%}
   {%- render 'size-finder', product: product, section_id: section.id, part: 'dialog' -%}
-  {%- comment -%}demo-only:try-on{%- endcomment -%}
-  {%- render 'try-on', product: product, section_id: section.id, part: 'dialog' -%}
-  {%- comment -%}/demo-only:try-on{%- endcomment -%}
+  {%- render 'merci-addons', position: 'product-end', product: product, variant: current_variant, section: section -%}
 {%- endif -%}
 
 {%- if section.settings.show_action_row and section.settings.action_size_guide_label != blank -%}
@@ -916,7 +885,8 @@
         updateAvailability(variant);
         var stockBlock = root.querySelector('[data-stock-block]');
         if (stockBlock) stockBlock.hidden = !variant; // no such combination: no stale stock line
-        updateRestock(variant); // demo-only
+        // add-ons (and apps) follow the selection: event on the section root, bubbles to document
+        root.dispatchEvent(new CustomEvent('merci:variant-change', { bubbles: true, detail: { variant: variant || null, sectionId: {{ section.id | json }} } }));
         if (!variant) return;
         updateVariantBlocks(variant);
         var priceEl = root.querySelector('.main-product__price-current');
@@ -987,33 +957,6 @@
         stickyAdd.textContent = available ? (preorder ? stickyAdd.dataset.preorderLabel : stickyAdd.dataset.addLabel) : stickyAdd.dataset.soldOutLabel;
       }
     }
-
-    // demo-only:restock
-    // Back-in-stock form: shown for sold-out variants only; hidden fields follow the selection.
-    // Updated in place (not re-rendered) so Shopify's captcha stays bound to the form.
-    function updateRestock(variant) {
-      var box = root.querySelector('[data-restock]');
-      if (!box) return;
-      var soldOut = !!(variant && !variant.available);
-      box.hidden = !soldOut;
-      if (!soldOut) return;
-      var form = box.querySelector('[data-notify-form]');
-      var set = function (name, value) {
-        var input = box.querySelector('[data-restock-field="' + name + '"]');
-        if (input) input.value = value;
-      };
-      set('title', variant.title);
-      set('sku', variant.sku || '');
-      set('id', variant.id);
-      set('link', window.location.origin + window.location.pathname + '?variant=' + variant.id);
-      if (form && form.dataset.handle) {
-        set('tags', 'restock, restock-' + variant.id + ', restock-' + form.dataset.handle);
-      }
-      // a message from an earlier post belongs to the variant it was sent for
-      var posted = box.querySelector('[data-restock-posted]');
-      if (posted) posted.remove();
-    }
-    // /demo-only:restock
 
     // Unit price + pickup availability: re-render this section for the variant (Section
     // Rendering API) and copy both blocks, the same way Dawn refreshes variant data.
@@ -1430,15 +1373,6 @@
       });
     }
 
-    // demo-only:restock
-    // Back-in-stock form (snippets/restock-form) posts normally (Shopify's captcha + redirect back here):
-    // after a post, bring the success / error message into view.
-    var restockPosted = root.querySelector('[data-restock-posted]');
-    if (restockPosted) {
-      restockPosted.scrollIntoView({ block: 'center' });
-      restockPosted.focus({ preventScroll: true });
-    }
-    // /demo-only:restock
   })();
 </script>
 
@@ -1520,26 +1454,6 @@
     { "type": "text", "id": "critical_stock_label", "label": "Critical-stock label", "default": "Last" },
     { "type": "text", "id": "critical_stock_sub", "label": "Critical-stock subline", "default": "Order now before it sells out." },
     { "type": "text", "id": "sold_out_label", "label": "Sold-out heading", "default": "Currently out of stock." },
-
-    { "type": "header", "content": "Back-in-stock form", "info": "Shown on sold-out variants. Each sign-up reaches you as a contact-form email with the product, variant, SKU and link. The theme does not email shoppers when stock returns: filter Customers by tag and send with Shopify Email or your email app." },
-    { "type": "checkbox", "id": "show_restock_form", "label": "Show back-in-stock form", "default": true },
-    {
-      "type": "select",
-      "id": "restock_mode",
-      "label": "Save sign-ups as",
-      "options": [
-        { "value": "contact", "label": "Email to the store (product, variant, SKU, link)" },
-        { "value": "customer", "label": "Customer tagged restock-[variant ID]" }
-      ],
-      "default": "contact",
-      "info": "Email: sent to your store email, like the contact form. Customer: tagged restock, restock-[variant ID] and restock-[product handle]; Shopify subscribes them to email marketing."
-    },
-    { "type": "text", "id": "restock_consent", "label": "Consent note", "info": "Shown under the form when sign-ups are saved as customers.", "default": "You'll also get our newsletter. Unsubscribe any time." },
-    { "type": "text", "id": "notify_me_sub", "label": "Sold-out subline", "default": "We'll email you when it's back." },
-    { "type": "text", "id": "notify_me_placeholder", "label": "Notify-me input placeholder", "default": "Enter your email" },
-    { "type": "text", "id": "notify_me_label", "label": "Notify-me button label", "default": "Notify me" },
-    { "type": "text", "id": "notify_me_success", "label": "Notify-me success message", "default": "Thanks! We'll email you when it's back." },
-
     { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "add_to_cart_label", "label": "Add-to-cart label", "default": "ADD TO CART" },
     { "type": "checkbox", "id": "show_buy_it_now", "label": "Show Buy It Now button", "default": true },
