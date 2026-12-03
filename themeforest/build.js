@@ -1,18 +1,25 @@
 #!/usr/bin/env node
 /**
- * ThemeForest upload folder + intro page, built from the demo screenshots (themeforest/capture.js).
+ * Everything for the ThemeForest upload form, in one folder (not part of the buyer package), + the intro page.
+ * Same layout as the Top Market and Occasion upload kits.
  *
- *   node themeforest/build.js [path/to/merci-themeforest-vX.zip]     (run by `npm run release`)
+ *   node themeforest/build.js [path/to/merci-themeforest-vX.zip]     (run at the end of `npm run release`)
  *
  * dist/themeforest-upload/
- *   main-file/merci-themeforest-vX.zip   "Main file" of the upload form (the buyer download)
- *   thumbnail.png                        80×80
- *   theme-preview.zip                    01_preview.jpg (590×300) + numbered screenshots
- *   banners/*.jpg                        images used in the description → upload to iphoenixthemes.com/themes/merci/themeforest/
- *   description.html                     paste into the item description (HTML)
- *   listing.md                           title, tags, fields of the upload form
- *   UPLOAD-GUIDE.md                      step-by-step upload checklist (Vietnamese, for the team)
- *   intro/                               the intro page → upload to iphoenixthemes.com/themes/merci/
+ *   1-main-file/merci-themeforest-v<version>.zip     "Main File(s)"   (built by npm run release)
+ *   2-thumbnail/thumbnail.png                        "Thumbnail"      80 × 80
+ *   3-theme-preview/merci-preview-v<version>.zip     "Theme Preview"  01_preview.jpg (590 × 300) + gallery screenshots
+ *   3-theme-preview/inline-preview-590x300.jpg       the same 01_preview.jpg, to check it
+ *   4-description-images/01-hero.jpg … 11-addons.jpg banners used by the description, 1180 px wide
+ *                                                    (host them at iphoenixthemes.com/themes/merci/themeforest/)
+ *   5-listing/                                       copies of themeforest/content/: name, description HTML, tags,
+ *                                                    reviewer message, changelog, pre-sale FAQ
+ *   UPLOAD-GUIDE.md                                  which file goes into which form field
+ * intro/                                             the intro page → iphoenixthemes.com/themes/merci/
+ *
+ * Images are drawn in headless Chrome from the demo screenshots (dist/.shots, themeforest/capture.js) and the
+ * documentation images (documentation/images: scripts/docs-shots.js, themeforest/capture-admin.js).
+ * Every image the description HTML loads must be one of the banners built here (checked before anything is written).
  */
 const fs = require('fs');
 const path = require('path');
@@ -20,188 +27,238 @@ const { execSync } = require('child_process');
 const { chromium } = require('playwright');
 const C = require('./content');
 const VIDEOS = require('./videos');
-const ADDON_IMG = path.join(__dirname, '..', 'documentation-addons', 'images');
-const jpg = (file) => 'data:image/jpeg;base64,' + fs.readFileSync(file).toString('base64');
 
 const ROOT = path.join(__dirname, '..');
 const SHOTS = path.join(ROOT, 'dist', '.shots');
+const DOC_IMG = path.join(ROOT, 'documentation', 'images');
+const ADDON_IMG = path.join(ROOT, 'documentation-addons', 'images');
+const CONTENT = path.join(__dirname, 'content');
 const OUT = path.join(ROOT, 'dist', 'themeforest-upload');
 const mainZip = process.argv[2] || path.join(ROOT, 'dist', `merci-themeforest-v${C.version}.zip`);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const img = (name) => 'data:image/png;base64,' + fs.readFileSync(path.join(SHOTS, `${name}.png`)).toString('base64');
+const dir = (name) => { const d = path.join(OUT, name); fs.mkdirSync(d, { recursive: true }); return d; };
+const dataUrl = (file) => `data:image/${file.endsWith('.png') ? 'png' : 'jpeg'};base64,${fs.readFileSync(file).toString('base64')}`;
+const img = (name) => dataUrl(path.join(SHOTS, `${name}.png`)); // demo screenshot (1440 × 900, phones 780 × 1688)
+const doc = (name) => dataUrl(path.join(DOC_IMG, `${name}.jpg`)); // documentation screenshot
+const jpg = (file) => dataUrl(file);
+
+// Description banners: [file, height]. 02-item-description.html may only load these.
+const BANNERS = [
+  ['01-hero.jpg', 900], ['02-highlights.jpg', 500], ['03-demo-home.jpg', 1420], ['04-built-in.jpg', 700],
+  ['05-features.jpg', 1960], ['06-palettes.jpg', 900], ['07-layouts.jpg', 900], ['08-theme-editor.jpg', 800],
+  ['09-inner-pages.jpg', 1400], ['10-mobile.jpg', 900], ['11-addons.jpg', 700],
+];
+const description = fs.readFileSync(path.join(CONTENT, '02-item-description.html'), 'utf8');
+const used = [...description.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+const unknown = used.filter((src) => !BANNERS.some(([f]) => src === C.bannerBase + f));
+if (unknown.length) throw new Error(`02-item-description.html loads images that BANNERS does not build:\n  ${unknown.join('\n  ')}`);
 
 if (!fs.existsSync(path.join(SHOTS, 'home.png'))) {
   console.log('▶ No screenshots yet — capturing the demo first');
   execSync(`node "${path.join(__dirname, 'capture.js')}"`, { stdio: 'inherit' });
 }
-fs.rmSync(OUT, { recursive: true, force: true });
-for (const d of ['main-file', 'banners', 'preview']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 
-const FONT = `font-family: Mandali, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;`;
-const BASE_CSS = `*{box-sizing:border-box} body{margin:0;${FONT} color:#231e17;-webkit-font-smoothing:antialiased}
-  .eyebrow{color:#9c524c;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-  .shot{display:block;border-radius:10px;box-shadow:0 18px 40px rgba(35,30,23,.18);object-fit:cover;object-position:top}
-  .phone{display:block;border:6px solid #231e17;border-radius:26px;box-shadow:0 18px 40px rgba(35,30,23,.22);object-fit:cover;object-position:top}`;
+// Merci look: espresso, blush, rose; Mandali (the theme font, Google Fonts)
+const DARK = 'linear-gradient(135deg,#231e17 0%,#2c241d 55%,#3a2c25 100%)';
+const BASE_CSS = `*{box-sizing:border-box} html,body{margin:0}
+  body{font-family:Mandali,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.3;color:#231e17;-webkit-font-smoothing:antialiased}
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;color:#9c524c;font-size:15px;letter-spacing:.24em;text-transform:uppercase}
+  .eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:currentColor}
+  .dark .eyebrow{color:#f2c4bf}
+  h2.t{margin:14px 0 0;text-align:center;font-size:52px;line-height:1.12;font-weight:400;letter-spacing:-.01em}
+  h2.t em{font-style:normal;color:#bf7069} .dark h2.t{color:#fff} .dark h2.t em{color:#f2c4bf}
+  p.sub{margin:14px auto 0;max-width:820px;text-align:center;font-size:21px;line-height:1.5;color:#5b534e} .dark p.sub{color:#d9cfc9}
+  .bf{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -22px rgba(35,30,23,.45)}
+  .bf>i{display:flex;gap:7px;align-items:center;height:30px;padding:0 14px;background:#f3ece9}
+  .bf>i b{width:10px;height:10px;border-radius:50%;background:#e0b4ae} .bf>i b+b{background:#ead3c9} .bf>i b+b+b{background:#d9d0cb}
+  .bf.sm>i{height:12px;padding:0 6px;gap:3px} .bf.sm>i b{width:5px;height:5px}
+  .bf img{display:block;width:100%;object-fit:cover;object-position:top}
+  .ph{border:9px solid #17120e;border-radius:34px;overflow:hidden;background:#17120e;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+  .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px}
+  .ph.sm{border-width:4px;border-radius:14px} .ph.sm img{border-radius:10px}
+  .chip{display:inline-block;padding:9px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:18px}
+  .chip.on{background:#bf7069;border-color:#bf7069}
+  .tile{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(35,30,23,.35)}
+  .tile img{display:block;width:100%;object-fit:cover;object-position:top}
+  .tile div{padding:14px 18px 16px} .tile b{display:block;font-size:21px;font-weight:400} .tile span{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:#6b6461}`;
+const FONT_LINK = '<link href="https://fonts.googleapis.com/css2?family=Mandali&display=block" rel="stylesheet">';
 
-async function render(page, html, file, { width, height, type = 'jpeg' }) {
+async function render(page, html, file, { width, height, type = 'jpeg', quality = 82 }) {
   await page.setViewportSize({ width, height });
-  await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}</style></head><body>${html}</body></html>`, { waitUntil: 'load' });
-  await page.waitForTimeout(150);
-  await page.screenshot({ path: file, type, quality: type === 'jpeg' ? 88 : undefined, clip: { x: 0, y: 0, width, height } });
+  await page.setContent(`<!doctype html><html><head><meta charset="utf-8">${FONT_LINK}<style>${BASE_CSS}</style></head><body>${html}</body></html>`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: file, type, quality: type === 'jpeg' ? quality : undefined, clip: { x: 0, y: 0, width, height } });
 }
+const frame = (src, h, cls = '', pos = 'top') => `<div class="bf ${cls}"><i><b></b><b></b><b></b></i><img src="${src}" style="height:${h}px;object-position:${pos}"></div>`;
+const phone = (src, w, h, cls = '') => `<div class="ph ${cls}" style="width:${w}px;height:${h}px"><img src="${src}"></div>`;
+const head = (eyebrow, title, sub = '') => `<div style="position:absolute;left:60px;right:60px;top:58px"><div class="eyebrow">${eyebrow}</div><h2 class="t">${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div>`;
+
+// 24 × 24 stroke icons (rose) for the "built in" tiles
+const ICON = {
+  bag: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M12 11v4M10 13h4"/>',
+  gift: '<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',
+  spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  ruler: '<path d="M4 15 15 4l5 5L9 20z"/><path d="M8 11l1.5 1.5M11 8l1.5 1.5M14 5l1.5 1.5"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/>',
+  phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10.5 18h3"/>',
+};
+const icon = (k) => `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f2c4bf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+const BUILT_IN = [
+  ['bag', 'Quick add with sizes'], ['gift', 'Cart rewards bar'], ['spark', 'Complete the look'], ['truck', 'Delivery dates'],
+  ['clock', 'Pre-order'], ['ruler', 'Find my size'], ['search', 'Smart search'], ['grid', 'Mega menu'],
+  ['heart', 'Wishlist & compare'], ['bell', 'Countdown bar'], ['mail', 'Popups & cookies'], ['phone', 'Mobile bottom bar'],
+];
 
 (async () => {
+  fs.rmSync(OUT, { recursive: true, force: true });
   const browser = await chromium.launch({ channel: 'chrome' });
   const page = await (await browser.newContext({ deviceScaleFactor: 1 })).newPage();
 
-  // --- thumbnail 80×80 -----------------------------------------------------------------------------------
-  await render(page, `<div style="width:80px;height:80px;display:grid;place-items:center;background:#f2d0d0">
-      <div style="text-align:center;line-height:1"><div style="font-size:21px;letter-spacing:.06em;font-weight:500">MERCI</div>
-      <div style="margin-top:5px;font-size:8px;letter-spacing:.18em;color:#9c524c;font-weight:700">SHOPIFY 2.0</div></div></div>`,
-  path.join(OUT, 'thumbnail.png'), { width: 80, height: 80, type: 'png' });
+  // 1. Main file ---------------------------------------------------------------------------------------------
+  if (fs.existsSync(mainZip)) fs.copyFileSync(mainZip, path.join(dir('1-main-file'), path.basename(mainZip)));
+  else console.warn(`! main file not found (${path.relative(ROOT, mainZip)}): run npm run release (1-main-file left empty)`);
 
-  // --- inline preview 590×300 ----------------------------------------------------------------------------
-  await render(page, `<div style="position:relative;width:590px;height:300px;overflow:hidden;background:linear-gradient(120deg,#f9f1ef,#f2d0d0)">
-      <div style="position:absolute;left:30px;top:44px;width:230px">
-        <div class="eyebrow">Shopify OS 2.0 theme</div>
-        <div style="margin-top:10px;font-size:46px;letter-spacing:.04em;font-weight:500">MERCI.</div>
-        <div style="margin-top:6px;font-size:15px;line-height:1.45">Fashion &amp; accessories store with app-level selling tools built in</div>
-        <div style="margin-top:18px;display:flex;gap:6px;flex-wrap:wrap;font-size:10.5px">
-          ${['Quick add', 'Cart rewards', 'Pre-order', '5 palettes'].map((x) => `<span style="padding:4px 9px;border-radius:99px;background:#fff">${x}</span>`).join('')}</div>
-      </div>
-      <img class="shot" src="${img('home')}" style="position:absolute;left:280px;top:34px;width:380px;height:238px">
-      <img class="phone" src="${img('mobile-product')}" style="position:absolute;left:468px;top:96px;width:104px;height:200px;border-width:4px;border-radius:16px">
-    </div>`, path.join(OUT, 'preview', '01_preview.jpg'), { width: 590, height: 300 });
+  // 2. Thumbnail 80 × 80 ------------------------------------------------------------------------------------
+  await render(page, `<div style="position:relative;width:80px;height:80px;overflow:hidden;background:${DARK};display:grid;place-items:center">
+      <div style="position:absolute;right:-20px;bottom:-20px;width:56px;height:56px;border-radius:50%;background:rgba(191,112,105,.35)"></div>
+      <div style="position:relative;color:#fff;font-size:21px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
+      <b style="position:absolute;right:4px;top:4px;padding:1px 4px;border-radius:4px;background:#bf7069;color:#fff;font:700 8px/1.3 Arial,sans-serif">2.0</b></div>`,
+  path.join(dir('2-thumbnail'), 'thumbnail.png'), { width: 80, height: 80, type: 'png' });
 
-  // --- screenshots (theme preview zip) ------------------------------------------------------------------
-  const SCREENS = [
-    ['02_home', 'home-full', 'Homepage'], ['03_collection', 'collection', 'Collection page — sidebar right'],
-    ['04_collection-grid', 'collection-grid', 'Product grid with promo tile'], ['05_card-quick-add', 'card-hover', 'Quick add with size chips'],
-    ['06_product', 'product', 'Product page'], ['07_quick-view', 'quick-view', 'Quick view'], ['08_cart', 'cart', 'Cart drawer with rewards and recommendations'],
-    ['09_mega-menu', 'mega-menu', 'Mega menu'], ['10_search', 'search', 'Smart search'], ['11_style-panel', 'style-panel', 'Style panel — colour palettes'],
-    ['12_palette-sage', 'palette-sage', 'Sage palette'], ['13_palette-ocean', 'palette-ocean', 'Ocean palette'], ['14_palette-terracotta', 'palette-terracotta', 'Terracotta palette'],
-    ['15_layout-filter-drawer', 'layout-drawer', 'Layout: filters in a drawer'], ['16_layout-header-inline', 'layout-header-inline', 'Layout: inline header'],
+  // 3. Theme preview: 01_preview.jpg (inline preview) + gallery ---------------------------------------------
+  const stage = dir('.preview');
+  await render(page, `<div style="position:relative;width:590px;height:300px;overflow:hidden;background:radial-gradient(60% 80% at 0% 0%,rgba(191,112,105,.38),transparent 70%),${DARK};color:#d9cfc9">
+      <div style="position:absolute;left:28px;top:26px;color:#fff;font-size:34px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
+      <div style="position:absolute;left:28px;top:72px;padding:3px 10px;border-radius:30px;background:rgba(255,255,255,.12);color:#fff;font-size:10px;letter-spacing:.14em">SHOPIFY ONLINE STORE 2.0</div>
+      <div style="position:absolute;left:28px;top:100px;width:270px;color:#fff;font-size:24px;line-height:1.15">Fashion &amp; Accessories <span style="color:#f2c4bf">Shopify Theme</span></div>
+      <p style="position:absolute;left:28px;top:160px;width:250px;margin:0;font-size:11.5px;line-height:1.5">Quick add, cart rewards, delivery dates, pre-order and a size finder — built in, no apps.</p>
+      <div style="position:absolute;left:28px;bottom:26px;width:270px;display:flex;flex-wrap:wrap;gap:6px">
+        ${['Quick add', 'Cart rewards', 'Pre-order', '5 palettes'].map((x, i) => `<span style="padding:4px 10px;border-radius:30px;border:1px solid ${i ? 'rgba(255,255,255,.25)' : '#bf7069'};background:${i ? 'transparent' : '#bf7069'};color:#fff;font-size:10px">${x}</span>`).join('')}</div>
+      <div style="position:absolute;left:330px;top:52px;width:230px;transform:rotate(6deg)">${frame(img('collection'), 150, 'sm')}</div>
+      <div style="position:absolute;left:300px;top:22px;width:240px;z-index:2">${frame(img('home-full'), 260, 'sm')}</div>
+      <div style="position:absolute;left:498px;top:118px;z-index:3">${phone(img('mobile-product'), 78, 166, 'sm')}</div>
+    </div>`, path.join(stage, '01_preview.jpg'), { width: 590, height: 300, quality: 90 });
+
+  const GALLERY = [
+    ['02_home', 'home-full'], ['03_collection', 'collection'], ['04_collection-grid', 'collection-grid'], ['05_card-quick-add', 'card-hover'],
+    ['06_product', 'product'], ['07_quick-view', 'quick-view'], ['08_cart', 'cart'], ['09_mega-menu', 'mega-menu'], ['10_search', 'search'],
+    ['11_style-panel', 'style-panel'], ['12_palette-sage', 'palette-sage'], ['13_palette-ocean', 'palette-ocean'], ['14_palette-terracotta', 'palette-terracotta'],
+    ['15_layout-filter-drawer', 'layout-drawer'], ['16_layout-header-inline', 'layout-header-inline'],
   ];
-  for (const [file, shot] of SCREENS) {
-    await render(page, `<img src="${img(shot)}" style="display:block;width:1200px">`, path.join(OUT, 'preview', `${file}.jpg`),
-      { width: 1200, height: shot === 'home-full' ? Math.min(9000, Math.round(await imgHeight(page, shot) * 1200 / 1440)) : 750 });
+  for (const [file, shot] of GALLERY) {
+    const h = shot === 'home-full' ? Math.min(9000, Math.round((await imgHeight(page, shot)) * 1180 / 1440)) : Math.round(900 * 1180 / 1440);
+    await render(page, `<img src="${img(shot)}" style="display:block;width:1180px">`, path.join(stage, `${file}.jpg`), { width: 1180, height: h, quality: 86 });
   }
-  await render(page, `<div style="display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:40px;background:#f9f1ef">
-      ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s) => `<img class="phone" src="${img(s)}" style="width:240px;height:520px">`).join('')}</div>`,
-  path.join(OUT, 'preview', '17_mobile.jpg'), { width: 1200, height: 600 });
+  await render(page, `<div style="display:flex;gap:30px;justify-content:center;align-items:flex-start;height:640px;padding:44px;background:#f9f1ef">
+      ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s) => phone(img(s), 250, 540)).join('')}</div>`,
+  path.join(stage, '17_mobile.jpg'), { width: 1180, height: 640, quality: 86 });
+  await render(page, `<img src="${doc('admin-editor')}" style="display:block;width:1180px">`, path.join(stage, '18_theme-editor.jpg'), { width: 1180, height: 738, quality: 86 });
+  const preview = dir('3-theme-preview');
+  zip(stage, path.join(preview, `merci-preview-v${C.version}.zip`));
+  fs.copyFileSync(path.join(stage, '01_preview.jpg'), path.join(preview, 'inline-preview-590x300.jpg'));
+  const galleryCount = fs.readdirSync(stage).length;
+  fs.rmSync(stage, { recursive: true, force: true });
 
-  // --- description banners (900 wide) -------------------------------------------------------------------
-  const banners = [];
-  const banner = async (name, height, html) => {
-    await render(page, `<div style="position:relative;width:900px;height:${height}px;overflow:hidden">${html}</div>`, path.join(OUT, 'banners', `${name}.jpg`), { width: 900, height });
-    banners.push(name);
-  };
-  await banner('01-hero', 520, `<div style="position:absolute;inset:0;background:linear-gradient(120deg,#f9f1ef,#f2d0d0)"></div>
-    <div style="position:absolute;left:50px;top:70px;width:320px"><div class="eyebrow">Shopify Online Store 2.0</div>
-    <div style="margin-top:14px;font-size:64px;letter-spacing:.04em;font-weight:500">MERCI.</div>
-    <div style="margin-top:10px;font-size:20px;line-height:1.45">${esc(C.tagline)}</div></div>
-    <img class="shot" src="${img('home')}" style="position:absolute;left:400px;top:60px;width:560px;height:350px">
-    <img class="phone" src="${img('mobile-home')}" style="position:absolute;left:700px;top:200px;width:150px;height:300px">`);
-  await banner('02-highlights', 470, `<div style="position:absolute;inset:0;background:#fff"></div>
-    <div style="position:absolute;inset:44px 44px;display:grid;grid-template-columns:1fr 1fr;gap:26px 34px">
-    ${C.highlights.map(([h, p], i) => `<div><div style="font-size:30px;color:#bf7069;font-weight:300">0${i + 1}</div><div style="margin-top:4px;font-size:22px;font-weight:600">${esc(h)}</div><div style="margin-top:8px;font-size:15px;line-height:1.55;color:#4b4541">${esc(p)}</div></div>`).join('')}</div>`);
-  const featureBanner = async (name, eyebrow, title, text, shotName) => banner(name, 470, `<div style="position:absolute;inset:0;background:#f9f1ef"></div>
-    <div style="position:absolute;left:44px;top:60px;width:300px"><div class="eyebrow">${eyebrow}</div><div style="margin-top:12px;font-size:30px;line-height:1.2;font-weight:500">${title}</div>
-    <div style="margin-top:14px;font-size:15px;line-height:1.6;color:#4b4541">${text}</div></div>
-    <img class="shot" src="${img(shotName)}" style="position:absolute;left:370px;top:48px;width:600px;height:375px">`);
-  await featureBanner('03-quick-add', 'Product cards', 'Add to cart right from the grid', 'Hover a product, pick a size — the photo follows the colour you chose — and add it without opening the product page.', 'card-hover');
-  await featureBanner('04-cart', 'Cart drawer', 'Rewards and recommendations', 'A three-step rewards bar shows how close the shopper is to free shipping or a discount, and “complete the look” products sit right under the cart.', 'cart');
-  await featureBanner('05-search', 'Smart search', 'Search that helps people buy', 'Recent and popular searches, live product results with prices, and a category box that keeps only the collection the shopper chose.', 'search');
-  await featureBanner('06-palettes', 'Style panel', 'Five colour palettes for your shoppers', 'Turn on the style panel and let customers pick the palette they like. You choose the colours; the store remembers their choice.', 'style-panel');
-  await banner('07-palettes-row', 300, `<div style="position:absolute;inset:0;background:#fff"></div><div style="position:absolute;inset:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
-    ${[['palette-sage', 'Sage'], ['palette-ocean', 'Ocean'], ['palette-terracotta', 'Terracotta']].map(([s, n]) => `<div><img class="shot" src="${img(s)}" style="width:100%;height:200px"><div style="margin-top:10px;text-align:center;font-size:15px">${n}</div></div>`).join('')}</div>`);
-  await featureBanner('08-layouts', 'Layouts', 'Switch the layout, not the theme', 'Centered or inline header, sidebar left or right or filters in a drawer, three card styles and two product galleries — plus ready-made templates.', 'layout-drawer');
-  await banner('09-mobile', 520, `<div style="position:absolute;inset:0;background:linear-gradient(120deg,#f2d0d0,#f9f1ef)"></div>
-    <div style="position:absolute;left:44px;top:60px;width:250px"><div class="eyebrow">Mobile first</div><div style="margin-top:12px;font-size:30px;line-height:1.2;font-weight:500">Made for thumbs</div>
-    <div style="margin-top:14px;font-size:15px;line-height:1.6;color:#4b4541">Bottom navigation bar, sticky add to cart, swipe galleries and a full-screen menu.</div></div>
-    ${['mobile-home', 'mobile-collection', 'mobile-product'].map((s, i) => `<img class="phone" src="${img(s)}" style="position:absolute;left:${320 + i * 190}px;top:${40 + (i % 2) * 30}px;width:170px;height:400px">`).join('')}`);
-
-  // customization add-ons: clearly labelled as a service, not part of the download
-  if (C.customization.every((a) => fs.existsSync(path.join(ADDON_IMG, `${a.img}.jpg`)))) {
-    await banner('10-addons', 470, `<div style="position:absolute;inset:0;background:#231e17"></div>
-      <div style="position:absolute;left:40px;top:34px;right:40px;display:flex;align-items:baseline;gap:16px;color:#fff">
-        <div style="font-size:28px;font-weight:500">Add-ons on request</div>
-        <div style="padding:4px 12px;border-radius:99px;background:#f2d0d0;color:#9c524c;font-size:12px;font-weight:700;letter-spacing:.08em">CUSTOMIZATION SERVICE · NOT IN THE DOWNLOAD</div></div>
-      <div style="position:absolute;left:40px;right:40px;top:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
-      ${C.customization.map((a) => `<div><img src="${jpg(path.join(ADDON_IMG, `${a.img}.jpg`))}" style="display:block;width:100%;height:250px;object-fit:cover;object-position:top;border-radius:8px">
-        <div style="margin-top:10px;color:#fff;font-size:16px;font-weight:600">${esc(a.title)}</div></div>`).join('')}</div>`);
+  // 4. Description banners (1180 px wide) -------------------------------------------------------------------
+  const banners = dir('4-description-images');
+  const B = {};
+  B['01-hero.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:radial-gradient(55% 60% at 0% 0%,rgba(191,112,105,.35),transparent 70%),${DARK}">
+      <div style="position:absolute;left:70px;top:84px;width:560px">
+        <div style="color:#fff;font-size:86px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
+        <div style="display:inline-block;margin-top:26px;padding:8px 20px;border-radius:99px;background:#bf7069;color:#fff;font-size:17px;letter-spacing:.14em">SHOPIFY ONLINE STORE 2.0</div>
+        <div style="margin-top:26px;color:#fff;font-size:62px;line-height:1.08">Fashion &amp; accessories, <span style="color:#f2c4bf">apps built in</span></div>
+        <p style="margin:24px 0 0;color:#d9cfc9;font-size:22px;line-height:1.5">${esc(C.tagline)}</p>
+        <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;width:540px">
+          ${['Online Store 2.0', 'No jQuery', '55+ sections', '31 languages', 'Free updates'].map((x, i) => `<span class="chip${i ? '' : ' on'}">${x}</span>`).join('')}</div>
+      </div>
+      <div style="position:absolute;left:700px;top:160px;width:460px;transform:rotate(6deg)">${frame(img('collection'), 520)}</div>
+      <div style="position:absolute;left:650px;top:96px;width:480px;z-index:2">${frame(img('home-full'), 680)}</div>
+      <div style="position:absolute;left:960px;top:470px;z-index:3">${phone(img('mobile-product'), 180, 380)}</div></div>`;
+  B['02-highlights.jpg'] = `<div style="position:absolute;inset:0;background:#f9f1ef">${head('Merci in numbers', 'Everything below ships in the theme')}
+      <div style="position:absolute;left:60px;right:60px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center">
+      ${[['55+', 'sections & templates'], ['15+', 'built-in selling tools'], ['5', 'shopper colour palettes'], ['31', 'storefront languages']].map(([n, l]) => `<div style="padding:30px 10px;border-radius:16px;background:#fff">
+        <div style="color:#bf7069;font-size:84px;line-height:1">${n}</div><div style="margin-top:12px;font-size:21px;color:#4b4541">${l}</div></div>`).join('')}</div></div>`;
+  B['03-demo-home.jpg'] = `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#f9f1ef,#f2d0d0)">${head('Fashion &amp; accessories · live demo', 'A calm, <em>editorial</em> fashion store')}
+      <div style="position:absolute;left:80px;top:230px;width:495px">${frame(img('home-full'), 1110)}</div>
+      <div style="position:absolute;left:605px;top:230px;width:495px">${frame(img('home-full'), 1110, '', 'bottom')}</div></div>`;
+  B['04-built-in.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${DARK}">${head('Built in, not bolted on', 'Skip a dozen apps. <em>It\'s all in the theme.</em>', 'Features that usually need paid apps and monthly fees, ready to switch on in the theme editor.')}
+      <div style="position:absolute;left:70px;right:70px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+      ${BUILT_IN.map(([k, t]) => `<div style="display:flex;align-items:center;gap:16px;height:96px;padding:0 22px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:20px;line-height:1.2">${icon(k)}${t}</div>`).join('')}</div></div>`;
+  const FEATS = [
+    ['fe-card-merci', 'Quick add', 'Pick a size on hover, the photo follows the colour.'], ['fe-cart', 'Cart drawer', 'Rewards bar with three goals + “complete the look”.'],
+    ['fe-delivery', 'Delivery dates', '“Order within 3h 20m — ships today”.'], ['fe-size-finder', 'Find my size', 'Height, weight and fit in, a size out.'],
+    ['fe-preorder', 'Pre-order', 'Sold-out variants keep selling, with a ship date.'], ['fe-search', 'Smart search', 'Recent and popular searches, search by category.'],
+    ['fe-mega-menu', 'Mega menu', 'Link columns with a featured product and a banner.'], ['fe-quick-view', 'Quick view', 'Options, gallery and add to cart from any card.'],
+  ];
+  B['05-features.jpg'] = `<div style="position:absolute;inset:0;background:#fff">${head('Features', 'Built to <em>sell more</em>')}
+      <div style="position:absolute;left:70px;right:70px;top:210px;display:grid;grid-template-columns:1fr 1fr;gap:28px 30px">
+      ${FEATS.map(([s, t, d]) => `<div class="tile" style="background:#f9f1ef"><img src="${doc(s)}" style="height:322px"><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div></div>`;
+  B['06-palettes.jpg'] = `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#f9f1ef,#fff)">${head('Style panel', 'Let your shoppers <em>pick the colours</em>', 'Up to five palettes you choose — bars, header, footer and logo change together.')}
+      <div style="position:absolute;left:60px;top:300px;width:700px">${frame(img('style-panel'), 520)}</div>
+      <div style="position:absolute;left:790px;top:300px;width:330px;display:grid;gap:16px">
+      ${[['palette-sage', 'Sage'], ['palette-ocean', 'Ocean'], ['palette-terracotta', 'Terracotta']].map(([s, n]) => `<div class="tile"><img src="${img(s)}" style="height:130px"><div style="padding:8px 14px"><b style="font-size:18px">${n}</b></div></div>`).join('')}</div></div>`;
+  const LAYOUTS = [['fe-header-inline', 'Inline header'], ['fe-filter-drawer', 'Filters in a drawer'], ['fe-collection-left', 'Sidebar left or right'],
+    ['fe-card-classic', 'Classic card'], ['fe-card-minimal', 'Minimal card'], ['fe-product-classic', 'Classic product gallery']];
+  B['07-layouts.jpg'] = `<div style="position:absolute;inset:0;background:#fff">${head('Layouts', 'Switch the layout, <em>not the theme</em>', 'Two headers, three collection layouts, three card styles, two product galleries — plus ready-made templates.')}
+      <div style="position:absolute;left:70px;right:70px;top:290px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+      ${LAYOUTS.map(([s, t]) => `<div class="tile" style="background:#f9f1ef"><img src="${doc(s)}" style="height:206px"><div><b>${t}</b></div></div>`).join('')}</div></div>`;
+  B['08-theme-editor.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${DARK}">${head('Theme editor', 'Change everything. <em>Write no code.</em>')}
+      <div style="position:absolute;left:60px;top:220px;width:760px">${frame(doc('admin-editor'), 470)}</div>
+      <div style="position:absolute;left:860px;top:236px;width:270px;display:grid;gap:11px">
+      ${['55+ sections', 'Color schemes', 'Shopper palettes', 'Cart rewards goals', 'Delivery cut-off', 'Pre-order & size finder', 'Layout templates'].map((x) => `<div style="padding:11px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.16);color:#fff;font-size:19px"><span style="color:#f2c4bf">✓</span>&nbsp; ${x}</div>`).join('')}</div></div>`;
+  const PAGES = [['fe-collection', 'Collection'], ['fe-filter-drawer', 'Filter drawer'], ['fe-product', 'Product'], ['fe-product-classic', 'Product — Classic'],
+    ['fe-quick-view', 'Quick view'], ['fe-cart', 'Cart drawer'], ['fe-search', 'Search'], ['fe-search-empty', 'Search suggestions'],
+    ['fe-wishlist', 'Wishlist'], ['fe-compare', 'Compare'], ['fe-lookbook', 'Lookbook'], ['fe-newsletter', 'Newsletter popup']];
+  B['09-inner-pages.jpg'] = `<div style="position:absolute;inset:0;background:#f9f1ef">${head('Inner pages', 'Every page, <em>designed</em>')}
+      <div style="position:absolute;left:70px;right:70px;top:210px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 28px">
+      ${PAGES.map(([s, t]) => `<div class="tile"><img src="${doc(s)}" style="height:212px"><div style="padding:12px 16px"><b style="font-size:19px">${t}</b></div></div>`).join('')}</div></div>`;
+  B['10-mobile.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${DARK}">${head('Mobile first', 'Made for <em>thumbs</em>', 'Bottom navigation bar, full-screen menu, filter drawer, sticky add to cart and swipe galleries.')}
+      ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s, i) => `<div style="position:absolute;left:${110 + i * 250}px;top:${320 + (i % 2) * 40}px">${phone(img(s), 220, 520)}</div>`).join('')}</div>`;
+  B['11-addons.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${DARK}">${head('Customization service · not in the download', 'Add-ons <em>on request</em>', 'Shown on the demo. We install them on your store, or send an add-on pack with an install guide.')}
+      <div style="position:absolute;left:60px;right:60px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
+      ${C.customization.map((a) => `<div><img src="${jpg(path.join(ADDON_IMG, `${a.img}.jpg`))}" style="display:block;width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px">
+        <div style="margin-top:14px;color:#fff;font-size:19px;line-height:1.3">${esc(a.title)}</div></div>`).join('')}</div></div>`;
+  for (const [file, height] of BANNERS) {
+    await render(page, `<div style="position:relative;width:1180px;height:${height}px;overflow:hidden">${B[file]}</div>`, path.join(banners, file), { width: 1180, height });
+    const kb = fs.statSync(path.join(banners, file)).size / 1024;
+    if (kb > 600) console.warn(`! ${file} is ${kb.toFixed(0)} KB (ThemeForest description images should stay under 600 KB)`);
   }
 
-  // --- description.html ----------------------------------------------------------------------------------
-  const bImg = (n, alt) => `<p><img src="${C.bannerBase}${n}.jpg" alt="${esc(alt)}" width="900"></p>`;
-  const description = `${bImg('01-hero', 'Merci Shopify theme')}
-<h2>${esc(C.tagline)}</h2>
-<p><a href="${C.demo}">Live demo</a> · <a href="${C.docs}">Documentation</a> · <a href="${C.intro}">Feature tour</a>${VIDEOS.watchUrl('tour') ? ` · <a href="${VIDEOS.watchUrl('tour')}">Video tour</a>` : ''} · <a href="${C.support}">Support</a></p>
-${bImg('02-highlights', 'Highlights')}
-${bImg('03-quick-add', 'Quick add on product cards')}
-${bImg('04-cart', 'Cart drawer with rewards and recommendations')}
-${bImg('05-search', 'Smart search')}
-${bImg('06-palettes', 'Style panel with colour palettes')}
-${bImg('07-palettes-row', 'Colour palettes')}
-${bImg('08-layouts', 'Layout options')}
-${bImg('09-mobile', 'Mobile')}
-<h3>Included features — see each one on the live demo</h3>
-<ul>
-${C.features.map((f) => `  <li><strong>${esc(f.title)}</strong> — ${esc(f.text)} <a href="${C.demo}${f.demo}">See it live</a> · <a href="${C.docs}#${f.doc}">Guide</a>${f.video && VIDEOS.watchUrl(f.video) ? ` · <a href="${VIDEOS.watchUrl(f.video)}">Video</a>` : ''}</li>`).join('\n')}
-</ul>
-${C.included.map(([h, list]) => `<h3>${esc(h)}</h3>\n<ul>\n${list.map((x) => `  <li>${esc(x)}</li>`).join('\n')}\n</ul>`).join('\n')}
-<h3>Add-ons — customization service (NOT included in the download)</h3>
-${banners.includes('10-addons') ? bImg('10-addons', 'Add-ons available as a customization service') : ''}
-<p>The live demo also shows these add-ons. They are <strong>not part of the theme files</strong>: we install them for you, or send an add-on pack with a <a href="${C.addonsManual}">step-by-step install guide</a>.</p>
-<ul>
-${C.customization.map((a) => `  <li><strong>${esc(a.title)}</strong> — ${esc(a.text)} <a href="${C.demo}${a.demo}">See it on the demo</a>${a.video && VIDEOS.watchUrl(a.video) ? ` · <a href="${VIDEOS.watchUrl(a.video)}">Video</a>` : ''}</li>`).join('\n')}
-</ul>
-<p>Contact us through the <a href="${C.support}">support page</a> for a quote.</p>
-<h3>Notes</h3>
-<ul>
-  <li>${esc(C.imagesNote)}</li>
-  <li>Requires a Shopify store. Some features use Shopify settings: Markets (currencies), Discounts (cart rewards), Customer Privacy (cookie banner).</li>
-</ul>
-<h3>Changelog</h3>
-<p><strong>v${C.version}</strong> — Initial release</p>
-`;
-  fs.writeFileSync(path.join(OUT, 'description.html'), description);
+  // 5. Listing: copy-ready text for the form (themeforest/content/) -----------------------------------------
+  const listing = dir('5-listing');
+  for (const f of fs.readdirSync(CONTENT).filter((f) => f !== 'README.md')) fs.copyFileSync(path.join(CONTENT, f), path.join(listing, f));
 
-  // --- listing.md ----------------------------------------------------------------------------------------
-  fs.writeFileSync(path.join(OUT, 'listing.md'), `# ThemeForest listing — ${C.name} v${C.version}
+  fs.writeFileSync(path.join(OUT, 'UPLOAD-GUIDE.md'), `# ${C.name} v${C.version} — ThemeForest upload
 
-**Name / title** (max 100 characters): ${C.title}
+| Upload form field | File |
+|---|---|
+| Main File(s) | \`1-main-file/${path.basename(mainZip)}\` |
+| Thumbnail (80 × 80) | \`2-thumbnail/thumbnail.png\` |
+| Theme Preview (ZIP) | \`3-theme-preview/merci-preview-v${C.version}.zip\` (01_preview.jpg 590 × 300 + ${galleryCount - 1} screenshots) |
+| Name, Key features, Tags, Price, Attributes, URLs | \`5-listing/01-item-details.md\` |
+| Description | \`5-listing/02-item-description.html\` (paste the HTML between START and END) |
+| Message to the reviewer | \`5-listing/05-message-to-reviewer.md\` |
 
-**Category:** Shopify → Fashion
-
-**Live preview URL:** ${C.demo}
-(the store must be open — no password page — while the item is reviewed and sold)
-
-**Tags (max 15):** ${C.tags.join(', ')}
-
-**Short description / tagline:** ${C.tagline}
-
-**Compatible browsers:** Chrome, Edge, Firefox, Safari, Opera
-**Software version:** Shopify Online Store 2.0
-**Columns:** 4+
-**Layout:** Responsive
-**Documentation:** Well documented (included in the download + ${C.docs})
-**High resolution:** Yes
-
-**Files in the upload form**
-- Thumbnail: thumbnail.png (80×80)
-- Theme preview: theme-preview.zip (01_preview.jpg 590×300 + screenshots)
-- Main file: main-file/merci-themeforest-v${C.version}.zip
-- Description: description.html (images hosted at ${C.bannerBase})
+Before submitting, upload \`4-description-images/*.jpg\` to
+${C.bannerBase} — the description HTML loads the banners from there.
+Also publish the intro page (\`intro/\` in the repository) at ${C.intro}, the documentation at ${C.docs}
+and the add-on guide (\`documentation-addons/\`) at ${C.addonsManual}.
+Keyword notes, changelog and pre-sale answers: \`5-listing/04-seo-keywords.md\`, \`06-changelog.md\`, \`07-presale-faq.md\`.
 `);
 
-  // --- intro page (source/intro/, also copied to the upload folder) ------------------------------------
-  // Images: the description banners + the storefront shots of the documentation (scripts/docs-shots.js).
+  // Intro page (intro/ in the repository) --------------------------------------------------------------------
+  // Images: the hero banner (og:image) + the storefront shots of the documentation (scripts/docs-shots.js).
   const INTRO = path.join(ROOT, 'intro');
   fs.rmSync(path.join(INTRO, 'images'), { recursive: true, force: true });
   fs.mkdirSync(path.join(INTRO, 'images'), { recursive: true });
-  fs.copyFileSync(path.join(OUT, 'banners', '01-hero.jpg'), path.join(INTRO, 'images', '01-hero.jpg')); // og:image
-  const DOC_IMG = path.join(ROOT, 'documentation', 'images');
+  fs.copyFileSync(path.join(banners, '01-hero.jpg'), path.join(INTRO, 'images', '01-hero.jpg'));
   const missing = INTRO_SHOTS.filter((f) => !fs.existsSync(path.join(DOC_IMG, `${f}.jpg`)));
   if (missing.length) console.log(`! intro: missing ${missing.join(', ')} — run node scripts/docs-shots.js`);
   for (const f of INTRO_SHOTS) if (!missing.includes(f)) fs.copyFileSync(path.join(DOC_IMG, `${f}.jpg`), path.join(INTRO, 'images', `${f}.jpg`));
@@ -211,16 +268,9 @@ ${C.customization.map((a) => `  <li><strong>${esc(a.title)}</strong> — ${esc(a
     else console.log(`! intro: missing add-on image ${a.img} — run node scripts/addons-shots.js`);
   }
   fs.writeFileSync(path.join(INTRO, 'index.html'), introPage());
-  fs.cpSync(INTRO, path.join(OUT, 'intro'), { recursive: true });
-
-  // --- preview zip, main file ----------------------------------------------------------------------------
-  zip(path.join(OUT, 'preview'), path.join(OUT, 'theme-preview.zip'));
-  if (fs.existsSync(mainZip)) fs.copyFileSync(mainZip, path.join(OUT, 'main-file', path.basename(mainZip)));
-  else console.log(`! main file not found (${mainZip}) — run npm run release`);
-  fs.copyFileSync(path.join(__dirname, 'UPLOAD-GUIDE.md'), path.join(OUT, 'UPLOAD-GUIDE.md'));
 
   await browser.close();
-  console.log(`✔ dist/themeforest-upload: thumbnail, theme-preview.zip (${SCREENS.length + 2} images), ${banners.length} banners, description.html, listing.md, intro/`);
+  console.log(`✔ dist/themeforest-upload: main file, thumbnail, theme preview (${galleryCount} images), ${BANNERS.length} description banners, listing (${fs.readdirSync(listing).length} files); intro/`);
 })();
 
 async function imgHeight(page, shot) {

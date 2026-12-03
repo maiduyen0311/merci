@@ -7,7 +7,7 @@ Tạo lại toàn bộ thư mục này bằng `npm run release` (ảnh chụp de
 1. **Bản quyền ảnh trong ảnh xem trước.** Các screenshot và banner chụp từ demo, có cả ảnh Merci v1 (slideshow, banner lớn, Instagram, lookbook) chưa rõ giấy phép (xem `design/IMAGE-CREDITS.md`). Envato yêu cầu có quyền với mọi hình ảnh trong ảnh xem trước. Thay các ảnh đó trên demo bằng ảnh có giấy phép (Pexels/Unsplash hoặc ảnh tự chụp), rồi chạy lại `capture.js` và `build.js`.
 2. **Giấy phép Dawn.** Code nền Dawn có điều kiện về kênh phân phối (`LICENSE-DAWN.md`). Kiểm tra lại điều kiện này trước khi bán trên ThemeForest.
 3. **Demo phải mở công khai.** Store `merci-demo.myshopify.com` không được có trang mật khẩu trong lúc Envato duyệt và trong lúc bán. Demo đang bật panel đổi màu ở chế độ "Theme demo".
-4. **Trang intro.** Trong `themeforest/content.js`, điền `supportContact` (email hoặc link form hỗ trợ) và `buyUrl` (link item sau khi được duyệt), rồi chạy lại `build.js`.
+4. **Trang intro.** `supportContact` đã là `support@iphoenixthemes.com` (giống Top Market / Occasion). Sau khi item được duyệt: điền `buyUrl` trong `themeforest/content.js`, rồi chạy lại `build.js`.
 5. **Video.** Quay bằng `node themeforest/record-videos.js` → `dist/videos/*.webm` (không tiếng, có con trỏ và chú thích). Upload lên YouTube (nên để *Unlisted* hoặc *Public*, Made for kids = No, category Science & Technology) — tiêu đề, mô tả, tag của từng video nằm trong `themeforest/videos.js` (`title` / `description` / `tags`), in ra để copy: `node themeforest/videos.js` (hoặc `node themeforest/videos.js tour`); dán ID video (phần sau `watch?v=`) vào `themeforest/videos.js`, rồi chạy lại `node scripts/docs-build.js`, `node scripts/addons-build.js`, `node themeforest/build.js`. Video có ID mới hiện trong docs, manual add-on, trang intro; mô tả ThemeForest chỉ có link (Envato không cho nhúng iframe).
 
    | File | Tiêu đề gợi ý | Dùng ở |
@@ -19,31 +19,30 @@ Tạo lại toàn bộ thư mục này bằng `npm run release` (ảnh chụp de
 
 ## 1. Đưa trang intro, banner và docs lên iphoenixthemes.com
 
-| Thư mục trong `dist/themeforest-upload/` | Đưa lên địa chỉ |
+| Thư mục | Đưa lên địa chỉ |
 |---|---|
-| `intro/` (index.html + images/, cũng có trong `source/intro/`) | https://iphoenixthemes.com/themes/merci/ |
-| `banners/*.jpg` | https://iphoenixthemes.com/themes/merci/themeforest/ |
+| `intro/` trong repo (index.html + images/) | https://iphoenixthemes.com/themes/merci/ |
+| `dist/themeforest-upload/4-description-images/*.jpg` (11 banner, 1180 px) | https://iphoenixthemes.com/themes/merci/themeforest/ |
 | `documentation/` (trong file main zip, hoặc `source/documentation/`) | https://iphoenixthemes.com/themes/merci/documentation/ |
 | `source/documentation-addons/` (manual cài add-on, `node scripts/addons-build.js`) | https://iphoenixthemes.com/themes/merci/addons/ |
 
 Gói add-on để gửi cho khách mua dịch vụ: `dist/merci-addons-v<version>/` (mỗi add-on một zip + `documentation/`). **Không** đưa vào form ThemeForest.
 
-Banner phải có mặt ở đúng địa chỉ trên, vì `description.html` gọi ảnh từ đó.
+Banner phải có mặt ở đúng địa chỉ trên, vì `5-listing/02-item-description.html` gọi ảnh từ đó.
 
 ## 2. Form upload ThemeForest (Upload → Shopify)
 
+Thư mục `dist/themeforest-upload/` theo đúng khuôn của Top Market / Occasion (`UPLOAD-GUIDE.md` trong đó có bảng tiếng Anh). Nội dung chữ viết tay ở `themeforest/content/` (README + 01…07), `build.js` chép sang `5-listing/`.
+
 | Ô trong form | File / nội dung |
 |---|---|
-| Name | `listing.md` → Name |
-| Description | dán toàn bộ `description.html` |
-| Thumbnail | `thumbnail.png` (80×80) |
-| Theme preview | `theme-preview.zip` (01_preview.jpg 590×300 + 16 screenshot) |
-| Main file(s) | `main-file/merci-themeforest-v1.0.0.zip` |
-| Category | Shopify → Fashion |
-| Tags | `listing.md` → Tags (tối đa 15) |
-| Live preview URL | https://merci-demo.myshopify.com |
-| Compatible browsers, Software version, Columns, Layout, Documentation | `listing.md` |
-| Message to the reviewer | xem mẫu bên dưới |
+| Name, Key Features, Category, Tags, Price, Attributes, URLs | `5-listing/01-item-details.md` |
+| Description | `5-listing/02-item-description.html` (dán phần giữa START và END) |
+| Thumbnail | `2-thumbnail/thumbnail.png` (80×80) |
+| Theme preview | `3-theme-preview/merci-preview-v1.0.0.zip` (01_preview.jpg 590×300 + 17 screenshot) |
+| Main file(s) | `1-main-file/merci-themeforest-v1.0.0.zip` |
+| Message to the reviewer | `5-listing/05-message-to-reviewer.md` |
+| Trả lời bình luận trước khi mua | `5-listing/07-presale-faq.md` |
 
 ## 3. Nội dung file main zip (người mua nhận được)
 
@@ -54,11 +53,9 @@ Banner phải có mặt ở đúng địa chỉ trên, vì `description.html` g�
 
 Không có trong file tải (chỉ có trên demo, quảng cáo là dịch vụ customize): Notify me, Shoppable videos, Shop the look, Virtual try-on (thử son và kính bằng camera). Mô tả trên ThemeForest đã ghi rõ điều này.
 
-## 4. Mẫu "Message to the reviewer"
+## 4. "Message to the reviewer"
 
-> Merci is a Shopify Online Store 2.0 theme for fashion and accessories. The live preview runs on merci-demo.myshopify.com (no password).
-> Theme Check passes with no errors. The demo shows four features that we offer as customization work only — a back-in-stock form, shoppable videos, a "shop the look" section and a virtual try-on for lipstick and glasses. They are not in the download, and the description marks them as such.
-> Demo images are not included in the download; the theme uses placeholders.
+Dùng bản đầy đủ ở `5-listing/05-message-to-reviewer.md` (gửi lần đầu + mẫu khi cập nhật).
 
 ## 5. Sau khi được duyệt
 

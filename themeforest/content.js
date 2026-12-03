@@ -18,8 +18,8 @@ module.exports = {
   docs: 'https://iphoenixthemes.com/themes/merci/documentation/',
   support: 'https://iphoenixthemes.com/themes/merci/#support',
   bannerBase: 'https://iphoenixthemes.com/themes/merci/themeforest/',
-  // TODO before publishing the intro page: the real support contact and the ThemeForest item URL (known after approval)
-  supportContact: 'TODO-support-email-or-form',
+  // Support contact (same address as Top Market / Occasion); buyUrl: set the ThemeForest item URL after approval
+  supportContact: 'mailto:support@iphoenixthemes.com',
   buyUrl: 'https://themeforest.net/user/iphoenixthemes/portfolio',
   tags: ['shopify', 'shopify theme', 'fashion', 'clothing', 'accessories', 'apparel', 'boutique', 'online store 2.0', 'minimal', 'mega menu', 'quick view', 'wishlist', 'pre-order', 'multi language', 'responsive'],
   highlights: [

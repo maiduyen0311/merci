@@ -9,8 +9,9 @@
  *   licenses/                    ← third-party licences (Dawn, Mandali font)
  *   README.txt
  * dist/merci-themeforest-v<version>.zip ← everything above = the ThemeForest "main file"
- * dist/themeforest-upload/              ← every file for the upload form (themeforest/build.js): main file,
- *                                         thumbnail, theme preview zip, description, UPLOAD-GUIDE.md
+ * dist/themeforest-upload/              ← every file for the upload form (themeforest/build.js), same layout as
+ *                                         Top Market / Occasion: 1-main-file, 2-thumbnail, 3-theme-preview,
+ *                                         4-description-images, 5-listing (themeforest/content/), UPLOAD-GUIDE.md
  *
  * Buyers are store owners, not developers: the package holds only what goes into Shopify plus the guide —
  * no source, package.json, webpack or build tooling.

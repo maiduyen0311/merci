@@ -18,10 +18,10 @@ Ngày: 2026-12-03 · build: `npm run build` → `npm run check` → `npm run rel
 - [ ] **Upload thử zip lên store test (theme unpublished)** — chờ user đồng ý.
 
 ## Listing (`dist/themeforest-upload/`)
-- [x] thumbnail.png 80×80, theme-preview.zip (01_preview 590×300 + 16 ảnh), 10 banner, description.html, listing.md, intro/.
+- [x] Bộ upload theo khuôn Top Market / Occasion: `1-main-file/`, `2-thumbnail/` (80×80), `3-theme-preview/` (merci-preview-v1.0.0.zip: 01_preview 590×300 + 17 ảnh 1180 px), `4-description-images/` (11 banner 1180 px, < 200 KB), `5-listing/` (01 item details · 02 description HTML · 03 ảnh · 04 SEO · 05 message to reviewer · 06 changelog · 07 FAQ; nguồn `themeforest/content/`), `UPLOAD-GUIDE.md`.
 - [x] Demo https://merci-demo.myshopify.com mở được (200, không password).
 - [ ] **Chưa host**: https://iphoenixthemes.com/themes/merci/ (intro), `/documentation/`, `/addons/`, `/themeforest/*.jpg` đều 404 → ảnh trong description sẽ vỡ. Đưa lên theo `themeforest/UPLOAD-GUIDE.md` §1 trước khi nộp.
-- [ ] `themeforest/content.js` `supportContact` còn `TODO-support-email-or-form` → nút "Contact support" trên trang intro hỏng.
+- [x] `supportContact` = `mailto:support@iphoenixthemes.com` (giống Top Market / Occasion).
 - [ ] Video: tạm bỏ (ID YouTube trống → không hiện).
 - [ ] **Quyết định của user**: screenshot/banner chụp từ demo có ảnh lifestyle/banner v1 không rõ license (`design/IMAGE-CREDITS.md` dòng 5–8); giấy phép Dawn (MIT, nhưng điều khoản Shopify giới hạn phân phối ngoài Theme Store).
 
