@@ -1091,9 +1091,6 @@
     "g-square-shield-sunglasses-studio": {
       "file": "images/gallery/square-shield-sunglasses-studio.jpg"
     },
-    "g-square-shield-sunglasses-detail": {
-      "file": "images/gallery/square-shield-sunglasses-detail.jpg"
-    },
     "g-round-metal-sunglasses-with-chain-studio": {
       "file": "images/gallery/round-metal-sunglasses-with-chain-studio.jpg"
     },
@@ -4343,8 +4340,7 @@
       ],
       "sizes": [],
       "extraImages": [
-        "g-square-shield-sunglasses-studio",
-        "g-square-shield-sunglasses-detail"
+        "g-square-shield-sunglasses-studio"
       ],
       "collections": [
         "cornershops",

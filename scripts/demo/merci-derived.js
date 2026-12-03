@@ -37,8 +37,10 @@ const entries = [
   cut('px-bag-hobo-black', 'px/26736140.jpg', { step: 6, maxd: 110, keep: 0.15 }),
   cut('px-bag-embroidered', 'px/26610519.jpg', { keep: 0.15 }),
   cut('px-sun-round-chain', 'px/10220086.jpg', { keep: 0.15 }),
-  cut('px-sun-rect-black', 'px/25389285.jpg', { keep: 0.15 }),
-  cut('px-sun-cat-blue', 'px/38321611.jpg', { keep: 0.15 }),
+  // front view (try-on), was 25389285 (3/4 view). Cut out by hand from px/31305965.jpg (colour threshold: the flood
+  // fill leaves the backdrop seen between the folded temples) → px/31305965-cut.png, trimmed/resized only here
+  { key: 'px-sun-rect-black', src: LOCAL + 'px/31305965-cut.png', ops: [] },
+  cut('px-sun-cat-blue', 'px/38321611.jpg', { keep: 0.15 }), // brand text on the right lens painted out 2026-12-03
   cut('px-sun-round-plum', 'px/40474279.jpg', { keep: 0.15 }),
   cut('px-heels-mesh-black', 'px/10827097.jpg', { keep: 0.15 }),
   cut('px-flipflop-green', 'px/19837530.jpg', { keep: 0.15 }),

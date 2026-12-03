@@ -65,7 +65,9 @@ async function draw({ dataUrl, tint }) {
   g.drawImage(src, x0, y0, bw, bh, dx, dy, dw, dh);
   out.studio = c.toDataURL('image/jpeg', 0.86);
 
-  // detail view: a square around the upper middle of the product, on warm white
+  // detail view: a square around the upper middle of the product, on warm white. Skipped when the source is too
+  // small for a close-up (it would be blown up more than ~7×, e.g. the 634px sunglasses cut-out)
+  if (Math.min(bw, bh) * 0.56 < 140) return out;
   c = document.createElement('canvas'); c.width = W; c.height = H; g = c.getContext('2d');
   g.fillStyle = '#f7f4f1'; g.fillRect(0, 0, W, H);
   const side = Math.min(bw, bh) * 0.56;
@@ -90,7 +92,11 @@ async function draw({ dataUrl, tint }) {
     try {
       const dataUrl = await load(img);
       const res = await page.evaluate(draw, { dataUrl, tint: TINTS[i % TINTS.length] });
-      for (const [view, url] of Object.entries(res)) fs.writeFileSync(path.join(OUT, `${p.handle}-${view}.jpg`), Buffer.from(url.split(',')[1], 'base64'));
+      for (const view of ['studio', 'detail']) {
+        const file = path.join(OUT, `${p.handle}-${view}.jpg`);
+        if (res[view]) fs.writeFileSync(file, Buffer.from(res[view].split(',')[1], 'base64'));
+        else fs.rmSync(file, { force: true });
+      }
       n++;
       console.log('✔', p.handle);
     } catch (e) { console.warn('✗', p.handle, e.message); }
