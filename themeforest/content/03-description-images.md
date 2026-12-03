@@ -15,9 +15,11 @@ feel like one product:
 
 | Token | Value |
 |---|---|
-| Dark background | espresso `#231e17` → `#3a2c25` gradient |
-| Light background | blush `#f9f1ef`, pink `#f2d0d0` |
-| Accent | Merci rose `#bf7069`; text on light `#9c524c`; on dark `#f2c4bf` |
+| Rose background (04, 08, 10, 11, thumbnail) | rose `#c27a73` → `#ab615a` → `#8f4a45` gradient, white text, accent words `#fde3de` |
+| Blush background (01, 02, 03, 06, 09, inline preview) | `#fdf6f4` → `#f8e4e0` → `#f2d0d0` gradient or `#f9f1ef`, ink `#231e17` text |
+| Accent | Merci rose `#bf7069`; small text on light `#9c524c` |
+| Accent words | *italic*, like the demo headings (“Summer *edit*”, “The new season, *in motion*”) |
+| Not used | espresso / charcoal / brown backgrounds — those belong to Top Market and Occasion |
 | Font | Mandali (Google Fonts, OFL) — the theme font |
 | Screenshots | browser frames (light bar, three dots) and phone frames, soft shadow |
 
@@ -25,7 +27,7 @@ feel like one product:
 
 | File | Size | Content |
 |---|---|---|
-| Thumbnail | 80 × 80 PNG | “MERCI” wordmark on espresso, rose “OS 2.0” corner tag; no small text |
+| Thumbnail | 80 × 80 PNG | “MERCI.” wordmark in white on rose, white “2.0” corner tag; no small text |
 | Main preview (inline preview) | 590 × 300 JPG | Left: MERCI wordmark + “Fashion & Accessories Shopify Theme OS 2.0” + 4 chips (Quick add · Cart rewards · Pre-order · 5 palettes). Right: homepage in a browser frame + product page on a phone. No price badge |
 | Theme preview zip | JPG, 1180 px wide | `01_preview.jpg` + the numbered screenshots below; they appear as the “Screenshots” gallery |
 
@@ -36,7 +38,7 @@ Upload to `https://iphoenixthemes.com/themes/merci/themeforest/` with exactly th
 
 | File | Height | What it shows |
 |---|---|---|
-| `01-hero.jpg` | 900 | Espresso hero: MERCI, “Fashion & Accessories Shopify Theme OS 2.0”, chips *Online Store 2.0 · No jQuery · 55+ sections · 31 languages · Free updates*; homepage in a browser frame + phone |
+| `01-hero.jpg` | 900 | Blush hero: MERCI, “Fashion & Accessories Shopify Theme OS 2.0”, chips *Online Store 2.0 · No jQuery · 55+ sections · 31 languages · Free updates*; homepage in a browser frame + phone |
 | `02-highlights.jpg` | 500 | Stats bar: **55+** sections · **15+** built-in selling tools · **5** colour palettes · **31** languages |
 | `03-demo-home.jpg` | 1420 | The whole homepage in two browser frames (top half · bottom half), label “Fashion & accessories · live demo” |
 | `04-built-in.jpg` | 700 | 12 icon tiles (3 × 4), heading “Skip a dozen apps” — same list as the description |
@@ -45,7 +47,7 @@ Upload to `https://iphoenixthemes.com/themes/merci/themeforest/` with exactly th
 | `07-layouts.jpg` | 900 | Inline header, filter drawer, sidebar left, 3 card styles, Classic product page |
 | `08-theme-editor.jpg` | 800 | Shopify theme editor screenshot with callouts |
 | `09-inner-pages.jpg` | 1400 | Grid of 12 page screenshots (3 × 4) with labels |
-| `10-mobile.jpg` | 900 | 5 phones on espresso, caption “Made for thumbs” |
+| `10-mobile.jpg` | 900 | 4 phones on rose, caption “Made for *thumbs*” |
 | `11-addons.jpg` | 700 | 4 add-ons, tag “CUSTOMIZATION SERVICE · NOT IN THE DOWNLOAD” |
 
 ## Theme preview screenshots (gallery)

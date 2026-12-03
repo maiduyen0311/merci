@@ -58,16 +58,18 @@ if (!fs.existsSync(path.join(SHOTS, 'home.png'))) {
   execSync(`node "${path.join(__dirname, 'capture.js')}"`, { stdio: 'inherit' });
 }
 
-// Merci look: espresso, blush, rose; Mandali (the theme font, Google Fonts)
-const DARK = 'linear-gradient(135deg,#231e17 0%,#2c241d 55%,#3a2c25 100%)';
+// Merci look (not the espresso / charcoal of Top Market and Occasion): blush and rose from the theme, italic accent
+// words like the demo headings ("Summer edit"); Mandali (the theme font, Google Fonts)
+const ROSE = 'linear-gradient(135deg,#c27a73 0%,#ab615a 55%,#8f4a45 100%)';
+const BLUSH = 'linear-gradient(135deg,#fdf6f4 0%,#f8e4e0 50%,#f2d0d0 100%)';
 const BASE_CSS = `*{box-sizing:border-box} html,body{margin:0}
   body{font-family:Mandali,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.3;color:#231e17;-webkit-font-smoothing:antialiased}
   .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;color:#9c524c;font-size:15px;letter-spacing:.24em;text-transform:uppercase}
   .eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:currentColor}
-  .dark .eyebrow{color:#f2c4bf}
+  .dark .eyebrow{color:#fde3de}
   h2.t{margin:14px 0 0;text-align:center;font-size:52px;line-height:1.12;font-weight:400;letter-spacing:-.01em}
-  h2.t em{font-style:normal;color:#bf7069} .dark h2.t{color:#fff} .dark h2.t em{color:#f2c4bf}
-  p.sub{margin:14px auto 0;max-width:820px;text-align:center;font-size:21px;line-height:1.5;color:#5b534e} .dark p.sub{color:#d9cfc9}
+  h2.t em{font-style:italic;color:#bf7069} .dark h2.t{color:#fff} .dark h2.t em{color:#fde3de}
+  p.sub{margin:14px auto 0;max-width:820px;text-align:center;font-size:21px;line-height:1.5;color:#5b534e} .dark p.sub{color:#fdeeeb}
   .bf{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -22px rgba(35,30,23,.45)}
   .bf>i{display:flex;gap:7px;align-items:center;height:30px;padding:0 14px;background:#f3ece9}
   .bf>i b{width:10px;height:10px;border-radius:50%;background:#e0b4ae} .bf>i b+b{background:#ead3c9} .bf>i b+b+b{background:#d9d0cb}
@@ -76,8 +78,8 @@ const BASE_CSS = `*{box-sizing:border-box} html,body{margin:0}
   .ph{border:9px solid #17120e;border-radius:34px;overflow:hidden;background:#17120e;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
   .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px}
   .ph.sm{border-width:4px;border-radius:14px} .ph.sm img{border-radius:10px}
-  .chip{display:inline-block;padding:9px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:18px}
-  .chip.on{background:#bf7069;border-color:#bf7069}
+  .chip{display:inline-block;padding:9px 18px;border-radius:99px;border:1px solid rgba(35,30,23,.2);background:rgba(255,255,255,.6);color:#231e17;font-size:18px}
+  .chip.on{background:#bf7069;border-color:#bf7069;color:#fff}
   .tile{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(35,30,23,.35)}
   .tile img{display:block;width:100%;object-fit:cover;object-position:top}
   .tile div{padding:14px 18px 16px} .tile b{display:block;font-size:21px;font-weight:400} .tile span{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:#6b6461}`;
@@ -109,7 +111,7 @@ const ICON = {
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/>',
   phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10.5 18h3"/>',
 };
-const icon = (k) => `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f2c4bf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+const icon = (k) => `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const BUILT_IN = [
   ['bag', 'Quick add with sizes'], ['gift', 'Cart rewards bar'], ['spark', 'Complete the look'], ['truck', 'Delivery dates'],
   ['clock', 'Pre-order'], ['ruler', 'Find my size'], ['search', 'Smart search'], ['grid', 'Mega menu'],
@@ -126,21 +128,21 @@ const BUILT_IN = [
   else console.warn(`! main file not found (${path.relative(ROOT, mainZip)}): run npm run release (1-main-file left empty)`);
 
   // 2. Thumbnail 80 × 80 ------------------------------------------------------------------------------------
-  await render(page, `<div style="position:relative;width:80px;height:80px;overflow:hidden;background:${DARK};display:grid;place-items:center">
+  await render(page, `<div style="position:relative;width:80px;height:80px;overflow:hidden;background:${ROSE};display:grid;place-items:center">
       <div style="position:absolute;right:-20px;bottom:-20px;width:56px;height:56px;border-radius:50%;background:rgba(191,112,105,.35)"></div>
-      <div style="position:relative;color:#fff;font-size:21px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
-      <b style="position:absolute;right:4px;top:4px;padding:1px 4px;border-radius:4px;background:#bf7069;color:#fff;font:700 8px/1.3 Arial,sans-serif">2.0</b></div>`,
+      <div style="position:relative;margin-top:6px;color:#fff;font-size:17px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#fde3de">.</span></div>
+      <b style="position:absolute;right:4px;top:4px;padding:1px 4px;border-radius:4px;background:#fff;color:#9c524c;font:700 8px/1.3 Arial,sans-serif">2.0</b></div>`,
   path.join(dir('2-thumbnail'), 'thumbnail.png'), { width: 80, height: 80, type: 'png' });
 
   // 3. Theme preview: 01_preview.jpg (inline preview) + gallery ---------------------------------------------
   const stage = dir('.preview');
-  await render(page, `<div style="position:relative;width:590px;height:300px;overflow:hidden;background:radial-gradient(60% 80% at 0% 0%,rgba(191,112,105,.38),transparent 70%),${DARK};color:#d9cfc9">
-      <div style="position:absolute;left:28px;top:26px;color:#fff;font-size:34px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
-      <div style="position:absolute;left:28px;top:72px;padding:3px 10px;border-radius:30px;background:rgba(255,255,255,.12);color:#fff;font-size:10px;letter-spacing:.14em">SHOPIFY ONLINE STORE 2.0</div>
-      <div style="position:absolute;left:28px;top:100px;width:270px;color:#fff;font-size:24px;line-height:1.15">Fashion &amp; Accessories <span style="color:#f2c4bf">Shopify Theme</span></div>
+  await render(page, `<div style="position:relative;width:590px;height:300px;overflow:hidden;background:radial-gradient(55% 75% at 100% 100%,rgba(191,112,105,.28),transparent 70%),${BLUSH};color:#5b534e">
+      <div style="position:absolute;left:28px;top:26px;color:#231e17;font-size:34px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
+      <div style="position:absolute;left:28px;top:72px;padding:3px 10px;border-radius:30px;background:#bf7069;color:#fff;font-size:10px;letter-spacing:.14em">SHOPIFY ONLINE STORE 2.0</div>
+      <div style="position:absolute;left:28px;top:100px;width:270px;color:#231e17;font-size:24px;line-height:1.15">Fashion &amp; Accessories <span style="color:#bf7069;font-style:italic">Shopify Theme</span></div>
       <p style="position:absolute;left:28px;top:160px;width:250px;margin:0;font-size:11.5px;line-height:1.5">Quick add, cart rewards, delivery dates, pre-order and a size finder — built in, no apps.</p>
       <div style="position:absolute;left:28px;bottom:26px;width:270px;display:flex;flex-wrap:wrap;gap:6px">
-        ${['Quick add', 'Cart rewards', 'Pre-order', '5 palettes'].map((x, i) => `<span style="padding:4px 10px;border-radius:30px;border:1px solid ${i ? 'rgba(255,255,255,.25)' : '#bf7069'};background:${i ? 'transparent' : '#bf7069'};color:#fff;font-size:10px">${x}</span>`).join('')}</div>
+        ${['Quick add', 'Cart rewards', 'Pre-order', '5 palettes'].map((x, i) => `<span style="padding:4px 10px;border-radius:30px;border:1px solid ${i ? 'rgba(35,30,23,.2)' : '#bf7069'};background:${i ? 'rgba(255,255,255,.65)' : '#bf7069'};color:${i ? '#231e17' : '#fff'};font-size:10px">${x}</span>`).join('')}</div>
       <div style="position:absolute;left:330px;top:52px;width:230px;transform:rotate(6deg)">${frame(img('collection'), 150, 'sm')}</div>
       <div style="position:absolute;left:300px;top:22px;width:240px;z-index:2">${frame(img('home-full'), 260, 'sm')}</div>
       <div style="position:absolute;left:498px;top:118px;z-index:3">${phone(img('mobile-product'), 78, 166, 'sm')}</div>
@@ -169,12 +171,12 @@ const BUILT_IN = [
   // 4. Description banners (1180 px wide) -------------------------------------------------------------------
   const banners = dir('4-description-images');
   const B = {};
-  B['01-hero.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:radial-gradient(55% 60% at 0% 0%,rgba(191,112,105,.35),transparent 70%),${DARK}">
+  B['01-hero.jpg'] = `<div style="position:absolute;inset:0;background:radial-gradient(50% 55% at 100% 100%,rgba(191,112,105,.3),transparent 70%),${BLUSH}">
       <div style="position:absolute;left:70px;top:84px;width:560px">
-        <div style="color:#fff;font-size:86px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
+        <div style="color:#231e17;font-size:86px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
         <div style="display:inline-block;margin-top:26px;padding:8px 20px;border-radius:99px;background:#bf7069;color:#fff;font-size:17px;letter-spacing:.14em">SHOPIFY ONLINE STORE 2.0</div>
-        <div style="margin-top:26px;color:#fff;font-size:62px;line-height:1.08">Fashion &amp; accessories, <span style="color:#f2c4bf">apps built in</span></div>
-        <p style="margin:24px 0 0;color:#d9cfc9;font-size:22px;line-height:1.5">${esc(C.tagline)}</p>
+        <div style="margin-top:26px;color:#231e17;font-size:62px;line-height:1.08">Fashion &amp; accessories, <span style="color:#bf7069;font-style:italic">apps built in</span></div>
+        <p style="margin:24px 0 0;color:#5b534e;font-size:22px;line-height:1.5">${esc(C.tagline)}</p>
         <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;width:540px">
           ${['Online Store 2.0', 'No jQuery', '55+ sections', '31 languages', 'Free updates'].map((x, i) => `<span class="chip${i ? '' : ' on'}">${x}</span>`).join('')}</div>
       </div>
@@ -188,9 +190,9 @@ const BUILT_IN = [
   B['03-demo-home.jpg'] = `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#f9f1ef,#f2d0d0)">${head('Fashion &amp; accessories · live demo', 'A calm, <em>editorial</em> fashion store')}
       <div style="position:absolute;left:80px;top:230px;width:495px">${frame(img('home-full'), 1110)}</div>
       <div style="position:absolute;left:605px;top:230px;width:495px">${frame(img('home-full'), 1110, '', 'bottom')}</div></div>`;
-  B['04-built-in.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${DARK}">${head('Built in, not bolted on', 'Skip a dozen apps. <em>It\'s all in the theme.</em>', 'Features that usually need paid apps and monthly fees, ready to switch on in the theme editor.')}
+  B['04-built-in.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Built in, not bolted on', 'Skip a dozen apps. <em>It\'s all in the theme.</em>', 'Features that usually need paid apps and monthly fees, ready to switch on in the theme editor.')}
       <div style="position:absolute;left:70px;right:70px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
-      ${BUILT_IN.map(([k, t]) => `<div style="display:flex;align-items:center;gap:16px;height:96px;padding:0 22px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:20px;line-height:1.2">${icon(k)}${t}</div>`).join('')}</div></div>`;
+      ${BUILT_IN.map(([k, t]) => `<div style="display:flex;align-items:center;gap:16px;height:96px;padding:0 22px;border-radius:14px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1.2">${icon(k)}${t}</div>`).join('')}</div></div>`;
   const FEATS = [
     ['fe-card-merci', 'Quick add', 'Pick a size on hover, the photo follows the colour.'], ['fe-cart', 'Cart drawer', 'Rewards bar with three goals + “complete the look”.'],
     ['fe-delivery', 'Delivery dates', '“Order within 3h 20m — ships today”.'], ['fe-size-finder', 'Find my size', 'Height, weight and fit in, a size out.'],
@@ -209,19 +211,19 @@ const BUILT_IN = [
   B['07-layouts.jpg'] = `<div style="position:absolute;inset:0;background:#fff">${head('Layouts', 'Switch the layout, <em>not the theme</em>', 'Two headers, three collection layouts, three card styles, two product galleries — plus ready-made templates.')}
       <div style="position:absolute;left:70px;right:70px;top:290px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
       ${LAYOUTS.map(([s, t]) => `<div class="tile" style="background:#f9f1ef"><img src="${doc(s)}" style="height:206px"><div><b>${t}</b></div></div>`).join('')}</div></div>`;
-  B['08-theme-editor.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${DARK}">${head('Theme editor', 'Change everything. <em>Write no code.</em>')}
+  B['08-theme-editor.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Theme editor', 'Change everything. <em>Write no code.</em>')}
       <div style="position:absolute;left:60px;top:220px;width:760px">${frame(doc('admin-editor'), 470)}</div>
       <div style="position:absolute;left:860px;top:236px;width:270px;display:grid;gap:11px">
-      ${['55+ sections', 'Color schemes', 'Shopper palettes', 'Cart rewards goals', 'Delivery cut-off', 'Pre-order & size finder', 'Layout templates'].map((x) => `<div style="padding:11px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.16);color:#fff;font-size:19px"><span style="color:#f2c4bf">✓</span>&nbsp; ${x}</div>`).join('')}</div></div>`;
+      ${['55+ sections', 'Color schemes', 'Shopper palettes', 'Cart rewards goals', 'Delivery cut-off', 'Pre-order & size finder', 'Layout templates'].map((x) => `<div style="padding:11px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.1);color:#fff;font-size:19px"><span style="color:#fde3de">✓</span>&nbsp; ${x}</div>`).join('')}</div></div>`;
   const PAGES = [['fe-collection', 'Collection'], ['fe-filter-drawer', 'Filter drawer'], ['fe-product', 'Product'], ['fe-product-classic', 'Product — Classic'],
     ['fe-quick-view', 'Quick view'], ['fe-cart', 'Cart drawer'], ['fe-search', 'Search'], ['fe-search-empty', 'Search suggestions'],
     ['fe-wishlist', 'Wishlist'], ['fe-compare', 'Compare'], ['fe-lookbook', 'Lookbook'], ['fe-newsletter', 'Newsletter popup']];
   B['09-inner-pages.jpg'] = `<div style="position:absolute;inset:0;background:#f9f1ef">${head('Inner pages', 'Every page, <em>designed</em>')}
       <div style="position:absolute;left:70px;right:70px;top:210px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 28px">
       ${PAGES.map(([s, t]) => `<div class="tile"><img src="${doc(s)}" style="height:212px"><div style="padding:12px 16px"><b style="font-size:19px">${t}</b></div></div>`).join('')}</div></div>`;
-  B['10-mobile.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${DARK}">${head('Mobile first', 'Made for <em>thumbs</em>', 'Bottom navigation bar, full-screen menu, filter drawer, sticky add to cart and swipe galleries.')}
+  B['10-mobile.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Mobile first', 'Made for <em>thumbs</em>', 'Bottom navigation bar, full-screen menu, filter drawer, sticky add to cart and swipe galleries.')}
       ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s, i) => `<div style="position:absolute;left:${110 + i * 250}px;top:${320 + (i % 2) * 40}px">${phone(img(s), 220, 520)}</div>`).join('')}</div>`;
-  B['11-addons.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${DARK}">${head('Customization service · not in the download', 'Add-ons <em>on request</em>', 'Shown on the demo. We install them on your store, or send an add-on pack with an install guide.')}
+  B['11-addons.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Customization service · not in the download', 'Add-ons <em>on request</em>', 'Shown on the demo. We install them on your store, or send an add-on pack with an install guide.')}
       <div style="position:absolute;left:60px;right:60px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
       ${C.customization.map((a) => `<div><img src="${jpg(path.join(ADDON_IMG, `${a.img}.jpg`))}" style="display:block;width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px">
         <div style="margin-top:14px;color:#fff;font-size:19px;line-height:1.3">${esc(a.title)}</div></div>`).join('')}</div></div>`;
