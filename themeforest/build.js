@@ -277,6 +277,18 @@ async function imgHeight(page, shot) {
   return page.evaluate((src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalHeight); i.src = src; }), img(shot));
 }
 
+/** [width, height] of a JPEG (SOF marker), or [] when the file is missing. */
+function jpgSize(file) {
+  if (!fs.existsSync(file)) return [];
+  const d = fs.readFileSync(file);
+  for (let i = 2; i + 9 < d.length;) {
+    const m = d[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [d.readUInt16BE(i + 7), d.readUInt16BE(i + 5)];
+    i += 2 + d.readUInt16BE(i + 2);
+  }
+  return [];
+}
+
 function zip(dir, dest) {
   fs.rmSync(dest, { force: true });
   if (process.platform === 'win32') {
@@ -296,7 +308,11 @@ const INTRO_SHOTS = [...new Set(['fe-home', 'fe-card-merci', 'fe-cart', 'fe-sear
 /** The intro page (iphoenixthemes.com/themes/merci/). Audience: shop owners deciding whether to buy. */
 function introPage() {
   const list = (items) => `<ul class="ticks">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  const im = (f, alt, cls = '') => `<img src="images/${f}.jpg" alt="${esc(alt)}" loading="lazy"${cls ? ` class="${cls}"` : ''}>`;
+  // width/height from the file: the browser reserves the space, so lazy images do not push the anchors (menu links) down
+  const im = (f, alt, cls = '') => {
+    const [w, h] = jpgSize(path.join(ROOT, 'intro', 'images', `${f}.jpg`));
+    return `<img src="images/${f}.jpg" alt="${esc(alt)}"${w ? ` width="${w}" height="${h}"` : ''} loading="lazy"${cls ? ` class="${cls}"` : ''}>`;
+  };
   const FEATURES = [
     ['fe-card-merci', 'Product cards', 'Add to cart right from the grid', 'Hover a product to see its sizes, pick one — the photo follows the colour — and add it to the cart without opening the product page.'],
     ['fe-cart', 'Cart drawer', 'Rewards that lift the order value', 'A three-step rewards bar (free shipping, 10% off…) and “complete the look” products with quick add, right inside the mini cart.'],
@@ -335,6 +351,9 @@ function introPage() {
   .top .wrap{display:flex;align-items:center;gap:20px;height:64px}
   .logo{font-size:22px;letter-spacing:.14em;font-weight:600;text-decoration:none;color:var(--ink)} .logo small{margin-left:8px;color:var(--muted);font-size:13px;letter-spacing:0;font-weight:400}
   .top nav{margin-left:auto;display:flex;gap:22px;align-items:center} .top nav a{color:var(--ink);text-decoration:none;font-size:15px} .top nav a:hover{color:var(--accent)}
+  .top nav a:not(.btn){position:relative} .top nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .2s}
+  .top nav a.is-active{color:var(--accent)} .top nav a.is-active::after{transform:scaleX(1)}
+  section[id]{scroll-margin-top:72px}
   .btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.02em}
   .btn:hover{background:var(--accent)} .btn.alt{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)} .btn.alt:hover{background:var(--ink);color:#fff!important}
   .btn.sm{padding:9px 18px;font-size:14px}
@@ -393,7 +412,7 @@ function introPage() {
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#">MERCI.<small>by iPhoenix Themes</small></a>
-  <nav aria-label="Page"><a href="#features">Features</a><a href="#layouts">Layouts</a><a href="#all-features">All features</a><a href="#customization">Add-ons</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a>
+  <nav aria-label="Page"><a href="#features">Features</a><a href="#all-features">All features</a><a href="#layouts">Layouts</a><a href="#customization">Add-ons</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a>
   <a class="btn sm" href="${C.demo}">Live demo</a></nav>
 </div></header>
 
@@ -485,6 +504,34 @@ ${VIDEOS.embed('tour') ? `<section id="tour"><div class="wrap narrow"><div class
 </main>
 
 <footer><div class="wrap"><span>© iPhoenix Themes · Merci v${C.version}</span><span>${esc(C.imagesNote)}</span></div></footer>
+<script>
+/* Menu: the link of the section on screen is active (click + scroll spy) */
+(() => {
+  const links = [...document.querySelectorAll('.top nav a[href^="#"]')];
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const sections = [...document.querySelectorAll('section[id]')].filter((s) => byId.has(s.id));
+  let lock = 0;
+  const set = (id) => links.forEach((a) => {
+    const on = a === byId.get(id);
+    a.classList.toggle('is-active', on);
+    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  });
+  const spy = () => {
+    if (Date.now() < lock) return;
+    let id = null;
+    for (const s of sections) if (s.getBoundingClientRect().top <= 120) id = s.id;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && sections.length) id = sections[sections.length - 1].id;
+    set(id);
+  };
+  links.forEach((a) => a.addEventListener('click', () => { set(a.hash.slice(1)); lock = Date.now() + 1200; }));
+  window.addEventListener('scrollend', () => { lock = 0; });
+  window.addEventListener('hashchange', () => { if (byId.has(location.hash.slice(1))) { set(location.hash.slice(1)); lock = Date.now() + 1200; } });
+  let raf = 0;
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); }, { passive: true });
+  // opened with #section: keep that link active while the browser scrolls there
+  if (location.hash && byId.has(location.hash.slice(1))) { set(location.hash.slice(1)); lock = Date.now() + 2000; } else spy();
+})();
+</script>
 </body>
 </html>
 `;
