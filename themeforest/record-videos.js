@@ -78,7 +78,8 @@ async function start(browser, name, { vp = SIZE, mobile = false, hideAddons = fa
   const h = {
     page,
     wait: (ms) => page.waitForTimeout(ms),
-    go: async (url) => { await page.goto(BASE + url, { waitUntil: 'load' }); await page.waitForTimeout(800); },
+    // `cap` = the caption of the next page, set before leaving so the old one never shows there ('' hides it)
+    go: async (url, cap) => { if (cap !== undefined) await h.caption(cap); await page.goto(BASE + url, { waitUntil: 'load' }); await page.waitForTimeout(800); },
     caption: async (text) => {
       await page.evaluate((t) => {
         sessionStorage.setItem('vid-cap', t || '');
@@ -233,8 +234,8 @@ const SCRIPTS = {
     await v.caption('Hold to compare with and without');
     await v.to('[data-try-on-compare]'); await v.page.mouse.down(); await v.wait(1500); await v.page.mouse.up(); await v.wait(1000);
     await v.page.keyboard.press('Escape');
-    await v.go('/products/square-shield-sunglasses');
-    await v.caption('Glasses: the frame follows the eyes and the face width');
+    await v.caption('');
+    await v.go('/products/square-shield-sunglasses', 'Glasses: the frame follows the eyes and the face width');
     await v.click('[data-try-on-open]');
     await v.page.waitForFunction(() => window.__tryOnLoadMs, null, { timeout: 60000 });
     await v.wait(5000);
@@ -262,14 +263,14 @@ const SCRIPTS = {
     await v.click('.mc-reel-viewer [data-reel-next], [data-reel-next]').catch(() => {});
     await v.wait(2500);
     await v.page.keyboard.press('Escape');
+    await v.caption(''); // no video caption over the product rows on the way down
     await v.wait(600);
     await v.scroll('.mc-look', 1800);
     await v.caption('Shop the look (add-on): hotspots on a styled photo');
     for (let i = 0; i < 3; i++) { await v.click(`[data-look-dot] >> nth=${i}`); await v.wait(1300); }
     await v.caption('“Add the whole look” in one click');
     await v.to('.mc-look [data-look-add-all], .mc-look__add-all'); await v.wait(1800);
-    await v.go('/products/ribbed-knit-tank');
-    await v.caption('Back-in-stock form (add-on): shoppers ask to be notified');
+    await v.go('/products/ribbed-knit-tank', 'Back-in-stock form (add-on): shoppers ask to be notified');
     await v.wait(1200);
     await v.click('.main-product__option-pill.is-disabled');
     await v.wait(1500);
