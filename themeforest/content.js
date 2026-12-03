@@ -20,7 +20,7 @@ module.exports = {
   bannerBase: 'https://iphoenixthemes.com/themes/merci/themeforest/',
   // Support contact (same address as Top Market / Occasion); buyUrl: set the ThemeForest item URL after approval
   supportContact: 'mailto:support@iphoenixthemes.com',
-  buyUrl: 'https://themeforest.net/user/iphoenixthemes/portfolio',
+  buyUrl: 'https://themeforest.net/user/i-phoenix',
   tags: ['shopify', 'shopify theme', 'fashion', 'clothing', 'accessories', 'apparel', 'boutique', 'online store 2.0', 'minimal', 'mega menu', 'quick view', 'wishlist', 'pre-order', 'multi language', 'responsive'],
   highlights: [
     ['Sells like it has apps', 'Quick add with size chips, cart recommendations, a 3-step rewards bar, delivery dates with a dispatch countdown, pre-order and Find my size — built into the theme, no monthly app fees.'],
