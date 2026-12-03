@@ -18,7 +18,8 @@
  * Demo-only features are cut out of the shipped theme (user 2026-11-26, .claude/memory/packaging-scope.md):
  *   - "Notify me" back-in-stock form (snippets/restock-form.liquid + code between demo-only:restock markers)
  *   - Shoppable videos (sections/mc-video-reels.liquid) and Shop the look (sections/mc-shop-the-look.liquid)
- *   - Virtual lipstick try-on (snippets/try-on.liquid, common/js/modules/try-on.js, demo-only:try-on blocks)
+ *   - Virtual try-on, lipstick + glasses (snippets/try-on.liquid, common/js/modules/try-on.js, assets/tryon-*.png,
+ *     demo-only:try-on blocks)
  * Markers: a block between `demo-only:<name>` and `/demo-only:<name>` lines (Liquid comment, // or /* … *\/)
  * and single lines ending in `// demo-only` are removed — from the Liquid files and from a copy of common/
  * that the CSS / JS bundle is built from (TM_SRC). The working tree is never modified.
@@ -60,12 +61,12 @@ const DROP_FILES = [
   'sections/mc-video-reels.liquid',
   'sections/mc-shop-the-look.liquid',
   'snippets/restock-form.liquid',
-  'snippets/try-on.liquid', // virtual lipstick try-on (demo-only, customization service)
+  'snippets/try-on.liquid', // virtual try-on, lipstick + glasses (demo-only, customization service)
 ];
 const DROP_SECTION_TYPES = ['mc-video-reels', 'mc-shop-the-look'];
 const DROP_PRODUCT_SETTINGS = ['show_restock_form', 'restock_mode', 'restock_consent', 'notify_me_sub', 'notify_me_placeholder', 'notify_me_label', 'notify_me_success'];
 const DROP_LOCALE_KEYS = /^restock_/; // templates.contact.form.restock_* (the contact-form fields of the restock form)
-const LEFTOVER = /restock-form|mc-video-reels|mc-shop-the-look|McVideoReels|McShopTheLook|data-restock|show_restock_form|try-on|TryOn|mediapipe/;
+const LEFTOVER = /restock-form|mc-video-reels|mc-shop-the-look|McVideoReels|McShopTheLook|data-restock|show_restock_form|try-on|tryon-|TryOn|mediapipe/;
 
 /** Remove demo-only blocks / lines from a text file. */
 function stripDemoOnly(text) {
@@ -121,6 +122,8 @@ try {
     fs.cpSync(path.join(root, dir), path.join(stage, dir), { recursive: true, filter: (p) => !/\.map$/.test(p) });
   }
   for (const f of DROP_FILES) fs.rmSync(path.join(stage, f), { force: true });
+  // try-on glasses overlays (demo-only)
+  for (const f of fs.readdirSync(path.join(stage, 'assets'))) if (/^tryon-/.test(f)) fs.rmSync(path.join(stage, 'assets', f));
   walk(stage, (p) => {
     if (p.endsWith('.liquid')) fs.writeFileSync(p, stripDemoOnly(fs.readFileSync(p, 'utf8')));
   });

@@ -66,7 +66,7 @@ module.exports = {
     ['Back-in-stock “Notify me” form', 'Shoppers leave their email on sold-out variants.'],
     ['Shoppable videos', 'Short vertical videos with products and add to cart.'],
     ['Shop the look', 'A styled photo with hotspots and “add the whole look”.'],
-    ['Virtual try-on', 'Shoppers see a lipstick shade on their own lips with the live camera (glasses next). Runs on the device; no photo is uploaded.'],
+    ['Virtual try-on', 'Shoppers see a lipstick shade on their lips, or a pair of glasses on their face, with the live camera or a photo. Runs on the device; no photo is uploaded.'],
   ],
   imagesNote: 'Demo images are for preview only and are not included in the download.',
 };

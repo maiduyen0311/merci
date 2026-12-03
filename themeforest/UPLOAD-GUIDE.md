@@ -41,12 +41,12 @@ Banner phải có mặt ở đúng địa chỉ trên, vì `description.html` g�
 - `licenses/`: giấy phép Dawn và font Mandali.
 - `README.txt`
 
-Không có trong file tải (chỉ có trên demo, quảng cáo là dịch vụ customize): Notify me, Shoppable videos, Shop the look, Virtual try-on (thử son bằng camera). Mô tả trên ThemeForest đã ghi rõ điều này.
+Không có trong file tải (chỉ có trên demo, quảng cáo là dịch vụ customize): Notify me, Shoppable videos, Shop the look, Virtual try-on (thử son và kính bằng camera). Mô tả trên ThemeForest đã ghi rõ điều này.
 
 ## 4. Mẫu "Message to the reviewer"
 
 > Merci is a Shopify Online Store 2.0 theme for fashion and accessories. The live preview runs on merci-demo.myshopify.com (no password).
-> Theme Check passes with no errors. The demo shows four features that we offer as customization work only — a back-in-stock form, shoppable videos, a "shop the look" section and a virtual lipstick try-on. They are not in the download, and the description marks them as such.
+> Theme Check passes with no errors. The demo shows four features that we offer as customization work only — a back-in-stock form, shoppable videos, a "shop the look" section and a virtual try-on for lipstick and glasses. They are not in the download, and the description marks them as such.
 > Demo images are not included in the download; the theme uses placeholders.
 
 ## 5. Sau khi được duyệt

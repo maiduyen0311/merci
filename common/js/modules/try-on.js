@@ -1,10 +1,12 @@
-// DEMO ONLY — virtual lipstick try-on (snippets/try-on.liquid, user 2026-12-03). Not packaged (scripts/release.js).
+// DEMO ONLY — virtual try-on: lipstick and glasses (snippets/try-on.liquid, user 2026-12-03). Not packaged (scripts/release.js).
 //
 // MediaPipe Face Landmarker (Apache-2.0) is imported from jsDelivr the first time the dialog opens — nothing is
 // added to the theme bundle and pages that never open the try-on download nothing. The camera frame is drawn
 // mirrored on a canvas; the lips (outer contour minus the mouth opening) are filled with the shade colour:
 // a multiply pass for the pigment plus a light normal pass, softened with a blur scaled to the face size.
-// Landmarks are smoothed between frames to stop the colour from jittering.
+// Glasses: a front-view PNG of the frame (assets/tryon-glasses-<handle>.png) is drawn centred on the irises,
+// rotated with the eye line and scaled to the face width at the cheekbones (data-scale per frame, data-cy = where
+// the eye line sits in the PNG, 0 = top). Landmarks are smoothed between frames to stop the overlay from jittering.
 
 const VERSION = '1.2.3';
 const CDN = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSION}`;
@@ -13,7 +15,9 @@ const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/f
 // Face mesh indices, walking round the outer and the inner lip contour
 const OUTER = [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146];
 const INNER = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95];
-const USED = [...OUTER, ...INNER];
+// eye corners, cheekbone edges, irises, nose bridge (glasses)
+const EYES = [33, 263, 234, 454, 468, 473, 168];
+const USED = [...OUTER, ...INNER, ...EYES];
 
 let landmarkerPromise = null;
 function loadLandmarker() {
@@ -51,6 +55,13 @@ function setup(dialog) {
   const shadeName = dialog.querySelector('[data-try-on-shade-name]');
   const file = dialog.querySelector('[data-try-on-file]');
   const add = dialog.querySelector('[data-try-on-add]');
+  const kind = dialog.dataset.kind || 'lips';
+  let overlay = null;
+  if (kind === 'glasses') {
+    overlay = new Image();
+    overlay.decoding = 'async';
+    overlay.src = dialog.dataset.overlay;
+  }
 
   let stream = null;
   let raf = 0;
@@ -85,7 +96,7 @@ function setup(dialog) {
   function paintLips(pts, w, h) {
     const btn = current();
     if (!btn || bare) return;
-    const a = Number(intensity.value) / 100;
+    const a = Number(intensity ? intensity.value : 65) / 100;
     const mouthW = Math.abs(pts[291].x - pts[61].x) * w;
     const path = lipsPath(pts, w, h);
     ctx.save();
@@ -99,6 +110,35 @@ function setup(dialog) {
     ctx.fill(path, 'evenodd');
     ctx.restore();
   }
+
+  function paintGlasses(pts, w, h, mirrored) {
+    if (bare || !overlay || !overlay.complete || !overlay.naturalWidth) return;
+    const P = (i) => ({ x: pts[i].x * w, y: pts[i].y * h });
+    const L = P(33);
+    const R = P(263);
+    // iris centres when the model gives them (478 points), else the eye corners
+    const eyeL = pts.length > 473 ? P(468) : L;
+    const eyeR = pts.length > 473 ? P(473) : R;
+    const cx = (eyeL.x + eyeR.x) / 2;
+    const cy = (eyeL.y + eyeR.y) / 2;
+    const angle = Math.atan2(R.y - L.y, R.x - L.x);
+    const fL = P(234);
+    const fR = P(454);
+    const faceW = Math.hypot(fR.x - fL.x, fR.y - fL.y);
+    const gw = faceW * (Number(dialog.dataset.scale) || 1);
+    const gh = gw * (overlay.naturalHeight / overlay.naturalWidth);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    if (mirrored) ctx.scale(-1, 1); // the camera picture is mirrored: draw the frame the right way round
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+    ctx.shadowBlur = gw / 60;
+    ctx.shadowOffsetY = gw / 120;
+    ctx.drawImage(overlay, -gw / 2, -gh * (Number(dialog.dataset.cy) || 0.45), gw, gh);
+    ctx.restore();
+  }
+
+  const paint = (pts, w, h, mirrored) => (kind === 'glasses' ? paintGlasses(pts, w, h, mirrored) : paintLips(pts, w, h));
 
   function smoothPoints(raw) {
     if (!smooth) { smooth = raw.map((p) => ({ x: p.x, y: p.y })); return smooth; }
@@ -123,9 +163,9 @@ function setup(dialog) {
       lastTime = video.currentTime;
       const res = landmarker.detectForVideo(video, performance.now());
       const face = res.faceLandmarks && res.faceLandmarks[0];
-      if (face) { paintLips(smoothPoints(face), w, h); say(''); } else { smooth = null; say('Move your face into the frame'); }
+      if (face) { paint(smoothPoints(face), w, h, true); say(''); } else { smooth = null; say('Move your face into the frame'); }
     } else if (smooth) {
-      paintLips(smooth, w, h);
+      paint(smooth, w, h, true);
     }
     ctx.restore();
   }
@@ -138,7 +178,7 @@ function setup(dialog) {
     ctx.drawImage(photo, 0, 0, w, h);
     const res = landmarker.detect(photo);
     const face = res.faceLandmarks && res.faceLandmarks[0];
-    if (face) { paintLips(face, w, h); say(''); } else say('No face found in this photo — try another one.');
+    if (face) { paint(face, w, h, false); say(''); } else say('No face found in this photo — try another one.');
   }
 
   async function startCamera() {
@@ -188,7 +228,7 @@ function setup(dialog) {
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
   shades.forEach((b) => b.addEventListener('click', () => pickShade(b)));
-  intensity.addEventListener('input', () => { if (mode === 'image') drawPhoto(); });
+  intensity?.addEventListener('input', () => { if (mode === 'image') drawPhoto(); });
 
   const holdOn = () => { bare = true; if (mode === 'image') drawPhoto(); };
   const holdOff = () => { bare = false; if (mode === 'image') drawPhoto(); };

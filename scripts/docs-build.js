@@ -236,7 +236,7 @@ const GUIDE = [
         <dt>Cart rewards say I unlocked a discount but checkout does not apply it.</dt><dd>Create the automatic discount in Admin → Discounts with the same minimum amount.</dd>
         <dt>Can I use the theme on several stores?</dt><dd>A Regular licence covers one store (one end product). Buy a licence per store.</dd>
       </dl>`],
-    ['customization', 'Customization services', `<p>Want something the theme does not do yet — for example a back-in-stock “Notify me” form, shoppable videos, a “Shop the look” section or the virtual lipstick try-on like on our demo? These are available as paid customization work and are <b>not included in the download</b>. Contact us through the support page.</p>`],
+    ['customization', 'Customization services', `<p>Want something the theme does not do yet — for example a back-in-stock “Notify me” form, shoppable videos, a “Shop the look” section or the virtual try-on for lipstick and glasses like on our demo? These are available as paid customization work and are <b>not included in the download</b>. Contact us through the support page.</p>`],
     ['credits', 'Credits and changelog', `
       <ul>
         <li>Based on Shopify's Dawn theme — © Shopify Inc., licence in <code>licenses/Dawn-LICENSE.md</code>.</li>
