@@ -1,5 +1,5 @@
 // =============================================================================
-// Mini cart dropdown — snippets/cart-drawer.liquid (design/dropcart.jpg + Mini-Cart.jpg)
+// Mini cart dropdown — snippets/cart-drawer.liquid 
 // Dawn's <cart-drawer> toggles `.active` (+ `.animate`); common/js/modules/mini-cart.js
 // sets --mini-cart-top / --mini-cart-right so the panel drops under the cart icon.
 // =============================================================================
@@ -566,7 +566,7 @@ cart-drawer.mini-cart {
   &.is-visible { opacity: 1; transform: translate(-50%, 0); }
 }
 
-// Recommendations with quick add (common/js/modules/cart-upsell.js, user 2026-11-25)
+// Recommendations with quick add (common/js/modules/cart-upsell.js)
 .mini-cart__rewards { margin: 0 2rem 0.4rem; }
 
 .mini-cart__upsell {

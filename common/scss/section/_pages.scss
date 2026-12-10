@@ -1,5 +1,5 @@
 // Inner pages — shared shell + form primitives for account / search / blog /
-// page / contact / 404 / password (no mockups: follows Collection/Cart.jpg).
+// page / contact / 404 / password.
 // Column layout comes from Bootstrap rows/cols in the markup.
 
 // ---------------------------------------------------------------------------
@@ -52,7 +52,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px; // Merci SPEC §3.3: pill 37–44px
+  min-height: 42px; // Merci: pill 37–44px
   padding: 0 32px;
   border: 1px solid transparent;
   border-radius: 999px;

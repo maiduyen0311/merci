@@ -1,4 +1,4 @@
-// Merci products — sections/mc-products.liquid (SPEC §2 #4, #6)
+// Merci products — sections/mc-products.liquid 
 .mc-products__grid {
   display: grid;
   grid-template-columns: repeat(var(--mc-cols-sm, 2), minmax(0, 1fr));

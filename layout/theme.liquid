@@ -58,7 +58,7 @@
 
     {%- comment -%}
       Single blocking stylesheet compiled from common/scss/styles.scss
-      (Bootstrap grid/utilities + Top Market styles).
+      (Bootstrap grid/utilities + styles).
     {%- endcomment -%}
     {{ 'styles.css' | asset_url | stylesheet_tag }}
 
@@ -115,7 +115,7 @@
     </a>
 
     {%- comment -%}
-      Mini cart dropdown (design/dropcart.jpg) — Dawn's <cart-drawer> restyled
+      Mini cart dropdown — Dawn's <cart-drawer> restyled
       as a dropdown under the header cart icon. Not rendered on /cart itself.
     {%- endcomment -%}
     {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}

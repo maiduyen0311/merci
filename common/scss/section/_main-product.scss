@@ -1,5 +1,5 @@
 // =============================================================================
-// Main Product (PDP) — matches design/product-detail.jpg
+// Main Product (PDP)
 // =============================================================================
 @use '../tokens' as *;
 
@@ -1219,7 +1219,7 @@
   }
 }
 
-// Pre-order note (Nhóm 3 #10) — above the quantity row, shown for pre-order variants
+// Pre-order note — above the quantity row, shown for pre-order variants
 .main-product__preorder {
   display: flex;
   align-items: center;

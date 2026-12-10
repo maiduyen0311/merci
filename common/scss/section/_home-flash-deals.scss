@@ -1,4 +1,4 @@
-// Home flash deals — design/SPEC §2.7 (Bootstrap row/col + 30px gutter)
+// Home flash deals (Bootstrap row/col + 30px gutter)
 .home-flash-deals {
   &__box {
     position: relative;
@@ -8,7 +8,7 @@
     background: var(--color-bg, #fff);
   }
 
-  // Title + timer overlap top border (mockup)
+  // Title + timer overlap top border
   &__header-row {
     margin: -7rem 0 4rem;
     padding: 0 1rem;
@@ -86,7 +86,7 @@
     padding: 0;
   }
 
-  // Bootstrap grid — 30px column gap (mockup)
+  // Bootstrap grid — 30px column gap
   &__grid.row {
     --bs-gutter-x: 30px;
     --bs-gutter-y: 30px;
@@ -101,7 +101,7 @@
     flex-wrap: nowrap;
   }
 
-  // Pagination dots (mockup)
+  // Pagination dots
   &__dots {
     display: flex;
     flex-wrap: wrap;

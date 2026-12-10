@@ -1,7 +1,7 @@
 // =============================================================================
-// Merci inner-page skin (phase 05) — loaded LAST so it restyles the shared
-// Top Market page sections without forking their markup / JS.
-// memory design-direction: no Top Market motifs (grey breadcrumb band, orange
+// Merci inner-page skin — loaded LAST so it restyles the shared
+// page sections without forking their markup / JS.
+// Avoids: grey breadcrumb band, orange
 // 60px bar under sidebar titles, boxed toolbar with shadow, square numbered
 // pagination, underlined tabs, bordered gallery, rectangle option pills).
 // Merci vocabulary: editorial uppercase micro-labels with letter-spacing, thin
@@ -625,7 +625,7 @@
   &.flash-deals__timer--invalid { display: none; }
 }
 
-// --- phase 05 review fixes ----------------------------------------------------
+// --- review fixes ----------------------------------------------------
 .collection-hero--banner .collection-hero__title {
   margin: 3.2rem 0 2.4rem;
   text-align: center;
@@ -662,7 +662,7 @@
 }
 
 // =============================================================================
-// Generic pages (FAQ, contact, account, blog, search…) — SPEC §2 "Trang khác"
+// Generic pages (FAQ, contact, account, blog, search…) 
 // =============================================================================
 .tm-page__title {
   color: var(--color-heading, #000);
@@ -674,7 +674,7 @@
   @media (max-width: 767.98px) { font-size: 2.3rem; }
 }
 
-// form fields: square, thin border, 40px (SPEC §3.3)
+// form fields: square, thin border, 40px 
 .tm-input,
 .field__input,
 .customer input:not([type='checkbox']):not([type='radio']):not([type='submit']),
@@ -840,7 +840,7 @@
   &--outline { &::before { background: var(--color-primary); } &:hover { border-color: var(--color-primary); background: transparent; color: #fff; } }
 }
 
-// cards lose the rounded Top Market box: hairline frame only
+// cards lose the rounded box: hairline frame only
 .tm-card {
   border-radius: 0;
 }
@@ -1102,7 +1102,7 @@
 // Merci cards: neutral rating stars (no yellow)
 .card-wrapper--merci .rating-star { --star-color: var(--color-heading, #000); font-size: 1.3rem; }
 
-// --- FAQ: hairline rows, uppercase questions, drawn +/− (SPEC §3.3 accordion) -------
+// --- FAQ: hairline rows, uppercase questions, drawn +/− (accordion) -------
 .faq-section {
   &__heading {
     font-weight: 400;
@@ -1211,7 +1211,7 @@
 .cart-page__thumb,
 .mini-cart__thumb { border-radius: 0; background: var(--color-bg-alt, #f9f9f9); }
 
-// --- WCAG AA text contrast (phase 06 axe run) -------------------------------------
+// --- WCAG AA text contrast -------------------------------------
 // links / highlights in the accent colour use the deeper "accent ink" (#a95b55, 4.9:1 on white)
 .underlined-link,
 .customer a,
@@ -1236,7 +1236,7 @@ body { --tm-acc-accent: var(--color-accent-ink, var(--color-primary)); }
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 
-// --- PDP gallery carousel (user 2026-11-23): arrows on the main image + "2 / 5" counter ------------
+// --- PDP gallery carousel: arrows on the main image + "2 / 5" counter ------------
 .main-product__media-main { position: relative; }
 
 .main-product__media-arrow {

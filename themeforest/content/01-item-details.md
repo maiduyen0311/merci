@@ -2,22 +2,12 @@
 
 ## Name (max 100 characters)
 
-ThemeForest search ranks the **item name** first, then **tags**. Best sellers use the pattern
-`Name - <niche> Shopify Theme OS 2.0` + the niches they want to rank for.
-
-**Recommended** (79 characters):
+Envato's title rule (soft rejection, December 2026): **BrandName | Item Classification** — no niche words such as
+"Fashion" and no comma-separated feature lists. Niche words go in the tags, category and description instead.
 
 ```
-Merci - Fashion & Accessories Shopify Theme OS 2.0 for Clothing & Beauty Stores
+Merci | Shopify Theme
 ```
-
-Alternatives (pick one and keep it: buyers and reviews refer to the item by name):
-
-| # | Name | Chars | When to use |
-|---|---|---|---|
-| A | `Merci - Fashion & Accessories Shopify Theme OS 2.0 for Clothing & Beauty Stores` | 79 | Default: fashion + accessories + clothing + beauty (the demo sells lipsticks and sunglasses too) |
-| B | `Merci - Fashion Shopify Theme OS 2.0: Quick Add, Pre-order, Size Finder` | 71 | Push the built-in selling tools |
-| C | `Merci - Fashion & Accessories Shopify Theme (OS 2.0)` | 52 | Shorter, if the reviewer asks to reduce keywords |
 
 ## Key Features (3 lines, max 45 characters each, no HTML / emoji)
 
@@ -26,10 +16,10 @@ Shown next to the item image in search results. Each line sells something differ
 ```
 Quick add, cart rewards, delivery dates
 Pre-order, size finder, smart search
-5 shopper palettes, 31 languages, OS 2.0
+Try-on, notify me, shoppable videos
 ```
 
-(39 / 36 / 40 characters)
+(39 / 36 / 35 characters)
 
 ## Category
 
@@ -85,9 +75,8 @@ The lists are multi-select: hold Ctrl (Cmd on Mac) and click each value.
 | Live preview URL | `https://merci-demo.myshopify.com/` — one store design, so the preview opens the store itself |
 | Feature tour (in the description) | `https://iphoenixthemes.com/themes/merci/` (the intro page in `intro/`) |
 | Documentation | `https://iphoenixthemes.com/themes/merci/documentation/` (also inside the main file) |
-| Add-on install guide | `https://iphoenixthemes.com/themes/merci/addons/` (customization service, not in the download) |
 | Demo store password | none (the demo store is open) |
-| Support | ThemeForest Support tab · `support@iphoenixthemes.com` |
+| Support | ThemeForest Support tab only (Envato policy) — theme_support_url points to Envato |
 
 ## Short description (Envato search results / social cards)
 

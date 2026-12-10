@@ -116,7 +116,7 @@
     }
   }
 
-  // Mobile — 3 cột (default), 2 cột tuỳ chọn. Ẩn overlay logo.
+  // Mobile — 3 columns (default), 2 optional. Logo overlay hidden.
   @media screen and (max-width: 767.98px) {
     --columns-desktop: var(--columns-mobile, 3);
 

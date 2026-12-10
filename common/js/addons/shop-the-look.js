@@ -1,4 +1,4 @@
-// Merci add-on → assets/addon-shop-the-look.js (webpack). Loaded by the add-on's own Liquid file; not in the theme package.
+// Entry for assets/addon-shop-the-look.js (webpack). Loaded only on pages that use it, by its own section / snippet.
 import Addon from '../modules/mc-shop-the-look.js';
 
 const run = () => Addon.init();

@@ -1,5 +1,5 @@
 // Home new arrivals — horizontal pastel banner with script + bold heading
-// and a CTA pill button on the left, model image on the right. See SPEC §2.11.
+// and a CTA pill button on the left, model image on the right.
 .home-new-arrivals {
   padding-block-start: var(--section-pt, 27px);
   padding-block-end: var(--section-pb, 27px);
@@ -76,7 +76,7 @@
     color: var(--color-text, #222);
   }
 
-  // Pill button — SPEC §3.5
+  // Pill button
   &__button {
     display: inline-flex;
     align-items: center;

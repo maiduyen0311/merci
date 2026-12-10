@@ -1,7 +1,7 @@
 {%- comment -%}
-  Merci add-on: back-in-stock "Notify me" form for sold-out variants (no app). Not part of the theme package —
-  install guide: documentation-addons/ (files: this snippet, assets/addon-restock.js, assets/addon-restock.css;
-  one line in snippets/merci-addons.liquid).
+  Back-in-stock "Notify me" form for sold-out variants, no app needed (Theme settings → Back-in-stock form).
+  Rendered by snippets/merci-addons.liquid; script assets/addon-restock.js, styles assets/addon-restock.css.
+  Texts: locales → sections.restock.*
 
   Rendered once per product page when any variant is sold out; assets/addon-restock.js shows it for sold-out
   variants and rewrites the hidden variant fields — the form element is never replaced, so Shopify's bot
@@ -15,20 +15,22 @@
   Accepts: position, product, variant (selected), section (the product section)
 {%- endcomment -%}
 {%- liquid
-  # ---- Settings: edit the texts between the quotes ------------------------------------------------------------
-  assign mode = 'contact'
-  assign sold_out_heading = section.settings.sold_out_label | default: 'Currently out of stock.'
-  assign subline = "We'll email you when it's back."
-  assign placeholder = 'Enter your email'
-  assign button_label = 'Notify me'
-  assign success_text = "Thanks! We'll email you when it's back."
-  assign consent_note = "You'll also get our newsletter. Unsubscribe any time."
-  assign message_subject = 'Back-in-stock request'
-  assign field_product = 'Product'
-  assign field_variant = 'Variant'
-  assign field_sku = 'SKU'
-  assign field_link = 'Link'
-  # --------------------------------------------------------------------------------------------------------------
+  # Theme settings → Back-in-stock form; texts from the language files (sections.restock.*)
+  assign mode = settings.restock_mode | default: 'contact'
+  assign sold_out_heading = 'sections.restock.heading' | t
+  if section.settings.sold_out_label != blank
+    assign sold_out_heading = section.settings.sold_out_label
+  endif
+  assign subline = 'sections.restock.subline' | t
+  assign placeholder = 'sections.restock.placeholder' | t
+  assign button_label = 'sections.restock.button' | t
+  assign success_text = 'sections.restock.success' | t
+  assign consent_note = 'sections.restock.consent' | t
+  assign message_subject = 'sections.restock.subject' | t
+  assign field_product = 'sections.restock.field_product' | t
+  assign field_variant = 'sections.restock.field_variant' | t
+  assign field_sku = 'sections.restock.field_sku' | t
+  assign field_link = 'sections.restock.field_link' | t
 
   assign has_sold_out = false
   for v in product.variants
@@ -59,7 +61,7 @@
 {%- endcapture -%}
 
 
-{%- if position == 'product-before-stock' and has_sold_out -%}
+{%- if position == 'product-before-stock' and has_sold_out and settings.restock_enable != false -%}
 {{ 'addon-restock.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'addon-restock.js' | asset_url }}" defer="defer"></script>
 <div class="main-product__restock" data-restock {% if variant.available %}hidden{% endif %}>

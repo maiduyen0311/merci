@@ -19,7 +19,7 @@ function getHeaderSection() {
   );
 }
 
-// Performance (2026-12-01): the height comes from a ResizeObserver entry (measured by the browser after its
+// Performance: the height comes from a ResizeObserver entry (measured by the browser after its
 // own layout) instead of `offsetHeight` at DOMContentLoaded, which forced a full synchronous layout of the
 // page; and the variable is written only when it changes, on the navigation section (its only reader:
 // `.section-navigation { top: var(--header-section-height) }`) instead of :root, so the style recalc is

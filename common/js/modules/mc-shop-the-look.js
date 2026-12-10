@@ -1,5 +1,5 @@
-// Shop the look with hotspots (sections/mc-shop-the-look.liquid, user 2026-11-26 "Nhóm 2 #6").
-// Merci add-on (assets/addon-*.js via common/js/addons/) — not in the theme package, a customization service.
+// Shop the look with hotspots (sections/mc-shop-the-look.liquid).
+// Built into assets/addon-*.js (common/js/addons/), loaded only by its own section.
 //
 // Dot hover/focus ↔ list item highlight; dot click opens its small product card on the image;
 // quick add per product (variant select updates the id + price) and "Add the whole look".

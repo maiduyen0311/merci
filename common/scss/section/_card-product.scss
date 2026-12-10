@@ -2,12 +2,10 @@
 // swatch hover hooks). Used by featured-collection, home-flash-deals,
 // home-best-selling, home-new-products, home-trending-row, etc.
 //
-// Spec refs: SPEC.md §3.1, §5.5 (badge logic), §5.6 (wishlist), §5.7 (swatch hover).
 
 // ---------------------------------------------------------------------------
 // Card layout — self-contained (the theme no longer loads Dawn's
-// component-card / price / rating / swatch CSS). Mirrors design
-// Web_TopMarket_Full.jpg: borderless card, product image centred on white,
+// component-card / price / rating / swatch CSS). Borderless card, product image centred on white,
 // then stars → title → price (sale orange + struck compare) → colour dots.
 // ---------------------------------------------------------------------------
 .card-wrapper {
@@ -269,7 +267,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.35); // a light wash, not a grey box (user 2026-11-30: read as a photo background)
+  background: rgba(255, 255, 255, 0.35); // a light wash, not a grey box
   pointer-events: none;
 }
 
@@ -341,7 +339,7 @@
     color: var(--color-bestseller-text);
   }
 
-  // pre-order (Nhóm 3 #10): outlined, so it reads as a status rather than a promotion
+  // pre-order: outlined, so it reads as a status rather than a promotion
   &.badge--preorder {
     background: #fff;
     color: #231e17;
@@ -350,7 +348,7 @@
 }
 
 // ---------------------------------------------------------------------------
-// Hover state — design/Hover-product.jpg
+// Hover state
 //   • thin border around the whole card (+ the bar below it)
 //   • wishlist + compare icons stacked top-left (badge fades out)
 //   • orange bar under the card: add to cart | quick view
@@ -678,7 +676,7 @@ $card-bar-gap: 14px; // space between the swatches and the bar
 }
 
 // =============================================================================
-// Merci card (SPEC §3.1, render design/merci/render/collection-desktop.png):
+// Merci card:
 // centred text, title 13px #000 (hover primary), price 13px in the text colour,
 // compare price grey, small rectangular badge centred on top of the image,
 // small rating stars. Price colour stays overridable (Theme settings → Price color).
@@ -711,7 +709,7 @@ $card-bar-gap: 14px; // space between the swatches and the bar
 }
 
 .card-product__badge {
-  // top-left label (user 2026-11-23: labels align left)
+  // top-left label
   inset-block-start: 1.2rem;
   inset-inline-start: 1.2rem;
   min-width: 3.9rem;

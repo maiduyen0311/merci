@@ -7,9 +7,8 @@
  *
  * Written for store owners, not developers. The guide chapters are written here (GUIDE); the reference
  * chapters (every Theme setting, every section with its settings and blocks) are generated from the theme's
- * schemas, so they always match the code that ships. The customization add-ons (Notify me, Shoppable videos, Shop
- * the look, Virtual try-on — not in the download) are only listed, as such; their install guide is
- * documentation-addons/ (scripts/addons-build.js). Videos: themeforest/videos.js (YouTube ids).
+ * schemas, so they always match the code that ships. Every feature described here is in the download (Envato rule);
+ * support goes through the item's Support tab on ThemeForest. Videos: themeforest/videos.js (YouTube ids).
  */
 const fs = require('fs');
 const path = require('path');
@@ -24,7 +23,7 @@ const schema = load('config/settings_schema.json');
 const tr = load('locales/en.default.schema.json');
 const info = schema.find((g) => g.name === 'theme_info') || {};
 const VERSION = info.theme_version || '1.0.0';
-const DEMO_ONLY_SECTIONS = ['mc-video-reels', 'mc-shop-the-look']; // customization add-ons (documentation-addons/)
+const DEMO_ONLY_SECTIONS = [];
 const DEMO_ONLY_SETTINGS = [];
 const C = require('../themeforest/content');
 const VIDEOS = require('../themeforest/videos');
@@ -52,7 +51,6 @@ function settingRows(settings) {
   for (const st of settings || []) {
     if (DEMO_ONLY_SETTINGS.includes(st.id)) continue;
     if (st.type === 'header') {
-      if (st.content === 'Back-in-stock form') continue;
       rows.push(`<tr class="sub"><th colspan="3">${esc(t(st.content))}${st.info ? `<span>${esc(t(st.info))}</span>` : ''}</th></tr>`);
       continue;
     }
@@ -99,6 +97,20 @@ const sectionRef = sections.map((s) => `
   </details>`).join('');
 
 // ---------------------------------------------------------------------------------------------------------
+// Storefront languages: share of the theme's storefront strings that differ from English, per locale file
+const LANG_NAMES = { bg: 'Bulgarian', cs: 'Czech', da: 'Danish', de: 'German', el: 'Greek', es: 'Spanish', fi: 'Finnish', fr: 'French', hr: 'Croatian', hu: 'Hungarian', id: 'Indonesian', it: 'Italian', ja: 'Japanese', ko: 'Korean', lt: 'Lithuanian', nb: 'Norwegian (Bokmål)', nl: 'Dutch', pl: 'Polish', 'pt-BR': 'Portuguese (Brazil)', 'pt-PT': 'Portuguese (Portugal)', ro: 'Romanian', ru: 'Russian', sk: 'Slovak', sl: 'Slovenian', sv: 'Swedish', th: 'Thai', tr: 'Turkish', vi: 'Vietnamese', 'zh-CN': 'Chinese (Simplified)', 'zh-TW': 'Chinese (Traditional)' };
+const flat = (o, p = '', a = {}) => { for (const [k, v] of Object.entries(o)) { const q = p ? `${p}.${k}` : k; if (v && typeof v === 'object') flat(v, q, a); else a[q] = v; } return a; };
+const EN = flat(load('locales/en.default.json'));
+const LANGS = fs.readdirSync(path.join(ROOT, 'locales')).filter((f) => /^[a-zA-Z-]+\.json$/.test(f)).map((file) => {
+  const code = file.slice(0, -5); const l = flat(load(`locales/${file}`)); const keys = Object.keys(EN);
+  const done = keys.filter((k) => typeof l[k] === 'string' && l[k] !== EN[k]).length;
+  return { code, name: LANG_NAMES[code] || code, pct: Math.round((100 * done) / keys.length) };
+}).sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name));
+const COMPLETE = LANGS.filter((l) => l.pct >= 90); // the rest: same words as English for brand, size and unit names
+const PARTIAL = LANGS.filter((l) => l.pct < 90);
+const langList = (list) => list.map((l) => `${esc(l.name)} (${l.pct}%)`).join(', ');
+
+// ---------------------------------------------------------------------------------------------------------
 // Guide (written for store owners)
 const GUIDE = [
   ['Getting started', [
@@ -108,27 +120,25 @@ const GUIDE = [
       <ul class="facts">
         <li><b>Version</b> ${VERSION}</li>
         <li><b>Shopify</b> Online Store 2.0 — sections and blocks on every page, app blocks, metafields</li>
-        <li><b>Languages</b> 31 storefront languages included (English, German and French complete; others ready to translate)</li>
+        <li><b>Languages</b> storefront text complete in English, ${COMPLETE.map((l) => esc(l.name)).join(' and ')}; ${PARTIAL.length} more languages are partly translated and ready for you to finish — see <a href="#translations">Languages</a></li>
         <li><b>Browsers</b> latest Chrome, Edge, Firefox, Safari (macOS + iOS), Samsung Internet</li>
       </ul>
       ${VIDEOS.embed('tour')}
-      <p>Need help? Open a ticket at <a href="https://iphoenixthemes.com/themes/merci/#support">iphoenixthemes.com/themes/merci/#support</a> — please add your store URL and the item purchase code.</p>`],
+      <p>Need help? Use the <b>Support</b> tab on the Merci item page on ThemeForest — see <a href="#support">Support</a>.</p>`],
     ['overview', 'Features at a glance', `
       <p>Everything below is <b>included in the theme</b>. Click <i>Set up</i> for the guide, or <i>Demo</i> to see it on the live store.</p>
       <table class="ref feat"><thead><tr><th>Feature</th><th>What it does</th><th></th></tr></thead><tbody>
         ${C.features.map((f) => `<tr><td><b>${esc(f.title)}</b></td><td>${esc(f.text)}</td><td class="links"><a href="#${f.doc}">Set up</a> · ${ext(DEMO + f.demo, 'Demo')}</td></tr>`).join('')}
       </tbody></table>
-      <h4>Add-ons (customization service, not in the download)</h4>
-      <p>The live demo also shows these extras. They are installed separately — see the ${ext(C.addonsManual, 'add-on install guide')} and <a href="#customization">Customization services</a>.</p>
-      <table class="ref feat"><tbody>
-        ${C.customization.map((a) => `<tr><td><b>${esc(a.title)}</b> <span class="pill">Add-on</span></td><td>${esc(a.text)}</td><td class="links">${ext(C.addonsManual + '#' + a.anchor, 'Guide')} · ${ext(DEMO + a.demo, 'Demo')}</td></tr>`).join('')}
-      </tbody></table>`],
+`],
     ['package', 'What is in the download', `
       <ul>
-        <li><code>merci-theme-v${VERSION}.zip</code> — the theme. Upload this file to Shopify (do not unzip it).</li>
-        <li><code>documentation/</code> — this guide.</li>
+        <li><code>merci-theme-v${VERSION}.zip</code> — the theme, ready to upload to Shopify as it is.</li>
+        <li><code>documentation/</code> — this guide (open <code>index.html</code>; it works offline).</li>
         <li><code>licenses/</code> — third-party licences (Shopify Dawn, Mandali font).</li>
+        <li><code>README.txt</code> — package contents and the installation steps.</li>
       </ul>
+      <p>Some computers unzip files inside a download automatically. If you see a <code>merci-theme-v${VERSION}</code> <i>folder</i> instead of the zip, select the folders inside it (assets, config, layout, locales, sections, snippets, templates) and compress them into a new zip — those folders must be at the top level of the zip — then upload that zip.</p>
       <p class="callout">Demo photos and videos are <b>not included</b>. Until you add your own, the theme shows neutral placeholder graphics.</p>`],
     ['install', 'Install the theme', `
       <ol>
@@ -136,7 +146,7 @@ const GUIDE = [
         <li>In the <b>Theme library</b> click <b>Add theme → Upload zip file</b> and choose <code>merci-theme-v${VERSION}.zip</code>.</li>
         <li>When it has uploaded, click <b>Customize</b> to set it up, then <b>Publish</b> when you are ready.</li>
       </ol>
-      <p>Updating later? Upload the new zip the same way: it arrives as a new theme in your library. Your settings stay in the old copy — see <a href="#update">Updating</a>.</p>`],
+      <p>Updating later? Upload the new zip the same way: it arrives as a new theme in your library. Your settings stay in the old copy — see <a href="#update">Updating</a>. Upload errors? See <a href="#troubleshooting">Troubleshooting</a>.</p>`],
     ['demo-setup', 'Set it up like the demo', `
       <p>The theme opens with the same page layouts as the <a href="https://merci-demo.myshopify.com">live demo</a>. Fill them with your own content in this order:</p>
       <ol>
@@ -216,6 +226,23 @@ const GUIDE = [
         <li><b>Cookie consent</b> (Theme settings): banner with Accept / Reject / Customise, connected to Shopify's Customer Privacy API.</li>
         <li><b>Sales popup</b> (section) and <b>Social proof popup</b> (Theme settings): “Someone in Paris bought …” messages.</li>
       </ul>`],
+    ['restock', 'Back-in-stock “Notify me” form', `
+      <p>On a product with sold-out sizes or colours, shoppers who pick a sold-out variant see <i>Currently out of stock</i> and an email field with a <b>Notify me</b> button. Sold-out values stay selectable (crossed out) so they can ask for them.</p>
+      <ol>
+        <li><b>Theme settings → Back-in-stock form</b>: turn <i>Show the Notify me form</i> on (it is on by default).</li>
+        <li>Choose how requests are saved: <i>Email to the store</i> — each request arrives in your store email with the product, variant, SKU and link (like the contact form); or <i>Customer with a tag</i> — the shopper is added to <b>Customers</b> with the tags <code>restock</code>, <code>restock-&lt;variant ID&gt;</code> and <code>restock-&lt;product handle&gt;</code> (this is an email-marketing sign-up, so a consent note is shown).</li>
+        <li>Texts: <b>Online Store → Themes → … → Edit default theme content → Sections → Restock</b>. The heading follows the product section's <i>Sold-out heading</i> setting when it is filled.</li>
+      </ol>
+      <p><b>When stock is back</b>, Shopify does not email shoppers automatically from a theme: in <i>Customer</i> mode filter <b>Customers</b> by the tag <code>restock-&lt;variant ID&gt;</code> and send them an email with Shopify Email or your email app. Shopify's spam protection (hCaptcha) stays on for the form.</p>`],
+    ['try-on', 'Virtual try-on (lipstick and glasses)', `
+      <p>A <b>Try it on</b> button under the colour picker opens the camera (or a photo the shopper chooses) and shows the selected lipstick shade on their lips, or the glasses on their face. Face tracking runs in the shopper's browser (Google MediaPipe, Apache-2.0, about 7 MB downloaded from a CDN only when the try-on is opened); the picture is never uploaded or stored.</p>
+      <p><b>Theme settings → Virtual try-on → Enable virtual try-on</b> (on by default), then choose the products:</p>
+      <ul>
+        <li><b>Lipstick</b>: products whose <b>Type</b> contains <i>Lipstick</i>, or with the tag <code>try-on-lips</code>. The shade colours come from the <b>Color</b> / Shade option: set a swatch colour on each option value (Products → product → Variants → the option → colour circle); without a swatch the colour name is used.</li>
+        <li><b>Glasses</b>: add the tag <code>try-on-glasses</code> and a front-view PNG of the frame with a transparent background (frame seen straight on, arms removed, about 700–900 px wide, cropped tight). Create the product metafield <b>Settings → Custom data → Products → Add definition</b>: <i>Try-on image</i>, namespace and key <code>custom.try_on_image</code>, type <b>File</b>, then upload the PNG on the product. Optional fine-tuning metafields (type <b>Decimal</b>): <code>custom.try_on_eye_line</code> — height of the eyes in the PNG from 0 (top) to 1 (bottom), default 0.47; <code>custom.try_on_width</code> — frame width ÷ face width, default 1.</li>
+      </ul>
+      <p>The camera needs the shopper's permission; <i>Use a photo instead</i> works without a camera. Works in current Chrome, Edge, Safari (macOS, iPhone, iPad) and Firefox. Texts: <i>Edit default theme content → Sections → Try on</i>.</p>
+      ${VIDEOS.embed('tryon')}`],
     ['transitions', 'Page transitions and instant navigation', `
       <p><b>Theme settings → Animations</b>:</p>
       <ul>
@@ -236,10 +263,46 @@ const GUIDE = [
     ['product-page', 'Product page', `<p>The <i>Product information</i> section has blocks you can reorder: title, price, variant picker (buttons, colour swatches, dropdown), quantity, buy buttons, description, size guide, delivery info, share, custom text and app blocks.
       Colour swatches use the swatch colours or images you set on the option values in Shopify (Products → product → Variants → option values), and fall back to the colour name (e.g. Black, Sage).</p>`],
     ['reviews', 'Product reviews', `<p>The <i>Product reviews</i> section shows the rating from Shopify's standard product rating metafields (<code>reviews.rating</code>, <code>reviews.rating_count</code>), which review apps such as Judge.me or Shopify Product Reviews fill in. Add the review app's block to the section for the review list.</p>`],
+    ['video-reels', 'Shoppable videos', `
+      <ol>
+        <li>Upload your videos in <b>Content → Files</b> (portrait 9:16, 5–15 seconds, MP4, ideally under 10 MB each).</li>
+        <li>In <b>Customize</b>, open the page (e.g. the homepage), click <b>Add section</b> and choose <b>Shoppable videos</b>.</li>
+        <li><b>Add block → Video</b> for each clip (up to 12): choose the video, an optional caption and the <b>Products in the video</b> (the first product shows on the card).</li>
+        <li>Section settings: eyebrow, heading, text, videos per row on desktop and mobile, <i>Play videos while they are on screen</i>, button labels and spacing.</li>
+      </ol>
+      <p>Clips play muted while they are on screen; a click opens the viewer with sound, the products of the clip and Add to cart. Visitors who ask their device for reduced motion get still covers until they press play.</p>`],
+    ['shop-the-look', 'Shop the look', `
+      <ol>
+        <li>In <b>Customize</b>, click <b>Add section → Shop the look</b> on any page.</li>
+        <li>Choose the <b>Image</b> (a flat lay or a styled photo works best), the image position (left / right) and the panel colours.</li>
+        <li><b>Add block → Hotspot</b> for each product (up to 8): pick the <b>Product</b>, then move the dot with <b>Left (%)</b> and <b>Top (%)</b> until it sits on the item in the preview.</li>
+        <li>Texts: eyebrow, heading, text and the <i>Add all</i> button label.</li>
+      </ol>
+      <p>Shoppers tap a dot to see the product, choose a variant and add it, or add the whole look at once.</p>`],
     ['blog', 'Blog and Lookbook', `<p>Blog pages use the <i>Blog</i> and <i>Blog post</i> sections. The <b>Lookbook</b> template (<code>page.lookbook</code>) shows a large photo with product hotspots and a product list beside it.</p>`],
   ]],
   ['More', [
-    ['translations', 'Translations', `<p>Edit any storefront text in <b>Online Store → Themes → … → Edit default theme content</b>. For your own content (products, pages, menus) in other languages use Shopify's free <i>Translate &amp; Adapt</i> app.</p>`],
+    ['extras', 'How the extra features plug in', `
+      <p>The back-in-stock form, virtual try-on, shoppable videos and shop the look are part of the theme — nothing to install or paste. A summary of how they connect, for you or your developer:</p>
+      <table class="ref two"><thead><tr><th>Feature</th><th>Where it is switched on · files</th></tr></thead><tbody>
+        <tr><td><b>Back-in-stock form</b></td><td>Theme settings → Back-in-stock form · <code>snippets/addon-restock.liquid</code>, <code>assets/addon-restock.js</code>, <code>assets/addon-restock.css</code></td></tr>
+        <tr><td><b>Virtual try-on</b></td><td>Theme settings → Virtual try-on + product type / tags / metafields · <code>snippets/addon-try-on.liquid</code>, <code>assets/addon-try-on.js</code>, <code>assets/addon-try-on.css</code></td></tr>
+        <tr><td><b>Shoppable videos</b></td><td>Add section → Shoppable videos · <code>sections/mc-video-reels.liquid</code>, <code>assets/addon-video-reels.js</code>, <code>assets/addon-video-reels.css</code></td></tr>
+        <tr><td><b>Shop the look</b></td><td>Add section → Shop the look · <code>sections/mc-shop-the-look.liquid</code>, <code>assets/addon-shop-the-look.js</code>, <code>assets/addon-shop-the-look.css</code></td></tr>
+      </tbody></table>
+      <ul>
+        <li>The product page draws the two product extras through <code>snippets/merci-addons.liquid</code> at three places: under the variant picker (try-on button), above the stock line (Notify me form) and at the end of the section (try-on window). Each extra checks its setting and the product, and draws nothing otherwise.</li>
+        <li>Their scripts and styles load only on pages that use them, so the rest of the store stays as fast as before.</li>
+        <li>When the shopper picks another variant the product section fires the browser event <code>merci:variant-change</code> (detail: <code>{ variant, sectionId }</code>); the extras follow it to show the right size or shade.</li>
+        <li>To remove one completely, switch it off in Theme settings (or remove the section from your pages); no file needs to be deleted.</li>
+      </ul>`],
+    ['translations', 'Languages', `
+      <p>The theme's own storefront words (buttons, labels, messages) come in these languages. Shopify picks the file that matches each language you publish in <b>Settings → Languages</b>.</p>
+      <ul>
+        <li><b>Complete</b>: English (default), ${langList(COMPLETE)}. The remaining few strings are the same words in English (brand, size and unit names).</li>
+        <li><b>Ready for translation</b> (partly translated — the rest shows in English until you translate it): ${langList(PARTIAL)}.</li>
+      </ul>
+      <p>To translate or change any of them: <b>Online Store → Themes → … → Edit default theme content</b>, pick the language at the top and fill in the empty or English fields. For your own content (products, collections, pages, menus) use Shopify's free <i>Translate &amp; Adapt</i> app.</p>`],
     ['update', 'Updating the theme', `
       <ol>
         <li>Upload the new zip: it is added as a new, unpublished theme.</li>
@@ -253,10 +316,22 @@ const GUIDE = [
         <dt>Cart rewards say I unlocked a discount but checkout does not apply it.</dt><dd>Create the automatic discount in Admin → Discounts with the same minimum amount.</dd>
         <dt>Can I use the theme on several stores?</dt><dd>A Regular licence covers one store (one end product). Buy a licence per store.</dd>
       </dl>`],
-    ['customization', 'Customization services and add-ons', `
-      <p>The live demo shows four extras that are <b>not included in the theme download</b>. They are available as paid customization work: we send you an add-on pack with a step-by-step install guide, or install it for you.</p>
-      <ul>${C.customization.map((a) => `<li><b>${esc(a.title)}</b> — ${esc(a.text)} ${ext(DEMO + a.demo, 'See it on the demo')}</li>`).join('')}</ul>
-      <p>Merci is ready for them: the product page has an empty add-on slot (<code>snippets/merci-addons.liquid</code>) where an add-on pack adds one line. Install guide: ${ext(C.addonsManual, C.addonsManual.replace('https://', ''))}. Ask for a quote on the <a href="https://iphoenixthemes.com/themes/merci/#support">support page</a>.</p>`],
+    ['troubleshooting', 'Troubleshooting', `
+      <dl>
+        <dt>Uploading the zip fails (“missing template” or “zip file is invalid”).</dt><dd>Upload <code>merci-theme-v${VERSION}.zip</code> itself, not the ThemeForest download. If your computer unzipped it, compress the folders <i>assets, config, layout, locales, sections, snippets, templates</i> so they sit at the top level of the new zip (not inside another folder). The zip must be under 50 MB.</dd>
+        <dt>The theme preview shows an error or a blank page.</dt><dd>Open the preview from <b>Online Store → Themes → … → Preview</b> while logged in to the admin. If the store has a password page, previews still work for you, but visitors see the password page until you remove it in <b>Online Store → Preferences</b>. A <i>Liquid error</i> line usually comes from code added later (an app snippet or an edit in Edit code): check the file and line it names, or upload a fresh copy of the theme.</dd>
+        <dt>A section or block I expected is missing from “Add section” / “Add block”.</dt><dd>Some sections only exist on certain templates (e.g. the product grid on collection pages, the product information on product pages) or in the header / footer area — check the right page in the theme editor's top bar. A block that has reached its limit (for example 12 videos, 8 hotspots) disappears from the list. App blocks appear under <b>Add block → Apps</b> only after the app is installed and enabled.</dd>
+        <dt>A section shows on the demo but not on my store.</dt><dd>Sections that need content stay empty until it exists: product rows need products in the chosen collection, the blog section needs posts, the mega menu needs nested links in the Main menu, filters need Shopify's <i>Search &amp; Discovery</i> app with filters added.</dd>
+        <dt>My changes don't show on the live store.</dt><dd>Make sure you edited the published theme (or publish the one you edited), click <b>Save</b> in the theme editor, then reload the store (Shift + reload clears your browser's copy).</dd>
+        <dt>“Translation missing” appears on the storefront.</dt><dd>A text field is empty in your language: <b>Edit default theme content</b>, choose the language and fill it in (see <a href="#translations">Languages</a>).</dd>
+        <dt>The cart drawer, quick view or wishlist stop working after installing an app.</dt><dd>Some apps add their own cart scripts. Turn the app's theme embed off in <b>Customize → App embeds</b> to check; if the theme works again, ask the app's support for a Merci-compatible setup.</dd>
+        <dt>The Notify me form does not appear.</dt><dd>It only shows on products with at least one sold-out variant, and only when <b>Theme settings → Back-in-stock form</b> is on. Products set to <i>Continue selling when out of stock</i> become pre-orders instead.</dd>
+        <dt>The try-on camera does not start.</dt><dd>The shopper must allow the camera in the browser; the store must open over https (every Shopify domain does). <i>Use a photo instead</i> works on every device.</dd>
+        <dt>The homepage shows grey pictures.</dt><dd>These are placeholders: choose your own images in Customize. Demo photos and videos are not included.</dd>
+      </dl>`],
+    ['support', 'Support', `
+      <p>Support is given through ThemeForest: open the Merci item page and use its <b>Support</b> tab (${ext(C.support, C.support.replace('https://', ''))}). Item support covers questions about the theme's features and settings, help with bugs, and the theme updates. Installing third-party apps and custom changes to the code are not part of item support (Envato item support policy).</p>
+      <p>Before you write, please check <a href="#troubleshooting">Troubleshooting</a> and the <a href="#faq">FAQ</a>, and add your store address and a screenshot of the problem to your message.</p>`],
     ['credits', 'Credits and changelog', `
       <ul>
         <li>Based on Shopify's Dawn theme — © Shopify Inc., licence in <code>licenses/Dawn-LICENSE.md</code>.</li>
@@ -296,6 +371,10 @@ const FIGS = {
   homepage: [['admin-editor', 'Homepage sections in the theme editor']],
   'product-page': [['fe-product', 'Product page (Merci layout)'], ['fe-mobile-product', 'Product page on a phone']],
   blog: [['fe-lookbook', 'Lookbook page with product hotspots']],
+  restock: [['fe-restock-form', 'Notify me form on a sold-out size'], ['fe-restock', 'The form on a phone']],
+  'try-on': [['fe-tryon-button', 'Try it on button under the colour picker'], ['fe-tryon-lips', 'Lipstick try-on'], ['fe-tryon', 'Glasses try-on'], ['admin-metafields', 'Settings → Custom data → Products: the try-on metafields']],
+  'video-reels': [['fe-reels-section', 'Shoppable videos section'], ['fe-reels', 'The video viewer with its products']],
+  'shop-the-look': [['fe-look', 'Shop the look section'], ['fe-look-mobile', 'Shop the look on a phone']],
   translations: [['admin-theme-content', 'Edit default theme content']],
 };
 const figure = ([name, caption]) => (fs.existsSync(path.join(IMG_DIR, `${name}.jpg`))
@@ -386,7 +465,7 @@ const html = `<!doctype html>
 </style>
 </head>
 <body>
-<header class="top"><b>MERCI</b><span>Shopify theme · v${VERSION} · documentation</span><a href="https://iphoenixthemes.com/themes/merci/#support">Support</a></header>
+<header class="top"><b>MERCI</b><span>Shopify theme · v${VERSION} · documentation</span><a href="#support">Support</a></header>
 <div class="wrap">
   <nav aria-label="Documentation">${nav}</nav>
   <main>

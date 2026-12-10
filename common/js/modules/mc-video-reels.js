@@ -1,5 +1,5 @@
-// Shoppable video reels (sections/mc-video-reels.liquid, user 2026-11-26 "Nhóm 2 #5").
-// Merci add-on (assets/addon-*.js via common/js/addons/) — not in the theme package, a customization service.
+// Shoppable video reels (sections/mc-video-reels.liquid).
+// Built into assets/addon-*.js (common/js/addons/), loaded only by its own section.
 //
 // Cards: muted clips play only while on screen (and not for prefers-reduced-motion).
 // Viewer (<dialog>): the clip large with a sound toggle + progress, prev / next (buttons, arrow keys,

@@ -1,6 +1,6 @@
 // =============================================================================
 // Merci layered banner (sections/mc-banner.liquid) + running strip (snippets/mc-marquee.liquid)
-// SPEC Appendix E. Panel = soft colour + optional fine grid / diagonal lines,
+// Panel = soft colour + optional fine grid / diagonal lines,
 // copy on one side, layered art on the other; italic words in the heading take the accent.
 // =============================================================================
 
@@ -306,7 +306,7 @@
   .mc-collection-hero__art { width: min(78%, 32rem); }
 }
 
-// --- Compact band (setting "Layout: Compact", user 2026-11-23: about a third of the tall hero) ---
+// --- Compact band (setting "Layout: Compact": about a third of the tall hero) ---
 // copy | chips | small round photo, all in one row; the panel keeps its grid + line arches.
 .mc-collection-hero--compact {
   .mc-collection-hero__panel {

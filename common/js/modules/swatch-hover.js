@@ -1,5 +1,5 @@
 // Swatch hover module — preview variant image on swatch hover/tap.
-// See SPEC §5.7. Vanilla JS, idempotent, re-init safe on shopify:section:load.
+// See Vanilla JS, idempotent, re-init safe on shopify:section:load.
 //
 // DOM contract (set up by card-product.liquid):
 //   .card-product, .card-wrapper, or .product-card-wrapper  — card root

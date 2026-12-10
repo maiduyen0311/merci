@@ -75,7 +75,7 @@ class PredictiveSearch extends SearchForm {
   }
 
   onFormSubmit(event) {
-    // no keyword but a category picked (user 2026-12-01): open that collection
+    // no keyword but a category picked: open that collection
     const cat = this.categorySelect;
     const opt = cat && cat.value ? cat.options[cat.selectedIndex] : null;
     if (!this.getQuery().length && opt && opt.dataset.url) {
@@ -269,7 +269,7 @@ class PredictiveSearch extends SearchForm {
     }, 1000);
   }
 
-  // --- Search suggestions (Nhóm 3 #9): recent searches, popular terms, popular products -----------
+  // --- Search suggestions: recent searches, popular terms, popular products -----------
   // Shown while the box is focused and empty. Markup = sections/search-discovery.liquid, fetched once
   // per page (data-discovery-url is only set when Theme settings → Search behavior enables it).
   static RECENT_KEY = 'mc_recent_searches';
@@ -360,7 +360,7 @@ class PredictiveSearch extends SearchForm {
     this.open();
   }
 
-  // Category filter (user 2026-12-01): products carry data-collections=",handle,handle,"; the ones outside the
+  // Category filter: products carry data-collections=",handle,handle,"; the ones outside the
   // picked collection are hidden (the arrow keys skip hidden options). "View all" submits the form with
   // ?category=<handle>, filtered the same way on the search page (common/js/modules/search-category.js).
   applyCategory() {

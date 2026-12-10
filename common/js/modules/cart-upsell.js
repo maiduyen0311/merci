@@ -1,4 +1,4 @@
-// Cart drawer recommendations with quick add (user 2026-11-25, "Nhóm 1 #2").
+// Cart drawer recommendations with quick add.
 //
 // Markup: snippets/cart-drawer.liquid → <cart-upsell data-product-id data-exclude data-limit data-url …>.
 // Asks Shopify's product recommendations for the last item added: complementary products first

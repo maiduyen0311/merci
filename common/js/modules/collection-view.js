@@ -1,4 +1,4 @@
-// Collection grid view switcher (3 cols / 4 cols / list) — design/Collection.jpg.
+// Collection grid view switcher (3 cols / 4 cols / list)
 //
 // Buttons: [data-collection-views] [data-view="grid-3|grid-4|list"] in the
 // toolbar of sections/main-collection-product-grid.liquid. The choice is

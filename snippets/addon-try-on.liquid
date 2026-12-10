@@ -1,7 +1,7 @@
 {%- comment -%}
-  Merci add-on: virtual try-on for lipstick and glasses. Not part of the theme package — install guide:
-  documentation-addons/ (files: this snippet, assets/addon-try-on.js, assets/addon-try-on.css; one line in
-  snippets/merci-addons.liquid). Offered as a customization service; live on the Merci demo.
+  Virtual try-on for lipstick and glasses (Theme settings → Virtual try-on). Rendered by
+  snippets/merci-addons.liquid; script assets/addon-try-on.js, styles assets/addon-try-on.css.
+  Texts: locales → sections.try_on.*
 
   Which products get the "Try it on" button:
   - Lipstick: product type contains "Lipstick", or the product tag `try-on-lips`. The shade colour comes from the
@@ -40,7 +40,7 @@
     assign g_cy = mf.try_on_eye_line.value | default: 0.47
     assign g_scale = mf.try_on_width.value | default: 1.0
   endif
-  if part == ''
+  if part == '' or settings.try_on_enable == false
     assign tryon_on = false
   endif
   assign tryon_option = null
@@ -57,21 +57,30 @@
     {{ 'addon-try-on.css' | asset_url | stylesheet_tag }}
     <button type="button" class="try-on__open" data-try-on-open aria-haspopup="dialog" aria-controls="TryOn-{{ section_id }}">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8.5 14.5c1 .8 2.2 1.2 3.5 1.2s2.5-.4 3.5-1.2c-1-.6-2.2-.9-3.5-.9s-2.5.3-3.5.9z"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
-      <span><strong>Try it on</strong> <small>Live camera · {% if tryon_kind == 'glasses' %}see the frame on your face{% else %}see the shade on your lips{% endif %}</small></span>
+      <span><strong>{{ 'sections.try_on.open' | t }}</strong> <small>{{ 'sections.try_on.live_camera' | t }} · {% if tryon_kind == 'glasses' %}{{ 'sections.try_on.hint_glasses' | t }}{% else %}{{ 'sections.try_on.hint_lips' | t }}{% endif %}</small></span>
     </button>
   {%- else -%}
     <script src="{{ 'addon-try-on.js' | asset_url }}" defer="defer"></script>
-    <dialog id="TryOn-{{ section_id }}" class="main-product-modal try-on" aria-labelledby="TryOnTitle-{{ section_id }}" data-try-on data-kind="{{ tryon_kind }}"{% if tryon_kind == 'glasses' %} data-overlay="{{ g_overlay }}" data-cy="{{ g_cy }}" data-scale="{{ g_scale }}"{% endif %}>
+    <dialog id="TryOn-{{ section_id }}" class="main-product-modal try-on" aria-labelledby="TryOnTitle-{{ section_id }}" data-try-on data-kind="{{ tryon_kind }}"
+      data-msg-move-face="{{ 'sections.try_on.move_face' | t | escape }}"
+      data-msg-no-face-photo="{{ 'sections.try_on.no_face_photo' | t | escape }}"
+      data-msg-starting="{{ 'sections.try_on.starting' | t | escape }}"
+      data-msg-loading="{{ 'sections.try_on.loading' | t | escape }}"
+      data-msg-camera-blocked="{{ 'sections.try_on.camera_blocked' | t | escape }}"
+      data-msg-no-camera="{{ 'sections.try_on.no_camera' | t | escape }}"
+      data-msg-load-failed="{{ 'sections.try_on.load_failed' | t | escape }}"
+      data-msg-finding="{{ 'sections.try_on.finding' | t | escape }}"
+      data-msg-photo-failed="{{ 'sections.try_on.photo_failed' | t | escape }}"{% if tryon_kind == 'glasses' %} data-overlay="{{ g_overlay }}" data-cy="{{ g_cy }}" data-scale="{{ g_scale }}"{% endif %}>
       <div class="main-product-modal__inner try-on__inner">
         <button type="button" class="main-product-modal__close" aria-label="{{ 'accessibility.close' | t }}" data-try-on-close>×</button>
-        <h2 class="main-product-modal__title" id="TryOnTitle-{{ section_id }}">Virtual try-on</h2>
+        <h2 class="main-product-modal__title" id="TryOnTitle-{{ section_id }}">{{ 'sections.try_on.title' | t }}</h2>
 
         <div class="try-on__layout">
           <div class="try-on__stage" data-try-on-stage>
             <video class="try-on__video" playsinline muted aria-hidden="true" data-try-on-video></video>
-            <canvas class="try-on__canvas" role="img" aria-label="{% if tryon_kind == 'glasses' %}Your camera picture wearing the {{ product.title | escape }}{% else %}Your camera picture with the selected lipstick shade{% endif %}" data-try-on-canvas></canvas>
-            <p class="try-on__status" role="status" data-try-on-status>Starting the camera…</p>
-            <button type="button" class="try-on__compare" data-try-on-compare hidden>Hold to compare</button>
+            <canvas class="try-on__canvas" role="img" aria-label="{% if tryon_kind == 'glasses' %}{{ 'sections.try_on.canvas_glasses' | t: product: product.title | escape }}{% else %}{{ 'sections.try_on.canvas_lips' | t | escape }}{% endif %}" data-try-on-canvas></canvas>
+            <p class="try-on__status" role="status" data-try-on-status>{{ 'sections.try_on.starting' | t }}</p>
+            <button type="button" class="try-on__compare" data-try-on-compare hidden>{{ 'sections.try_on.compare' | t }}</button>
           </div>
 
           <div class="try-on__panel">
@@ -138,18 +147,18 @@
             {%- endif -%}
 
             {%- if tryon_kind == 'lips' -%}
-              <label class="try-on__label" for="TryOnIntensity-{{ section_id }}">Intensity</label>
+              <label class="try-on__label" for="TryOnIntensity-{{ section_id }}">{{ 'sections.try_on.intensity' | t }}</label>
               <input type="range" id="TryOnIntensity-{{ section_id }}" class="try-on__range" min="20" max="100" value="65" data-try-on-intensity>
             {%- endif -%}
 
             <div class="try-on__actions">
-              <button type="button" class="button try-on__add" data-try-on-add>{% if tryon_kind == 'glasses' %}Add to cart{% else %}Add this shade to cart{% endif %}</button>
+              <button type="button" class="button try-on__add" data-try-on-add>{% if tryon_kind == 'glasses' %}{{ 'sections.try_on.add' | t }}{% else %}{{ 'sections.try_on.add_shade' | t }}{% endif %}</button>
               <label class="try-on__photo">
                 <input type="file" accept="image/*" class="visually-hidden" data-try-on-file>
-                <span>Use a photo instead</span>
+                <span>{{ 'sections.try_on.use_photo' | t }}</span>
               </label>
             </div>
-            <p class="try-on__note">Runs on your device — the picture never leaves your browser. Colours on screen can differ from the real product.</p>
+            <p class="try-on__note">{{ 'sections.try_on.note' | t }}</p>
           </div>
         </div>
       </div>

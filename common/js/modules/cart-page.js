@@ -1,4 +1,4 @@
-// Cart page extras (design/Cart.jpg) — sections/main-cart-footer.liquid.
+// Cart page extras — sections/main-cart-footer.liquid.
 //
 //   • Gift wrap:       [data-gift-wrap-variant] → /cart/add.js, then reload
 //   • Coupon code:     [data-cart-coupon] → on checkout, go through

@@ -3,7 +3,7 @@
 //
 // A section adds `.tm-image-banner` to its banner element when an image is set
 // and all overlay text settings are empty (the artwork already contains the
-// text, e.g. banners exported from Web_TopMarket_Full.psd). The banner then
+// text, e.g. banners with text in the image). The banner then
 // takes the image's own aspect ratio (--tm-ratio) and the image fills it.
 // !important is deliberate: each section's own layout rules (flex/grid,
 // min-heights, paddings, absolute media) must be neutralised in this mode.

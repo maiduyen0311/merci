@@ -16,17 +16,15 @@
  * Buyers are store owners, not developers: the package holds only what goes into Shopify plus the guide —
  * no source, package.json, webpack or build tooling.
  *
- * Customization add-ons are cut out of the shipped theme (user 2026-11-26 / 2026-12-03, sold as a service, packed
- * separately by scripts/addons-build.js): "Notify me" back-in-stock form (snippets/addon-restock.liquid), Shoppable
- * videos (sections/mc-video-reels.liquid), Shop the look (sections/mc-shop-the-look.liquid), Virtual try-on
- * (snippets/addon-try-on.liquid, assets/tryon-*.png demo overlays) + their assets/addon-*.js|css bundles
- * (common/js/addons, common/scss/addons). The theme keeps only the empty slot snippets/merci-addons.liquid.
- * Markers: a block between `demo-only:<name>` and `/demo-only:<name>` lines (Liquid comment, // or /* … *\/)
- * and single lines ending in `// demo-only` are removed — from the Liquid files and from a copy of common/
- * that the CSS / JS bundle is built from (TM_SRC). The working tree is never modified.
+ * Every feature of the demo ships in the theme, including the back-in-stock form, shoppable videos, shop the look
+ * and the virtual try-on (Envato: all advertised features must be in the download). Only demo content is left out:
+ * the glasses overlays of the demo products (assets/tryon-*.png; buyers set their own in a product metafield).
+ * Code marked `demo-only:<name>` … `/demo-only:<name>` (Liquid comment, // or /* … *\/) or a line ending in
+ * `// demo-only` is still removed — from the Liquid files and from a copy of common/ that the CSS / JS bundle is
+ * built from (TM_SRC). The working tree is never modified. CSS / JS are built readable (not minified).
  *
  * Each step is checked: Shopify Theme Check on the staged theme (errors stop the release) and a scan for any
- * leftover reference to the removed features.
+ * internal note (design files, specs) left in the shipped files.
  *
  * Requires: Shopify CLI (`shopify`, otherwise `npx @shopify/cli` is used), `tar` (bundled with Windows 10+,
  * macOS and Linux) for the zips (`zip` on macOS / Linux).
@@ -57,16 +55,12 @@ const slug = 'merci';
 const name = info.theme_name || 'Merci';
 
 const THEME_DIRS = ['assets', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates'];
-// Demo-only pieces (see header)
-const DROP_FILES = [
-  'sections/mc-video-reels.liquid',
-  'sections/mc-shop-the-look.liquid',
-  'snippets/addon-restock.liquid',
-  'snippets/addon-try-on.liquid',
-];
-const DROP_ASSETS = /^(addon-|tryon-)/; // add-on bundles + the demo's glasses overlays
-const DROP_SECTION_TYPES = ['mc-video-reels', 'mc-shop-the-look'];
-const LEFTOVER = /addon-|restock-form|mc-video-reels|mc-shop-the-look|McVideoReels|McShopTheLook|data-restock|show_restock_form|try-on|tryon-|TryOn|mediapipe/;
+// Demo content left out of the package (see header)
+const DROP_FILES = [];
+const DROP_ASSETS = /^tryon-/; // the demo products' glasses overlays
+const DROP_SECTION_TYPES = [];
+// Internal notes that must not reach buyers (Envato review: comments about design files)
+const LEFTOVER = /design\/|SPEC §|SPEC Appendix|Top ?Market|TopMarket|\.psd\b|Nhóm \d|[Uu]ser 20\d\d-\d\d|demo-only|documentation-addons|customization service/;
 
 /** Remove demo-only blocks / lines from a text file. */
 function stripDemoOnly(text) {
@@ -110,10 +104,6 @@ try {
   walk(path.join(src, 'common'), (p) => {
     if (/\.(js|scss)$/.test(p)) fs.writeFileSync(p, stripDemoOnly(fs.readFileSync(p, 'utf8')));
   });
-  for (const f of ['common/js/addons', 'common/scss/addons', 'common/js/modules/mc-video-reels.js', 'common/js/modules/mc-shop-the-look.js',
-    'common/js/modules/try-on.js', 'common/js/modules/restock.js', 'common/js/modules/theme-cart.js']) {
-    fs.rmSync(path.join(src, f), { recursive: true, force: true });
-  }
   run('npm run build', { env: { ...process.env, TM_SRC: src } });
 
   // 2. Stage the theme
@@ -146,14 +136,14 @@ try {
   current.style_switcher = 'off';
   writeJson(dataFile, settingsData);
 
-  // nothing may still point at the removed features
+  // no internal notes in the shipped files
   const leftovers = [];
   walk(stage, (p) => {
     if (!/\.(liquid|json|js|css)$/.test(p)) return;
     const text = fs.readFileSync(p, 'utf8');
     if (LEFTOVER.test(text)) leftovers.push(`${path.relative(stage, p)}: ${text.match(LEFTOVER)[0]}`);
   });
-  if (leftovers.length) throw new Error(`demo-only code left in the package:\n  ${leftovers.join('\n  ')}`);
+  if (leftovers.length) throw new Error(`internal notes left in the package:\n  ${leftovers.join('\n  ')}`);
 
   // 3. Validate the exact files that ship, then package
   run(`${shopify} theme check --path "${stage}" --fail-level error`);
@@ -182,14 +172,28 @@ fs.cpSync(path.join(root, 'documentation'), path.join(out, 'documentation'), { r
 fs.mkdirSync(path.join(out, 'licenses'), { recursive: true });
 fs.copyFileSync(path.join(root, 'LICENSE-DAWN.md'), path.join(out, 'licenses', 'Dawn-LICENSE.md'));
 for (const f of fs.readdirSync(path.join(root, 'licenses'))) fs.copyFileSync(path.join(root, 'licenses', f), path.join(out, 'licenses', f));
+const C = require('../themeforest/content.js');
 fs.writeFileSync(path.join(out, 'README.txt'), [
   `${name} — Shopify theme v${version} by iPhoenix Themes`,
   '',
-  `1. Install: Shopify admin → Online Store → Themes → Add theme → Upload zip file → ${slug}-theme-v${version}.zip`,
-  '2. Set up: open documentation/index.html (also online: https://iphoenixthemes.com/themes/merci/documentation/)',
-  '3. Support: https://iphoenixthemes.com/themes/merci/#support',
+  'PACKAGE CONTENTS',
+  `  ${slug}-theme-v${version}.zip   The theme. Upload this zip file to Shopify as it is.`,
+  '  documentation/              The guide: open documentation/index.html in your browser (works offline).',
+  '  licenses/                   Licences of third-party parts (Dawn, Mandali font).',
+  '  README.txt                  This file.',
   '',
-  'Demo images are not included: the theme shows placeholders until you add your own images.',
+  'INSTALLATION',
+  '  1. Shopify admin → Online Store → Themes.',
+  `  2. Click "Add theme" → "Upload zip file" and choose ${slug}-theme-v${version}.zip.`,
+  '     If your computer unzipped it into a folder, zip that folder again so that assets/, config/, layout/,',
+  '     locales/, sections/, snippets/ and templates/ are at the top level of the zip, then upload it.',
+  '  3. When the upload has finished, click "Customize" to set the theme up, then "Publish".',
+  '  4. Follow documentation/index.html → "Set it up like the demo".',
+  '',
+  'SUPPORT',
+  `  Use the Support tab on the item page on ThemeForest (${C.support}).`,
+  '',
+  'Demo images and videos are not included: the theme shows placeholders until you add your own.',
   '',
 ].join('\r\n'));
 

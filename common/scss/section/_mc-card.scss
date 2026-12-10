@@ -1,6 +1,6 @@
 // =============================================================================
 // Merci product card hover (Theme settings → Product cards → Card layout "Merci").
-// Hover box from the Merci v1 storefront (user 2026-11-18, ref screenshot):
+// Hover box:
 //   • image: cross-fade to the 2nd image + slow zoom
 //   • white box with a thin grey border, centred over the image bottom:
 //     ADD TO CART / SELECT OPTIONS  ♡  ⇄  🔍
@@ -10,7 +10,7 @@
 // =============================================================================
 
 .card-wrapper--merci {
-  // no Top Market hover frame
+  // no hover frame
   &::after { display: none; }
 
   .card__media { container-type: inline-size; }
@@ -160,7 +160,7 @@
   .mc-card__strip .card-product__wishlist { flex: 1 1 auto; }
 }
 
-// --- quick add sizes (card-quick-add.js, user 2026-11-25) -----------------------
+// --- quick add sizes (card-quick-add.js) -----------------------
 // a white row of size chips above the hover box; one click adds that size in the picked colour
 .mc-card__sizes {
   position: absolute;
@@ -251,7 +251,7 @@
   .mc-card__sizes { display: none; }
 }
 
-// Plain cards (card-product `plain: true` — mega menu, user 2026-11-30): just the product,
+// Plain cards (card-product `plain: true`, mega menu): just the product,
 // nothing changes or appears on hover
 .card-wrapper--plain {
   &:hover .card__media .media img,

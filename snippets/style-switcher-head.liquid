@@ -1,11 +1,11 @@
 {%- comment -%}
-  Style switcher — <head> part (Theme settings → Style switcher, user 2026-12-02).
+  Style switcher — <head> part (Theme settings → Style switcher).
   Applies the palette the shopper picked before the first paint (no flash), and declares each palette as a set of
   CSS variables on html[data-tm-palette="<n>"]. Palette 1 = the theme colours (no override).
   Every brand colour in the theme reads these variables: --color-primary / -accent / -sale / -hot (buttons, badges,
   links on dark), --color-secondary / -new / -accent-soft (light panels), --color-accent-ink / -dark (accent text
   on white).
-  A palette is a whole style (user 2026-12-02 "đổi màu cả logo, background header, footer"): dark bars
+  A palette is a whole style: dark bars
   (announcement, menu bar, top bar), header background, footer background and an optional logo per palette.
   Text on the bars / header / footer turns light or dark from the background brightness; on a dark footer the
   logo turns white unless the palette has its own footer logo. Palette logos are rendered next to the theme logo

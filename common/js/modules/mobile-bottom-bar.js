@@ -1,4 +1,4 @@
-// Mobile bottom navigation bar (snippets/mobile-bottom-bar.liquid, user 2026-11-26 "Nhóm 2 #8").
+// Mobile bottom navigation bar (snippets/mobile-bottom-bar.liquid).
 // Menu / Search buttons are wired by mobile-drawer.js (data-mobile-drawer-open / -search-open);
 // this module adds: Cart opens the cart drawer (if the theme uses one), badges hide at 0, and the
 // bar slides away while scrolling down (data-hide-on-scroll) and comes back on scroll up.

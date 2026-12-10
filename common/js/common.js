@@ -43,7 +43,7 @@ import './modules/tm-scroller.js'; // defines <tm-scroller>
 import { formatMoney } from './modules/money.js';
 
 window.TmMoney = { formatMoney }; // for inline section scripts (PDP)
-window.TmCart = { addToCart, toast }; // for the customization add-ons (assets/addon-*.js) and inline scripts
+window.TmCart = { addToCart, toast }; // for the separate bundles (assets/addon-*.js) and inline scripts
 
 const initThemeScripts = () => {
   languageflag();

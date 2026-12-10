@@ -1,5 +1,5 @@
 // =============================================================================
-// Merci — Header layout "centered" (SPEC §2 Header, render design/merci/sections/01-header-desktop.png)
+// Merci — Header layout "centered" 
 //   row 1 (99px): currency, language, search | logo (centre) | compare, wishlist, cart, account
 //                 (Header → "Left of the logo" = Social icons: social | logo | pickers, search + icons)
 //   search: full-window-width panel right under the search button, form in a 1000px container,
@@ -197,7 +197,7 @@
   .header-middle__action-link { padding: 0.5rem; color: inherit; }
   .header-middle__action-icon svg { width: 2rem; height: 2rem; }
 
-  // Count bubble: 16px circle in the primary colour (SPEC §2 Header)
+  // Count bubble: 16px circle in the primary colour 
   .header-middle__badge {
     min-width: 1.6rem;
     height: 1.6rem;
@@ -336,7 +336,7 @@
     &:hover::before { width: 0.8rem; }
   }
 
-  // link columns (user 2026-12-01 "cột categories lớn 1 xíu, 2 cột"): two even columns filling the left
+  // link columns: two even columns filling the left
   // part of the panel, a hairline between them, larger links
   .tm-imega--columns .tm-imega__cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));

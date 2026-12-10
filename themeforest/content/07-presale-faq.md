@@ -11,11 +11,11 @@ of the main reasons buyers choose one theme over another. Adapt names and links,
 **Which Shopify plan do I need?**
 > Any plan. The theme works on Basic, Shopify, Advanced and Plus.
 
-**Do I need apps for quick add, cart rewards, delivery dates, pre-order or the size finder?**
+**Do I need apps for quick add, cart rewards, delivery dates, pre-order, the size finder or back-in-stock alerts?**
 > No, they are built into the theme and set up in the theme editor. The rewards bar shows the goals; you create the matching automatic discounts in Shopify (2 minutes, explained in the documentation).
 
 **Is the back-in-stock form / shoppable video / shop the look / virtual try-on included?**
-> No. Those four are shown on the demo as examples of our customization service and are not in the download. We can install them on your store — send us your store URL from the Support tab for a quote.
+> Yes, all four are in the download and set up in the theme editor. The documentation explains each one step by step.
 
 **Will my store look exactly like the demo?**
 > The design, layout and settings are included in the theme zip. The documentation explains every section and setting with screenshots. Demo photos are for preview only and are not included.
@@ -24,7 +24,7 @@ of the main reasons buyers choose one theme over another. Adapt names and links,
 > Yes, if you turn on the style panel: shoppers pick one of up to five palettes you set up (accent, bars, header, footer, logo). You can also keep it off and use one palette.
 
 **Is the theme translated / does it support multiple currencies?**
-> It includes 31 storefront languages (English, German and French complete) and currency / language selectors that work with Shopify Markets. Single-currency stores can show converted prices with the built-in display converter.
+> Storefront text is complete in English, German and French; 28 more languages are included partly translated and ready for you to finish in Edit default theme content. Currency / language selectors work with Shopify Markets. Single-currency stores can show converted prices with the built-in display converter.
 
 **Does it support product reviews and filters?**
 > Yes. Filters use the free Shopify Search & Discovery app; star ratings work with any reviews app that writes the standard rating metafields (for example Judge.me).
@@ -32,14 +32,14 @@ of the main reasons buyers choose one theme over another. Adapt names and links,
 **Is it fast?**
 > It uses no jQuery and no carousel libraries, one compiled stylesheet and lazy-loaded responsive images. Final speed also depends on your apps and images.
 
-**Do you offer customization?**
-> Support covers theme features, setup questions and bug fixes. Custom work (including the four add-ons on the demo) is a separate paid service — ask from the Support tab.
+**What does support cover?**
+> Item support covers questions about the theme features and settings, bug fixes and theme updates (Envato item support policy). Custom code changes and third-party apps are not included.
 
 **Do I need to enter a purchase code to install the theme?**
-> No. Upload the theme zip in Online Store → Themes; nothing is locked. Your purchase code (ThemeForest → Downloads → License certificate & purchase code) is what we ask for when you request support.
+> No. Upload the theme zip in Online Store → Themes; nothing is locked. Support requests go through the Support tab of this item.
 
 **How do I get support?**
-> Use the Support tab of this item or email support@iphoenixthemes.com with your purchase code, store URL and a screenshot. We reply within 1–2 business days (Monday–Friday).
+> Use the Support tab of this item with your store URL and a screenshot. We reply within 1–2 business days (Monday–Friday).
 
 ---
 

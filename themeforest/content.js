@@ -2,31 +2,37 @@
  * Listing copy shared by the ThemeForest description, the intro page (iphoenixthemes.com/themes/merci/) and
  * listing.md. Audience: shop owners comparing themes on ThemeForest.
  *
- * Rule (Envato: the description must match the download, .claude/memory/packaging-scope.md): features under
- * `included` ship in the zip; `customization` items are on the live demo only and are always labelled as a paid
- * service, never shown as included.
+ * Rule (Envato: the description must match the download, .claude/memory/packaging-scope.md): every feature listed
+ * here ships in the theme zip. No paid services outside Envato; support goes through the item's Support tab.
  */
 const VERSION = require('../config/settings_schema.json').find((g) => g.name === 'theme_info').theme_version;
+
+// Envato item id: fill in once ThemeForest shows it (Author dashboard → the item), then rebuild. Until then the
+// support links go to the author page, where buyers reach the item and its Support tab.
+const ITEM_ID = '';
+const ITEM_URL = ITEM_ID ? `https://themeforest.net/item/merci/${ITEM_ID}` : 'https://themeforest.net/user/i-phoenix';
 
 module.exports = {
   version: VERSION,
   name: 'Merci',
-  title: 'Merci — Fashion & Accessories Shopify Theme (OS 2.0)',
+  // Envato title format: "BrandName | Item Classification" (no niche words, no feature lists)
+  title: 'Merci | Shopify Theme',
   tagline: 'A soft, editorial Shopify theme for fashion and accessories — with the selling tools usually bought as apps already built in.',
   demo: 'https://merci-demo.myshopify.com',
   intro: 'https://iphoenixthemes.com/themes/merci/',
   docs: 'https://iphoenixthemes.com/themes/merci/documentation/',
-  support: 'https://iphoenixthemes.com/themes/merci/#support',
+  // Support = the Support tab of the item on ThemeForest (Envato policy); theme_support_url in config/settings_schema.json
+  support: ITEM_ID ? `${ITEM_URL}/support` : ITEM_URL,
+  itemUrl: ITEM_URL,
   bannerBase: 'https://iphoenixthemes.com/themes/merci/themeforest/',
-  // Support contact (same address as Top Market / Occasion); buyUrl: set the ThemeForest item URL after approval
-  supportContact: 'mailto:support@iphoenixthemes.com',
-  buyUrl: 'https://themeforest.net/user/i-phoenix',
+  supportContact: ITEM_ID ? `${ITEM_URL}/support` : ITEM_URL,
+  buyUrl: ITEM_URL,
   tags: ['shopify', 'shopify theme', 'fashion', 'clothing', 'accessories', 'apparel', 'boutique', 'online store 2.0', 'minimal', 'mega menu', 'quick view', 'wishlist', 'pre-order', 'multi language', 'responsive'],
   highlights: [
-    ['Sells like it has apps', 'Quick add with size chips, cart recommendations, a 3-step rewards bar, delivery dates with a dispatch countdown, pre-order and Find my size — built into the theme, no monthly app fees.'],
+    ['Sells like it has apps', 'Quick add with size chips, cart recommendations, a 3-step rewards bar, delivery dates with a dispatch countdown, pre-order, Find my size, a back-in-stock form and virtual try-on — built into the theme, no monthly app fees.'],
     ['Shopper colour palettes', 'An optional style panel lets your customers switch the store between five colour palettes you choose. Their pick is remembered on every page.'],
     ['Layouts you can switch', 'Two header styles, sidebar left or right or filters in a drawer, three product card styles, two product galleries — plus ready-made layout templates.'],
-    ['Built for Online Store 2.0', 'Sections and blocks on every page, app blocks, metafields, Shopify Search & Discovery filters, 31 languages, no jQuery.'],
+    ['Built for Online Store 2.0', 'Sections and blocks on every page, app blocks, metafields, Shopify Search & Discovery filters, English / German / French storefront text, no jQuery.'],
   ],
   included: [
     ['Design & layout', [
@@ -37,6 +43,8 @@ module.exports = {
       'Product page: Merci or Classic gallery, zoom, swipe, sticky add to cart, size guide',
       'Style panel with 5 colour palettes for shoppers (optional)',
       'Ready-made layout templates: inline header, sidebar left, filter drawer, Classic / Minimal cards, Classic product page',
+      'Shoppable videos: short vertical clips with the products in them, quick add from the video',
+      'Shop the look: a photo with product dots, quick add per item and “add the whole look”',
       '55+ sections to add anywhere: slideshow, video banner, layered banners, parallax, image tiles, lookbook with hotspots, deal of the week, flash deals, brand logos, Instagram strip, testimonials, FAQ, comparison table…',
     ]],
     ['Selling tools', [
@@ -46,6 +54,8 @@ module.exports = {
       'Cart rewards bar with up to three goals (free shipping, % off…)',
       'Estimated delivery dates and same-day dispatch countdown (store time zone, business days)',
       'Pre-order: automatic for sold-out variants that keep selling, or by product tag; ship date from a metafield',
+      'Back-in-stock “Notify me” form on sold-out sizes and colours (requests come to your inbox or your Customers list)',
+      'Virtual try-on for lipstick and glasses with the camera or a photo — runs in the browser, nothing is uploaded',
       'Find my size from height and weight, with your own size table',
       'Smart search: recent searches, popular terms and products, search by category, no-result suggestions',
       'Announcement bar with rotating messages and countdown timers',
@@ -58,7 +68,7 @@ module.exports = {
       'Accessibility checked against WCAG 2.2 AA (keyboard navigation, focus, labels, contrast)',
       'Smooth page transitions (the product photo flies into the product page) and instant page loads on hover — View Transitions + Speculation Rules',
       'Fast: one CSS and one JS bundle, lazy images with exact sizes, no jQuery',
-      '31 storefront languages (English, German and French complete)',
+      'Storefront text complete in English, German and French; 28 more languages included partly translated, ready for you to finish',
       'Detailed documentation and support',
     ]],
   ],
@@ -80,15 +90,10 @@ module.exports = {
     { title: 'Lookbook with hotspots', text: 'A large photo with product dots and the product list beside it (page template).', img: 'fe-lookbook', demo: '/pages/lookbook', doc: 'blog' },
     { title: 'Popups and cookie consent', text: 'Newsletter popup, Customer Privacy cookie banner, sales and social-proof popups.', img: 'fe-newsletter', demo: '/', doc: 'popups' },
     { title: 'Mobile bottom bar', text: 'Home · Menu · Search · Cart at the bottom of the screen, sticky add to cart, swipe galleries.', img: 'fe-mobile-home', demo: '/', doc: 'mobile' },
-  ],
-  // Customization add-ons: on the demo only, sold as a service, installed from separate packs
-  // (scripts/addons-build.js → documentation-addons/, images in documentation-addons/images).
-  addonsManual: 'https://iphoenixthemes.com/themes/merci/addons/',
-  customization: [
-    { title: 'Back-in-stock “Notify me” form', text: 'Shoppers leave their email on a sold-out size or colour; you get the request and email them when it is back.', img: 'restock-mobile', demo: '/products/ribbed-knit-tank', anchor: 'restock' },
-    { title: 'Shoppable videos', text: 'Short vertical videos with the products in them; shoppers watch with sound and add to cart from the video.', img: 'reels-viewer', demo: '/#shopify-section-template--23713441349703__reels', anchor: 'video-reels', video: 'addons' },
-    { title: 'Shop the look', text: 'A styled photo with dots on each product, a quick add per item and “add the whole look”.', img: 'look-section', demo: '/#shopify-section-template--23713441349703__look', anchor: 'shop-the-look' },
-    { title: 'Virtual try-on', text: 'Shoppers see a lipstick shade on their lips, or a pair of glasses on their face, with the live camera or a photo. Runs on the device; no photo is uploaded.', img: 'tryon-glasses', demo: '/products/square-shield-sunglasses', anchor: 'try-on', video: 'tryon' },
+    { title: 'Back-in-stock “Notify me” form', text: 'Shoppers leave their email on a sold-out size or colour; you get the request and email them when it is back.', img: 'fe-restock', demo: '/products/ribbed-knit-tank', doc: 'restock' },
+    { title: 'Shoppable videos', text: 'Short vertical videos with the products in them; shoppers watch with sound and add to cart from the video.', img: 'fe-reels', demo: '/', doc: 'video-reels' },
+    { title: 'Shop the look', text: 'A styled photo with dots on each product, a quick add per item and “add the whole look”.', img: 'fe-look', demo: '/', doc: 'shop-the-look' },
+    { title: 'Virtual try-on', text: 'Shoppers see a lipstick shade on their lips, or a pair of glasses on their face, with the live camera or a photo. Runs on the device; no photo is uploaded.', img: 'fe-tryon', demo: '/products/square-shield-sunglasses', doc: 'try-on', video: 'tryon' },
   ],
   imagesNote: 'Demo images are for preview only and are not included in the download.',
 };

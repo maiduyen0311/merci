@@ -5,7 +5,7 @@
     "theme_version": "1.0.0",
     "theme_author": "iPhoenix Themes",
     "theme_documentation_url": "https://iphoenixthemes.com/themes/merci/documentation/",
-    "theme_support_url": "https://iphoenixthemes.com/themes/merci/#support"
+    "theme_support_url": "https://themeforest.net/user/i-phoenix"
   },
   {
     "name": "t:settings_schema.logo.name",
@@ -823,6 +823,61 @@
     ]
   },
   {
+    "name": "Back-in-stock form",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "On a sold-out size or colour, shoppers leave their email and you get the request. Shopify does not email them automatically when stock returns: send the email yourself (Shopify Email or any email app). Texts: Online Store → Themes → … → Edit default theme content → Sections → Restock."
+      },
+      {
+        "type": "checkbox",
+        "id": "restock_enable",
+        "label": "Show the Notify me form",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "restock_mode",
+        "label": "Save requests as",
+        "options": [
+          {
+            "value": "contact",
+            "label": "Email to the store (contact form)"
+          },
+          {
+            "value": "customer",
+            "label": "Customer with a tag (email marketing sign-up)"
+          }
+        ],
+        "default": "contact",
+        "info": "Customer: the shopper is added to Customers with the tags restock, restock-<variant id> and restock-<product handle>, so you can find who to email."
+      }
+    ]
+  },
+  {
+    "name": "Virtual try-on",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A Try it on button under the colour picker: shoppers see a lipstick shade on their lips or a pair of glasses on their face, with the camera or a photo. Runs in the browser; no picture is uploaded."
+      },
+      {
+        "type": "checkbox",
+        "id": "try_on_enable",
+        "label": "Enable virtual try-on",
+        "default": true
+      },
+      {
+        "type": "paragraph",
+        "content": "Lipstick: products whose type contains Lipstick, or with the tag try-on-lips. The shade colour comes from the colour swatch of each option value."
+      },
+      {
+        "type": "paragraph",
+        "content": "Glasses: products with the tag try-on-glasses and a front-view PNG of the frame (transparent background) in the product metafield custom.try_on_image (type File). Optional metafields (Decimal): custom.try_on_eye_line (height of the eyes in the PNG, 0–1, default 0.47) and custom.try_on_width (frame width ÷ face width, default 1)."
+      }
+    ]
+  },
+  {
     "name": "Mobile bottom bar",
     "settings": [
       {
@@ -1365,7 +1420,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Theme fonts. Served via Shopify's font CDN (fonts.shopifycdn.com) — picker defaults match the PSD source design (Jost, Yellowtail, Caveat, Playfair Display)."
+        "content": "Theme fonts. Served via Shopify's font CDN (fonts.shopifycdn.com) (defaults: Jost, Yellowtail, Caveat, Playfair Display)."
       },
       {
         "type": "select",

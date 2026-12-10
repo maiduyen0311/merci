@@ -1,4 +1,4 @@
-// Quick-view modal — design/TopMarket_quickview.jpg.
+// Quick-view modal
 //
 // DOM contract:
 //   • [data-quick-view-trigger]   button on product card; data-product-url
@@ -11,7 +11,7 @@
 // variant, so picking option values resolves the real variant: hidden `id`,
 // price / compare-at, SKU, stock badge, image and crossed-out values update,
 // and Add to cart posts the right variant to /cart/add.js.
-// Settings: Theme settings → "Top Market — Quick view" (settings.quick_view_*).
+// Settings: Theme settings → "Quick view" (settings.quick_view_*).
 
 import Wishlist from './wishlist.js';
 

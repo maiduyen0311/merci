@@ -1,4 +1,4 @@
-// Mini cart dropdown — snippets/cart-drawer.liquid (design/dropcart.jpg, Mini-Cart.jpg).
+// Mini cart dropdown — snippets/cart-drawer.liquid.
 //
 // Dawn's <cart-drawer> Web Component (assets/cart-drawer.js) still owns
 // open/close, focus trap and re-rendering; cart.js owns quantity/remove.

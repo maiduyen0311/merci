@@ -3,7 +3,7 @@
  *
  * Dev watch:  npm run sass:watch  — expanded CSS + source maps (local only)
  * One-shot:   npm run sass:build  — expanded + source maps
- * Production: npm run sass:build:prod — compressed, no .map
+ * Production: npm run sass:build:prod — expanded (readable, Envato asks for readable code), no .map
  *
  * Source maps (.map) are gitignored and not required on the storefront.
  * For Shopify theme dev (http://127.0.0.1:9293), maps use file:/// paths so
@@ -44,7 +44,7 @@ if (isWatch) {
     '--source-map-urls=absolute'
   );
 } else if (isProd) {
-  args.push('--style=compressed', '--no-source-map');
+  args.push('--style=expanded', '--no-source-map');
 } else {
   args.push('--style=expanded', '--source-map', '--source-map-urls=absolute');
 }

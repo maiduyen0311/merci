@@ -1,5 +1,5 @@
 // =============================================================================
-// Merci — Footer layout "merci" (SPEC §2 Footer, render design/merci/sections/14-footer-desktop.png)
+// Merci — Footer layout "merci" 
 //   light background (--color-footer-bg #f9f9f9), 4 columns:
 //   about (logo + text + copyright) | My account | Link | Follow us + payment icons
 //   newsletter: full-width row, centred, underline field with an arrow button in the primary colour.
@@ -63,7 +63,7 @@
     background: transparent;
     color: var(--color-heading, #000);
 
-    svg { width: 2rem; height: 2rem; } // user 2026-11-23: a little bigger (was 1.4rem)
+    svg { width: 2rem; height: 2rem; } // a little bigger (was 1.4rem)
 
     &:hover { background: transparent; color: var(--color-accent-ink, var(--color-primary)); transform: none; }
   }
@@ -74,7 +74,7 @@
     margin: 0;
   }
 
-  .footer-main__payment-icon { width: 5rem; height: auto; } // bigger, like the social icons (user 2026-11-23)
+  .footer-main__payment-icon { width: 5rem; height: auto; } // bigger, like the social icons
 
   // Newsletter: own row, centred
   .footer-main__col--newsletter {

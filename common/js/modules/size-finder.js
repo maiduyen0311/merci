@@ -1,4 +1,4 @@
-// Size finder — "Find my size" (snippets/size-finder.liquid, user 2026-11-26 "Nhóm 2 #7").
+// Size finder — "Find my size" (snippets/size-finder.liquid).
 //
 // Table (Theme settings → Size finder): one line per size "M | 160-170 | 55-63" (height cm, weight kg).
 // Each size is scored by how far the shopper's height / weight fall outside its ranges (relative to the

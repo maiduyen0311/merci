@@ -1,4 +1,4 @@
-// Merci video banner + layered panel — sections/mc-video-banner.liquid (redesign 2026-11-18)
+// Merci video banner + layered panel — sections/mc-video-banner.liquid
 .mc-video-banner__grid {
   display: grid;
   gap: 3rem;
@@ -405,8 +405,8 @@
 }
 
 // =============================================================================
-// Editorial side banner (setting "Side banner style: Editorial", user 2026-11-23: must not look
-// like the layered tiles) — dark colour block over cream, cut-out on the seam inside a thin ring,
+// Editorial side banner (setting "Side banner style: Editorial"): must not look
+// like the layered tiles — dark colour block over cream, cut-out on the seam inside a thin ring,
 // "N°" index + vertical side line, hanging price tag, big serif title + round arrow.
 // =============================================================================
 .mc-video-banner__tile--editorial {

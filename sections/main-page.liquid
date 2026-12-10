@@ -31,7 +31,7 @@
 {%- assign band = false -%}
 {%- if section.settings.show_title and section.settings.title_style == 'banner' -%}
   {%- assign band = true -%}
-  {%- comment -%} Merci title band: fine grid, outlined page title behind, two accent rules (SPEC Appendix E) {%- endcomment -%}
+  {%- comment -%} Merci title band: fine grid, outlined page title behind, two accent rules {%- endcomment -%}
   <div class="mc-page-band">
     <div class="container">
       <span class="mc-page-band__word" aria-hidden="true">{{ page.title | escape }}</span>

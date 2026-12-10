@@ -1,5 +1,5 @@
 {% comment %}
-  Top Market — Product detail. Replaces Dawn's stock main-product.
+  Product detail. Replaces Dawn's stock main-product.
   Layout: 2-col (media | info). Settings drive every visible element.
 {% endcomment %}
 
@@ -278,7 +278,7 @@
           </p>
         {%- endif -%}
 
-        {%- comment -%} Customization add-ons (snippets/merci-addons.liquid, empty in the theme package) {%- endcomment -%}
+        {%- comment -%} Back-in-stock form + virtual try-on (snippets/merci-addons.liquid) {%- endcomment -%}
         {%- render 'merci-addons', position: 'product-before-stock', product: product, variant: current_variant, section: section -%}
         <div class="main-product__stock" data-stock-block>
         {%- if section.settings.show_low_stock -%}
@@ -426,7 +426,7 @@
             {% render 'gift-card-recipient-form', product: product, form: form, section: section %}
           {%- endif -%}
 
-          {%- comment -%} Pre-order (Nhóm 3 #10): note + order line property, switched per variant by the script below {%- endcomment -%}
+          {%- comment -%} Pre-order: note + order line property, switched per variant by the script below {%- endcomment -%}
           {%- capture po_ids -%}{%- render 'preorder-ids', product: product -%}{%- endcapture -%}
           {%- if po_ids != blank -%}
             {%- capture po_text -%}{%- render 'preorder-text', product: product -%}{%- endcapture -%}
@@ -646,7 +646,7 @@
               endif
             -%}
             {%- if section.settings.delivery_estimate_text != blank or delivery_dynamic -%}
-              {%- comment -%} pre-order variants ship later → no "delivered by …" promise (Nhóm 3 #10) {%- endcomment -%}
+              {%- comment -%} pre-order variants ship later → no "delivered by …" promise {%- endcomment -%}
               <li
                 {% if po_ids != blank %}data-preorder-hide{% if po_now %} hidden{% endif %}{% endif %}
                 {% if delivery_dynamic %}
@@ -943,7 +943,7 @@
             : (variant ? addBtn.dataset.soldOutLabel : addBtn.dataset.unavailableLabel);
         }
       }
-      // Pre-order (Nhóm 3 #10): note + "Pre-order" order line property for those variants only
+      // Pre-order: note + "Pre-order" order line property for those variants only
       var poNote = root.querySelector('[data-preorder-note]');
       if (poNote) poNote.hidden = !preorder;
       var poProp = root.querySelector('[data-preorder-prop]');

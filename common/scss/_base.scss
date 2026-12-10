@@ -1,5 +1,5 @@
 // Base typography & resets — loaded AFTER Bootstrap so its body rules win.
-// Wires the SPEC tokens (--font-body / --font-heading / --font-script) onto the
+// Wires the design tokens (--font-body / --font-heading / --font-script) onto the
 // actual elements; without this, Bootstrap reboot leaves body as system-ui and
 // Dawn's base.css resolves --font-body-family to whatever Shopify font_picker is set to.
 
@@ -92,7 +92,7 @@ button { font-family: inherit; }
   --font-heading-weight: 700;
 }
 
-// Use SPEC container width + padding (overrides Bootstrap's 1320px / 7.5px defaults)
+// Use the theme container width + padding (overrides Bootstrap's 1320px / 7.5px defaults)
 .container,
 .container-lg,
 .container-md,

@@ -675,6 +675,43 @@
     },
     "back_to_top": {
       "label": "Nach oben"
+    },
+    "restock": {
+      "heading": "Derzeit nicht vorrätig.",
+      "subline": "Wir benachrichtigen dich per E-Mail, sobald der Artikel wieder da ist.",
+      "placeholder": "E-Mail-Adresse eingeben",
+      "button": "Benachrichtigen",
+      "success": "Danke! Wir melden uns per E-Mail, sobald der Artikel wieder da ist.",
+      "consent": "Du erhältst auch unseren Newsletter. Abmeldung jederzeit möglich.",
+      "subject": "Anfrage: wieder verfügbar",
+      "field_product": "Produkt",
+      "field_variant": "Variante",
+      "field_sku": "Artikelnummer",
+      "field_link": "Link"
+    },
+    "try_on": {
+      "open": "Anprobieren",
+      "live_camera": "Live-Kamera",
+      "hint_glasses": "sieh die Brille an deinem Gesicht",
+      "hint_lips": "sieh die Farbe auf deinen Lippen",
+      "title": "Virtuelle Anprobe",
+      "canvas_glasses": "Dein Kamerabild mit {{ product }}",
+      "canvas_lips": "Dein Kamerabild mit der gewählten Lippenstiftfarbe",
+      "starting": "Kamera wird gestartet…",
+      "loading": "Anprobe wird geladen (ca. 7 MB, nur beim ersten Mal)…",
+      "compare": "Gedrückt halten zum Vergleichen",
+      "intensity": "Intensität",
+      "add": "In den Warenkorb",
+      "add_shade": "Diese Farbe in den Warenkorb",
+      "use_photo": "Stattdessen ein Foto verwenden",
+      "note": "Läuft auf deinem Gerät – das Bild verlässt deinen Browser nicht. Farben auf dem Bildschirm können vom echten Produkt abweichen.",
+      "move_face": "Bewege dein Gesicht in den Rahmen",
+      "no_face_photo": "Kein Gesicht in diesem Foto gefunden – versuche ein anderes.",
+      "camera_blocked": "Der Kamerazugriff wurde blockiert. Erlaube die Kamera im Browser oder verwende ein Foto.",
+      "no_camera": "Keine Kamera gefunden. Verwende stattdessen ein Foto.",
+      "load_failed": "Die Anprobe konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+      "finding": "Gesicht wird gesucht…",
+      "photo_failed": "Dieses Foto konnte nicht gelesen werden. Versuche ein anderes."
     }
   },
   "localization": {

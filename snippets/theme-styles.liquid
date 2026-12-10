@@ -1,6 +1,6 @@
 {%- liquid
   comment
-  Top Market — emit @font-face for every font_picker setting, including the
+  emit @font-face for every font_picker setting, including the
   multi-weight set the design uses (Jost 300–800, Playfair 400/700, Caveat
   400/500/700). All requests resolve to fonts.shopifycdn.com so Shopify's
   Theme Check `RemoteAsset` rule stays clean and no external CDN is hit.
@@ -192,7 +192,7 @@
     --text-boxes-shadow-vertical-offset: {{ 4 }}px;
     --text-boxes-shadow-blur-radius: {{ 5 }}px;
 
-    --buttons-radius: 25px; /* Merci SPEC §1.3: pill buttons */
+    --buttons-radius: 25px; /* Merci: pill buttons */
     --buttons-radius-outset: 26px;
     --buttons-border-width: {% if 100 > 0 %}{{ 1 }}{% else %}0{% endif %}px;
     --buttons-border-opacity: {{ 100 | divided_by: 100.0 }};
@@ -242,7 +242,7 @@
     --color-accent: {{ settings.color_accent_custom | default: tm_primary }};
     --color-sale: {{ settings.color_accent_custom | default: tm_primary }};
     --color-new: {{ tm_secondary }};
-    /* Merci: HOT badge = primary (SPEC §3.1) */
+    /* Merci: HOT badge = primary */
     --color-hot: {{ tm_primary }};
     --color-hot-text: #ffffff;
 

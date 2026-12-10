@@ -1,4 +1,4 @@
-// Wishlist module — localStorage-backed, no backend. See SPEC §5.6.
+// Wishlist module — localStorage-backed, no backend.
 //
 // Public API:
 //   Wishlist.list()            -> string[] of product handles

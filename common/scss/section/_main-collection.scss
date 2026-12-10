@@ -1,4 +1,4 @@
-// Collection page — design/Collection.jpg
+// Collection page
 // Sections: main-collection-banner (breadcrumb bar + title/description) and
 // main-collection-product-grid (sidebar filters + toolbar + product grid).
 // Self-contained: Dawn's component-facets / pagination CSS is not loaded.
@@ -588,7 +588,7 @@
   .facet-filters__label {
     margin: 0;
     color: #707070;
-    font-size: 16px; // user 2026-11-23: 1px smaller
+    font-size: 16px; // 1px smaller
     font-weight: 400;
     white-space: nowrap;
   }
@@ -1165,7 +1165,7 @@
   .collection-hero__banner-image { height: auto; }
 }
 
-// Filters in a drawer (filter_type "drawer", e.g. templates/collection.filter-drawer.json, 2026-12-02):
+// Filters in a drawer (filter_type "drawer", e.g. templates/collection.filter-drawer.json):
 // one row — [Filter and sort] button … sort box — instead of the sidebar. Dawn hides its drawer button on
 // desktop; here it is the way into the filters at every width.
 .mc-facets-bar--drawer {

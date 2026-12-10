@@ -1,4 +1,4 @@
-// Back to top (snippets/back-to-top.liquid, user 2026-11-30).
+// Back to top (snippets/back-to-top.liquid).
 // Shown once the page has scrolled past data-offset px; the ring shows how far down the page is.
 // Click → smooth scroll to the top (instant for prefers-reduced-motion), then focus moves to the top
 // of the page so keyboard users continue from there.

@@ -1,7 +1,7 @@
 // =============================================================================
-// Search (user 2026-12-01 "search xấu quá — chỉnh layout cho phù hợp design")
+// Search
 //  .mc-ps      predictive dropdown (sections/predictive-search.liquid): suggestions left, product cards right
-//  .mc-search  search page (sections/main-search.liquid, design/merci/render/search-desktop.png)
+// .mc-search search page (sections/main-search.liquid)
 // Product cards share the look of the search suggestions (_search-discovery.scss).
 // =============================================================================
 @use '../tokens' as *;
@@ -198,7 +198,7 @@ $muted: rgba(0, 0, 0, 0.6);
   &:hover svg { transform: translateX(3px); }
 }
 
-// No scrollbars when the dropdown opens (user 2026-12-01): Dawn makes the panel 0.2rem wider than its box
+// No scrollbars when the dropdown opens: Dawn makes the panel 0.2rem wider than its box
 // (left: -0.1rem) → a 1px horizontal page scroll inside the full-width header search panel; and a tall result
 // list showed its own scrollbar. The panel now fits its box and still scrolls (wheel / touch / keys), without
 // a visible bar.

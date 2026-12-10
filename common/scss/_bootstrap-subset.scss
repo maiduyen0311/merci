@@ -1,4 +1,4 @@
-// Bootstrap — only the parts the theme uses (performance pass 2026-12-01: the full import was ~45% of styles.css).
+// Bootstrap — only the parts the theme uses (the full import was ~45% of styles.css).
 // Kept: config, :root vars, reboot, type, images, containers, grid, helpers, utilities, and the three component
 // classes that markup still uses (.badge, .pagination, .placeholder) + transitions (.fade / .collapse).
 // Dropped (no markup or JS uses their classes): tables, forms, buttons, dropdown, button-group, nav, navbar, card,

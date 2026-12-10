@@ -1,4 +1,4 @@
-// Quick add on product cards (user 2026-11-25 "Nhóm 1 #1", reworked 2026-11-30).
+// Quick add on product cards.
 //
 // Markup (snippets/card-product.liquid, Merci card, theme setting card_quick_add):
 //   <script type="application/json" data-card-variants>[{"id":1,"o":["Blush","S"],"a":true,"m":"…/img.jpg"}, …]</script>
@@ -7,7 +7,6 @@
 //   button[data-quick-strip …labels]           the hover box button: no size picked → "Select options" (product
 //                                              page); size picked → "Add to cart" / "Pre-order", click adds the
 //                                              picked colour + size; "Sold out" (disabled) when that one is sold out
-//                                              (user 2026-11-30, final: colour dots + size chips pick the variant)
 //   button[data-quick-color-add …labels]       colour-only products: adds the picked colour, "Sold out" when it is
 // The colour = the active colour dot (.card-product__swatch-item.is-active[data-value]), else the card's
 // first available variant. Picking a size (or a colour) shows that variant's image.
@@ -97,7 +96,7 @@ async function add(btn, variant, card) {
   btn.classList.add('is-loading');
   btn.setAttribute('aria-busy', 'true');
   const item = { id: variant.id, quantity: 1 };
-  // pre-order variant (Nhóm 3 #10): same "Pre-order" line property as the product page
+  // pre-order variant: same "Pre-order" line property as the product page
   const po = variant.p && card && card.querySelector('[data-preorder-prop-name]');
   if (po) item.properties = { [po.dataset.preorderPropName]: po.dataset.preorderPropValue };
   try {

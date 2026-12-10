@@ -1,4 +1,4 @@
-// Calculated delivery dates on the product page (user 2026-11-25, "Nhóm 1 #4").
+// Calculated delivery dates on the product page.
 //
 // Markup (sections/main-product.liquid, delivery_mode = dynamic):
 //   <li data-delivery-estimate data-min="3" data-max="5" data-cutoff="14" data-weekends="false"

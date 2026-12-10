@@ -1,5 +1,5 @@
 // Header search with a category (snippets/header-middle-search.liquid).
-// User 2026-12-01: the category used to send the form to /collections/<handle>?q=… — collection pages
+// The category used to send the form to /collections/<handle>?q=… — collection pages
 // ignore q, so the shopper got the whole collection. The form now always goes to /search with
 // ?category=<handle>; the search page keeps only products of that collection
 // (common/js/modules/search-category.js) and the predictive dropdown filters the same way

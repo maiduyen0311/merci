@@ -1,12 +1,11 @@
 // =============================================================================
 // Merci shared section primitives (all sections/mc-*.liquid)
 //   .mc-section           spacing from section settings (--mc-pt / --mc-pb, mobile ×0.6)
-//   .mc-heading           centred uppercase title (SPEC §1.2 section title) + optional subtitle
+// .mc-heading centred uppercase section title + optional subtitle
 //   .mc-btn               pill buttons: --outline (v1 "SHOP NOW"), --solid (primary), --dark
 //   .mc-link              text link with a growing underline
 //   .mc-frame             editorial hover: thin frame drawn inside the image + slow zoom
 //   .mc-scroller          <tm-scroller> skin: thin line arrows + progress bar (no round dots)
-// Distinct from Top Market / Occasion on purpose (memory design-direction).
 // =============================================================================
 
 .mc-section {
@@ -80,7 +79,7 @@
   isolation: isolate;
   transition: color 0.35s ease, border-color 0.35s ease;
 
-  // fill sweeps up from the bottom (Merci) — Top Market only swaps the colour
+  // fill sweeps up from the bottom (Merci)
   &::before {
     content: '';
     position: absolute;

@@ -162,7 +162,7 @@
                   assign visual_layout_class = 'facets-layout facets-layout-list facets-layout-list--' | append: presentation
                 endif
 
-                # Top Market sidebar (design/Collection.jpg): Color as dots, Size in 2 columns
+                # sidebar: Color as dots, Size in 2 columns
                 assign filter_label_down = filter.label | downcase
                 if filter_type == 'vertical' and presentation != 'image'
                   if filter_label_down contains 'color' or filter_label_down contains 'colour' or filter_label_down contains 'màu'

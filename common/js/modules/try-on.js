@@ -1,4 +1,4 @@
-// Merci add-on — virtual try-on: lipstick and glasses (snippets/addon-try-on.liquid, user 2026-12-03) → assets/addon-try-on.js. Not in the theme package.
+// Virtual try-on: lipstick and glasses (snippets/addon-try-on.liquid → assets/addon-try-on.js). Theme settings → Virtual try-on.
 //
 // MediaPipe Face Landmarker (Apache-2.0) is imported from jsDelivr the first time the dialog opens — nothing is
 // added to the theme bundle and pages that never open the try-on download nothing. The camera frame is drawn
@@ -73,6 +73,8 @@ function setup(dialog) {
   let landmarker = null;
 
   const say = (text) => { status.textContent = text || ''; status.hidden = !text; };
+  // Messages come from the theme language files (snippets/addon-try-on.liquid → data-msg-*)
+  const msg = (key, fallback) => dialog.dataset[`msg${key}`] || fallback;
   const current = () => shades.find((b) => b.getAttribute('aria-pressed') === 'true') || shades[0];
   const pickShade = (btn) => {
     shades.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
@@ -163,7 +165,7 @@ function setup(dialog) {
       lastTime = video.currentTime;
       const res = landmarker.detectForVideo(video, performance.now());
       const face = res.faceLandmarks && res.faceLandmarks[0];
-      if (face) { paint(smoothPoints(face), w, h, true); say(''); } else { smooth = null; say('Move your face into the frame'); }
+      if (face) { paint(smoothPoints(face), w, h, true); say(''); } else { smooth = null; say(msg('MoveFace', 'Move your face into the frame')); }
     } else if (smooth) {
       paint(smooth, w, h, true);
     }
@@ -178,13 +180,13 @@ function setup(dialog) {
     ctx.drawImage(photo, 0, 0, w, h);
     const res = landmarker.detect(photo);
     const face = res.faceLandmarks && res.faceLandmarks[0];
-    if (face) { paint(face, w, h, false); say(''); } else say('No face found in this photo — try another one.');
+    if (face) { paint(face, w, h, false); say(''); } else say(msg('NoFacePhoto', 'No face found in this photo — try another one.'));
   }
 
   async function startCamera() {
     mode = 'video';
     stage.classList.remove('is-photo');
-    say(landmarkerPromise ? 'Starting the camera…' : 'Loading the try-on (about 7 MB, first time only)…');
+    say(landmarkerPromise ? msg('Starting', 'Starting the camera…') : msg('Loading', 'Loading the try-on…'));
     try {
       [landmarker, stream] = await Promise.all([
         loadLandmarker(),
@@ -201,8 +203,8 @@ function setup(dialog) {
     } catch (err) {
       stream = null;
       say(err && err.name === 'NotAllowedError'
-        ? 'Camera access was blocked. Allow the camera in your browser, or use a photo instead.'
-        : landmarker ? 'No camera found. Use a photo instead.' : 'The try-on could not load. Check your connection and try again.');
+        ? msg('CameraBlocked', 'Camera access was blocked. Allow the camera in your browser, or use a photo instead.')
+        : landmarker ? msg('NoCamera', 'No camera found. Use a photo instead.') : msg('LoadFailed', 'The try-on could not load. Check your connection and try again.'));
     }
   }
 
@@ -243,7 +245,7 @@ function setup(dialog) {
     stop();
     mode = 'image';
     stage.classList.add('is-photo');
-    say('Finding your face…');
+    say(msg('Finding', 'Finding your face…'));
     try {
       landmarker = await loadLandmarker();
       await landmarker.setOptions({ runningMode: 'IMAGE' });
@@ -253,7 +255,7 @@ function setup(dialog) {
       compare.hidden = false;
       drawPhoto();
     } catch (err) {
-      say('This photo could not be read. Try another one.');
+      say(msg('PhotoFailed', 'This photo could not be read. Try another one.'));
     }
   });
 

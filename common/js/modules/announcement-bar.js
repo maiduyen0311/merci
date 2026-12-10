@@ -1,4 +1,4 @@
-// Announcement bar (sections/announcement-bar.liquid, user 2026-11-26 "Nhóm 3 #12").
+// Announcement bar (sections/announcement-bar.liquid).
 //
 // Rotate mode: one message at a time (fade), auto-advance every data-interval seconds, paused while
 // hovered / focused, prev / next buttons; no auto-advance for prefers-reduced-motion.

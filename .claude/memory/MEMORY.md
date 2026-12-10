@@ -3,4 +3,4 @@
 - [Business decisions](business-decisions.md) - new item, $59, 1 demo, revenue from bundled app-like features
 - [Restock feature](restock-feature.md) - back-in-stock = theme form (no auto email), app paused; merci-demo is in Partner org PhoenixCorp
 - [Design direction](design-direction.md) - differ from Top Market/Occasion; ThemeForest refs for hover + undesigned pages, Merci style
-- [Packaging scope](packaging-scope.md) - Nhóm 1 (quick add, cart upsell, rewards bar, delivery dates) free in package + docs; #7 size finder + #8 mobile bottom nav packaged; Notify me, #5 video reels, #6 hotspots demo-only (customization)
+- [Packaging scope](packaging-scope.md) - 2026-12-10 ThemeForest reject: ALL 4 add-ons ship in the download (no paid-service wording), rewrite Dawn code, Envato support, Pexels instead of v1 photos

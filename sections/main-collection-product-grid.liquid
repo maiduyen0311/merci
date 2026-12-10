@@ -70,7 +70,7 @@
           {%- comment -%}
             Sidebar widgets (categories, price slider, popular products, banner) belong to the sidebar layout
             (filter_type "vertical"). With filters in a drawer or a top bar only Dawn's facets render here
-            (layout example templates collection.filter-drawer / filter-horizontal, 2026-12-02).
+            (layout example templates collection.filter-drawer / filter-horizontal).
           {%- endcomment -%}
           {%- assign sidebar_layout = false -%}
           {%- if section.settings.filter_type == 'vertical' -%}{%- assign sidebar_layout = true -%}{%- endif -%}
@@ -200,7 +200,7 @@
           {%- endif -%}
           {%- comment -%} Sidebar banner (section settings "Sidebar banner") {%- endcomment -%}
           {%- if section.settings.sidebar_banner_style == 'layered' -%}
-            {%- comment -%} Merci layered promo: live layers + editable copy (SPEC Appendix E) {%- endcomment -%}
+            {%- comment -%} Merci layered promo: live layers + editable copy {%- endcomment -%}
             <div class="mc-side-promo mc-hover">
               {% render 'mc-art',
                 image: section.settings.sidebar_banner_image,
@@ -267,7 +267,7 @@
       >
 
         {%- comment -%}
-          Right column header (design/Collection.jpg): category circles, then a
+          Right column header: category circles, then a
           toolbar with grid/list view switcher, product count and sort.
         {%- endcomment -%}
         {%- if section.settings.show_banner -%}

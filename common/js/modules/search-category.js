@@ -1,4 +1,4 @@
-// Search page category (sections/main-search.liquid, user 2026-12-01 "search theo categories chưa hoạt động").
+// Search page category (sections/main-search.liquid).
 // Shopify search cannot filter by collection, so the page is rendered for the whole search and this keeps the
 // products of ?category=<collection handle>:
 //   - every result li has data-collections=",handle,handle," (articles / pages have none → hidden too)

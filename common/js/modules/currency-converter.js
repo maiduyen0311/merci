@@ -1,4 +1,4 @@
-// Display-only currency converter (user 2026-11-23: the currency picker needs options on a store
+// Display-only currency converter: the currency picker needs options on a store
 // that has one currency — no Shopify Payments, so markets cannot add local currencies).
 //
 // Markup: snippets/header-top-currency.liquid renders `[data-currency-converter]` (with

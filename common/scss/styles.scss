@@ -6,10 +6,10 @@
 @use 'bootstrap-subset'; // the Bootstrap modules the theme uses (common/scss/_bootstrap-subset.scss), via --load-path=node_modules
 
 // Dawn reset + component primitives (was assets/base.css). `as dawn` avoids
-// namespace clash with Top Market `_base.scss` below (both filenames are "base").
+// namespace clash with the theme `_base.scss` below (both filenames are "base").
 @use 'layout/base' as dawn;
 
-// Top Market typography & resets — after Bootstrap + Dawn so our body/heading rules win
+// Theme typography & resets — after Bootstrap + Dawn so our body/heading rules win
 @use 'base';
 
 // Layout

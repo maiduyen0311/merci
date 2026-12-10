@@ -1,4 +1,4 @@
-// Merci image tiles — sections/mc-image-tiles.liquid (SPEC §2 #5, #8)
+// Merci image tiles — sections/mc-image-tiles.liquid 
 .mc-image-tiles__tile {
   position: relative;
   display: block;
@@ -64,7 +64,7 @@
 }
 
 // =============================================================================
-// Layered style (section setting "Style: Layered") — SPEC Appendix E
+// Layered style (section setting "Style: Layered")
 // Every tile is the same box (ratio from the section), filled with its panel colour.
 // Cut-out products stand on the panel over line-art arches; photos fill the tile.
 // Caption sits on a white plate at the bottom; sticker + sparkles on top.

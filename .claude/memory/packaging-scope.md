@@ -5,6 +5,14 @@ metadata:
   type: project
 ---
 
+**SUPERSEDED 2026-12-10 (ThemeForest soft reject, `reject.txt`):** user chose to ship ALL FOUR add-ons
+(Notify me, Shoppable videos, Shop the look, Virtual try-on) **inside the download**, documented in the theme docs,
+with no "paid customization service" wording anywhere (Envato: every advertised feature must be in the download and
+no promotion of paid services outside Envato). Also decided 2026-12-10: rewrite the Dawn-derived code (Dawn licence
+only allows distribution via the Shopify Theme Store); support = Envato item Support tab (theme_support_url = author
+page https://themeforest.net/user/i-phoenix until the item ID is known); replace the v1 lifestyle photos of unclear
+licence on the demo with Pexels photos and recapture all screenshots. Everything below is the OLD scope, kept for history.
+
 User decision 2026-11-26 — applies to phase 10 (packaging, `npm run release` / scripts/release.js), phase 07
 (docs) and the intro page / ThemeForest description.
 

@@ -1,6 +1,6 @@
 {%- comment -%}
   Predictive search results (fetched by assets/predictive-search.js with ?section_id=predictive-search).
-  Merci layout (user 2026-12-01 "search xấu quá"): one panel as wide as the search bar —
+  Merci layout: one panel as wide as the search bar
     left   suggestions (query chips) + collections + pages / articles
     right  product cards (image 4:5, title, price), same look as the search suggestions (search-discovery)
     bottom "View all results" (submits the header form, so the picked category goes along).
@@ -117,7 +117,7 @@
         {%- endif -%}
       </div>
     {%- elsif settings.search_discovery_enable -%}
-      {%- comment -%} nothing matched → popular terms + products instead of an empty box (Nhóm 3 #9) {%- endcomment -%}
+      {%- comment -%} nothing matched → popular terms + products instead of an empty box {%- endcomment -%}
       {%- render 'search-discovery', mode: 'no-results', terms: predictive_search.terms -%}
     {%- endif -%}
 

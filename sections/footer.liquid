@@ -1,5 +1,5 @@
 {% comment %}
-  Footer — SPEC §2.22
+  Footer
   5-col block-based layout: COMPANY / PRODUCTS / PROFILE / LANGUAGE / NEWSLETTER.
   Bottom strip: copyright + payment icons (manual SVG default or shop_enabled dynamic).
 {% endcomment %}
@@ -22,7 +22,7 @@
 
 {%- liquid
   assign social_position = section.settings.social_position | default: 'newsletter'
-  # Merci layout (SPEC §2 Footer): about | menus | follow us + payments, newsletter row centred below
+  # Merci layout: about | menus | follow us + payments, newsletter row centred below
   assign footer_merci = false
   if section.settings.footer_layout == 'merci'
     assign footer_merci = true

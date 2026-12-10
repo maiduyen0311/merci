@@ -159,7 +159,7 @@
     // Keyboard-focus indicator: subtle underline instead of an outer box.
     // An outer box (`outline-offset: 2px`) wraps the entire `.header-top__
     // localization` text node — read as a "border" by users who weren't
-    // expecting a focus ring (image #30). Underline is just as discoverable
+    // expecting a focus ring. Underline is just as discoverable
     // for keyboard users and reads as intentional UI.
     &:focus { outline: none; }
     &:focus-visible {

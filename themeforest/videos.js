@@ -3,15 +3,12 @@
  * id (the part after watch?v= or youtu.be/) in `youtube`, then rebuild: node scripts/docs-build.js,
  * node scripts/addons-build.js, node themeforest/build.js. An empty id = the video is simply not shown.
  *
- * `addon: true` = the video shows customization add-ons (never presented as included in the theme).
  * `description` + `tags` = what to paste on YouTube when uploading: `node themeforest/videos.js` prints them all
  * (YouTube settings: Made for kids = No, category Science & Technology, Unlisted or Public).
  */
 const C = require('./content');
 
 const LINKS = [`Live demo: ${C.demo}`, `Theme overview: ${C.intro}`, `Documentation: ${C.docs}`, `Support: ${C.support}`].join('\n');
-const ADDON_LINKS = [`Live demo: ${C.demo}`, `Add-ons: ${C.addonsManual}`, `Contact: ${C.support}`].join('\n');
-const ADDON_NOTE = (it) => `NOT included in the theme download. Contact us to have ${it} added to your store.`;
 
 const VIDEOS = {
   tour: {
@@ -38,37 +35,35 @@ ${LINKS}`,
   },
   tryon: {
     file: 'merci-virtual-try-on.webm',
-    title: 'Merci add-on — virtual try-on for lipstick and glasses',
+    title: 'Merci — virtual try-on for lipstick and glasses',
     youtube: '',
-    addon: true,
-    description: `Virtual try-on for Shopify — a customization add-on for the Merci theme.
+    description: `Virtual try-on for Shopify — built into the Merci theme.
 
 Shoppers see a lipstick shade on their own face (live camera, switch shades, adjust intensity, hold to compare) or try glasses that follow the eyes and the face width. No camera? They can use a photo instead. Everything runs on the device — the picture never leaves the browser. Add the shade to the cart straight from the try-on.
 
-Note: this is a customization service, ${ADDON_NOTE('it')}
+Turn it on in Theme settings → Virtual try-on.
 
-${ADDON_LINKS}
+${LINKS}
 
 Portraits: Pexels (free licence).`,
-    tags: ['virtual try-on', 'shopify try on', 'lipstick try on', 'glasses try on', 'AR shopify', 'shopify customization', 'beauty store shopify', 'merci theme'],
+    tags: ['virtual try-on', 'shopify try on', 'lipstick try on', 'glasses try on', 'AR shopify', 'beauty store shopify', 'merci theme'],
   },
   addons: {
     file: 'merci-addons.webm',
-    title: 'Merci add-ons — shoppable videos, shop the look, back-in-stock form',
+    title: 'Merci — shoppable videos, shop the look, back-in-stock form',
     youtube: '',
-    addon: true,
-    description: `Customization add-ons for the Merci Shopify theme:
+    description: `Built into the Merci Shopify theme:
 
 • Shoppable videos — short vertical clips with the products in them; watch, pick a variant and add to cart.
 • Shop the look — hotspots on a styled photo, plus "Add the whole look" in one click.
 • Back-in-stock form — shoppers ask to be notified when a size or colour is sold out.
 
-Note: these are a customization service, ${ADDON_NOTE('them')}
+All three are in the theme download and set up in the theme editor.
 
-${ADDON_LINKS}
+${LINKS}
 
 Video clips: Pexels (free licence).`,
-    tags: ['shoppable video shopify', 'shop the look', 'back in stock', 'notify me shopify', 'shopify customization', 'shopify add-on', 'merci theme'],
+    tags: ['shoppable video shopify', 'shop the look', 'back in stock', 'notify me shopify', 'merci theme'],
   },
 };
 

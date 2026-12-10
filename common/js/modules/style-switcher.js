@@ -1,4 +1,4 @@
-// Style switcher (snippets/style-switcher.liquid, Theme settings → Style switcher, user 2026-12-02).
+// Style switcher (snippets/style-switcher.liquid, Theme settings → Style switcher).
 // Shoppers pick a colour palette: html[data-tm-palette="<n>"] switches the brand CSS variables (declared in
 // snippets/style-switcher-head.liquid, which also re-applies the saved choice before the first paint).
 // Palette 1 = the theme colours (attribute removed). The panel is a disclosure: Escape / outside click close it.

@@ -1,4 +1,4 @@
-// Product card hover actions — snippets/card-product.liquid (design/Hover-product.jpg)
+// Product card hover actions — snippets/card-product.liquid 
 //   [data-card-add="<variant id>"]     orange bar basket → AJAX add, opens the mini cart
 //   [data-compare-toggle="<handle>"]   compare icon → compare.js store ('tm_compare')
 // Quick view ([data-quick-view-trigger]) and wishlist ([data-wishlist-toggle])

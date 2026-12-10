@@ -675,6 +675,43 @@
     },
     "back_to_top": {
       "label": "Back to top"
+    },
+    "restock": {
+      "heading": "Currently out of stock.",
+      "subline": "We'll email you when it's back.",
+      "placeholder": "Enter your email",
+      "button": "Notify me",
+      "success": "Thanks! We'll email you when it's back.",
+      "consent": "You'll also get our newsletter. Unsubscribe any time.",
+      "subject": "Back-in-stock request",
+      "field_product": "Product",
+      "field_variant": "Variant",
+      "field_sku": "SKU",
+      "field_link": "Link"
+    },
+    "try_on": {
+      "open": "Try it on",
+      "live_camera": "Live camera",
+      "hint_glasses": "see the frame on your face",
+      "hint_lips": "see the shade on your lips",
+      "title": "Virtual try-on",
+      "canvas_glasses": "Your camera picture wearing the {{ product }}",
+      "canvas_lips": "Your camera picture with the selected lipstick shade",
+      "starting": "Starting the camera…",
+      "loading": "Loading the try-on (about 7 MB, first time only)…",
+      "compare": "Hold to compare",
+      "intensity": "Intensity",
+      "add": "Add to cart",
+      "add_shade": "Add this shade to cart",
+      "use_photo": "Use a photo instead",
+      "note": "Runs on your device — the picture never leaves your browser. Colours on screen can differ from the real product.",
+      "move_face": "Move your face into the frame",
+      "no_face_photo": "No face found in this photo — try another one.",
+      "camera_blocked": "Camera access was blocked. Allow the camera in your browser, or use a photo instead.",
+      "no_camera": "No camera found. Use a photo instead.",
+      "load_failed": "The try-on could not load. Check your connection and try again.",
+      "finding": "Finding your face…",
+      "photo_failed": "This photo could not be read. Try another one."
     }
   },
   "localization": {

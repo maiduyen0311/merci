@@ -6,7 +6,7 @@
 // (e.g. 5 or 20.40 — see shopify.dev "Storefront filtering").
 //
 // Also: at boot, physically relocate the .sidebar-price block to sit between
-// the Size facet and Product Type facet (per design/collections.jpg) since
+// the Size facet and Product Type facet since
 // Dawn renders its facets as a fixed-order group we can't inject into.
 (() => {
   const relocatePriceSlider = () => {
@@ -30,7 +30,7 @@
     relocatePriceSlider();
   }
 
-  class TopMarketPriceRange extends HTMLElement {
+  class MerciPriceRange extends HTMLElement {
     connectedCallback() {
       this.min = Number(this.dataset.min || 0);
       this.max = Number(this.dataset.max || 200);
@@ -108,6 +108,6 @@
     }
   }
   if (!customElements.get('tm-price-range')) {
-    customElements.define('tm-price-range', TopMarketPriceRange);
+    customElements.define('tm-price-range', MerciPriceRange);
   }
 })();

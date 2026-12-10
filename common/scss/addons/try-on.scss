@@ -1,6 +1,5 @@
 // =============================================================================
-// Merci add-on: virtual try-on, lipstick + glasses (snippets/addon-try-on.liquid) → assets/addon-try-on.css
-// Not part of the theme package: a customization add-on (manual: documentation-addons/).
+// virtual try-on, lipstick + glasses (snippets/addon-try-on.liquid) → assets/addon-try-on.css
 // Reuses .main-product-modal (dialog shell, title, close button) from _main-product.scss.
 // =============================================================================
 @use '../tokens' as *;

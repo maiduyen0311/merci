@@ -1,4 +1,4 @@
-// Shop by Categories — sidebar + flyout mega menu (mockup)
+// Shop by Categories — sidebar + flyout mega menu
 
 .header-bottom {
   &__categories {
@@ -58,7 +58,7 @@
     top: 100%;
     inset-inline-start: 0;
     z-index: 1102;
-    // Sidebar only; widens to sidebar + flyout (PSD: 254 → 1666 = 1412px) while a row
+    // Sidebar only; widens to sidebar + flyout (1412px) while a row
     // with sub-links / mega menu is hovered (.has-flyout, categories-menu.js)
     inline-size: max-content;
     background: var(--mega-panel-bg, #fff);
@@ -177,7 +177,7 @@
     }
   }
 
-  // Icon column — fixed width, always visible (mockup red box area)
+  // Icon column — fixed width, always visible
   &__sidebar-icon {
     display: flex;
     align-items: center;
@@ -297,7 +297,7 @@
     }
   }
 
-  // All 4 mockups size link columns to their content and spread them edge to
+  // All 4 styles size link columns to their content and spread them edge to
   // edge (space-between) across the area they own.
   &__flyout-links {
     display: grid;
@@ -363,7 +363,7 @@
     padding-inline: 4px;
   }
 
-  // PSD: image 162×203 (4:5) → stars → title → price → swatches → button
+  // image 162×203 (4:5) → stars → title → price → swatches → button
   &__mega-product {
     display: flex;
     flex-direction: column;
@@ -441,7 +441,7 @@
     background: var(--swatch-color, #ccc) center / cover no-repeat;
   }
 
-  // PSD: 139×37 outline button
+  // 139×37 outline button
   &__mega-product-btn {
     display: inline-flex;
     align-items: center;
@@ -498,7 +498,7 @@
   }
 
   // --- Promo column (image + text overlay + CTA) -----------------------------
-  // PSD: 270×411 card; heading starts ~77px from top, 20px from left.
+  // 270×411 card; heading starts ~77px from top, 20px from left.
   &__mega-promo {
     position: relative;
     min-width: 0;
@@ -591,7 +591,7 @@
   }
 
   // --- Style 1: links + product + promo --------------------------------------
-  // Mockup Megamenu01: link cols | featured (~180px) | promo (270px)
+  // Style 1: link cols | featured (~180px) | promo (270px)
   &__flyout-grid--style-1 {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(150px, 180px) minmax(200px, 270px);
@@ -605,7 +605,7 @@
   }
 
   // --- Style 2: links + 3 bordered cards -------------------------------------
-  // Mockup Megamenu02: cards 333×88, gap ~58px; cut-out image pops ~20px above
+  // Style 2: cards 333×88, gap ~58px; cut-out image pops ~20px above
   // the card's top border (white image bg masks the border = "notch").
   &__flyout-panel--style-2 {
     --mega-group-gap: 20px;
@@ -671,7 +671,7 @@
   }
 
   // --- Style 3: links + vertical side banner ---------------------------------
-  // Mockup Megamenu03: 4 letter-spaced cols | banner 227×325, radius 8
+  // Style 3: 4 letter-spaced cols | banner 227×325, radius 8
   &__flyout-grid--style-3 {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 227px;
@@ -708,7 +708,7 @@
   }
 
   // --- Style 4: links full width + 2 bottom banners --------------------------
-  // Mockup Megamenu04: banners 547×168, square corners, gap ~31px
+  // Style 4: banners 547×168, square corners, gap ~31px
   &__flyout-panel--style-4 {
     min-inline-size: 720px;
 
@@ -748,7 +748,7 @@
     object-position: center;
   }
 
-  // Styles 3 & 4 use slightly larger, letter-spaced type (mockups 03/04)
+  // Styles 3 & 4 use slightly larger, letter-spaced type
   &__flyout-panel--style-3,
   &__flyout-panel--style-4 {
     .header-bottom__mega-col-title {

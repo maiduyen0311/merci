@@ -1,5 +1,5 @@
 // Home trending row — 1 feature card + 4 product cards
-// Used by 3 instances: Best of Men, Best of Women, Best of Shoes (SPEC §2.12, §2.14, §2.16)
+// Used by 3 instances: Best of Men, Best of Women, Best of Shoes 
 .home-trending-row {
   .home-trending-row__inner {
     display: flex;
@@ -173,7 +173,7 @@
     }
   }
 
-  // --- Mobile (<768px): per SPEC §5.2 feature stays visible, full-width ---
+  // --- Mobile (<768px): per feature stays visible, full-width ---
   @media screen and (max-width: 767.98px) {
     .home-trending-row__feature {
       min-height: 220px;

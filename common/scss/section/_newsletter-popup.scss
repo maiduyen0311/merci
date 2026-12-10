@@ -1,5 +1,5 @@
-// Newsletter popup — mockup design/TopMarket_Newsletter.jpg
-// PSD group "Newsletter": dialog 892×404, content inset 52px, image column
+// Newsletter popup
+// Dialog 892×404, content inset 52px, image column
 // 405px on the right, close button 41px circle, email pill 395×52 with 48px
 // round submit button in the theme primary color.
 
@@ -126,7 +126,7 @@ html.newsletter-popup-open {
   }
 
   &__title {
-    margin: 0 0 14px -6px; // script glyphs overhang to the left in the mockup
+    margin: 0 0 14px -6px; // script glyphs overhang to the left
     color: inherit;
     font-family: var(--font-script);
     font-size: 47px;

@@ -31,7 +31,7 @@ const VIDEOS = require('./videos');
 const ROOT = path.join(__dirname, '..');
 const SHOTS = path.join(ROOT, 'dist', '.shots');
 const DOC_IMG = path.join(ROOT, 'documentation', 'images');
-const ADDON_IMG = path.join(ROOT, 'documentation-addons', 'images');
+
 const CONTENT = path.join(__dirname, 'content');
 const OUT = path.join(ROOT, 'dist', 'themeforest-upload');
 const mainZip = process.argv[2] || path.join(ROOT, 'dist', `merci-themeforest-v${C.version}.zip`);
@@ -112,6 +112,8 @@ const ICON = {
   phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10.5 18h3"/>',
 };
 const icon = (k) => `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+// The four extras (back-in-stock form, videos, shop the look, try-on): content.js features with docs images
+const EXTRAS = C.features.filter((f) => ['restock', 'video-reels', 'shop-the-look', 'try-on'].includes(f.doc));
 const BUILT_IN = [
   ['bag', 'Quick add with sizes'], ['gift', 'Cart rewards bar'], ['spark', 'Complete the look'], ['truck', 'Delivery dates'],
   ['clock', 'Pre-order'], ['ruler', 'Find my size'], ['search', 'Smart search'], ['grid', 'Mega menu'],
@@ -148,20 +150,31 @@ const BUILT_IN = [
       <div style="position:absolute;left:498px;top:118px;z-index:3">${phone(img('mobile-product'), 78, 166, 'sm')}</div>
     </div>`, path.join(stage, '01_preview.jpg'), { width: 590, height: 300, quality: 90 });
 
+  // Envato preview rules (soft rejection, December 2026): landscape screenshots exactly 1280 × 720 (16:9), portrait
+  // screenshots 700–900 px high, at least two images. The full homepage is cut into 1280 × 720 slices.
+  const W = 1280; const H = 720;
+  const landscape = (src, file, offset = 0) => render(page, `<div style="width:${W}px;height:${H}px;overflow:hidden"><img src="${src}" style="display:block;width:${W}px;margin-top:-${offset}px"></div>`,
+    path.join(stage, file), { width: W, height: H, quality: 86 });
+  let n = 2; const num = () => String(n++).padStart(2, '0');
+  const homeH = Math.round((await imgHeight(page, 'home-full')) * W / 1440);
+  const slices = Math.min(6, Math.ceil(homeH / H));
+  for (let i = 0; i < slices; i++) await landscape(img('home-full'), `${num()}_home-${i + 1}.jpg`, Math.max(0, Math.min(i * H, homeH - H)));
   const GALLERY = [
-    ['02_home', 'home-full'], ['03_collection', 'collection'], ['04_collection-grid', 'collection-grid'], ['05_card-quick-add', 'card-hover'],
-    ['06_product', 'product'], ['07_quick-view', 'quick-view'], ['08_cart', 'cart'], ['09_mega-menu', 'mega-menu'], ['10_search', 'search'],
-    ['11_style-panel', 'style-panel'], ['12_palette-sage', 'palette-sage'], ['13_palette-ocean', 'palette-ocean'], ['14_palette-terracotta', 'palette-terracotta'],
-    ['15_layout-filter-drawer', 'layout-drawer'], ['16_layout-header-inline', 'layout-header-inline'],
+    ['collection', 'collection'], ['collection-grid', 'collection-grid'], ['card-quick-add', 'card-hover'],
+    ['product', 'product'], ['quick-view', 'quick-view'], ['cart', 'cart'], ['mega-menu', 'mega-menu'], ['search', 'search'],
+    ['style-panel', 'style-panel'], ['palette-sage', 'palette-sage'], ['palette-ocean', 'palette-ocean'], ['palette-terracotta', 'palette-terracotta'],
+    ['layout-filter-drawer', 'layout-drawer'], ['layout-header-inline', 'layout-header-inline'],
   ];
-  for (const [file, shot] of GALLERY) {
-    const h = shot === 'home-full' ? Math.min(9000, Math.round((await imgHeight(page, shot)) * 1180 / 1440)) : Math.round(900 * 1180 / 1440);
-    await render(page, `<img src="${img(shot)}" style="display:block;width:1180px">`, path.join(stage, `${file}.jpg`), { width: 1180, height: h, quality: 86 });
+  for (const [file, shot] of GALLERY) await landscape(img(shot), `${num()}_${file}.jpg`);
+  await render(page, `<div style="display:flex;gap:34px;justify-content:center;align-items:center;width:${W}px;height:${H}px;background:#f9f1ef">
+      ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s) => phone(img(s), 262, 566)).join('')}</div>`,
+  path.join(stage, `${num()}_mobile.jpg`), { width: W, height: H, quality: 86 });
+  await landscape(doc('admin-editor'), `${num()}_theme-editor.jpg`);
+  // portrait phone screenshots: 420 × 860
+  for (const s of ['mobile-home', 'mobile-product']) {
+    await render(page, `<div style="width:420px;height:860px;overflow:hidden"><img src="${img(s)}" style="display:block;width:420px"></div>`,
+      path.join(stage, `${num()}_${s}-portrait.jpg`), { width: 420, height: 860, quality: 86 });
   }
-  await render(page, `<div style="display:flex;gap:30px;justify-content:center;align-items:flex-start;height:640px;padding:44px;background:#f9f1ef">
-      ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s) => phone(img(s), 250, 540)).join('')}</div>`,
-  path.join(stage, '17_mobile.jpg'), { width: 1180, height: 640, quality: 86 });
-  await render(page, `<img src="${doc('admin-editor')}" style="display:block;width:1180px">`, path.join(stage, '18_theme-editor.jpg'), { width: 1180, height: 738, quality: 86 });
   const preview = dir('3-theme-preview');
   zip(stage, path.join(preview, `merci-preview-v${C.version}.zip`));
   fs.copyFileSync(path.join(stage, '01_preview.jpg'), path.join(preview, 'inline-preview-590x300.jpg'));
@@ -185,7 +198,7 @@ const BUILT_IN = [
       <div style="position:absolute;left:960px;top:470px;z-index:3">${phone(img('mobile-product'), 180, 380)}</div></div>`;
   B['02-highlights.jpg'] = `<div style="position:absolute;inset:0;background:#f9f1ef">${head('Merci in numbers', 'Everything below ships in the theme')}
       <div style="position:absolute;left:60px;right:60px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center">
-      ${[['55+', 'sections & templates'], ['15+', 'built-in selling tools'], ['5', 'shopper colour palettes'], ['31', 'storefront languages']].map(([n, l]) => `<div style="padding:30px 10px;border-radius:16px;background:#fff">
+      ${[['55+', 'sections & templates'], ['15+', 'built-in selling tools'], ['5', 'shopper colour palettes'], ['4', 'try-on, videos, looks, notify me']].map(([n, l]) => `<div style="padding:30px 10px;border-radius:16px;background:#fff">
         <div style="color:#bf7069;font-size:84px;line-height:1">${n}</div><div style="margin-top:12px;font-size:21px;color:#4b4541">${l}</div></div>`).join('')}</div></div>`;
   B['03-demo-home.jpg'] = `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#f9f1ef,#f2d0d0)">${head('Fashion &amp; accessories · live demo', 'A calm, <em>editorial</em> fashion store')}
       <div style="position:absolute;left:80px;top:230px;width:495px">${frame(img('home-full'), 1110)}</div>
@@ -223,9 +236,9 @@ const BUILT_IN = [
       ${PAGES.map(([s, t]) => `<div class="tile"><img src="${doc(s)}" style="height:212px"><div style="padding:12px 16px"><b style="font-size:19px">${t}</b></div></div>`).join('')}</div></div>`;
   B['10-mobile.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Mobile first', 'Made for <em>thumbs</em>', 'Bottom navigation bar, full-screen menu, filter drawer, sticky add to cart and swipe galleries.')}
       ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s, i) => `<div style="position:absolute;left:${110 + i * 250}px;top:${320 + (i % 2) * 40}px">${phone(img(s), 220, 520)}</div>`).join('')}</div>`;
-  B['11-addons.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Customization service · not in the download', 'Add-ons <em>on request</em>', 'Shown on the demo. We install them on your store, or send an add-on pack with an install guide.')}
+  B['11-addons.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Also built in', 'More ways <em>to sell</em>', 'In the download and set up in the theme editor — no apps.')}
       <div style="position:absolute;left:60px;right:60px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
-      ${C.customization.map((a) => `<div><img src="${jpg(path.join(ADDON_IMG, `${a.img}.jpg`))}" style="display:block;width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px">
+      ${EXTRAS.map((a) => `<div><img src="${doc(a.img)}" style="display:block;width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px">
         <div style="margin-top:14px;color:#fff;font-size:19px;line-height:1.3">${esc(a.title)}</div></div>`).join('')}</div></div>`;
   for (const [file, height] of BANNERS) {
     await render(page, `<div style="position:relative;width:1180px;height:${height}px;overflow:hidden">${B[file]}</div>`, path.join(banners, file), { width: 1180, height });
@@ -243,15 +256,15 @@ const BUILT_IN = [
 |---|---|
 | Main File(s) | \`1-main-file/${path.basename(mainZip)}\` |
 | Thumbnail (80 × 80) | \`2-thumbnail/thumbnail.png\` |
-| Theme Preview (ZIP) | \`3-theme-preview/merci-preview-v${C.version}.zip\` (01_preview.jpg 590 × 300 + ${galleryCount - 1} screenshots) |
+| Theme Preview (ZIP) | \`3-theme-preview/merci-preview-v${C.version}.zip\` (01_preview.jpg 590 × 300 + ${galleryCount - 1} screenshots: landscape 1280 × 720, portrait 420 × 860) |
 | Name, Key features, Tags, Price, Attributes, URLs | \`5-listing/01-item-details.md\` |
 | Description | \`5-listing/02-item-description.html\` (paste the HTML between START and END) |
 | Message to the reviewer | \`5-listing/05-message-to-reviewer.md\` |
 
 Before submitting, upload \`4-description-images/*.jpg\` to
 ${C.bannerBase} — the description HTML loads the banners from there.
-Also publish the intro page (\`intro/\` in the repository) at ${C.intro}, the documentation at ${C.docs}
-and the add-on guide (\`documentation-addons/\`) at ${C.addonsManual}.
+Also publish the intro page (\`intro/\` in the repository) at ${C.intro} and the documentation at ${C.docs}, and keep
+them online (the reviewer checks the links). The demo store ${C.demo} must stay open (no password).
 Keyword notes, changelog and pre-sale answers: \`5-listing/04-seo-keywords.md\`, \`06-changelog.md\`, \`07-presale-faq.md\`.
 `);
 
@@ -264,11 +277,6 @@ Keyword notes, changelog and pre-sale answers: \`5-listing/04-seo-keywords.md\`,
   const missing = INTRO_SHOTS.filter((f) => !fs.existsSync(path.join(DOC_IMG, `${f}.jpg`)));
   if (missing.length) console.log(`! intro: missing ${missing.join(', ')} — run node scripts/docs-shots.js`);
   for (const f of INTRO_SHOTS) if (!missing.includes(f)) fs.copyFileSync(path.join(DOC_IMG, `${f}.jpg`), path.join(INTRO, 'images', `${f}.jpg`));
-  for (const a of C.customization) {
-    const src = path.join(ADDON_IMG, `${a.img}.jpg`);
-    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(INTRO, 'images', `addon-${a.img}.jpg`));
-    else console.log(`! intro: missing add-on image ${a.img} — run node scripts/addons-shots.js`);
-  }
   fs.writeFileSync(path.join(INTRO, 'index.html'), introPage());
 
   await browser.close();
@@ -333,7 +341,7 @@ function introPage() {
     ['fe-product', 'Product page — Merci', '/products/camp-collar-shirt'],
     ['fe-product-classic', 'Product page — Classic', '/products/camp-collar-shirt?view=classic'],
   ];
-  const support = C.supportContact.includes('@') ? 'mailto:' + C.supportContact : C.supportContact;
+  const support = C.support;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -414,7 +422,7 @@ function introPage() {
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#">MERCI.<small>by iPhoenix Themes</small></a>
-  <nav aria-label="Page"><a href="#features">Features</a><a href="#all-features">All features</a><a href="#layouts">Layouts</a><a href="#customization">Add-ons</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a>
+  <nav aria-label="Page"><a href="#features">Features</a><a href="#all-features">All features</a><a href="#layouts">Layouts</a><a href="#customization">More built in</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a>
   <a class="btn sm" href="${C.demo}">Live demo</a></nav>
 </div></header>
 
@@ -481,19 +489,18 @@ ${VIDEOS.embed('tour') ? `<section id="tour"><div class="wrap narrow"><div class
 </div></section>
 
 <section id="customization" class="dark"><div class="wrap">
-  <div class="center"><div class="eyebrow">Add-ons · customization service</div><h2>Want even more?</h2>
-  <p class="lead">You will see these on the live demo. They are <strong>not included in the theme download</strong>: we install them on your store, or send an add-on pack with a step-by-step guide.</p></div>
-  <div class="custom">${C.customization.map((a) => `<article class="card addon">${im('addon-' + a.img, a.title)}<span class="tag">ON REQUEST · NOT INCLUDED</span><h3>${esc(a.title)}</h3><p class="muted">${esc(a.text)}</p>
-    <p class="flinks"><a href="${C.demo}${a.demo}">See it on the demo →</a><a href="${C.addonsManual}#${a.anchor}">Install guide</a></p></article>`).join('')}</div>
+  <div class="center"><div class="eyebrow">Also built in</div><h2>More ways to sell</h2>
+  <p class="lead">A back-in-stock form, shoppable videos, shop the look and a virtual try-on — all in the theme download, set up in the theme editor.</p></div>
+  <div class="custom">${EXTRAS.map((a) => `<article class="card addon">${im(a.img, a.title)}<span class="tag">INCLUDED</span><h3>${esc(a.title)}</h3><p class="muted">${esc(a.text)}</p>
+    <p class="flinks"><a href="${C.demo}${a.demo}">See it on the demo →</a><a href="${C.docs}#${a.doc}">Set-up guide</a></p></article>`).join('')}</div>
   ${['tryon', 'addons'].map((k) => VIDEOS.embed(k)).filter(Boolean).length ? `<div class="vids">${['tryon', 'addons'].map((k) => VIDEOS.embed(k)).join('')}</div>` : ''}
-  <div class="actions" style="justify-content:center"><a class="btn" href="${C.support}">Ask for a quote</a></div>
 </div></section>
 
 <section class="soft" id="support"><div class="wrap">
   <div class="center"><div class="eyebrow">Help</div><h2>Documentation and support</h2></div>
   <div class="help">
     <div class="card"><h3>Step-by-step documentation</h3><p class="muted">Install, set up like the demo, and every setting and section explained, with screenshots of the store and the theme editor.</p><a href="${C.docs}">Read the documentation →</a></div>
-    <div class="card"><h3>Item support</h3><p class="muted">6 months of support come with your ThemeForest purchase. Send us your store URL and purchase code.</p><a href="${support}">Contact support →</a></div>
+    <div class="card"><h3>Item support</h3><p class="muted">6 months of support come with your ThemeForest purchase, through the Support tab of the item.</p><a href="${support}">Contact support →</a></div>
     <div class="card"><h3>Free updates</h3><p class="muted">Updates are free for buyers. Download them from your ThemeForest account.</p><a href="${C.docs}#update">How to update →</a></div>
   </div>
 </div></section>

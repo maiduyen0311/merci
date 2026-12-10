@@ -687,6 +687,43 @@
     },
     "back_to_top": {
       "label": "Haut de page"
+    },
+    "restock": {
+      "heading": "Actuellement en rupture de stock.",
+      "subline": "Nous vous écrirons dès son retour.",
+      "placeholder": "Saisissez votre e-mail",
+      "button": "Me prévenir",
+      "success": "Merci ! Nous vous écrirons dès son retour.",
+      "consent": "Vous recevrez aussi notre newsletter. Désinscription possible à tout moment.",
+      "subject": "Demande de retour en stock",
+      "field_product": "Produit",
+      "field_variant": "Variante",
+      "field_sku": "Référence",
+      "field_link": "Lien"
+    },
+    "try_on": {
+      "open": "Essayer",
+      "live_camera": "Caméra en direct",
+      "hint_glasses": "voyez la monture sur votre visage",
+      "hint_lips": "voyez la teinte sur vos lèvres",
+      "title": "Essayage virtuel",
+      "canvas_glasses": "Votre image caméra avec {{ product }}",
+      "canvas_lips": "Votre image caméra avec la teinte de rouge à lèvres choisie",
+      "starting": "Démarrage de la caméra…",
+      "loading": "Chargement de l’essayage (environ 7 Mo, la première fois seulement)…",
+      "compare": "Maintenir pour comparer",
+      "intensity": "Intensité",
+      "add": "Ajouter au panier",
+      "add_shade": "Ajouter cette teinte au panier",
+      "use_photo": "Utiliser une photo",
+      "note": "Fonctionne sur votre appareil : l’image ne quitte pas votre navigateur. Les couleurs à l’écran peuvent différer du produit réel.",
+      "move_face": "Placez votre visage dans le cadre",
+      "no_face_photo": "Aucun visage trouvé sur cette photo — essayez-en une autre.",
+      "camera_blocked": "L’accès à la caméra est bloqué. Autorisez la caméra dans votre navigateur ou utilisez une photo.",
+      "no_camera": "Aucune caméra trouvée. Utilisez une photo.",
+      "load_failed": "L’essayage n’a pas pu se charger. Vérifiez votre connexion et réessayez.",
+      "finding": "Recherche de votre visage…",
+      "photo_failed": "Cette photo n’a pas pu être lue. Essayez-en une autre."
     }
   },
   "localization": {

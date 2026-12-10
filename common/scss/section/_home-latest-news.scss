@@ -1,5 +1,4 @@
 // Home latest news — 4-column blog article grid with category tag pills
-// Per SPEC §2.19 + §3.2 + §5.8
 
 .home-latest-news {
   padding-block-start: var(--section-pt, 36px);
@@ -75,7 +74,7 @@
     transform: scale(1.04);
   }
 
-  // Category tag pill — hardcoded per SPEC §5.8
+  // Category tag pill
   &__tag {
     position: absolute;
     inset-block-start: 12px;
@@ -224,7 +223,7 @@
   }
 }
 
-// --- Editorial card (design Web_TopMarket_Full.jpg) --------------------------
+// --- Editorial card --------------------------
 // 330×418 portrait image, square corners; white vertical date strip (40×130)
 // over the image's top-left; 18px two-line title; orange tag row split by "•".
 // Section <style> sets --gap on #LatestNews-<id> (id specificity), so override
