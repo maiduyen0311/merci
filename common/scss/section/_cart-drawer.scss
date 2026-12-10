@@ -1,10 +1,10 @@
 // =============================================================================
-// Mini cart dropdown — snippets/cart-drawer.liquid 
-// Dawn's <cart-drawer> toggles `.active` (+ `.animate`); common/js/modules/mini-cart.js
-// sets --mini-cart-top / --mini-cart-right so the panel drops under the cart icon.
+// Mini cart dropdown — snippets/cart-drawer.liquid
+// common/js/modules/cart.js toggles `.active` and sets --mini-cart-top / --mini-cart-right /
+// --mini-cart-arrow so the panel drops under the cart icon.
 // =============================================================================
 
-cart-drawer.mini-cart {
+.mini-cart {
   position: fixed;
   inset: 0;
   z-index: 2100;
@@ -17,13 +17,13 @@ cart-drawer.mini-cart {
   }
 }
 
-.mini-cart .cart-drawer {
+.mini-cart__frame {
   position: absolute;
   inset: 0;
 }
 
-// display:block beats Dawn's `div:empty { display: none }` (the overlay is an empty div)
-.mini-cart .cart-drawer__overlay {
+// an empty element: .mini-cart in front keeps it shown over the generic ":empty { display: none }" reset
+.mini-cart .mini-cart__overlay {
   display: block;
   position: fixed;
   inset: 0;
@@ -32,7 +32,7 @@ cart-drawer.mini-cart {
   transition: opacity 0.25s ease;
 }
 
-.mini-cart.active .cart-drawer__overlay { opacity: 1; }
+.mini-cart.active .mini-cart__overlay { opacity: 1; }
 
 // Panel
 .mini-cart__inner {
@@ -127,15 +127,10 @@ cart-drawer.mini-cart {
   padding: 16px 24px 16px 0;
   border-bottom: 1px solid #e5e5e5;
 
-  .loading__spinner {
+  .mc-spinner {
     position: absolute;
     top: 50%;
     right: 0;
-    width: 18px;
-
-    &.hidden { display: none; }
-    .spinner { width: 18px; height: 18px; animation: cart-page-spin 0.8s linear infinite; }
-    .path { stroke: var(--color-accent); stroke-dasharray: 280; stroke-dashoffset: 70; }
   }
 }
 
@@ -187,10 +182,11 @@ cart-drawer.mini-cart {
 .mini-cart__discount { margin: 0 0 6px; color: var(--color-accent-ink, var(--color-accent)); font-size: 13px; }
 
 .mini-cart__qty {
+  position: relative;
   display: inline-flex;
   align-items: center;
   width: 110px;
-  height: 32px;
+  height: 47px;
   border: 1px solid #ccc;
   border-radius: 999px;
   overflow: hidden;
@@ -198,7 +194,7 @@ cart-drawer.mini-cart {
   &::before,
   &::after { display: none; }
 
-  .quantity__button {
+  .mc-qty__btn {
     display: grid;
     flex: 0 0 32px;
     place-items: center;
@@ -213,10 +209,10 @@ cart-drawer.mini-cart {
 
     svg { pointer-events: none; }
     &:hover { color: var(--color-accent-ink, var(--color-accent)); }
-    &.disabled { opacity: 0.35; }
+    &.is-disabled { opacity: 0.35; }
   }
 
-  .quantity__input {
+  .mc-qty__input {
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
@@ -226,8 +222,10 @@ cart-drawer.mini-cart {
     background: none;
     color: #111;
     font-size: 15px;
+    font-weight: 500;
     text-align: center;
-    -moz-appearance: textfield;
+    opacity: 0.85;
+    appearance: textfield;
 
     &::-webkit-outer-spin-button,
     &::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -235,12 +233,12 @@ cart-drawer.mini-cart {
   }
 }
 
-.mini-cart__error {
-  margin-top: 6px;
+// always in the flow (empty until a change fails), so a message does not move the line
+.mini-cart .mini-cart__error {
+  display: block;
+  margin: 6px 0 0;
   color: #d9322c;
   font-size: 13px;
-
-  .cart-item__error-text:empty { display: none; }
 }
 
 .mini-cart__remove {
@@ -265,7 +263,7 @@ cart-drawer.mini-cart {
 
 .mini-cart__errors:not(:empty) { padding: 10px 0; color: #d9322c; font-size: 14px; }
 
-.cart__items--disabled { pointer-events: none; opacity: 0.6; }
+.mini-cart.is-busy .mini-cart__list { pointer-events: none; opacity: 0.6; }
 
 // ---------------------------------------------------------------------------
 // Footer: tools, gift wrap, totals, buttons

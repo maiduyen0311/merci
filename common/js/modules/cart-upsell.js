@@ -5,7 +5,8 @@
 // (set in the Search & Discovery app), then related ones; skips what is already in the cart.
 // The drawer is re-rendered after every cart change, so results are cached per product.
 
-import { addToCart, toast } from './mini-cart.js';
+import { addToCart } from './cart.js';
+import { toast } from './mini-cart.js';
 import { formatMoney } from './money.js';
 
 const cache = new Map();

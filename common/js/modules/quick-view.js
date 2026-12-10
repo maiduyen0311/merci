@@ -13,6 +13,7 @@
 // and Add to cart posts the right variant to /cart/add.js.
 // Settings: Theme settings → "Quick view" (settings.quick_view_*).
 
+import { addToCart } from './cart.js';
 import Wishlist from './wishlist.js';
 
 const BOUND_FLAG = 'qvBound';
@@ -218,27 +219,8 @@ function bindAddToCart(formEl, root) {
     if (submitBtn) submitBtn.disabled = true;
     submitBtn?.classList.add('is-loading');
     try {
-      const data = new FormData(formEl);
-      const drawer = document.querySelector('cart-drawer');
-      if (drawer) {
-        data.append('sections', 'cart-drawer,cart-icon-bubble');
-        data.append('sections_url', window.location.pathname);
-      }
-      const resp = await fetch(`${window.routes?.cart_add_url || '/cart/add'}.js`, {
-        method: 'POST',
-        headers: { Accept: 'application/javascript', 'X-Requested-With': 'XMLHttpRequest' },
-        body: data,
-      });
-      const json = await resp.json();
-      if (!resp.ok) throw new Error(json.description || json.message || 'Error');
+      await addToCart(new FormData(formEl)); // re-renders the mini cart and opens it (focus moves there next frame)
       closeModal();
-      if (drawer && typeof drawer.renderContents === 'function' && json.sections) {
-        drawer.renderContents(json);
-      } else if (drawer && typeof drawer.open === 'function') {
-        drawer.open();
-      } else {
-        document.dispatchEvent(new CustomEvent('tm:cart:add', { detail: json }));
-      }
     } catch (err) {
       if (errorEl) { errorEl.textContent = err.message; errorEl.hidden = false; }
       if (submitBtn) submitBtn.disabled = false;

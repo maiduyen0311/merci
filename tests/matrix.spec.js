@@ -90,7 +90,7 @@ test('keyboard: cart drawer opens, closes with Escape', async ({ page, viewport 
   test.skip(viewport.width < 992, 'desktop header cart icon');
   await visit(page, '/');
   await page.locator('[data-cart-drawer-toggle]:visible').first().click();
-  const drawer = page.locator('cart-drawer.active');
+  const drawer = page.locator('[data-mini-cart].active');
   await expect(drawer).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(drawer).toHaveCount(0);

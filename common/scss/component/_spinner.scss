@@ -1,0 +1,22 @@
+// Busy ring — snippets/mc-spinner.liquid. Hidden until an ancestor is .is-busy (or the spinner is .is-visible).
+.mc-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  color: var(--color-accent);
+  animation: mc-spin 0.8s linear infinite;
+
+  [data-cart-line].is-busy &,
+  &.is-visible { display: inline-block; }
+}
+
+@keyframes mc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-spinner { animation-duration: 2.4s; }
+}

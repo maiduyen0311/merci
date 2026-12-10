@@ -1,0 +1,6 @@
+{%- comment -%}
+  Small busy indicator (a ring drawn in CSS: common/scss/component/_spinner.scss).
+  Hidden until an ancestor gets .is-busy (cart lines while they update) unless `visible: true`.
+  Accepts: class (extra classes), visible (Boolean)
+{%- endcomment -%}
+<span class="mc-spinner{% if visible %} is-visible{% endif %}{% if class %} {{ class }}{% endif %}" aria-hidden="true"></span>

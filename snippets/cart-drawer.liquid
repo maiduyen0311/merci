@@ -1,27 +1,15 @@
 {%- comment -%}
-  Mini cart drawer
-  Rendered by layout/theme.liquid (cart_type = drawer) and by sections/cart-drawer.liquid
-  (Section Rendering API source used after add-to-cart / quantity changes).
-
-  Dawn JS contract kept (assets/cart-drawer.js + assets/cart.js):
-    <cart-drawer> > #CartDrawer > #CartDrawer-Overlay + .drawer__inner (re-rendered)
-    <cart-drawer-items> #CartDrawer-CartItems, rows #CartDrawer-Item-N (.cart-item),
-    <quantity-input> .quantity__input#Drawer-quantity-N[data-index], <cart-remove-button data-index>,
-    #CartDrawer-LineItemError-N .cart-item__error-text, #CartDrawer-LiveRegionText,
-    #CartDrawer-LineItemStatus, #CartDrawer-CartErrors, .cart-drawer__footer, .drawer__inner-empty
-  Extra tools (note / shipping / coupon panels, gift wrap, coupon checkout):
-    common/js/modules/mini-cart.js. Styles: common/scss/section/_cart-drawer.scss.
+  Mini cart — a dropdown under the header cart icon (desktop) or a side panel (< 992px).
+  Rendered by layout/theme.liquid (cart_type = drawer) and by sections/cart-drawer.liquid, which cart.js
+  requests after every cart change: [data-cart-section="cart-drawer"] is replaced with the fresh copy.
+  Behaviour: common/js/modules/cart.js (open / close, lines), mini-cart.js (note, shipping, coupon, gift wrap),
+  qty.js (steppers). Styles: common/scss/section/_cart-drawer.scss.
 {%- endcomment -%}
-{%- unless template.name == 'cart' -%}
-  <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
-{%- endunless -%}
-<script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
-
-<cart-drawer class="drawer mini-cart{% if cart == empty %} is-empty{% endif %}">
-  <div id="CartDrawer" class="cart-drawer">
-    <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
+<div class="mini-cart" id="MiniCart" data-mini-cart data-cart-root>
+  <div class="mini-cart__frame{% if cart == empty %} is-empty{% endif %}" data-cart-section="cart-drawer">
+    <div class="mini-cart__overlay" data-mini-cart-close></div>
     <div
-      class="drawer__inner mini-cart__inner{% if cart == empty %} is-empty{% endif %}"
+      class="mini-cart__inner"
       role="dialog"
       aria-modal="true"
       aria-label="{{ settings.mini_cart_heading | default: 'Shopping Cart' | escape }}"
@@ -32,13 +20,13 @@
           {{ settings.mini_cart_heading | default: 'Shopping Cart' }}
           <span class="mini-cart__count">({{ cart.item_count }})</span>
         </h2>
-        <button class="drawer__close mini-cart__close" type="button" onclick="this.closest('cart-drawer').close()" aria-label="{{ 'accessibility.close' | t }}">
+        <button class="mini-cart__close" type="button" data-mini-cart-close aria-label="{{ 'accessibility.close' | t }}">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
         </button>
       </div>
 
       {%- if cart == empty -%}
-        <div class="drawer__inner-empty mini-cart__empty">
+        <div class="mini-cart__empty">
           <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 12h8l6 30h28l6-22H20"/><circle cx="26" cy="51" r="3"/><circle cx="46" cy="51" r="3"/></svg>
           <p class="mini-cart__empty-text">{{ settings.mini_cart_empty_text | default: 'Your cart is currently empty.' }}</p>
           <a href="{{ routes.all_products_collection_url }}" class="mini-cart__btn mini-cart__btn--accent">{{ 'general.continue_shopping' | t }}</a>
@@ -48,9 +36,9 @@
         </div>
       {%- else -%}
         {%- render 'cart-rewards', container_class: 'is-compact mini-cart__rewards' -%}
-        <cart-drawer-items class="mini-cart__items">
-          <form action="{{ routes.cart_url }}" id="CartDrawer-Form" class="cart__contents" method="post">
-            <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
+        <div class="mini-cart__items">
+          <form action="{{ routes.cart_url }}" id="MiniCartForm" method="post">
+            <div class="mini-cart__lines">
               <ul class="mini-cart__list list-unstyled" role="list" aria-label="{{ 'sections.cart.title' | t }}">
                 {%- for item in cart.items -%}
                   {%- liquid
@@ -60,7 +48,7 @@
                       assign unit_compare = item.original_price
                     endif
                   -%}
-                  <li id="CartDrawer-Item-{{ line }}" class="cart-item mini-cart__item">
+                  <li class="mini-cart__item" data-cart-line="{{ line }}">
                     <a href="{{ item.url }}" class="mini-cart__thumb" tabindex="-1" aria-hidden="true">
                       {%- if item.image -%}
                         <img src="{{ item.image | image_url: width: 180 }}" alt="" loading="lazy" width="90" height="{{ 90 | divided_by: item.image.aspect_ratio | ceil }}">
@@ -90,47 +78,43 @@
                         <p class="mini-cart__discount">{{ discount.discount_application.title | escape }} (-{{ discount.amount | money }})</p>
                       {%- endfor -%}
 
-                      <quantity-input class="quantity mini-cart__qty">
-                        <button class="quantity__button" name="minus" type="button" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title }}">
+                      <div class="mc-qty mini-cart__qty" data-qty>
+                        <button class="mc-qty__btn" type="button" data-qty-step="-1" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title }}">
                           <svg viewBox="0 0 10 2" width="10" height="2" aria-hidden="true"><path d="M0 1h10" stroke="currentColor" stroke-width="1.6"/></svg>
                         </button>
                         <input
-                          class="quantity__input"
+                          class="mc-qty__input"
                           type="number"
                           name="updates[]"
                           value="{{ item.quantity }}"
                           {% # theme-check-disable %}
-                          data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
                           min="0"
                           data-min="{{ item.variant.quantity_rule.min }}"
                           {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
                           step="{{ item.variant.quantity_rule.increment }}"
                           {% # theme-check-enable %}
                           aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title }}"
-                          id="Drawer-quantity-{{ line }}"
-                          data-index="{{ line }}"
-                          data-quantity-variant-id="{{ item.variant.id }}"
+                          id="MiniCartQty-{{ line }}"
+                          data-cart-line-qty="{{ line }}"
                         >
-                        <button class="quantity__button" name="plus" type="button" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title }}">
+                        <button class="mc-qty__btn" type="button" data-qty-step="1" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title }}">
                           <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M0 5h10M5 0v10" stroke="currentColor" stroke-width="1.6"/></svg>
                         </button>
-                      </quantity-input>
-                      <div id="CartDrawer-LineItemError-{{ line }}" class="cart-item__error mini-cart__error" role="alert">
-                        <small class="cart-item__error-text"></small>
                       </div>
+                      <p class="mini-cart__error" role="alert" data-cart-line-error="{{ line }}"></p>
                     </div>
 
-                    <cart-remove-button id="CartDrawer-Remove-{{ line }}" data-index="{{ line }}" class="mini-cart__remove">
-                      <button type="button" aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}">
+                    <div class="mini-cart__remove">
+                      <button type="button" data-cart-remove="{{ line }}" aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}">
                         <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
                       </button>
-                    </cart-remove-button>
-                    {%- render 'loading-spinner' -%}
+                    </div>
+                    {%- render 'mc-spinner' -%}
                   </li>
                 {%- endfor -%}
               </ul>
             </div>
-            <div id="CartDrawer-CartErrors" class="mini-cart__errors" role="alert"></div>
+            <div class="mini-cart__errors" role="alert" data-cart-errors></div>
           </form>
           {%- if settings.mini_cart_upsell -%}
             {%- liquid
@@ -155,9 +139,9 @@
               <ul class="mini-cart__upsell-list list-unstyled" role="list" data-upsell-list></ul>
             </cart-upsell>
           {%- endif -%}
-        </cart-drawer-items>
+        </div>
 
-        <div class="cart-drawer__footer mini-cart__footer">
+        <div class="mini-cart__footer">
           {%- comment -%} Tools: note / shipping estimate / coupon (panels below) {%- endcomment -%}
           {%- liquid
             assign show_note = settings.mini_cart_show_note
@@ -232,7 +216,7 @@
           </div>
 
           <div class="mini-cart__actions">
-            <button type="submit" id="CartDrawer-Checkout" class="mini-cart__btn mini-cart__btn--accent" name="checkout" form="CartDrawer-Form" data-mini-checkout>
+            <button type="submit" class="mini-cart__btn mini-cart__btn--accent" name="checkout" form="MiniCartForm" data-mini-checkout>
               {{ 'sections.cart.checkout' | t }}
             </button>
             <a href="{{ routes.cart_url }}" class="mini-cart__btn mini-cart__btn--dark">{{ 'general.cart.view_empty_cart' | t }}</a>
@@ -245,8 +229,8 @@
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 17.3V21h3.7L17.8 9.9l-3.7-3.7zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7z"/></svg>
                 {{ 'sections.cart_page.note' | t }}
               </p>
-              <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart_page.note' | t }}</label>
-              <textarea id="CartDrawer-Note" class="mini-cart__input mini-cart__textarea" rows="3" data-mini-note>{{ cart.note }}</textarea>
+              <label class="visually-hidden" for="MiniCartNote">{{ 'sections.cart_page.note' | t }}</label>
+              <textarea id="MiniCartNote" class="mini-cart__input mini-cart__textarea" rows="3" data-mini-note>{{ cart.note }}</textarea>
               <div class="mini-cart__panel-actions">
                 <button type="button" class="mini-cart__btn mini-cart__btn--outline" data-mini-panel-close>{{ 'customer.addresses.cancel' | t }}</button>
                 <button type="button" class="mini-cart__btn mini-cart__btn--dark" data-mini-note-save>{{ 'sections.mini_cart.save' | t }}</button>
@@ -261,14 +245,14 @@
                 {{ 'sections.cart_page.estimate' | t }}
               </p>
               <div class="mini-cart__fields">
-                <label class="visually-hidden" for="CartDrawer-Country">{{ 'sections.cart_page.country' | t }}</label>
-                <select id="CartDrawer-Country" class="mini-cart__input" data-mini-country data-default="{{ localization.country.name }}">
+                <label class="visually-hidden" for="MiniCartCountry">{{ 'sections.cart_page.country' | t }}</label>
+                <select id="MiniCartCountry" class="mini-cart__input" data-mini-country data-default="{{ localization.country.name }}">
                   {{ all_country_option_tags }}
                 </select>
-                <label class="visually-hidden" for="CartDrawer-Province">{{ 'sections.cart_page.province' | t }}</label>
-                <select id="CartDrawer-Province" class="mini-cart__input" data-mini-province></select>
-                <label class="visually-hidden" for="CartDrawer-Zip">{{ 'sections.cart_page.zip' | t }}</label>
-                <input id="CartDrawer-Zip" type="text" class="mini-cart__input" placeholder="{{ 'sections.cart_page.zip' | t }}" autocomplete="postal-code" data-mini-zip>
+                <label class="visually-hidden" for="MiniCartProvince">{{ 'sections.cart_page.province' | t }}</label>
+                <select id="MiniCartProvince" class="mini-cart__input" data-mini-province></select>
+                <label class="visually-hidden" for="MiniCartZip">{{ 'sections.cart_page.zip' | t }}</label>
+                <input id="MiniCartZip" type="text" class="mini-cart__input" placeholder="{{ 'sections.cart_page.zip' | t }}" autocomplete="postal-code" data-mini-zip>
               </div>
               <div class="mini-cart__rates" data-mini-rates role="status" aria-live="polite"></div>
               <div class="mini-cart__panel-actions">
@@ -284,8 +268,8 @@
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
                 {{ 'sections.cart_page.coupon' | t }}
               </p>
-              <label class="visually-hidden" for="CartDrawer-Coupon">{{ 'sections.cart_page.coupon' | t }}</label>
-              <input id="CartDrawer-Coupon" type="text" class="mini-cart__input" autocomplete="off" data-mini-coupon>
+              <label class="visually-hidden" for="MiniCartCoupon">{{ 'sections.cart_page.coupon' | t }}</label>
+              <input id="MiniCartCoupon" type="text" class="mini-cart__input" autocomplete="off" data-mini-coupon>
               <p class="mini-cart__hint">{{ 'sections.cart_page.coupon_hint' | t }}</p>
               <div class="mini-cart__panel-actions">
                 <button type="button" class="mini-cart__btn mini-cart__btn--outline" data-mini-panel-close>{{ 'customer.addresses.cancel' | t }}</button>
@@ -298,8 +282,5 @@
     </div>
   </div>
 
-  <p class="visually-hidden" id="CartDrawer-LiveRegionText" role="status"></p>
-  <p class="visually-hidden" id="CartDrawer-LineItemStatus" aria-live="polite" aria-hidden="true" role="status">
-    {{ 'accessibility.loading' | t }}
-  </p>
-</cart-drawer>
+  <p class="visually-hidden" role="status" data-cart-status></p>
+</div>

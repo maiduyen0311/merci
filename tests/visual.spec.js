@@ -6,7 +6,7 @@
 const { test, expect } = require('@playwright/test');
 const { PAGES, visit } = require('./helpers');
 
-const MASK = ['[data-countdown]', '.sales-popup', '.flash-deals__timer', 'iframe', 'video', '.mc-slideshow', '.mc-pdp__timer', 'cart-drawer', '[data-delivery-estimate]', '[data-announcement-bar]'];
+const MASK = ['[data-countdown]', '.sales-popup', '.flash-deals__timer', 'iframe', 'video', '.mc-slideshow', '.mc-pdp__timer', '[data-mini-cart]', '[data-delivery-estimate]', '[data-announcement-bar]'];
 const FREEZE = '*{animation:none!important;transition:none!important;caret-color:transparent!important}';
 
 const VISUAL_PAGES = {
@@ -57,7 +57,7 @@ for (const [name, url] of Object.entries(VISUAL_PAGES)) {
 }
 
 // recommendations in the cart drawer come from Shopify and change between loads → masked
-const stateShot = (page, name, mask = [...MASK.filter((s) => s !== 'cart-drawer'), '[data-upsell-list]']) =>
+const stateShot = (page, name, mask = [...MASK.filter((s) => s !== '[data-mini-cart]'), '[data-upsell-list]']) =>
   expect(page).toHaveScreenshot(`${name}.png`, { mask: mask.map((s) => page.locator(s)) });
 
 test('visual state: cart drawer', async ({ page }) => {
@@ -69,7 +69,7 @@ test('visual state: cart drawer', async ({ page }) => {
   await visit(page, PAGES.product);
   await settle(page);
   await page.locator('.header-middle-actions [href$="/cart"], .header-mobile [href$="/cart"], [data-cart-drawer-toggle]').filter({ visible: true }).first().click();
-  await page.locator('cart-drawer.active').waitFor();
+  await page.locator('[data-mini-cart].active').waitFor();
   await page.waitForTimeout(800);
   await stateShot(page, 'state-cart-drawer');
 });

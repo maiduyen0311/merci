@@ -1,7 +1,7 @@
 // Deal of the week (sections/home-deal-product.liquid): gallery slider,
-// variant picker, quantity, add to cart (shared mini-cart addToCart) and
+// variant picker, quantity, add to cart (shared cart.js addToCart) and
 // buy it now. Idempotent per section root.
-import { addToCart } from './mini-cart.js';
+import { addToCart } from './cart.js';
 import { formatMoney, moneyFormatFor } from './money.js';
 
 const pad = (n) => String(n).padStart(2, '0');

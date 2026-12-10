@@ -1,9 +1,6 @@
 // Free-shipping progress bar — recomputes whenever the cart changes.
 //
-// Listens for:
-//   - 'tm:cart:update' on document   (manual mutations dispatch this)
-//   - 'cart:update'    on document   (Dawn's <cart-drawer> dispatches this)
-//   - PJAX-y section reloads via shopify:section:load
+// Listens for 'tm:cart-updated' (cart.js, after every cart change) and shopify:section:load.
 //
 // On each event, fetches /cart.js once and updates every visible
 // `[data-free-shipping]` element with the new % + remaining amount.
@@ -103,20 +100,9 @@ const FreeShippingBar = {
     if (document.body && document.body.dataset.fsBound === '1') return;
     if (document.body) document.body.dataset.fsBound = '1';
 
-    document.addEventListener('tm:cart:update', refreshAll);
-    document.addEventListener('cart:update', refreshAll);
     document.addEventListener('shopify:section:load', refreshAll);
-    // theme add-to-cart paths (mini-cart.js, quick view) and Dawn's product form / cart (pubsub.js)
+    // every cart change (cart.js: add, quantity, remove)
     document.addEventListener('tm:cart-updated', refreshAll);
-    document.addEventListener('tm:cart:add', refreshAll);
-    const hookPubSub = () => {
-      // constants.js declares `const PUB_SUB_EVENTS` (global lexical scope, not a window property)
-      // eslint-disable-next-line no-undef
-      const events = typeof PUB_SUB_EVENTS !== 'undefined' ? PUB_SUB_EVENTS : null;
-      if (typeof window.subscribe === 'function' && events) window.subscribe(events.cartUpdate, refreshAll);
-    };
-    if (document.readyState === 'complete') hookPubSub();
-    else window.addEventListener('load', hookPubSub, { once: true });
   },
 };
 

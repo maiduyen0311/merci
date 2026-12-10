@@ -1,9 +1,8 @@
 {%- comment -%}
   Cart page — totals, buttons, gift wrap, note / coupon / shipping estimate
 . Bootstrap rows/cols for the column layout.
-  Dawn's cart.js re-renders `#main-cart-footer .js-contents` after quantity
-  changes, so the subtotal block keeps that hook. Gift wrap, coupon and
-  shipping estimate are handled by common/js/modules/cart-page.js.
+  cart.js re-renders the subtotal block ([data-cart-section="{{ section.id }}"]) after quantity changes.
+  Gift wrap, coupon and shipping estimate: common/js/modules/cart-page.js; the note is saved while typing (cart.js).
 {%- endcomment -%}
 
 {%- style -%}
@@ -20,11 +19,7 @@
   }
 {%- endstyle -%}
 
-<div
-  class="cart-page-footer{% if cart == empty %} is-empty{% endif %}"
-  id="main-cart-footer"
-  data-id="{{ section.id }}"
->
+<div class="cart-page-footer{% if cart == empty %} is-empty{% endif %}" data-cart-root>
   <div class="container section-{{ section.id }}-padding">
     <h2 class="mc-cart-summary__title">{{ 'sections.mc_cart_summary.title' | t }}</h2>
     {%- for block in section.blocks -%}
@@ -33,7 +28,7 @@
           {% render block %}
 
         {%- when 'subtotal' -%}
-          <div class="js-contents cart-page-footer__totals" {{ block.shopify_attributes }}>
+          <div class="cart-page-footer__totals" data-cart-section="{{ section.id }}" {{ block.shopify_attributes }}>
             <div class="row align-items-center">
               <div class="col-12 col-md-6">
                 <h2 class="cart-page-footer__subtotal-label">{{ 'sections.cart_page.subtotal' | t }}</h2>
@@ -120,16 +115,16 @@
       {%- endcase -%}
     {%- endfor -%}
 
-    <div id="cart-errors"></div>
+    <div class="cart-page-footer__errors" role="alert" data-cart-errors></div>
 
     {%- comment -%} Note + coupon (left) · Estimate shipping (right) {%- endcomment -%}
     <div class="row g-5 cart-page-footer__addons">
       <div class="col-12 col-lg-6">
         {%- if section.settings.show_note -%}
-          <cart-note class="cart-page-footer__field d-block">
+          <div class="cart-page-footer__field">
             <label for="Cart-note" class="cart-page-footer__label">{{ 'sections.cart_page.note' | t }}</label>
-            <textarea id="Cart-note" name="note" rows="4" class="cart-page-footer__input" form="cart">{{ cart.note }}</textarea>
-          </cart-note>
+            <textarea id="Cart-note" name="note" rows="4" class="cart-page-footer__input" form="cart" data-cart-note>{{ cart.note }}</textarea>
+          </div>
         {%- endif -%}
         {%- if section.settings.show_coupon -%}
           <div class="cart-page-footer__field">

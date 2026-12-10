@@ -1,11 +1,8 @@
 {%- comment -%}
   Cart page — line items.
-  Layout: Bootstrap rows/cols (Product 5 · Price 2 · Quantity 3 · Total 2).
-  Dawn's assets/cart.js drives quantity changes / removal and re-renders
-  `#main-cart-items .js-contents` via the Section Rendering API, so these hooks
-  must stay: <cart-items>, #main-cart-items[data-id], .js-contents,
-  #CartItem-N, <quantity-input> .quantity__input[data-index],
-  <cart-remove-button data-index>, #Line-item-error-N, .loading__spinner.
+  Layout: Bootstrap rows/cols (Product 5 · Price 3 · Quantity 2 · Total 2).
+  common/js/modules/cart.js changes quantities / removes lines and re-renders
+  [data-cart-section="{{ section.id }}"] from the same request (markup contract: see the top of cart.js).
 {%- endcomment -%}
 
 {%- style -%}
@@ -23,10 +20,7 @@
 {%- endstyle -%}
 
 
-{%- comment -%} Always load: cart-drawer.liquid skips its own copy on the cart template. {%- endcomment -%}
-<script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
-
-<cart-items class="cart-page{% if cart == empty %} is-empty{% endif %}">
+<div class="cart-page{% if cart == empty %} is-empty{% endif %}" data-cart-root>
   <div class="page-breadcrumb">
     <nav class="page-breadcrumb__inner container" aria-label="{{ 'sections.main_product.breadcrumb' | t }}">
       <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
@@ -51,10 +45,10 @@
     </div>
 
     <form action="{{ routes.cart_url }}" class="cart__contents" method="post" id="cart">
-      <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
-        <div class="js-contents">
+      <div class="cart__items">
+        <div data-cart-section="{{ section.id }}">
           {%- if cart != empty -%}
-            {%- comment -%} Free shipping progress (inside .js-contents so it refreshes with qty changes) {%- endcomment -%}
+            {%- comment -%} Free shipping progress (inside the re-rendered part so it follows quantity changes) {%- endcomment -%}
             {%- if settings.trust_free_shipping_enabled and settings.trust_free_shipping_threshold > 0 -%}
               {%- comment -%} theme-wide cart rewards (Theme settings → Cart rewards) {%- endcomment -%}
               {%- render 'cart-rewards', container_class: 'cart-page__rewards' -%}
@@ -102,7 +96,7 @@
                     assign unit_compare = item.original_price
                   endif
                 -%}
-                <li class="row align-items-center cart-item cart-page__item" id="CartItem-{{ line }}">
+                <li class="row align-items-center cart-page__item" data-cart-line="{{ line }}">
                   {%- comment -%} Product {%- endcomment -%}
                   <div class="col-12 col-lg-5">
                     <div class="d-flex align-items-center cart-page__product">
@@ -129,12 +123,12 @@
                           <p class="cart-page__discount">{{ discount.discount_application.title | escape }}</p>
                         {%- endfor -%}
                         <div class="d-flex cart-page__item-actions">
-                          <cart-remove-button id="Remove-{{ line }}" data-index="{{ line }}">
-                            <a href="{{ item.url_to_remove }}" class="cart-page__action" aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}">
+                          <span class="cart-page__remove">
+                            <a href="{{ item.url_to_remove }}" class="cart-page__action" data-cart-remove="{{ line }}" aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}">
                               <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
                               {{ 'sections.cart_page.remove' | t }}
                             </a>
-                          </cart-remove-button>
+                          </span>
                           <a href="{{ item.url }}" class="cart-page__action">
                             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
                             {{ 'sections.cart_page.edit' | t }}
@@ -157,19 +151,17 @@
                   <div class="col-4 col-lg-2">
                     <span class="cart-page__label d-lg-none">{{ 'sections.cart.headings.quantity' | t }}</span>
                     <label class="visually-hidden" for="Quantity-{{ line }}">{{ 'products.product.quantity.label' | t }}</label>
-                    <quantity-input class="quantity cart-quantity cart-page__qty">
-                      <button class="quantity__button" name="minus" type="button">
+                    <div class="mc-qty cart-page__qty" data-qty>
+                      <button class="mc-qty__btn" type="button" data-qty-step="-1">
                         <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: item.product.title }}</span>
                         {% render 'svg', name: 'minus' %}
                       </button>
                       <input
-                        class="quantity__input"
-                        data-quantity-variant-id="{{ item.variant.id }}"
+                        class="mc-qty__input"
                         type="number"
                         name="updates[]"
                         value="{{ item.quantity }}"
                         {% # theme-check-disable %}
-                        data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
                         min="0"
                         data-min="{{ item.variant.quantity_rule.min }}"
                         {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
@@ -177,22 +169,20 @@
                         {% # theme-check-enable %}
                         aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title }}"
                         id="Quantity-{{ line }}"
-                        data-index="{{ line }}"
+                        data-cart-line-qty="{{ line }}"
                       >
-                      <button class="quantity__button" name="plus" type="button">
+                      <button class="mc-qty__btn" type="button" data-qty-step="1">
                         <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: item.product.title }}</span>
                         {% render 'svg', name: 'plus' %}
                       </button>
-                    </quantity-input>
-                    <div class="cart-item__error cart-page__error" id="Line-item-error-{{ line }}" role="alert">
-                      <small class="cart-item__error-text"></small>
                     </div>
+                    <p class="cart-page__error" role="alert" data-cart-line-error="{{ line }}"></p>
                   </div>
 
                   {%- comment -%} Line total {%- endcomment -%}
                   <div class="col-4 col-lg-2 text-end cart-page__total">
                     <span class="cart-page__label d-lg-none">{{ 'sections.cart.headings.total' | t }}</span>
-                    {%- render 'loading-spinner' -%}
+                    {%- render 'mc-spinner' -%}
                     <span class="cart-page__total-value">{{ item.final_line_price | money }}</span>
                   </div>
                 </li>
@@ -202,13 +192,10 @@
         </div>
       </div>
 
-      <p class="visually-hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
-      <p class="visually-hidden" id="shopping-cart-line-item-status" aria-live="polite" aria-hidden="true" role="status">
-        {{ 'accessibility.loading' | t }}
-      </p>
+      <p class="visually-hidden" role="status" data-cart-status></p>
     </form>
   </div>
-</cart-items>
+</div>
 
 {% schema %}
 {

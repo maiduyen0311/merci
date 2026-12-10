@@ -61,13 +61,11 @@
     {%- if show_cart -%}
       <li class="header-middle__actions-item">
         {%- comment -%}
-          `id="cart-icon-bubble"` is Dawn's hook: cart-drawer.js binds clicks on it
-          and cart.js re-renders its innerHTML from sections/cart-icon-bubble.liquid
-          after every cart change — so it sits on the icon span only (label kept).
-          The whole link opens the drawer via [data-cart-drawer-toggle].
+          The link opens the mini cart ([data-cart-drawer-toggle], cart.js) and the dropdown is placed under
+          [data-cart-icon]. After each cart change the icon is re-rendered from sections/cart-icon-bubble.liquid.
         {%- endcomment -%}
-        <a href="{{ routes.cart_url }}" class="header-middle__action-link" data-cart-drawer-toggle>
-          <span class="header-middle__action-icon header-middle__action-icon--badge" id="cart-icon-bubble" aria-hidden="true">
+        <a href="{{ routes.cart_url }}" class="header-middle__action-link" data-cart-drawer-toggle aria-haspopup="dialog" aria-expanded="false">
+          <span class="header-middle__action-icon header-middle__action-icon--badge" aria-hidden="true" data-cart-icon data-cart-section="cart-icon-bubble">
             {% render 'svg', name: 'cart' %}
             <span class="header-middle__badge cart-count" data-cart-count>{{ cart.item_count }}</span>
           </span>

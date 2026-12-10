@@ -8,7 +8,8 @@ import { tabList, accordionTabs } from './modules/tabs';
 import Wishlist from './modules/wishlist.js';
 import SwatchHover from './modules/swatch-hover.js';
 import MobileDrawer from './modules/mobile-drawer.js';
-import CartDrawerWire from './modules/cart-drawer-wire.js';
+import Cart, { addToCart, openDrawer, closeDrawer } from './modules/cart.js';
+import Qty from './modules/qty.js';
 import QuickView from './modules/quick-view.js';
 import CategoriesMenu from './modules/categories-menu.js';
 import CookieConsent from './modules/cookie-consent.js';
@@ -30,7 +31,7 @@ import StyleSwitcher from './modules/style-switcher.js';
 import CollectionView from './modules/collection-view.js';
 import CartPage from './modules/cart-page.js';
 import HeaderAccount from './modules/header-account.js';
-import MiniCart, { addToCart, toast } from './modules/mini-cart.js';
+import MiniCart, { toast } from './modules/mini-cart.js';
 import DealProduct from './modules/deal-product.js';
 import ProductBundle from './modules/product-bundle.js';
 import SalesPopup from './modules/sales-popup.js';
@@ -43,7 +44,8 @@ import './modules/tm-scroller.js'; // defines <tm-scroller>
 import { formatMoney } from './modules/money.js';
 
 window.TmMoney = { formatMoney }; // for inline section scripts (PDP)
-window.TmCart = { addToCart, toast }; // for the separate bundles (assets/addon-*.js) and inline scripts
+// for the separate bundles (assets/addon-*.js) and inline section scripts
+window.TmCart = { addToCart, toast, open: openDrawer, close: closeDrawer };
 
 const initThemeScripts = () => {
   languageflag();
@@ -54,7 +56,8 @@ const initThemeScripts = () => {
   Wishlist.init();
   SwatchHover.init();
   MobileDrawer.init();
-  CartDrawerWire.init();
+  Cart.init();
+  Qty.init();
   QuickView.init();
   CategoriesMenu.init();
   CookieConsent.init();

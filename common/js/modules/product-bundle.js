@@ -1,7 +1,7 @@
 // "Buy more, save more" bundle (snippets/product-bundle.liquid): per-item
 // variant selects + quantity, running total with discount preview, and one
-// button that adds every checked item through the shared mini-cart addToCart.
-import { addToCart } from './mini-cart.js';
+// button that adds every checked item through the shared cart.js addToCart.
+import { addToCart } from './cart.js';
 import { formatMoney } from './money.js';
 
 function initBundle(root) {

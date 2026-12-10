@@ -11,7 +11,8 @@
 // The colour = the active colour dot (.card-product__swatch-item.is-active[data-value]), else the card's
 // first available variant. Picking a size (or a colour) shows that variant's image.
 
-import { addToCart, toast } from './mini-cart.js';
+import { addToCart } from './cart.js';
+import { toast } from './mini-cart.js';
 
 const CARD = '.card-wrapper, .product-card-wrapper, .card-product, [data-card-product]';
 

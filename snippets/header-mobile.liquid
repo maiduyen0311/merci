@@ -85,13 +85,8 @@
       {%- endif -%}
 
       {%- if show_cart -%}
-        {%- comment -%}
-          `id="cart-icon-bubble"` only on ONE element per page (Dawn binds
-          by ID, not class). Mobile shows below 992px, desktop hidden →
-          we use a different id here (`cart-icon-bubble-mobile`) and let
-          cart-drawer.js find whichever is visible. See common.js boot.
-        {%- endcomment -%}
-        <a href="{{ routes.cart_url }}" class="header-mobile__icon-btn header-mobile__icon-link" id="cart-icon-bubble-mobile">
+        {%- comment -%} Opens the mini cart (cart.js); the count follows cart changes through [data-cart-count]. {%- endcomment -%}
+        <a href="{{ routes.cart_url }}" class="header-mobile__icon-btn header-mobile__icon-link" data-cart-drawer-toggle data-cart-icon aria-haspopup="dialog" aria-expanded="false">
           <span class="visually-hidden">{{ section.settings.cart_label | default: 'Cart' }}</span>
           {% render 'svg', name: 'cart' %}
           <span class="header-mobile__badge cart-count" data-cart-count>{{ cart.item_count }}</span>

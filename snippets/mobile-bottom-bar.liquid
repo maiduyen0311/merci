@@ -78,7 +78,7 @@
       {%- endif -%}
       {%- if settings.mobile_bar_cart -%}
         <li>
-          <a href="{{ routes.cart_url }}" class="mobile-bar__item" data-mobile-bar-cart{% if current == 'cart' %} aria-current="page"{% endif %}>
+          <a href="{{ routes.cart_url }}" class="mobile-bar__item" data-mobile-bar-cart data-cart-drawer-toggle aria-haspopup="dialog"{% if current == 'cart' %} aria-current="page"{% endif %}>
             <span class="mobile-bar__icon-wrap">
               <svg class="mobile-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
               <span class="mobile-bar__badge cart-count" data-cart-count>{{ cart.item_count }}</span>

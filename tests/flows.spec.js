@@ -250,3 +250,45 @@ test('card: picking a size turns the button into Add to cart and adds that varia
   await strip.dispatchEvent('click');
   await expect.poll(count, { timeout: 10000 }).toBe(before + 1);
 });
+
+// Cart lines (cart.js + qty.js): stepper changes the quantity, the totals follow, remove empties the cart.
+async function addOne(page) {
+  await page.evaluate(async () => {
+    const p = await (await fetch('/products/short-sleeve-poplin-shirt.js')).json();
+    const v = p.variants.find((x) => x.available);
+    await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: v.id, quantity: 1 }) });
+  });
+}
+
+test('cart page: + raises the quantity and the subtotal, remove empties the cart', async ({ page }) => {
+  await visit(page, PAGES.home);
+  await addOne(page);
+  await visit(page, PAGES.cart);
+  const total = page.locator('.cart-page-footer__total');
+  const before = await total.textContent();
+  await page.locator('[data-cart-line="1"] [data-qty-step="1"]').click();
+  await expect(page.locator('[data-cart-line-qty="1"]')).toHaveValue('2');
+  await expect.poll(() => cartCount(page)).toBe(2);
+  await expect(total).not.toHaveText(before);
+  await page.locator('[data-cart-remove="1"]').click();
+  await expect.poll(() => cartCount(page)).toBe(0);
+  await expect(page.locator('.cart-page')).toHaveClass(/is-empty/);
+});
+
+test('mini cart: + / remove update the drawer and the header count', async ({ page, isMobile }) => {
+  await visit(page, PAGES.product);
+  await addOne(page);
+  await visit(page, PAGES.product);
+  await page.locator('[data-cart-drawer-toggle]').filter({ visible: true }).first().click();
+  const drawer = page.locator(S.cartDrawer);
+  await expect(drawer).toBeVisible();
+  await drawer.locator('[data-cart-line="1"] [data-qty-step="1"]').click();
+  await expect(drawer.locator('[data-cart-line-qty="1"]')).toHaveValue('2');
+  await expect(page.locator('[data-cart-count]').filter({ visible: true }).first()).toHaveText('2');
+  await drawer.locator('[data-cart-remove="1"]').click();
+  await expect.poll(() => cartCount(page)).toBe(0);
+  await expect(drawer.locator('.mini-cart__empty')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator(S.cartDrawer)).toHaveCount(0);
+  void isMobile;
+});

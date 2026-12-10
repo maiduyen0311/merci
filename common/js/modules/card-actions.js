@@ -5,7 +5,7 @@
 // are handled by quick-view.js and wishlist.js.
 // Delegated listeners → works for cards injected later (Recently viewed, AJAX filters).
 
-import MiniCart from './mini-cart.js';
+import { addToCart } from './cart.js';
 import Compare from './compare.js';
 
 async function onClick(event) {
@@ -14,7 +14,7 @@ async function onClick(event) {
     event.preventDefault();
     add.classList.add('is-loading');
     try {
-      await MiniCart.addToCart([{ id: Number(add.dataset.cardAdd), quantity: 1 }]);
+      await addToCart([{ id: Number(add.dataset.cardAdd), quantity: 1 }]);
     } catch (e) {
       MiniCart.toast(e.message);
     } finally {

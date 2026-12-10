@@ -29,7 +29,7 @@ const SELECTORS = {
   productAddToCart: '.main-product__add-to-cart',
   variantPicker: '.main-product__options',
   price: '.main-product__price-current',
-  cartDrawer: 'cart-drawer.active',
+  cartDrawer: '[data-mini-cart].active',
   searchToggle: '.header-search-toggle__btn',
   searchInput: '#HeaderMiddleSearchInput',
   predictiveResults: '#predictive-search-results, [data-predictive-search] [id^="predictive-search-results"]',

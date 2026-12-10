@@ -19,15 +19,6 @@ const MobileBottomBar = {
     // wishlist.js / mini-cart.js rewrite the counts → keep the "hide at 0" state in sync
     new MutationObserver(() => zeroBadges(bar)).observe(bar, { subtree: true, childList: true, characterData: true });
 
-    const cart = bar.querySelector('[data-mobile-bar-cart]');
-    if (cart) {
-      cart.addEventListener('click', (e) => {
-        const drawer = document.querySelector('cart-drawer');
-        if (!drawer || typeof drawer.open !== 'function') return; // no drawer → /cart
-        e.preventDefault();
-        drawer.open(cart);
-      });
-    }
 
     if (bar.hasAttribute('data-hide-on-scroll')) {
       let last = null; // read on the first scroll, not at start-up (reading scrollY then forces a layout)

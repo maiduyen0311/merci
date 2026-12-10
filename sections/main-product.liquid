@@ -1178,7 +1178,7 @@
       productForm.addEventListener('submit', function (e) {
         var submitter = e.submitter;
         if (submitter && submitter.name !== 'add') return;
-        if (!window.TmCart || !document.querySelector('cart-drawer')) return;
+        if (!window.TmCart || !document.querySelector('[data-mini-cart]')) return;
         e.preventDefault();
         var fd = new FormData(productForm);
         var addBtn = productForm.querySelector('[name="add"]');

@@ -7,7 +7,7 @@
 //                      country <option data-provinces> (all_country_option_tags)
 //                      and rates from /cart/shipping_rates.json
 //
-// Quantity / remove behaviour stays with Dawn's assets/cart.js.
+// Quantity / remove / note: cart.js.
 
 const money = (amount, currency) => {
   try {
