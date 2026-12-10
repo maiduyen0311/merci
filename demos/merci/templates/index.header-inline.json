@@ -9,43 +9,40 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-life-slide-1.jpg",
+            "image": "shopify://shop_images/Slider_01.jpg",
             "eyebrow": "New arrivals",
             "heading": "Enjoy this\nsummer trend 2026",
             "button_label": "Shop now",
             "link": "shopify://collections/all",
             "button_style": "outline",
             "text_position": "left",
-            "text_color": "#000000",
-            "image_mobile": "shopify://shop_images/merci-demo-life-slide-1-mobile.jpg"
+            "text_color": "#000000"
           }
         },
         "s2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-life-slide-2.jpg",
+            "image": "shopify://shop_images/Slider_02.png",
             "eyebrow": "Hot trend summer",
             "heading": "Introducing our\nnew suit collection",
             "button_label": "Shop now",
             "link": "shopify://collections/all",
             "button_style": "outline",
             "text_position": "right",
-            "text_color": "#000000",
-            "image_mobile": "shopify://shop_images/merci-demo-life-slide-2-mobile.jpg"
+            "text_color": "#000000"
           }
         },
         "s3": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-life-slide-3.jpg",
+            "image": "shopify://shop_images/Image.png",
             "eyebrow": "Stock limit top dress",
             "heading": "Sale 40% off",
             "button_label": "Shop now",
             "link": "shopify://collections/all",
             "button_style": "solid",
             "text_position": "center",
-            "text_color": "#000000",
-            "image_mobile": "shopify://shop_images/merci-demo-life-slide-3-mobile.jpg"
+            "text_color": "#000000"
           }
         }
       },
