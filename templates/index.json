@@ -99,7 +99,7 @@
     "video": {
       "type": "mc-video-banner",
       "settings": {
-        "poster": "shopify://shop_images/merci-demo-life-video-poster.jpg",
+        "poster": "shopify://shop_images/banner.png",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "video_title": "Merci summer lookbook",
         "video_eyebrow": "Summer lookbook",
@@ -232,7 +232,7 @@
     "parallax": {
       "type": "mc-parallax-banner",
       "settings": {
-        "image": "shopify://shop_images/merci-demo-life-parallax-v2.jpg",
+        "image": "shopify://shop_images/Banner_parallax_scrolling.png",
         "parallax": true,
         "eyebrow": "Spring woman",
         "heading": "A summer ride",
@@ -243,8 +243,7 @@
         "height": 500,
         "height_mobile": 300,
         "padding_top": 72,
-        "padding_bottom": 0,
-        "image_mobile": "shopify://shop_images/merci-demo-life-parallax-mobile-v2.jpg"
+        "padding_bottom": 0
       }
     },
     "banners": {
