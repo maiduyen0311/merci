@@ -13,16 +13,22 @@
   }
 {%- endstyle -%}
 
-<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} container">
+{%- liquid
+  # 'vertical' = filters in the sidebar, 'drawer' = a Filter button and a panel (snippets/filters.liquid)
+  assign filter_type = section.settings.filter_type
+  if filter_type != 'vertical'
+    assign filter_type = 'drawer'
+  endif
+-%}
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} container" data-filters-section="{{ section.id }}">
   {%- paginate collection.products by section.settings.products_per_page -%}
 
-    <div class="{% if section.settings.filter_type == 'vertical' %}row facets-vertical{% if section.settings.sidebar_position == 'right' %} facets-vertical--right{% endif %}{% endif %}">
-      <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+    <div class="{% if filter_type == 'vertical' %}row facets-vertical{% if section.settings.sidebar_position == 'right' %} facets-vertical--right{% endif %}{% endif %}">
       <script src="{{ 'price-range.js' | asset_url }}" defer="defer"></script>
       {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
         <aside
-          aria-labelledby="verticalTitle"
-          class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} mc-facets-bar mc-facets-bar--{{ section.settings.filter_type }}{% else %} col-12 col-lg-auto{% endif %}"
+          aria-label="{{ 'products.facets.filter_button' | t | escape }}"
+          class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if filter_type != 'vertical' %} mc-facets-bar mc-facets-bar--drawer{% else %} col-12 col-lg-auto{% endif %}"
           id="main-collection-filters"
           data-id="{{ section.id }}"
         >
@@ -48,11 +54,11 @@
           -%}
           {%- comment -%}
             Sidebar widgets (categories, price slider, popular products, banner) belong to the sidebar layout
-            (filter_type "vertical"). With filters in a drawer or a top bar only Dawn's facets render here
-            (layout example templates collection.filter-drawer / filter-horizontal).
+            (filter_type "vertical"). With the filters in a drawer only the Filter button and its panel render here
+            (layout example template collection.filter-drawer).
           {%- endcomment -%}
           {%- assign sidebar_layout = false -%}
-          {%- if section.settings.filter_type == 'vertical' -%}{%- assign sidebar_layout = true -%}{%- endif -%}
+          {%- if filter_type == 'vertical' -%}{%- assign sidebar_layout = true -%}{%- endif -%}
           {%- if sidebar_layout -%}
           <div class="sidebar-categories">
             <h2 class="sidebar-categories__title">{{ 'sections.collection_template.categories' | t }}</h2>
@@ -88,62 +94,15 @@
 
           {%- endif -%}
 
-          {% render 'facets',
+          {% render 'filters',
             results: collection,
             enable_filtering: section.settings.enable_filtering,
             enable_sorting: section.settings.enable_sorting,
-            filter_type: section.settings.filter_type,
-            paginate: paginate
+            filter_type: filter_type,
+            price_slider: sidebar_layout
           %}
 
           {%- if sidebar_layout -%}
-          {%- comment -%} Custom price-range slider (sidebar layout) {%- endcomment -%}
-          <div class="sidebar-price">
-            <h2 class="sidebar-price__title">{{ 'sections.cart_page.price' | t }}</h2>
-            {%- liquid
-              assign price_min = section.settings.price_min | default: 0
-              assign price_max = section.settings.price_max | default: 200
-              # Auto max: use the collection's highest price when the setting is 0
-              if section.settings.price_max == 0
-                for f in collection.filters
-                  if f.type == 'price_range'
-                    assign price_max = f.range_max | divided_by: 100.0 | ceil
-                  endif
-                endfor
-              endif
-              assign highest_price = price_max | times: 100 | money
-            -%}
-            <p class="sidebar-price__highest">{{ 'sections.collection_template.highest_price' | t: price: highest_price }}</p>
-            <tm-price-range
-              class="sidebar-price__range"
-              data-min="{{ price_min }}"
-              data-max="{{ price_max }}"
-            >
-              <div class="sidebar-price__track">
-                <span class="sidebar-price__fill" data-fill></span>
-              </div>
-              <input type="range" min="{{ price_min }}" max="{{ price_max }}" value="{{ price_min }}" class="sidebar-price__input sidebar-price__input--from" aria-label="{{ 'sections.collection_template.price_from' | t }}">
-              <input type="range" min="{{ price_min }}" max="{{ price_max }}" value="{{ price_max }}" class="sidebar-price__input sidebar-price__input--to" aria-label="{{ 'sections.collection_template.price_to' | t }}">
-              {%- comment -%} Typed values — kept in sync with the handles (price-range.js) {%- endcomment -%}
-              <div class="sidebar-price__fields">
-                <label class="sidebar-price__field">
-                  <span class="sidebar-price__field-label">{{ 'sections.collection_template.price_from' | t }}</span>
-                  <span class="sidebar-price__field-box">
-                    <span class="sidebar-price__currency">{{ cart.currency.symbol }}</span>
-                    <input type="number" inputmode="numeric" min="{{ price_min }}" max="{{ price_max }}" value="{{ price_min }}" data-from-field aria-label="{{ 'sections.collection_template.price_from' | t }}">
-                  </span>
-                </label>
-                <span class="sidebar-price__dash" aria-hidden="true">-</span>
-                <label class="sidebar-price__field">
-                  <span class="sidebar-price__field-label">{{ 'sections.collection_template.price_to' | t }}</span>
-                  <span class="sidebar-price__field-box">
-                    <span class="sidebar-price__currency">{{ cart.currency.symbol }}</span>
-                    <input type="number" inputmode="numeric" min="{{ price_min }}" max="{{ price_max }}" value="{{ price_max }}" data-to-field aria-label="{{ 'sections.collection_template.price_to' | t }}">
-                  </span>
-                </label>
-              </div>
-            </tm-price-range>
-          </div>
 
           {%- comment -%} Popular Products (bottom of sidebar) — pulls from chosen collection {%- endcomment -%}
           {%- assign popular_handle = section.settings.popular_collection -%}
@@ -237,8 +196,9 @@
       {%- endif -%}
 
       <div
-        class="product-grid-container{% if section.settings.filter_type == 'vertical' %} col-12 col-lg{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        class="product-grid-container{% if filter_type == 'vertical' %} col-12 col-lg{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
         id="ProductGridContainer"
+        data-filters-part="results"
         style="--collection-cols: {{ section.settings.columns_desktop | default: 4 }};"
         {% if settings.animations_reveal_on_scroll %}
           data-cascade
@@ -307,67 +267,20 @@
               </button>
             </div>
           {%- endif -%}
-      {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
-      {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
-            <facet-filters-form class="facets facets-vertical-sort collection-toolbar__form">
-              <form class="facets-vertical-form" id="FacetSortForm">
-                <div class="facet-filters sorting caption">
-                  <div class="facet-filters__field">
-                    <h2 class="facet-filters__label caption-large text-body">
-                      <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
-                    </h2>
-                    <div class="select">
-                      {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-                      <select
-                        name="sort_by"
-                        class="facet-filters__sort select__select caption-large"
-                        id="SortBy"
-                        aria-describedby="a11y-refresh-page-message"
-                      >
-                        {%- for option in collection.sort_options -%}
-                          <option
-                            value="{{ option.value | escape }}"
-                            {% if option.value == sort_by %}
-                              selected="selected"
-                            {% endif %}
-                          >
-                            {{ option.name | escape }}
-                          </option>
-                        {%- endfor -%}
-                      </select>
-                      {% render 'icon-caret' %}
-                    </div>
-                  </div>
-                </div>
-
-                <div class="product-count-vertical light" role="status">
-                  <h2 class="product-count__text text-body">
-                    <span id="ProductCountDesktop">
-                      {%- if collection.results_count -%}
-                        {{
-                          'templates.search.results_with_count'
-                          | t: terms: collection.terms, count: collection.results_count
-                        }}
-                      {%- elsif collection.products_count == collection.all_products_count -%}
-                        {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
-                      {%- else -%}
-                        {{
-                          'products.facets.product_count'
-                          | t: product_count: collection.products_count, count: collection.all_products_count
-                        }}
-                      {%- endif -%}
-                    </span>
-                  </h2>
-                  {%- render 'loading-spinner' -%}
-                </div>
-              </form>
-            </facet-filters-form>
-      {%- endif -%}
+          {%- if section.settings.enable_sorting and filter_type == 'vertical' -%}
+            {%- liquid
+              if collection.products_count == collection.all_products_count
+                assign count_text = 'products.facets.product_count_simple' | t: count: collection.products_count
+              else
+                assign count_text = 'products.facets.product_count' | t: product_count: collection.products_count, count: collection.all_products_count
+              endif
+            -%}
+            {% render 'sort-by', results: collection, id: 'SortBy', count: count_text, class: 'collection-toolbar__form' %}
+          {%- endif -%}
 
         </div>
         {%- if collection.products.size == 0 -%}
           <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
-            <div class="loading-overlay gradient"></div>
             <div class="title-wrapper center">
               <h2 class="title title--primary">
                 {{ 'sections.collection_template.empty' | t -}}
@@ -381,9 +294,8 @@
           </div>
         {%- else -%}
           <div
-            class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+            class="collection{% if filter_type != 'vertical' %} page-width{% endif %}"
           >
-            <div class="loading-overlay gradient"></div>
             <ul
               id="product-grid"
               data-id="{{ section.id }}"
@@ -780,10 +692,6 @@
       "id": "filter_type",
       "options": [
         {
-          "value": "horizontal",
-          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__1.label"
-        },
-        {
           "value": "vertical",
           "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
         },
@@ -792,7 +700,7 @@
           "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
         }
       ],
-      "default": "horizontal",
+      "default": "vertical",
       "label": "t:sections.main-collection-product-grid.settings.filter_type.label",
       "info": "t:sections.main-collection-product-grid.settings.filter_type.info"
     },

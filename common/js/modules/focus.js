@@ -13,7 +13,7 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
-const visible = (el) => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+const visible = (el) => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length) && !el.closest('[inert]');
 
 export const focusablesIn = (root) => [...root.querySelectorAll(FOCUSABLE)].filter(visible);
 

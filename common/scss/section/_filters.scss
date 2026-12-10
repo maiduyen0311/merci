@@ -1,0 +1,535 @@
+// Filters + sort of the collection and search pages: snippets/filters.liquid, filters-value.liquid, sort-by.liquid
+// (script common/js/modules/filters.js). The price slider of the sidebar is styled in _main-collection.scss.
+// WIP (Dawn rewrite step 3): values measured from the live demo; compare with the visual baselines before release.
+
+$line: var(--color-border, #e8e9eb);
+$ink: #111;
+
+.mc-filters__sidebar { display: flex; flex-direction: column; }
+.mc-filters__group { margin-bottom: 34px; }
+
+.mc-filters__title {
+  position: relative;
+  display: block;
+  margin: 0 0 1.8rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid $line;
+  color: var(--color-heading, #000);
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.mc-filters__selected {
+  margin-inline-start: 4px;
+  color: var(--color-accent-ink, var(--color-accent));
+  font-size: 15px;
+  letter-spacing: 0;
+  &[hidden] { display: none; }
+}
+
+.mc-filters__fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+
+.mc-filters__values,
+.mc-filters__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-filters__values--dots { flex-direction: row; flex-wrap: wrap; gap: 6px 5px; }
+.mc-filters__values--two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+.mc-filters__values--image,
+.mc-filters__list--image { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.mc-filters__value[hidden] { display: none; }
+
+.mc-filters__more {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-ink, var(--color-accent));
+  font-family: inherit;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  cursor: pointer;
+  [hidden] { display: none; }
+}
+
+// one value: square box, colour dot or image
+.mc-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #333;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+  &:hover { color: var(--color-accent-ink, var(--color-accent)); }
+  &.is-disabled { color: #b5b5b5; cursor: default; }
+}
+
+.mc-check__input {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  .mc-check--dots & { width: 20px; height: 20px; }
+}
+
+.mc-check__box {
+  position: relative;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #c8c8c8;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 4.5px;
+    width: 5px;
+    height: 8px;
+    border: solid #fff;
+    border-width: 0 1.75px 1.75px 0;
+    transform: rotate(45deg);
+    visibility: hidden;
+  }
+
+  .mc-check__input:checked + & {
+    border-color: $ink;
+    background: $ink;
+    &::after { visibility: visible; }
+  }
+
+  .mc-check__input:focus-visible + & { outline: 2px solid $ink; outline-offset: 2px; }
+}
+
+.mc-check--dots { gap: 0; }
+.mc-filters__list .mc-check--dots { gap: 10px; }
+
+.mc-check__dot {
+  display: block;
+  flex: 0 0 auto;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 50%;
+  background: var(--dot, #ccc);
+  background-image: var(--dot-image, none);
+  background-size: cover;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px transparent;
+  transition: box-shadow 0.2s ease;
+
+  .mc-check:hover &,
+  .mc-check__input:checked + &,
+  .mc-check__input:focus-visible + & { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--color-heading, #000); }
+}
+
+.mc-check--image { flex-direction: column; align-items: flex-start; gap: 0.6rem; font-size: 1.4rem; }
+.mc-check__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-bg-alt, #f5f5f5);
+  img { width: 100%; height: 100%; object-fit: cover; }
+  .mc-check__input:checked + & { outline: 2px solid $ink; outline-offset: 2px; }
+}
+
+// Filter button
+.mc-filters__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.mc-filters__bar--narrow {
+  margin-bottom: 14px;
+  @media (min-width: 992px) { display: none; }
+}
+
+.mc-filters__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: none;
+  color: $ink;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+  svg { width: 18px; height: 18px; }
+}
+
+.mc-filters__open-label { font-size: 1.6rem; letter-spacing: 0.1rem; line-height: 1.2; }
+.mc-filters__open-label--wide { display: none; }
+@media (min-width: 750px) {
+  .mc-filters__open-label--phone { display: none; }
+  .mc-filters__open-label--wide { display: block; }
+}
+
+.mc-filters__badge {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  background: var(--color-accent-ink, var(--color-accent));
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+  &:empty { display: none; }
+}
+
+// Panel
+.mc-filters__panel {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  &[hidden] { display: none; }
+}
+
+// (an empty div: the base reset hides div:empty, hence the panel in the selector)
+.mc-filters__panel .mc-filters__overlay {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.mc-filters__panel.is-open .mc-filters__overlay { opacity: 1; }
+
+.mc-filters__drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 88vw);
+  overflow: hidden;
+  background: #fff;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  .is-open > & { transform: none; }
+}
+
+.mc-filters__head { padding: 18px 60px 16px 20px; border-bottom: 1px solid $line; }
+.mc-filters__heading {
+  margin: 0;
+  color: $ink;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+.mc-filters__total { margin: 2px 0 0; color: #767676; font-size: 14px; line-height: 1.5; }
+
+.mc-filters__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f2f2f2;
+  color: $ink;
+  cursor: pointer;
+  svg { width: 14px; height: 14px; }
+}
+
+.mc-filters__main { position: relative; flex: 1 1 auto; overflow-x: hidden; overflow-y: auto; }
+
+.mc-filters__row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-bottom: 1px solid $line;
+  background: none;
+  color: $ink;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mc-filters__arrow svg { display: block; width: 12px; height: 12px; }
+
+.mc-filters__sort-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid $line;
+  color: $ink;
+  font-size: 16px;
+  line-height: 1.5;
+  label { white-space: nowrap; }
+  @media (min-width: 750px) {
+    &--phone { display: none; }
+  }
+}
+
+.mc-filters__select {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+
+  select {
+    width: 100%;
+    height: 4.5rem;
+    margin: 1px;
+    line-height: 1.6;
+    padding: 6px 28px 6px 10px;
+    border: 1px solid $line;
+    border-radius: 4px;
+    background: #fff;
+    color: rgba(18, 18, 18, 0.75);
+    font-family: var(--font-heading-family);
+    font-size: 15px;
+    letter-spacing: 0.04rem;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 10px;
+    margin-top: -2px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}
+
+.mc-filters__sub {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: #fff;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform 0.25s ease, visibility 0.25s;
+  &.is-open { visibility: visible; transform: none; }
+  &.is-instant { transition: none; }
+}
+
+.mc-filters__back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-bottom: 1px solid $line;
+  background: none;
+  color: $ink;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  svg { width: 12px; height: 12px; transform: rotate(180deg); }
+}
+
+.mc-filters__hint { flex-basis: 100%; color: #767676; font-size: 13px; font-weight: 400; }
+
+.mc-filters__list {
+  flex: 1 1 auto;
+  gap: 0;
+  padding: 10px 20px;
+  .mc-check { padding: 8px 0; font-size: 15px; }
+}
+
+.mc-filters__info { margin: 0; padding: 14px 20px 0; color: #707070; font-size: 14px; }
+.mc-filters__price { display: flex; gap: 1.2rem; padding: 14px 20px; }
+.mc-filters__price-field { display: flex; flex: 1 1 0; flex-direction: column; gap: 0.4rem; min-width: 0; font-size: 1.4rem; }
+.mc-filters__price-label { color: #707070; }
+.mc-filters__price-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 4.4rem;
+  padding: 0 1.2rem;
+  border: 1px solid $line;
+  border-radius: 4px;
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $ink;
+    font: inherit;
+    font-size: 1.5rem;
+    &:focus { outline: none; }
+  }
+  &:focus-within { border-color: $ink; }
+}
+
+.mc-filters__foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 14px 20px;
+  border-top: 1px solid $line;
+  background: #fff;
+}
+
+.mc-filters__clear {
+  color: var(--color-accent-ink, var(--color-accent));
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mc-filters__apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 122px;
+  min-height: 42px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary, var(--color-accent));
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+body.mc-filters-open { overflow: hidden; }
+
+// Sort box (+ count)
+.mc-sort { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mc-sort__count {
+  flex-shrink: 0;
+  margin: 0;
+  color: #212529;
+  font-family: var(--font-heading-family);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.06rem;
+  line-height: 1.8;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+.mc-sort__field { display: flex; align-items: center; gap: 16px; }
+.mc-sort__label {
+  margin: 0;
+  color: #212529;
+  font-family: var(--font-heading-family);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.mc-sort__select {
+  position: relative;
+  display: flex;
+  .icon-caret {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+}
+.mc-sort__input {
+  height: 40px;
+  margin: 1px;
+  padding: 0 18px 0 0;
+  border: 0;
+  background: none;
+  color: $ink;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: 1.6;
+  text-transform: none;
+  appearance: none;
+  cursor: pointer;
+  &:focus { outline: none; }
+  &:focus-visible { outline: 2px solid $ink; outline-offset: 2px; }
+}
+
+.collection-toolbar .mc-sort { flex: 1 1 auto; min-width: 0; }
+
+@media (max-width: 575.98px) {
+  .collection-toolbar .mc-sort { gap: 1rem; }
+  .collection-toolbar .mc-sort__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+// Drawer layout: [Filter] … sort, one row above the grid
+.mc-filters--drawer .mc-filters__open {
+  padding: 0.9rem 1.8rem;
+  border-color: rgba(0, 0, 0, 0.2);
+  color: var(--color-heading, #231e17);
+  font-size: 1.4rem;
+  &:hover { border-color: var(--color-heading, #231e17); }
+}
+
+.mc-filters__sort {
+  margin-left: auto;
+  .mc-sort__input { letter-spacing: 0.04rem; }
+}
+
+// search page: the button in the ink of the search header
+.mc-search__filter .mc-filters__open {
+  color: #231e17;
+  &:hover { border-color: #231e17; }
+}
+
+[data-filters-section].is-loading #ProductGridContainer { opacity: 0.6; transition: opacity 0.2s ease; }

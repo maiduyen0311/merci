@@ -1,0 +1,65 @@
+{%- comment -%}
+  Price range slider of the collection sidebar (snippets/filters.liquid, script assets/price-range.js).
+  Two range handles + typed values; the chosen range goes into the hidden filter inputs of the sidebar form, so a
+  change reloads the results like any other filter. Settings of the section: price_min, price_max (0 = highest
+  price of the collection).
+  Accepts: results (collection)
+{%- endcomment -%}
+{%- liquid
+  assign gte_name = 'filter.v.price.gte'
+  assign lte_name = 'filter.v.price.lte'
+  for f in results.filters
+    if f.type == 'price_range'
+      assign gte_name = f.min_value.param_name
+      assign lte_name = f.max_value.param_name
+    endif
+  endfor
+-%}
+<div class="sidebar-price">
+  <h2 class="sidebar-price__title">{{ 'sections.cart_page.price' | t }}</h2>
+  {%- liquid
+    assign price_min = section.settings.price_min | default: 0
+    assign price_max = section.settings.price_max | default: 200
+    # Auto max: use the collection's highest price when the setting is 0
+    if section.settings.price_max == 0
+      for f in results.filters
+        if f.type == 'price_range'
+          assign price_max = f.range_max | divided_by: 100.0 | ceil
+        endif
+      endfor
+    endif
+    assign highest_price = price_max | times: 100 | money
+  -%}
+  <p class="sidebar-price__highest">{{ 'sections.collection_template.highest_price' | t: price: highest_price }}</p>
+  <tm-price-range
+    class="sidebar-price__range"
+    data-min="{{ price_min }}"
+    data-max="{{ price_max }}"
+  >
+    <div class="sidebar-price__track">
+      <span class="sidebar-price__fill" data-fill></span>
+    </div>
+    <input type="range" min="{{ price_min }}" max="{{ price_max }}" value="{{ price_min }}" class="sidebar-price__input sidebar-price__input--from" aria-label="{{ 'sections.collection_template.price_from' | t }}">
+    <input type="range" min="{{ price_min }}" max="{{ price_max }}" value="{{ price_max }}" class="sidebar-price__input sidebar-price__input--to" aria-label="{{ 'sections.collection_template.price_to' | t }}">
+    {%- comment -%} Typed values — kept in sync with the handles (price-range.js) {%- endcomment -%}
+    <div class="sidebar-price__fields">
+      <label class="sidebar-price__field">
+        <span class="sidebar-price__field-label">{{ 'sections.collection_template.price_from' | t }}</span>
+        <span class="sidebar-price__field-box">
+          <span class="sidebar-price__currency">{{ cart.currency.symbol }}</span>
+          <input type="number" inputmode="numeric" min="{{ price_min }}" max="{{ price_max }}" value="{{ price_min }}" data-from-field aria-label="{{ 'sections.collection_template.price_from' | t }}">
+        </span>
+      </label>
+      <span class="sidebar-price__dash" aria-hidden="true">-</span>
+      <label class="sidebar-price__field">
+        <span class="sidebar-price__field-label">{{ 'sections.collection_template.price_to' | t }}</span>
+        <span class="sidebar-price__field-box">
+          <span class="sidebar-price__currency">{{ cart.currency.symbol }}</span>
+          <input type="number" inputmode="numeric" min="{{ price_min }}" max="{{ price_max }}" value="{{ price_max }}" data-to-field aria-label="{{ 'sections.collection_template.price_to' | t }}">
+        </span>
+      </label>
+    </div>
+    <input type="hidden" name="{{ gte_name }}" data-price-gte>
+    <input type="hidden" name="{{ lte_name }}" data-price-lte>
+  </tm-price-range>
+</div>

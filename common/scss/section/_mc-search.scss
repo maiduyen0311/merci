@@ -357,28 +357,7 @@ $muted: rgba(0, 0, 0, 0.6);
 .mc-search.is-category-empty .mc-search__filter,
 .mc-search.is-category-empty .collection-toolbar { display: none; }
 
-.mc-search__filter {
-  margin-bottom: 2.4rem;
-
-  .facets-container { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 0; padding: 0; }
-  // the drawer mode's own sort box: the toolbar next to it already has one
-  facet-filters-form:has(#FacetSortDrawerForm) { display: none; }
-  .facets-pill { margin: 0; }
-  .mobile-facets__wrapper { display: block !important; margin: 0; }
-  .mobile-facets__open {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.9rem 1.8rem;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 999px;
-    color: $ink;
-    font-size: 1.4rem;
-    cursor: pointer;
-
-    &:hover { border-color: $ink; }
-  }
-}
+.mc-search__filter { margin-bottom: 2.4rem; }
 
 @media (max-width: 767.98px) {
   .mc-search__header { margin-bottom: 2.4rem; padding-bottom: 2.4rem; }

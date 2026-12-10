@@ -1,0 +1,270 @@
+{%- comment -%}
+  Product filters of the collection and search pages. Script: common/js/modules/filters.js.
+
+  filter_type 'vertical' → the filter groups stand in the sidebar (from 992px); below that the Filter button opens
+  the panel. filter_type 'drawer' → the Filter button and the panel at every width, the sort box beside the button.
+
+  Accepts:
+  - results: collection or search
+  - enable_filtering / enable_sorting: booleans
+  - filter_type: 'vertical' | 'drawer'
+  - price_slider: true → the sidebar shows the range slider (after the Size group, else after the last group)
+
+  Every [data-filters-part] is swapped for the same part of the re-rendered section after a change.
+{%- endcomment -%}
+{%- liquid
+  assign hidden_names = section.settings.hidden_filters | downcase | split: ','
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  if results.url
+    assign clear_url = results.url
+  else
+    assign clear_url = '?q=' | append: results.terms | url_encode | append: '&options%5Bprefix%5D=last'
+  endif
+
+  # filters left out by the "Hidden filters" setting → a list of the shown ones, ",param,param,"
+  assign shown = ','
+  assign active_total = 0
+  if enable_filtering
+    for filter in results.filters
+      assign name = filter.label | downcase | strip
+      assign hide = false
+      for hidden in hidden_names
+        assign hidden_name = hidden | strip
+        if hidden_name != blank and hidden_name == name
+          assign hide = true
+        endif
+      endfor
+      unless hide
+        assign shown = shown | append: filter.param_name | append: ','
+        assign active_total = active_total | plus: filter.active_values.size
+        if filter.type == 'price_range'
+          if filter.min_value.value != null or filter.max_value.value != null
+            assign active_total = active_total | plus: 1
+          endif
+        endif
+      endunless
+    endfor
+  endif
+
+  if results.terms
+    assign count_text = 'templates.search.results_with_count' | t: count: results.results_count
+  elsif results.products_count == results.all_products_count
+    assign count_text = 'products.facets.product_count_simple' | t: count: results.products_count
+  else
+    assign count_text = 'products.facets.product_count' | t: product_count: results.products_count, count: results.all_products_count
+  endif
+
+  assign panel_id = 'FiltersPanel-' | append: section.id
+-%}
+
+{%- capture query_inputs -%}
+  {%- if results.terms -%}
+    <input type="hidden" name="q" value="{{ results.terms | escape }}">
+    <input type="hidden" name="options[prefix]" value="last">
+  {%- elsif results.current_vendor or results.current_type -%}
+    <input type="hidden" name="q" value="{{ results.current_vendor }}{{ results.current_type }}">
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="mc-filters mc-filters--{{ filter_type }}" data-filters>
+  {%- if filter_type == 'vertical' and enable_filtering -%}
+    {%- capture slider -%}
+      {%- if price_slider -%}{% render 'filters-price-slider', results: results %}{%- endif -%}
+    {%- endcapture -%}
+    {%- assign slider_done = false -%}
+    <form class="mc-filters__sidebar" id="FiltersForm-{{ section.id }}" data-filters-form data-filters-part="sidebar">
+      {{ query_inputs }}
+      {%- for filter in results.filters -%}
+        {%- assign key = ',' | append: filter.param_name | append: ',' -%}
+        {%- unless shown contains key -%}{%- continue -%}{%- endunless -%}
+        {%- if filter.type == 'price_range' -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign label = filter.label | downcase
+          assign look = 'list'
+          assign limit = 10
+          if filter.presentation == 'image'
+            assign look = 'image'
+            assign limit = 12
+          elsif filter.presentation == 'swatch' or label contains 'color' or label contains 'colour' or label contains 'màu'
+            assign look = 'dots'
+            assign limit = 60
+          elsif label contains 'size' or label contains 'kích'
+            assign limit = 30
+          endif
+          assign group_id = 'FilterGroup-' | append: forloop.index | append: '-' | append: section.id
+        -%}
+        <div class="mc-filters__group" id="{{ group_id }}">
+          <h2 class="mc-filters__title" id="{{ group_id }}-title">
+            {{- filter.label | escape -}}
+            <span class="mc-filters__selected"{% if filter.active_values.size == 0 %} hidden{% endif %}> ({{ filter.active_values.size }})</span>
+          </h2>
+          <fieldset class="mc-filters__fieldset" aria-labelledby="{{ group_id }}-title">
+            <ul class="mc-filters__values mc-filters__values--{{ look }}{% if limit == 30 %} mc-filters__values--two-col{% endif %}" role="list">
+              {%- for value in filter.values -%}
+                <li class="mc-filters__value"{% if forloop.index > limit %} data-filters-extra hidden{% endif %}>
+                  {%- assign value_id = 'Filter-' | append: forloop.parentloop.index | append: '-' | append: forloop.index | append: '-' | append: section.id -%}
+                  {% render 'filters-value', value: value, id: value_id, look: look, place: 'sidebar' %}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </fieldset>
+          {%- if filter.values.size > limit -%}
+            <button type="button" class="mc-filters__more" data-filters-more aria-expanded="false" aria-controls="{{ group_id }}">
+              <span data-more-label><span aria-hidden="true">+ </span>{{ 'products.facets.show_more' | t }}</span>
+              <span data-less-label hidden><span aria-hidden="true">- </span>{{ 'products.facets.show_less' | t }}</span>
+            </button>
+          {%- endif -%}
+        </div>
+        {%- if label contains 'size' and slider_done == false -%}
+          {{ slider }}
+          {%- assign slider_done = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- unless slider_done -%}{{ slider }}{%- endunless -%}
+    </form>
+  {%- endif -%}
+
+  <div class="mc-filters__bar{% if filter_type == 'vertical' %} mc-filters__bar--narrow{% endif %}">
+    {%- if enable_filtering or enable_sorting -%}
+      <button type="button" class="mc-filters__open" data-filters-open aria-haspopup="dialog" aria-controls="{{ panel_id }}" aria-expanded="false">
+        {% render 'icon-filter' %}
+        <span class="mc-filters__open-label mc-filters__open-label--phone">
+          {%- if enable_filtering and enable_sorting -%}
+            {{ 'products.facets.filter_and_sort' | t }}
+          {%- elsif enable_filtering -%}
+            {{ 'products.facets.filter_button' | t }}
+          {%- else -%}
+            {{ 'products.facets.sort_button' | t }}
+          {%- endif -%}
+        </span>
+        <span class="mc-filters__open-label mc-filters__open-label--wide">
+          {%- if enable_filtering -%}{{ 'products.facets.filter_button' | t }}{%- else -%}{{ 'products.facets.sort_button' | t }}{%- endif -%}
+        </span>
+        <span class="mc-filters__badge" data-filters-part="badge">{% if active_total > 0 %}{{ active_total }}{% endif %}</span>
+      </button>
+    {%- endif -%}
+    {%- if filter_type == 'drawer' and enable_sorting -%}
+      {% render 'sort-by', results: results, id: 'SortBy', part: 'bar-sort', class: 'mc-filters__sort' %}
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} The panel: level 1 lists the filters, each opens its values (level 2) over it {%- endcomment -%}
+  <div class="mc-filters__panel" id="{{ panel_id }}" role="dialog" aria-modal="true" aria-labelledby="{{ panel_id }}-title" data-filters-panel hidden>
+    <div class="mc-filters__overlay" data-filters-close></div>
+    <form class="mc-filters__drawer" data-filters-form>
+      {{ query_inputs }}
+      <div class="mc-filters__head">
+        <h2 class="mc-filters__heading" id="{{ panel_id }}-title">
+          <span class="mc-filters__open-label--phone">
+            {%- if enable_filtering and enable_sorting -%}{{ 'products.facets.filter_and_sort' | t }}{%- elsif enable_filtering -%}{{ 'products.facets.filter_button' | t }}{%- else -%}{{ 'products.facets.sort_button' | t }}{%- endif -%}
+          </span>
+          <span class="mc-filters__open-label--wide">
+            {%- if enable_filtering -%}{{ 'products.facets.filter_button' | t }}{%- else -%}{{ 'products.facets.sort_button' | t }}{%- endif -%}
+          </span>
+        </h2>
+        <p class="mc-filters__total" data-filters-part="panel-count">{{ count_text }}</p>
+      </div>
+      <button type="button" class="mc-filters__close" data-filters-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon-close' -%}
+      </button>
+
+      <div class="mc-filters__main" data-filters-part="panel-main">
+        {%- if enable_filtering -%}
+          {%- for filter in results.filters -%}
+            {%- assign key = ',' | append: filter.param_name | append: ',' -%}
+            {%- unless shown contains key -%}{%- continue -%}{%- endunless -%}
+            {%- liquid
+              assign look = 'list'
+              if filter.presentation == 'image'
+                assign look = 'image'
+              elsif filter.presentation == 'swatch'
+                assign look = 'dots'
+              endif
+              assign sub_id = panel_id | append: '-' | append: forloop.index
+            -%}
+            <div class="mc-filters__row">
+              <button type="button" class="mc-filters__row-btn" data-filters-sub="{{ sub_id }}" aria-expanded="false" aria-controls="{{ sub_id }}">
+                <span>{{ filter.label | escape }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}</span>
+                <span class="mc-filters__arrow">{% render 'icon-arrow' %}</span>
+              </button>
+              <div class="mc-filters__sub" id="{{ sub_id }}" data-filters-subpanel>
+                <button type="button" class="mc-filters__back" data-filters-back>
+                  {% render 'icon-arrow' %}
+                  <span>{{ filter.label | escape }}</span>
+                  {%- if filter.operator == 'AND' -%}
+                    <span class="mc-filters__hint">{{ 'products.facets.filter_and_operator_subtitle' | t }}</span>
+                  {%- endif -%}
+                </button>
+                {%- if filter.type == 'price_range' -%}
+                  {%- assign highest = filter.range_max | money | strip_html | escape -%}
+                  <p class="mc-filters__info">{{ 'products.facets.max_price' | t: price: highest }}</p>
+                  <div class="mc-filters__price">
+                    {%- for end in (1..2) -%}
+                      {%- liquid
+                        if end == 1
+                          assign bound = filter.min_value
+                          assign bound_label = 'products.facets.from' | t
+                          assign placeholder = '0'
+                        else
+                          assign bound = filter.max_value
+                          assign bound_label = 'products.facets.to' | t
+                          assign placeholder = filter.range_max | money_without_currency
+                        endif
+                      -%}
+                      <label class="mc-filters__price-field">
+                        <span class="mc-filters__price-label">{{ bound_label }}</span>
+                        <span class="mc-filters__price-box">
+                          <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+                          <input
+                            type="text"
+                            inputmode="decimal"
+                            name="{{ bound.param_name }}"
+                            placeholder="{{ placeholder }}"
+                            {% if bound.value != null %}value="{{ bound.value | money_without_currency }}"{% endif %}
+                            data-filters-price
+                          >
+                        </span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                {%- else -%}
+                  <ul class="mc-filters__list mc-filters__list--{{ look }}" role="list">
+                    {%- for value in filter.values -%}
+                      <li class="mc-filters__value">
+                        {%- assign value_id = 'FilterPanel-' | append: forloop.parentloop.index | append: '-' | append: forloop.index | append: '-' | append: section.id -%}
+                        {% render 'filters-value', value: value, id: value_id, look: look, place: 'panel' %}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                <div class="mc-filters__foot">
+                  <a class="mc-filters__clear" href="{{ filter.url_to_remove }}" data-filters-link>{{ 'products.facets.clear' | t }}</a>
+                  <button type="button" class="mc-filters__apply" data-filters-close>{{ 'products.facets.apply' | t }}</button>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if enable_sorting -%}
+          <div class="mc-filters__row mc-filters__sort-row{% if filter_type == 'drawer' %} mc-filters__sort-row--phone{% endif %}">
+            <label for="SortBy-{{ panel_id }}">{{ 'products.facets.sort_by_label' | t }}</label>
+            <span class="mc-filters__select">
+              <select name="sort_by" id="SortBy-{{ panel_id }}">
+                {%- for option in results.sort_options -%}
+                  <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+              {% render 'icon-caret' %}
+            </span>
+          </div>
+        {%- endif -%}
+
+        <div class="mc-filters__foot">
+          <a class="mc-filters__clear" href="{{ clear_url }}" data-filters-link>{{ 'products.facets.clear_all' | t }}</a>
+          <button type="button" class="mc-filters__apply" data-filters-close>{{ 'products.facets.apply' | t }}</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

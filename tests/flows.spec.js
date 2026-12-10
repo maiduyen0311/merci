@@ -284,11 +284,39 @@ test('mini cart: + / remove update the drawer and the header count', async ({ pa
   await expect(drawer).toBeVisible();
   await drawer.locator('[data-cart-line="1"] [data-qty-step="1"]').click();
   await expect(drawer.locator('[data-cart-line-qty="1"]')).toHaveValue('2');
-  await expect(page.locator('[data-cart-count]').filter({ visible: true }).first()).toHaveText('2');
+  // the header hides behind the drawer on tablet (as on the live theme): check the count text, not its visibility
+  await expect(page.locator('[data-cart-count]').first()).toHaveText('2');
   await drawer.locator('[data-cart-remove="1"]').click();
   await expect.poll(() => cartCount(page)).toBe(0);
   await expect(drawer.locator('.mini-cart__empty')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator(S.cartDrawer)).toHaveCount(0);
   void isMobile;
+});
+
+// Filters: ticking a value reloads the grid with that filter in the URL; unticking it brings the full grid back.
+test('collection: a filter value narrows the grid and unticking it clears it', async ({ page, isMobile }) => {
+  void isMobile;
+  await visit(page, PAGES.collection);
+  const count = () => page.locator('main .card-wrapper').count();
+  const before = await count();
+  // < 992px there is no sidebar: open the Filter panel and its first filter group
+  let scope = page.locator('.mc-filters__sidebar');
+  if (!(await scope.isVisible())) {
+    await page.locator('[data-filters-open]').filter({ visible: true }).first().click();
+    // first group with tick boxes (Price has number fields)
+    const sub = await page.locator('[data-filters-subpanel]:has(input[type="checkbox"]:not([disabled]))').first().getAttribute('id');
+    await page.locator(`[data-filters-sub="${sub}"]`).click();
+    scope = page.locator(`#${sub}`);
+    await expect(scope).toBeVisible();
+  }
+  const box = scope.locator('input[type="checkbox"]:not([disabled])').first();
+  const id = await box.getAttribute('id');
+  await box.locator('xpath=ancestor::label[1]').click();
+  await expect(page).toHaveURL(/filter\./);
+  await expect.poll(count).not.toBe(before);
+  // the filters are re-rendered: find the same value again by its id
+  await page.locator(`label[for="${id}"]`).filter({ visible: true }).first().click();
+  await expect(page).not.toHaveURL(/filter\.[^=]+=[^&]/); // no filter with a value (empty price fields may stay)
+  await expect.poll(count).toBe(before);
 });

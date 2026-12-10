@@ -7,9 +7,6 @@
   collection, so every result carries data-collections and common/js/modules/search-category.js keeps the
   products of that collection (it also pulls the next result pages in and updates the count).
 {%- endcomment -%}
-{%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
-  <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
-{%- endif -%}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -47,7 +44,7 @@
 -%}
 {% render 'page-breadcrumb', current: crumb %}
 
-<div class="container tm-page tm-search mc-search section-{{ section.id }}-padding" data-search-category-root>
+<div class="container tm-page tm-search mc-search section-{{ section.id }}-padding" data-search-category-root data-filters-section="{{ section.id }}">
   <header class="mc-search__header">
     <h1
       class="mc-search__title"
@@ -116,66 +113,30 @@
       <div class="{% if filter_type == 'vertical' %}row facets-vertical mt-4{% else %}mc-search__results{% endif %}">
         {%- if show_filters -%}
           <aside
-            {% if filter_type == 'vertical' %}aria-labelledby="verticalTitle"{% else %}aria-label="{{ 'products.facets.filter_by_label' | t | escape }}"{% endif %}
+            aria-label="{{ 'products.facets.filter_button' | t | escape }}"
             class="facets-wrapper{% if filter_type == 'vertical' %} col-12 col-lg-auto{% else %} mc-search__filter{% endif %}"
             id="main-search-filters"
             data-id="{{ section.id }}"
           >
-            {% render 'facets',
+            {% render 'filters',
               results: search,
               enable_filtering: section.settings.enable_filtering,
               enable_sorting: facets_sorting,
-              filter_type: filter_type,
-              paginate: paginate
+              filter_type: filter_type
             %}
           </aside>
         {%- endif -%}
 
-        <div class="product-grid-container{% if filter_type == 'vertical' %} col-12 col-lg{% endif %}" id="ProductGridContainer">
+        <div class="product-grid-container{% if filter_type == 'vertical' %} col-12 col-lg{% endif %}" id="ProductGridContainer" data-filters-part="results">
           {%- if section.settings.enable_sorting and search.results_count > 0 -%}
             <div class="collection-toolbar">
-              <facet-filters-form class="facets facets-vertical-sort collection-toolbar__form">
-                <form class="facets-vertical-form" id="FacetSortForm">
-                  <input type="hidden" name="q" value="{{ search.terms | escape }}">
-                  <input name="options[prefix]" type="hidden" value="last">
-                  <div class="facet-filters sorting caption">
-                    <div class="facet-filters__field">
-                      <h2 class="facet-filters__label caption-large text-body">
-                        <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
-                      </h2>
-                      <div class="select">
-                        <select
-                          name="sort_by"
-                          class="facet-filters__sort select__select caption-large"
-                          id="SortBy"
-                          aria-describedby="a11y-refresh-page-message"
-                        >
-                          {%- for option in search.sort_options -%}
-                            <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected="selected"{% endif %}>
-                              {{ option.name | escape }}
-                            </option>
-                          {%- endfor -%}
-                        </select>
-                        {% render 'icon-caret' %}
-                      </div>
-                    </div>
-                  </div>
-                  <div class="product-count-vertical light" role="status">
-                    <h2 class="product-count__text text-body">
-                      <span id="ProductCountDesktop">
-                        {{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
-                      </span>
-                    </h2>
-                    {%- render 'loading-spinner' -%}
-                  </div>
-                </form>
-              </facet-filters-form>
+              {%- assign count_text = 'templates.search.results_with_count' | t: count: search.results_count -%}
+              {% render 'sort-by', results: search, id: 'SortBy', count: count_text, class: 'collection-toolbar__form' %}
             </div>
           {%- endif -%}
 
           {%- if search.results.size == 0 and search.filters != empty -%}
             <div class="collection collection--empty" id="product-grid" data-id="{{ section.id }}">
-              <div class="loading-overlay gradient"></div>
               <p class="tm-search__empty">
                 {{ 'sections.collection_template.empty' | t }}<br>
                 {{ 'sections.collection_template.use_fewer_filters_html' | t: link: search_url, class: 'tm-link' }}
@@ -183,7 +144,6 @@
             </div>
           {%- elsif search.results.size > 0 -%}
             <div class="collection">
-              <div class="loading-overlay gradient"></div>
               <ul id="product-grid" data-id="{{ section.id }}" class="grid product-grid tm-search__grid" role="list">
                 {%- for item in search.results -%}
                   {%- assign lazy_load = false -%}

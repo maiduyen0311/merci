@@ -1,0 +1,48 @@
+{%- comment -%}
+  One filter value: a checkbox drawn as a square, a colour dot or an image (snippets/filters.liquid).
+  Accepts: value (filter value), id, look ('list' | 'dots' | 'image'), place ('sidebar' | 'panel').
+  In the sidebar a dot shows no text (the name is in the tooltip and for screen readers).
+{%- endcomment -%}
+{%- liquid
+  assign disabled = false
+  if value.count == 0 and value.active == false
+    assign disabled = true
+  endif
+-%}
+<label class="mc-check mc-check--{{ look }}{% if disabled %} is-disabled{% endif %}" for="{{ id }}">
+  <input
+    class="mc-check__input"
+    type="checkbox"
+    id="{{ id }}"
+    name="{{ value.param_name }}"
+    value="{{ value.value }}"
+    {% if value.active %}checked{% endif %}
+    {% if disabled %}disabled{% endif %}
+  >
+  {%- case look -%}
+    {%- when 'dots' -%}
+      {%- liquid
+        assign dot = value.swatch.color
+        if dot == blank
+          capture dot
+            render 'color-name-hex', name: value.label
+          endcapture
+        endif
+      -%}
+      <span
+        class="mc-check__dot"
+        style="--dot: {{ dot | strip }};{% if value.swatch.image %} --dot-image: url({{ value.swatch.image | image_url: width: 60 }});{% endif %}"
+        {% if place == 'sidebar' %}title="{{ value.label | escape }} ({{ value.count }})"{% endif %}
+        aria-hidden="true"
+      ></span>
+    {%- when 'image' -%}
+      <span class="mc-check__image" aria-hidden="true">
+        {%- if value.image -%}{{ value.image | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+      </span>
+    {%- else -%}
+      <span class="mc-check__box" aria-hidden="true"></span>
+  {%- endcase -%}
+  <span class="mc-check__text{% if look == 'dots' and place == 'sidebar' %} visually-hidden{% endif %}">
+    {{- value.label | escape }} <span class="mc-check__count">({{ value.count }})</span>
+  </span>
+</label>

@@ -66,8 +66,7 @@
 // --- Sidebar widgets ------------------------------------------------------------
 .sidebar-categories__title,
 .sidebar-price__title,
-.sidebar-popular__title,
-.facets__disclosure-vertical > .facets__summary {
+.sidebar-popular__title {
   margin-bottom: 1.8rem;
   padding-bottom: 1.2rem;
   border-bottom: 1px solid var(--color-border, #e8e9eb);
@@ -107,24 +106,6 @@
 
     &:hover::before { width: 0.8rem; }
   }
-}
-
-// filter option rows read at the same size as the category list
-.facet-checkbox,
-.button-show-more { font-size: 1.6rem; line-height: 1.5; }
-
-.facets__list--vertical:not(.facets-layout-dots),
-.facets-layout:not(.facets-layout-dots) { gap: 1rem; }
-
-// colour dots: ring on hover / checked instead of a border swap
-.facet-dot {
-  width: 2.2rem;
-  height: 2.2rem;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 3px transparent;
-  transition: box-shadow 0.2s ease;
-
-  .facet-checkbox:hover &,
-  .facet-checkbox input:checked + & { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--color-heading, #000); }
 }
 
 .sidebar-popular {
@@ -170,23 +151,6 @@
 
   select { text-transform: none; letter-spacing: 0; }
 
-  // "27 PRODUCTS" stays on one line next to the sort select
-  .product-count-vertical { flex-shrink: 0; }
-  .product-count__text { white-space: nowrap; }
-
-  @media (max-width: 575.98px) {
-    .facets-vertical-form { gap: 1rem; }
-
-    // the select already reads "Date, new to old" — keep the label for screen readers only
-    .facet-filters__label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-  }
 }
 
 // --- Pagination: "Showing 1–12 of 27"  ·  ‹ Previous 1 2 3 Next › -----------
@@ -631,7 +595,6 @@
   text-align: center;
 }
 
-.facet-dot { border: 1px solid rgba(0, 0, 0, 0.12); }
 
 .main-product--merci {
   .mc-pdp__facts { width: 100%; }

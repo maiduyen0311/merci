@@ -10,6 +10,7 @@ import SwatchHover from './modules/swatch-hover.js';
 import MobileDrawer from './modules/mobile-drawer.js';
 import Cart, { addToCart, openDrawer, closeDrawer } from './modules/cart.js';
 import Qty from './modules/qty.js';
+import Filters from './modules/filters.js';
 import QuickView from './modules/quick-view.js';
 import CategoriesMenu from './modules/categories-menu.js';
 import CookieConsent from './modules/cookie-consent.js';
@@ -58,6 +59,7 @@ const initThemeScripts = () => {
   MobileDrawer.init();
   Cart.init();
   Qty.init();
+  Filters.init();
   QuickView.init();
   CategoriesMenu.init();
   CookieConsent.init();

@@ -1,35 +1,9 @@
-// <tm-price-range> — two-handle range slider for collection sidebar.
-// Custom tag prefixed `tm-` to avoid clash with Dawn's own <price-range>
-// custom element registered in facets.js.
-// Updates the fill bar + numeric labels on input. Submits filter on change
-// by setting filter.v.price.gte / filter.v.price.lte query params, in currency units
-// (e.g. 5 or 20.40 — see shopify.dev "Storefront filtering").
-//
-// Also: at boot, physically relocate the .sidebar-price block to sit between
-// the Size facet and Product Type facet since
-// Dawn renders its facets as a fixed-order group we can't inject into.
+// <tm-price-range> — two-handle price slider of the collection sidebar (snippets/filters-price-slider.liquid).
+// The handles and the typed values move together; on change the range is written to the hidden
+// filter.v.price.gte / .lte inputs (currency units, e.g. 5 or 20.40 — shopify.dev "Storefront filtering") and the
+// change event reaches the sidebar form, which reloads the results (common/js/modules/filters.js).
+// The ends of the slider mean "no limit": the field is left empty.
 (() => {
-  const relocatePriceSlider = () => {
-    const sidebar = document.getElementById('main-collection-filters');
-    if (!sidebar) return;
-    const priceBlock = sidebar.querySelector('.sidebar-price');
-    if (!priceBlock) return;
-    // Walk facet details, find one whose summary text starts with "Size"
-    const sizeDetails = [...sidebar.querySelectorAll('.facets-container details')].find((d) => {
-      const s = d.querySelector('summary');
-      return s && s.textContent.trim().toLowerCase().startsWith('size');
-    });
-    if (sizeDetails && sizeDetails.nextSibling !== priceBlock) {
-      sizeDetails.parentNode.insertBefore(priceBlock, sizeDetails.nextSibling);
-    }
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', relocatePriceSlider);
-  } else {
-    relocatePriceSlider();
-  }
-
   class MerciPriceRange extends HTMLElement {
     connectedCallback() {
       this.min = Number(this.dataset.min || 0);
@@ -41,6 +15,8 @@
       this.fill = this.querySelector('[data-fill]');
       this.fromField = this.querySelector('[data-from-field]');
       this.toField = this.querySelector('[data-to-field]');
+      this.gte = this.querySelector('[data-price-gte]');
+      this.lte = this.querySelector('[data-price-lte]');
       if (!this.from || !this.to || !this.fill) return;
 
       // Initialise from URL params (currency units, same as the slider)
@@ -72,6 +48,8 @@
       });
 
       this._sync();
+      if (this.gte && Number.isFinite(gte) && gte > 0) this.gte.value = String(gte);
+      if (this.lte && Number.isFinite(lte) && lte > 0) this.lte.value = String(lte);
     }
 
     _sync(fromField) {
@@ -96,15 +74,10 @@
     }
 
     _onChange() {
-      // Submit the Shopify price filter on the document URL.
-      const url = new URL(window.location.href);
-      let lo = Math.min(Number(this.from.value), Number(this.to.value));
-      let hi = Math.max(Number(this.from.value), Number(this.to.value));
-      if (lo <= this.min) url.searchParams.delete('filter.v.price.gte');
-      else url.searchParams.set('filter.v.price.gte', String(lo));
-      if (hi >= this.max) url.searchParams.delete('filter.v.price.lte');
-      else url.searchParams.set('filter.v.price.lte', String(hi));
-      window.location.href = url.toString();
+      const lo = Math.min(Number(this.from.value), Number(this.to.value));
+      const hi = Math.max(Number(this.from.value), Number(this.to.value));
+      if (this.gte) this.gte.value = lo <= this.min ? '' : String(lo);
+      if (this.lte) this.lte.value = hi >= this.max ? '' : String(hi);
     }
   }
   if (!customElements.get('tm-price-range')) {

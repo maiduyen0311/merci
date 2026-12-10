@@ -3,7 +3,7 @@
 // Buttons: [data-collection-views] [data-view="grid-3|grid-4|list"] in the
 // toolbar of sections/main-collection-product-grid.liquid. The choice is
 // applied as `data-view` on #ProductGridContainer and remembered per visitor.
-// Dawn's facets.js replaces the grid via AJAX when filters change, so a
+// filters.js replaces the grid via AJAX when filters change, so a
 // MutationObserver re-applies the view to the fresh markup.
 
 const STORAGE_KEY = 'tm_collection_view';

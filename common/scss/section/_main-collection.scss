@@ -83,8 +83,6 @@
 }
 
 // Reveal-on-scroll never fires for some of these; keep them visible
-.facets-container,
-.facets-container.scroll-trigger,
 .product-grid-container.scroll-trigger,
 .product-grid .grid__item.scroll-trigger {
   opacity: 1 !important;
@@ -145,190 +143,6 @@
   }
 
   &__item.is-active a { color: var(--color-accent-ink, var(--color-accent)); }
-}
-
-// ---------------------------------------------------------------------------
-// Facets (desktop vertical)
-// ---------------------------------------------------------------------------
-.facets-container {
-  .active-facets,
-  .facets__heading--vertical,
-  .product-count,
-  .loading__spinner { display: none; }
-
-  // Dawn price facet is replaced by the custom slider (.sidebar-price)
-  .facets__disclosure-vertical:has(price-range) { display: none; }
-}
-
-.facets__form-vertical {
-  display: flex;
-  flex-direction: column;
-}
-
-.facets__disclosure-vertical {
-  margin-bottom: 34px;
-  border: 0;
-
-  > .facets__summary {
-    @extend %tm-sidebar-title;
-    cursor: default;
-    list-style: none;
-    pointer-events: none;
-
-    &::-webkit-details-marker { display: none; }
-
-    > div {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .icon-caret,
-    svg { display: none; }
-
-    .facets__selected {
-      margin-inline-start: 4px;
-      color: var(--color-accent-ink, var(--color-accent));
-      font-size: 15px;
-
-      &.hidden { display: none; }
-    }
-
-    .facets__and-helptext { display: none; }
-  }
-}
-
-.facets-wrap {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.facets__list--vertical,
-.facets-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.facets-layout--two-col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 20px;
-}
-
-.facets__item.hidden,
-.show-more-item.hidden { display: none; }
-
-// Checkbox rows: 15px square, black fill + white tick when checked
-.facet-checkbox {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #333;
-  font-size: 15px;
-  font-weight: 400;
-  cursor: pointer;
-
-  input[type='checkbox'] {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  > svg:not(.icon-checkmark) {
-    flex: 0 0 16px;
-    width: 16px;
-    height: 16px;
-    color: #c8c8c8;
-  }
-
-  .icon-checkmark {
-    position: absolute;
-    left: 3px;
-    width: 10px;
-    height: 8px;
-    color: #fff;
-    visibility: hidden;
-  }
-
-  input:checked ~ svg:not(.icon-checkmark) {
-    color: #111;
-
-    rect { fill: #111; }
-  }
-
-  input:checked ~ .icon-checkmark { visibility: visible; }
-
-  &:hover { color: var(--color-accent-ink, var(--color-accent)); }
-
-  &.disabled {
-    color: #b5b5b5;
-    cursor: default;
-  }
-}
-
-// Colour dots (presentation "dot" set in snippets/facets.liquid)
-.facets-layout-dots {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 6px 5px;
-}
-
-.facets-layout-dots .facet-checkbox {
-  gap: 0;
-
-  input[type='checkbox'] {
-    width: 20px;
-    height: 20px;
-  }
-
-  .facet-checkbox__text { display: none; }
-}
-
-.facet-dot {
-  display: block;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--dot, #ccc);
-  background-image: var(--dot-image, none);
-  background-size: cover;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-  transition: box-shadow 0.15s ease;
-
-  .facet-checkbox:hover & {
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 0 2px #fff, 0 0 0 3px #bbb;
-  }
-
-  input:checked + & {
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 0 2px #fff, 0 0 0 3px var(--color-accent);
-  }
-}
-
-.button-show-more {
-  margin-top: 10px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-accent-ink, var(--color-accent));
-  font-size: 15px;
-  cursor: pointer;
-
-  .label-text.hidden { display: none; }
-}
-
-// Hide the mobile facets drawer on desktop (Dawn utility classes)
-@media screen and (min-width: 990px) {
-  .mobile-facets__wrapper.large-up-hide { display: none; }
 }
 
 // ---------------------------------------------------------------------------
@@ -555,77 +369,6 @@
     display: flex;
     flex: 1 1 auto;
     min-width: 0;
-  }
-}
-
-.facets-vertical-form {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: row-reverse; // form order: sort, count → show count first
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.product-count-vertical {
-  .product-count__text {
-    margin: 0;
-    color: #222;
-    font-size: 17px;
-    font-weight: 400;
-  }
-
-  .loading__spinner { display: none; }
-}
-
-.facet-filters.sorting {
-  .facet-filters__field {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .facet-filters__label {
-    margin: 0;
-    color: #707070;
-    font-size: 16px; // 1px smaller
-    font-weight: 400;
-    white-space: nowrap;
-  }
-
-  .select {
-    position: relative;
-
-    // Dawn draws the field border with ::before/::after box-shadows
-    &::before,
-    &::after { display: none; }
-
-    .icon-caret {
-      position: absolute;
-      top: 50%;
-      right: 0;
-      width: 10px;
-      height: 10px;
-      pointer-events: none;
-      transform: translateY(-50%);
-    }
-  }
-
-  .select__select,
-  .select__select.facet-filters__sort {
-    height: 40px;
-    padding: 0 18px 0 0;
-    border: 0;
-    box-shadow: none;
-    outline: none;
-    background: none;
-    color: #111;
-    font-family: inherit;
-    font-size: 16px;
-    appearance: none;
-    cursor: pointer;
-
-    &:focus { outline: none; }
   }
 }
 
@@ -870,13 +613,13 @@
 }
 
 @media screen and (max-width: 991px) {
-  // Sidebar collapses into Dawn's mobile filter drawer
+  // Sidebar collapses into the Filter button + panel (snippets/filters.liquid)
   .row.facets-vertical { padding-top: 12px; }
 
   .facets-wrapper .sidebar-categories,
   .facets-wrapper .sidebar-price,
   .facets-wrapper .sidebar-popular,
-  .facets-container facet-filters-form.facets { display: none; }
+  .facets-wrapper .mc-filters__sidebar { display: none; }
 
   .collection-toolbar {
     flex-wrap: wrap;
@@ -1165,36 +908,6 @@
   .collection-hero__banner-image { height: auto; }
 }
 
-// Filters in a drawer (filter_type "drawer", e.g. templates/collection.filter-drawer.json):
-// one row — [Filter and sort] button … sort box — instead of the sidebar. Dawn hides its drawer button on
-// desktop; here it is the way into the filters at every width.
-.mc-facets-bar--drawer {
-  margin-bottom: 2.4rem;
-
-  .facets-container {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.6rem;
-    margin: 0;
-    padding: 0;
-  }
-  .mobile-facets__wrapper { display: block !important; margin: 0; }
-  .mobile-facets__open {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.9rem 1.8rem;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 999px;
-    color: var(--color-heading, #231e17);
-    font-size: 1.4rem;
-    cursor: pointer;
-
-    &:hover { border-color: var(--color-heading, #231e17); }
-  }
-  facet-filters-form.facets:has(#FacetSortDrawerForm) { margin-left: auto; }
-  .facet-filters__field { display: flex; align-items: center; gap: 0.8rem; }
-  .facet-filters__label { margin: 0; font-size: 1.4rem; }
-  .facets-pill { flex-basis: 100%; margin: 0; }
-}
+// Filters in a drawer (filter_type "drawer", e.g. templates/collection.filter-drawer.json): the Filter button and
+// the sort box on one row above the grid (styles in _filters.scss)
+.mc-facets-bar--drawer { margin-bottom: 2.4rem; }

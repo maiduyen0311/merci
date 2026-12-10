@@ -5,8 +5,8 @@
 //   - the other result pages are fetched and their matching products appended (pagination hidden), so a
 //     category never misses products that Shopify ranked on page 2+ (at most MAX_PAGES pages)
 //   - the title count ("7 results for “tote”"), the toolbar count and "in Bags" follow
-//   - the filter / sort forms (facets.js) keep the category: a hidden input is added to them, and the grid is
-//     filtered again after facets.js swaps it
+//   - the filter / sort forms (filters.js) keep the category: a hidden input is added to them, and the grid is
+//     filtered again after filters.js swaps it
 // The header search sends the same parameter (assets/header-middle-search.js).
 
 const MAX_PAGES = 8;
@@ -15,7 +15,7 @@ let busy = 0;
 const param = () => new URLSearchParams(window.location.search).get('category') || '';
 
 function addHiddenInputs(root, handle) {
-  root.querySelectorAll('facet-filters-form form, #FacetFiltersForm, #FacetFiltersFormMobile, #FacetSortForm').forEach((form) => {
+  root.querySelectorAll('[data-filters-form]').forEach((form) => {
     let input = form.querySelector('input[name="category"][data-search-category-hidden]');
     if (!handle) { if (input) input.remove(); return; }
     if (!input) {
@@ -35,7 +35,7 @@ function setCount(root, count) {
     const tpl = count === 1 ? title.dataset.one : title.dataset.other;
     if (tpl) title.textContent = tpl.replace('[count]', count);
   }
-  root.querySelectorAll('#ProductCountDesktop, #ProductCount').forEach((el) => {
+  root.querySelectorAll('[data-filters-count]').forEach((el) => {
     el.textContent = el.textContent.replace(/\d+/, String(count));
   });
 }
@@ -124,7 +124,7 @@ const SearchCategory = {
     }
 
     apply(root);
-    // facets.js replaces the grid / the forms after a filter or sort change
+    // filters.js replaces the grid / the forms after a filter or sort change
     const container = root.querySelector('#ProductGridContainer');
     if (container) {
       new MutationObserver(() => {

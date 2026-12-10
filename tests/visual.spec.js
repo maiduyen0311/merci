@@ -6,7 +6,7 @@
 const { test, expect } = require('@playwright/test');
 const { PAGES, visit } = require('./helpers');
 
-const MASK = ['[data-countdown]', '.sales-popup', '.flash-deals__timer', 'iframe', 'video', '.mc-slideshow', '.mc-pdp__timer', '[data-mini-cart]', '[data-delivery-estimate]', '[data-announcement-bar]'];
+const MASK = ['[data-countdown]', '.sales-popup', '.flash-deals__timer', 'iframe', 'video', '.mc-slideshow', '.mc-pdp__timer', '[data-delivery-estimate]', '[data-announcement-bar]'];
 const FREEZE = '*{animation:none!important;transition:none!important;caret-color:transparent!important}';
 
 const VISUAL_PAGES = {
@@ -57,7 +57,7 @@ for (const [name, url] of Object.entries(VISUAL_PAGES)) {
 }
 
 // recommendations in the cart drawer come from Shopify and change between loads → masked
-const stateShot = (page, name, mask = [...MASK.filter((s) => s !== '[data-mini-cart]'), '[data-upsell-list]']) =>
+const stateShot = (page, name, mask = [...MASK, '[data-upsell-list]']) =>
   expect(page).toHaveScreenshot(`${name}.png`, { mask: mask.map((s) => page.locator(s)) });
 
 test('visual state: cart drawer', async ({ page }) => {
@@ -117,4 +117,16 @@ test('visual state: mobile menu', async ({ page }, info) => {
   await page.locator('.header-mobile [aria-controls], .header-mobile__menu-toggle, [data-mobile-menu-toggle]').filter({ visible: true }).first().click();
   await page.waitForTimeout(900);
   await stateShot(page, 'state-mobile-menu');
+});
+
+// Filter panel: the drawer on the search page (desktop) and the collection filters on a phone
+const FILTERS_OPEN = '[data-filters-open], summary.mobile-facets__open-wrapper';
+test('visual state: filters panel', async ({ page }, info) => {
+  test.skip(info.project.name === 'tablet', 'desktop + mobile cover both layouts');
+  const url = info.project.name === 'mobile' ? PAGES.collection : '/search?q=tote';
+  await visit(page, url);
+  await settle(page);
+  await page.locator(FILTERS_OPEN).filter({ visible: true }).first().click();
+  await page.waitForTimeout(1000);
+  await stateShot(page, 'state-filters-panel');
 });
