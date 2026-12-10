@@ -34,3 +34,18 @@ Still open:
 
 **Why:** Envato rejects again if any of these remain. **How to apply:** check this list before resubmitting; see
 [[packaging-scope]] for what ships.
+
+Rewrite preview theme: 162853421127 "Merci rewrite" (unpublished; deploy: node scripts/deploy-demo.js merci --store merci-demo.myshopify.com --theme 162853421127; test: QA_PREVIEW_URL=https://merci-demo.myshopify.com/?preview_theme_id=162853421127).
+Dawn rewrite plan (2026-12-10; overlap tool: scratchpad dawn-overlap.js <dawnDir> <theme> — SCSS ~25-30% = generic noise,
+real Dawn = ≥50% or schema using Dawn `t:sections.*` keys). Work on an UNPUBLISHED copy, test with QA_PREVIEW_URL against
+the baselines in tests/visual.spec.js-snapshots, push live only at the end.
+1. cleanup: drop Dawn-only unused sections (featured-collection, image-banner, quick-order-list, bulk-quick-order-list,
+   home-flash-deals, home-best-selling, home-new-products), bulk/quick-order JS+snippets, Dawn quick-add modal (quick_add
+   is 'none' everywhere; Merci uses own quick view)
+2. JS: own modules in common/js replace global/pubsub/constants/animations/cart/cart-drawer/facets/predictive-search/
+   search-form/localization-form/customer/show-more (custom elements renamed mc-*)
+3. Liquid: rewrite Dawn-shaped sections/snippets (card-product, facets, price, cart, main-search/collection grid, account,
+   gift card, password, rich-text/apps/custom-liquid/page/newsletter/related-products, meta-tags, pagination, theme.liquid)
+4. CSS: replace _base.scss (98% Dawn base.css) + localization/predictive/giftcard CSS
+5. locales: own en + de + fr; schema labels plain English (no Dawn schema locales); delete the other 28 locale files
+6. QA (visual diff vs baselines, full suite 7 projects), push live, release, drop LICENSE-DAWN, docs/listing languages
