@@ -140,42 +140,42 @@
         "g0": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-life-ig-1.jpg",
+            "image": "shopify://shop_images/Image.png",
             "link": "https://instagram.com/"
           }
         },
         "g1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-life-ig-2.jpg",
+            "image": "shopify://shop_images/Slider_01.jpg",
             "link": "https://instagram.com/"
           }
         },
         "g2": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-life-ig-3.jpg",
+            "image": "shopify://shop_images/Image_05.png",
             "link": "https://instagram.com/"
           }
         },
         "g3": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-life-ig-4.jpg",
+            "image": "shopify://shop_images/222.png",
             "link": "https://instagram.com/"
           }
         },
         "g4": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-life-ig-5.jpg",
+            "image": "shopify://shop_images/3333.png",
             "link": "https://instagram.com/"
           }
         },
         "g5": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-life-ig-6.jpg",
+            "image": "shopify://shop_images/Image_13.png",
             "link": "https://instagram.com/"
           }
         }

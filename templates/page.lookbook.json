@@ -20,7 +20,8 @@
           "settings": {
             "x": 52,
             "y": 38,
-            "show_card": true
+            "show_card": true,
+            "product": "cotton-poplin-shirt-dress"
           }
         },
         "spot2": {
@@ -28,7 +29,8 @@
           "settings": {
             "x": 46,
             "y": 72,
-            "show_card": true
+            "show_card": true,
+            "product": "slub-v-neck-tee"
           }
         },
         "spot3": {
@@ -36,7 +38,8 @@
           "settings": {
             "x": 60,
             "y": 90,
-            "show_card": true
+            "show_card": true,
+            "product": "high-rise-denim-shorts"
           }
         }
       },
@@ -51,7 +54,7 @@
         "eyebrow": "Look 01",
         "heading": "Soft tailoring",
         "subheading": "A pale blue blazer over a crisp shirt and relaxed denim — easy polish for city days.",
-        "image": "",
+        "image": "shopify://shop_images/merci-demo-lookbook-1.jpg",
         "cta_label": "Shop the look",
         "cta_url": "shopify://collections/all",
         "padding_top": 40,
@@ -66,7 +69,8 @@
           "settings": {
             "x": 30,
             "y": 20,
-            "show_card": true
+            "show_card": true,
+            "product": "vintage-wash-trucker-jacket"
           }
         },
         "spot2": {
@@ -74,7 +78,8 @@
           "settings": {
             "x": 45,
             "y": 50,
-            "show_card": true
+            "show_card": true,
+            "product": "distressed-cut-off-shorts"
           }
         },
         "spot3": {
@@ -82,7 +87,8 @@
           "settings": {
             "x": 42,
             "y": 93,
-            "show_card": true
+            "show_card": true,
+            "product": "square-toe-leather-mules"
           }
         }
       },
@@ -97,7 +103,7 @@
         "eyebrow": "Look 02",
         "heading": "Denim on denim",
         "subheading": "Light wash on light wash: an oversized denim jacket, ripped straight-leg jeans and black mules.",
-        "image": "",
+        "image": "shopify://shop_images/merci-demo-lookbook-2.jpg",
         "cta_label": "Shop the look",
         "cta_url": "shopify://collections/all",
         "padding_top": 40,
@@ -112,7 +118,8 @@
           "settings": {
             "x": 55,
             "y": 8,
-            "show_card": true
+            "show_card": true,
+            "product": "cotton-twill-bucket-hat"
           }
         },
         "spot2": {
@@ -120,7 +127,8 @@
           "settings": {
             "x": 50,
             "y": 40,
-            "show_card": true
+            "show_card": true,
+            "product": "camp-collar-shirt"
           }
         },
         "spot3": {
@@ -128,7 +136,8 @@
           "settings": {
             "x": 70,
             "y": 80,
-            "show_card": true
+            "show_card": true,
+            "product": "canvas-shopper-tote"
           }
         }
       },
@@ -143,7 +152,7 @@
         "eyebrow": "Look 03",
         "heading": "Beach day",
         "subheading": "A soft polo, a canvas cap and a striped towel to carry — everything for a slow day by the sea.",
-        "image": "",
+        "image": "shopify://shop_images/merci-demo-lookbook-3.jpg",
         "cta_label": "Shop the look",
         "cta_url": "shopify://collections/all",
         "padding_top": 40,
