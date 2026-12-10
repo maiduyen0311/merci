@@ -635,17 +635,8 @@
     "cat-d-px-jacket-denim-chore--washed-black": {
       "file": "images/derived/px-jacket-denim-chore--washed-black.png"
     },
-    "cat-d-px-jacket-leather-black--cognac": {
-      "file": "images/derived/px-jacket-leather-black--cognac.png"
-    },
-    "cat-d-px-jeans-float--dark-indigo": {
-      "file": "images/derived/px-jeans-float--dark-indigo.png"
-    },
     "cat-d-px-shorts-denim--mid-blue": {
       "file": "images/derived/px-shorts-denim--mid-blue.png"
-    },
-    "cat-d-px-knit-stripe-navy--rose-stripe": {
-      "file": "images/derived/px-knit-stripe-navy--rose-stripe.png"
     },
     "cat-d-px-bag-box-taupe--black": {
       "file": "images/derived/px-bag-box-taupe--black.png"
@@ -998,35 +989,11 @@
     "g-denim-chore-jacket-detail": {
       "file": "images/gallery/denim-chore-jacket-detail.jpg"
     },
-    "g-cropped-leather-biker-jacket-studio": {
-      "file": "images/gallery/cropped-leather-biker-jacket-studio.jpg"
-    },
-    "g-cropped-leather-biker-jacket-detail": {
-      "file": "images/gallery/cropped-leather-biker-jacket-detail.jpg"
-    },
-    "g-straight-leg-jeans-studio": {
-      "file": "images/gallery/straight-leg-jeans-studio.jpg"
-    },
-    "g-straight-leg-jeans-detail": {
-      "file": "images/gallery/straight-leg-jeans-detail.jpg"
-    },
     "g-rolled-hem-denim-shorts-studio": {
       "file": "images/gallery/rolled-hem-denim-shorts-studio.jpg"
     },
     "g-rolled-hem-denim-shorts-detail": {
       "file": "images/gallery/rolled-hem-denim-shorts-detail.jpg"
-    },
-    "g-striped-chunky-sweater-studio": {
-      "file": "images/gallery/striped-chunky-sweater-studio.jpg"
-    },
-    "g-striped-chunky-sweater-detail": {
-      "file": "images/gallery/striped-chunky-sweater-detail.jpg"
-    },
-    "g-tiered-fringe-mini-skirt-studio": {
-      "file": "images/gallery/tiered-fringe-mini-skirt-studio.jpg"
-    },
-    "g-tiered-fringe-mini-skirt-detail": {
-      "file": "images/gallery/tiered-fringe-mini-skirt-detail.jpg"
     },
     "g-printed-barrel-bag-studio": {
       "file": "images/gallery/printed-barrel-bag-studio.jpg"
@@ -1505,32 +1472,11 @@
     "cat-frame-d-px-jacket-denim-chore--washed-black": {
       "file": "images/derived/frame-d-px-jacket-denim-chore--washed-black.png"
     },
-    "cat-frame-d-px-jacket-leather-black": {
-      "file": "images/derived/frame-d-px-jacket-leather-black.png"
-    },
-    "cat-frame-d-px-jacket-leather-black--cognac": {
-      "file": "images/derived/frame-d-px-jacket-leather-black--cognac.png"
-    },
-    "cat-frame-d-px-jeans-float": {
-      "file": "images/derived/frame-d-px-jeans-float.png"
-    },
-    "cat-frame-d-px-jeans-float--dark-indigo": {
-      "file": "images/derived/frame-d-px-jeans-float--dark-indigo.png"
-    },
     "cat-frame-d-px-shorts-denim": {
       "file": "images/derived/frame-d-px-shorts-denim.png"
     },
     "cat-frame-d-px-shorts-denim--mid-blue": {
       "file": "images/derived/frame-d-px-shorts-denim--mid-blue.png"
-    },
-    "cat-frame-d-px-knit-stripe-navy": {
-      "file": "images/derived/frame-d-px-knit-stripe-navy.png"
-    },
-    "cat-frame-d-px-knit-stripe-navy--rose-stripe": {
-      "file": "images/derived/frame-d-px-knit-stripe-navy--rose-stripe.png"
-    },
-    "cat-frame-d-px-skirt-ruffle-black": {
-      "file": "images/derived/frame-d-px-skirt-ruffle-black.png"
     },
     "cat-frame-d-px-bag-bowling-rose": {
       "file": "images/derived/frame-d-px-bag-bowling-rose.png"
@@ -1681,6 +1627,42 @@
     },
     "life-parallax-mobile": {
       "file": "images/life/parallax-mobile.jpg"
+    },
+    "cat-d-px-pump-slingback-black": {
+      "file": "images/derived/px-pump-slingback-black.png"
+    },
+    "cat-d-px-wedge-rainbow": {
+      "file": "images/derived/px-wedge-rainbow.png"
+    },
+    "cat-d-px-sun-cat-rose": {
+      "file": "images/derived/px-sun-cat-rose.png"
+    },
+    "g-pointed-slingback-pumps-studio": {
+      "file": "images/gallery/pointed-slingback-pumps-studio.jpg"
+    },
+    "g-pointed-slingback-pumps-detail": {
+      "file": "images/gallery/pointed-slingback-pumps-detail.jpg"
+    },
+    "g-rainbow-strap-wedge-sandals-studio": {
+      "file": "images/gallery/rainbow-strap-wedge-sandals-studio.jpg"
+    },
+    "g-rainbow-strap-wedge-sandals-detail": {
+      "file": "images/gallery/rainbow-strap-wedge-sandals-detail.jpg"
+    },
+    "g-rose-cat-eye-sunglasses-studio": {
+      "file": "images/gallery/rose-cat-eye-sunglasses-studio.jpg"
+    },
+    "g-rose-cat-eye-sunglasses-detail": {
+      "file": "images/gallery/rose-cat-eye-sunglasses-detail.jpg"
+    },
+    "cat-frame-d-px-pump-slingback-black": {
+      "file": "images/derived/frame-d-px-pump-slingback-black.png"
+    },
+    "cat-frame-d-px-wedge-rainbow": {
+      "file": "images/derived/frame-d-px-wedge-rainbow.png"
+    },
+    "cat-frame-d-px-sun-cat-rose": {
+      "file": "images/derived/frame-d-px-sun-cat-rose.png"
     }
   },
   "files": [
@@ -4028,85 +4010,6 @@
       "badge": "new"
     },
     {
-      "handle": "cropped-leather-biker-jacket",
-      "title": "Cropped Leather Biker Jacket",
-      "vendor": "Merci Demo",
-      "type": "Jackets",
-      "price": 189,
-      "body": "<p>The cropped leather biker jacket — a layering piece that works over a tee in spring and a knit in autumn.</p><ul><li>Relaxed fit — size down for a closer fit</li><li>Fully lined</li><li>Dry clean recommended</li></ul>",
-      "colors": [
-        {
-          "name": "Black",
-          "image": "cat-frame-d-px-jacket-leather-black"
-        },
-        {
-          "name": "Cognac",
-          "image": "cat-frame-d-px-jacket-leather-black--cognac"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "extraImages": [
-        "g-cropped-leather-biker-jacket-studio",
-        "g-cropped-leather-biker-jacket-detail"
-      ],
-      "collections": [
-        "new-in",
-        "trending"
-      ],
-      "rating": [
-        4.8,
-        58
-      ],
-      "sold": 92,
-      "compare": 229,
-      "badge": "sale"
-    },
-    {
-      "handle": "straight-leg-jeans",
-      "title": "Straight Leg Jeans",
-      "vendor": "Merci Demo",
-      "type": "Jeans",
-      "price": 79,
-      "body": "<p>The straight leg jeans — rigid cotton denim that softens and moulds to you with every wear.</p><ul><li>High rise</li><li>100% organic cotton</li><li>Machine wash cold, inside out</li></ul>",
-      "colors": [
-        {
-          "name": "Mid Blue",
-          "image": "cat-frame-d-px-jeans-float"
-        },
-        {
-          "name": "Dark Indigo",
-          "image": "cat-frame-d-px-jeans-float--dark-indigo"
-        }
-      ],
-      "sizes": [
-        "24",
-        "26",
-        "28",
-        "30",
-        "32"
-      ],
-      "extraImages": [
-        "g-straight-leg-jeans-studio",
-        "g-straight-leg-jeans-detail"
-      ],
-      "collections": [
-        "jewelry",
-        "new-arrival"
-      ],
-      "rating": [
-        4.1,
-        75
-      ],
-      "sold": 121,
-      "badge": "new"
-    },
-    {
       "handle": "rolled-hem-denim-shorts",
       "title": "Rolled Hem Denim Shorts",
       "vendor": "Merci Demo",
@@ -4143,82 +4046,6 @@
         92
       ],
       "sold": 10
-    },
-    {
-      "handle": "striped-chunky-sweater",
-      "title": "Striped Chunky Sweater",
-      "vendor": "Merci Demo",
-      "type": "Knitwear",
-      "price": 69,
-      "body": "<p>The striped chunky sweater — fine rib knit with a close, flattering fit and a soft hand feel.</p><ul><li>Fitted</li><li>Cotton blend</li><li>Hand wash cold, dry flat</li></ul>",
-      "colors": [
-        {
-          "name": "Navy Stripe",
-          "image": "cat-frame-d-px-knit-stripe-navy"
-        },
-        {
-          "name": "Rose Stripe",
-          "image": "cat-frame-d-px-knit-stripe-navy--rose-stripe"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "extraImages": [
-        "g-striped-chunky-sweater-studio",
-        "g-striped-chunky-sweater-detail"
-      ],
-      "collections": [
-        "lorem-ipsum-dolor",
-        "lorem-ipsum-dolor-4",
-        "clothings"
-      ],
-      "rating": [
-        4.7,
-        19
-      ],
-      "sold": 39,
-      "compare": 85,
-      "badge": "sale"
-    },
-    {
-      "handle": "tiered-fringe-mini-skirt",
-      "title": "Tiered Fringe Mini Skirt",
-      "vendor": "Merci Demo",
-      "type": "Skirts",
-      "price": 58,
-      "body": "<p>The tiered fringe mini skirt — fluid fabric that moves beautifully, with a comfortable elastic waist.</p><ul><li>Elastic waistband</li><li>Midi length</li><li>Machine wash 30°C</li></ul>",
-      "colors": [
-        {
-          "name": "Black",
-          "image": "cat-frame-d-px-skirt-ruffle-black"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "extraImages": [
-        "g-tiered-fringe-mini-skirt-studio",
-        "g-tiered-fringe-mini-skirt-detail"
-      ],
-      "collections": [
-        "clothings",
-        "new-arrival",
-        "trending"
-      ],
-      "rating": [
-        4,
-        36
-      ],
-      "sold": 68
     },
     {
       "handle": "printed-barrel-bag",
@@ -4660,6 +4487,108 @@
         77
       ],
       "sold": 25
+    },
+    {
+      "handle": "pointed-slingback-pumps",
+      "title": "Pointed Slingback Pumps",
+      "vendor": "Merci Demo",
+      "type": "Shoes",
+      "price": 95,
+      "body": "<p>The pointed slingback pumps — cushioned insole and a flexible sole made for long days on your feet.</p><ul><li>True to size</li><li>Leather lining</li><li>Non-slip rubber outsole</li></ul>",
+      "colors": [
+        {
+          "name": "Black",
+          "image": "cat-frame-d-px-pump-slingback-black"
+        }
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "extraImages": [
+        "g-pointed-slingback-pumps-studio",
+        "g-pointed-slingback-pumps-detail"
+      ],
+      "collections": [
+        "merci-1",
+        "new-arrival"
+      ],
+      "rating": [
+        4,
+        26
+      ],
+      "sold": 78,
+      "badge": "new"
+    },
+    {
+      "handle": "rainbow-strap-wedge-sandals",
+      "title": "Rainbow Strap Wedge Sandals",
+      "vendor": "Merci Demo",
+      "type": "Shoes",
+      "price": 85,
+      "body": "<p>The rainbow strap wedge sandals — cushioned insole and a flexible sole made for long days on your feet.</p><ul><li>True to size</li><li>Leather lining</li><li>Non-slip rubber outsole</li></ul>",
+      "colors": [
+        {
+          "name": "Multi",
+          "image": "cat-frame-d-px-wedge-rainbow"
+        }
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "extraImages": [
+        "g-rainbow-strap-wedge-sandals-studio",
+        "g-rainbow-strap-wedge-sandals-detail"
+      ],
+      "collections": [
+        "merci-1",
+        "lorem-ipsum-dolor-1",
+        "trending"
+      ],
+      "rating": [
+        4.3,
+        43
+      ],
+      "sold": 107,
+      "compare": 99,
+      "badge": "sale"
+    },
+    {
+      "handle": "rose-cat-eye-sunglasses",
+      "title": "Rose Cat Eye Sunglasses",
+      "vendor": "Merci Demo",
+      "type": "Sunglasses",
+      "price": 36,
+      "body": "<p>The rose cat eye sunglasses — light frames with full UV400 protection, made for long sunny days.</p><ul><li>UV400 lenses</li><li>Hard case and cleaning cloth included</li><li>Unisex fit</li></ul>",
+      "colors": [
+        {
+          "name": "Rose",
+          "image": "cat-frame-d-px-sun-cat-rose"
+        }
+      ],
+      "sizes": [],
+      "extraImages": [
+        "g-rose-cat-eye-sunglasses-studio",
+        "g-rose-cat-eye-sunglasses-detail"
+      ],
+      "collections": [
+        "cornershops",
+        "lorem-ipsum-dolor-1",
+        "new-arrival"
+      ],
+      "rating": [
+        4.6,
+        60
+      ],
+      "sold": 136,
+      "badge": "new"
     },
     {
       "handle": "buckle-ankle-boots",

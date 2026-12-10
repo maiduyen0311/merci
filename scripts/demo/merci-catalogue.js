@@ -234,11 +234,7 @@ const rows = [
   P('Signature Red Lipstick', 'Lipstick', 26, 32, c(['Classic Red', 'lip-red-2'], ['Cherry', 'lip-cherry']), [], [], [BEAUTY], 'hot'),
   // Pexels photos (free licence, demo store only), user 2026-12-02 "collection đầy đặn hơn" — cut-outs in merci-derived.js
   P('Denim Chore Jacket', 'Jackets', 112, null, c(['Indigo', 'd-px-jacket-denim-chore'], ['Washed Black', 'd-px-jacket-denim-chore', '#34363c']), CLOTHING, [], [JACKETS, JEANS, NEW], 'new'),
-  P('Cropped Leather Biker Jacket', 'Jackets', 189, 229, c(['Black', 'd-px-jacket-leather-black'], ['Cognac', 'd-px-jacket-leather-black', '#7a4a2c', NEUTRAL]), CLOTHING, [], [JACKETS, TREND]),
-  P('Straight Leg Jeans', 'Jeans', 79, null, c(['Mid Blue', 'd-px-jeans-float'], ['Dark Indigo', 'd-px-jeans-float', '#2f3f63']), DENIM, [], [JEANS, NEW], 'new'),
   P('Rolled Hem Denim Shorts', 'Jeans', 42, null, c(['Light Wash', 'd-px-shorts-denim'], ['Mid Blue', 'd-px-shorts-denim', '#4f6f9a']), DENIM, [], [JEANS, SWIM]),
-  P('Striped Chunky Sweater', 'Knitwear', 69, 85, c(['Navy Stripe', 'd-px-knit-stripe-navy'], ['Rose Stripe', 'd-px-knit-stripe-navy', '#b56f7e']), CLOTHING, [], [KNIT, LOUNGE]),
-  P('Tiered Fringe Mini Skirt', 'Skirts', 58, null, c(['Black', 'd-px-skirt-ruffle-black']), CLOTHING, [], [TOPS, NEW, TREND]),
   P('Printed Barrel Bag', 'Bags', 85, null, c(['Rose', 'd-px-bag-bowling-rose']), [], [], [ACC, TREND]),
   P('Structured Top Handle Bag', 'Bags', 129, null, c(['Taupe', 'd-px-bag-box-taupe'], ['Black', 'd-px-bag-box-taupe', '#2c2b29', NEUTRAL]), [], [], [ACC, NEW], 'new'),
   P('Croc Effect Dome Bag', 'Bags', 99, 125, c(['Burgundy', 'd-px-bag-dome-red'], ['Forest', 'd-px-bag-dome-red', '#3f5b47']), [], [], [ACC, TREND]),
@@ -252,6 +248,11 @@ const rows = [
   P('Two-Tone Flip Flops', 'Shoes', 19, null, c(['Green', 'd-px-flipflop-green'], ['Pink', 'd-px-flipflop-green', '#e8a7b6']), SHOE, [], [SHOES, SWIM]),
   P('Leather Slingback Flats', 'Shoes', 79, null, c(['Tan', 'd-px-slingback-tan'], ['Black', 'd-px-slingback-tan', '#2b2a29']), SHOE, [], [SHOES, NEW], 'new'),
   P('Leather Fisherman Sandals', 'Shoes', 69, null, c(['Black', 'd-px-sandal-black']), SHOE, [], [SHOES, SWIM]),
+  // 2026-12-10 (user: some cut-outs looked bad) — jeans, biker jacket, fringe skirt and striped sweater dropped (archived);
+  // cleaner Pexels studio shots added instead
+  P('Pointed Slingback Pumps', 'Shoes', 95, null, c(['Black', 'd-px-pump-slingback-black']), SHOE, [], [SHOES, NEW], 'new'),
+  P('Rainbow Strap Wedge Sandals', 'Shoes', 85, 99, c(['Multi', 'd-px-wedge-rainbow']), SHOE, [], [SHOES, SWIM, TREND]),
+  P('Rose Cat Eye Sunglasses', 'Sunglasses', 36, null, c(['Rose', 'd-px-sun-cat-rose']), [], [], [ACC, SWIM, NEW], 'new'),
   P('Buckle Ankle Boots', 'Shoes', 139, 165, c(['Black', 'd-px-boot-buckle-black']), SHOE, [], [SHOES, TREND]),
   P('Creamy Satin Lipstick', 'Lipstick', 22, null, c(['Rouge', 'd-px-lipstick-red'], ['Berry', 'd-px-lipstick-red', '#8c2f4f']), [], [], [BEAUTY, NEW], 'new'),
   P('Rose Eau de Parfum', 'Fragrance', 68, null, c(['50 ml', 'd-px-perfume-rose']), [], [], [BEAUTY, TREND]),

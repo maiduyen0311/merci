@@ -49,6 +49,10 @@ const entries = [
   cut('px-boot-buckle-black', 'px/26851201.jpg', { keep: 0.15 }),
   cut('px-lipstick-red', 'px/15545362.jpg', { keep: 0.15 }),
   cut('px-perfume-rose', 'px/32645088.jpg', { step: 6, maxd: 110, keep: 0.15 }),
+  // 2026-12-10 (user: some Pexels cut-outs looked bad) — cleaner studio shots for 4 new products
+  cut('px-pump-slingback-black', 'px/39457488.jpg', { keep: 0.15 }),
+  cut('px-wedge-rainbow', 'px/36076377.jpg', { keep: 0.15 }),
+  cut('px-sun-cat-rose', 'px/40474280.jpg', { keep: 0.15 }),
   // colour variants are declared next to each product in merci-catalogue.js ([name, photo, '#hex'])
 ];
 

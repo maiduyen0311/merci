@@ -263,8 +263,8 @@ for (const tpl of ['index.json', 'page.about.json']) {
   const looks = {
     // demo-merci products closest to what each photo shows (v1 products are drafted, 2026-11-18)
     look1: ['life-look-1', ['wide-brim-straw-boater', 'cotton-poplin-shirt-dress']],
-    look2: ['life-look-2', ['oversized-denim-jacket', 'ribbed-crop-tank', 'straight-leg-jeans']],
-    look3: ['life-look-3', ['classic-panama-hat', 'striped-chunky-sweater', 'slouchy-leather-tote']],
+    look2: ['life-look-2', ['oversized-denim-jacket', 'ribbed-crop-tank', 'high-rise-denim-shorts']],
+    look3: ['life-look-3', ['classic-panama-hat', 'merino-blend-knit-tank', 'slouchy-leather-tote']],
   };
   for (const [id, [img, handles]] of Object.entries(looks)) {
     const s = data.sections[id];
