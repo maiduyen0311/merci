@@ -36,10 +36,10 @@ drawn by `themeforest/build.js` from the demo screenshots; edit them there.
 1. Upload the description banners (`4-description-images/*.jpg`) to `https://iphoenixthemes.com/themes/merci/themeforest/`
    — the description links to that folder. ThemeForest does not host description images.
 2. Publish the intro page (`intro/`) at `https://iphoenixthemes.com/themes/merci/`, the documentation
-   at `/themes/merci/documentation/` and the add-on guide (`documentation-addons/`) at `/themes/merci/addons/`.
+   at `/themes/merci/documentation/` and keep both online (the reviewer opens the documentation’s demo links).
 3. Keep `https://merci-demo.myshopify.com/` open (no password page) during the review and while the item is sold.
 4. Run `npm run check` (Theme Check) and `npm run release`; the reviewer message says the theme was checked.
-5. Every number in the copy (55+ sections, 31 languages, 5 palettes…) comes from the package. Update
+5. Every number in the copy (55+ sections, 3 complete languages, 5 palettes…) comes from the package. Update
    `02-item-description.html`, `themeforest/content.js` (intro page, documentation) and the banners together.
 6. Item approved: set `buyUrl` in `themeforest/content.js`, rebuild, re-upload the intro page.
 
@@ -47,9 +47,9 @@ drawn by `themeforest/build.js` from the demo screenshots; edit them there.
 
 - English, plain and concrete. Envato reviewers reject exaggerated or unverifiable claims
   (“#1”, “fastest”, PageSpeed scores you cannot show), so the copy only states what the theme does.
-- The four customization add-ons (notify me, shoppable videos, shop the look, virtual try-on) are on the
-  demo only: every mention says they are a paid service and **not in the download** (Envato: the
-  description must match the files).
+- Every feature advertised is in the download, including notify me, shoppable videos, shop the look and
+  the virtual try-on (Envato: the description must match the files; no paid services outside Envato).
+- Support is only offered through the item’s Support tab on ThemeForest.
 - Names of other products (“Ella”, “Wokiee”) are **never** used in the listing — Envato forbids
   competitor names in titles, tags and descriptions.
 - Shopify is a trademark of Shopify Inc.; it is used only to describe compatibility.

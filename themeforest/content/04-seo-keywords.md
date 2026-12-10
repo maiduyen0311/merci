@@ -20,7 +20,7 @@ phrases go in the description headings and first paragraph.
 | 1 | shopify 2.0 / online store 2.0 / OS 2.0 | ✔ (“OS 2.0”) | `shopify 2.0`, `online store 2.0` | first paragraph, editor section |
 | 1 | clothing store theme | ✔ | `clothing`, `apparel` | first paragraph, “Best for” |
 | 1 | accessories shopify theme | ✔ | `accessories` | first paragraph, “Best for” |
-| 1 | beauty / cosmetics store | ✔ (“Beauty”) | `beauty` | “Best for”, try-on add-on |
+| 1 | beauty / cosmetics store | ✔ (“Beauty”) | `beauty` | “Best for”, virtual try-on |
 | 2 | boutique shopify theme | – | `boutique` | “Best for” |
 | 2 | minimal / clean fashion theme | – | `minimal` | store design |
 | 2 | shopify mega menu | – | `mega menu` | Navigation & search |
@@ -42,8 +42,8 @@ phrases go in the description headings and first paragraph.
 - Write keywords as buyers type them; one natural mention per section beats repeating them.
   Envato reviewers reject keyword stuffing in names and tags.
 - Never use other item names (Ella, Wokiee, Kalles…) or “Envato best seller” in name, tags or text.
-- The add-ons (try-on, shoppable videos, shop the look, notify me) are **not** keywords: they are not in
-  the download, so they never go into the name or the tags.
+- The extras (virtual try-on, shoppable videos, shop the look, notify me) ship in the download and may be
+  used in the description and tags; the item name stays “Merci | Shopify Theme” (Envato naming rule).
 
 ## Outside ThemeForest
 

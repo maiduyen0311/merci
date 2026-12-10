@@ -192,7 +192,7 @@ const BUILT_IN = [
         <div style="margin-top:26px;color:#231e17;font-size:62px;line-height:1.08">Fashion &amp; accessories, <span style="color:#bf7069;font-style:italic">apps built in</span></div>
         <p style="margin:24px 0 0;color:#5b534e;font-size:22px;line-height:1.5">${esc(C.tagline)}</p>
         <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;width:540px">
-          ${['Online Store 2.0', 'No jQuery', '55+ sections', '31 languages', 'Free updates'].map((x, i) => `<span class="chip${i ? '' : ' on'}">${x}</span>`).join('')}</div>
+          ${['Online Store 2.0', 'No jQuery', '55+ sections', 'Translation-ready', 'Free updates'].map((x, i) => `<span class="chip${i ? '' : ' on'}">${x}</span>`).join('')}</div>
       </div>
       <div style="position:absolute;left:700px;top:160px;width:460px;transform:rotate(6deg)">${frame(img('collection'), 520)}</div>
       <div style="position:absolute;left:650px;top:96px;width:480px;z-index:2">${frame(img('home-full'), 680)}</div>
@@ -434,7 +434,7 @@ function introPage() {
     <h1>Merci.</h1>
     <p class="lead">${esc(C.tagline)}</p>
     <div class="actions"><a class="btn" href="${C.demo}">View the live demo</a><a class="btn alt" href="${C.buyUrl}">Buy on ThemeForest</a>${VIDEOS.embed('tour') ? '<a class="btn alt" href="#tour">Watch the tour</a>' : ''}</div>
-    <div class="stats"><div><b>55+</b>sections</div><div><b>5</b>colour palettes</div><div><b>31</b>languages</div><div><b>0</b>Theme Check errors</div></div>
+    <div class="stats"><div><b>55+</b>sections</div><div><b>5</b>colour palettes</div><div><b>3</b>complete languages</div><div><b>0</b>Theme Check errors</div></div>
   </div>
   <div class="hero-shot">${im('fe-home', 'Merci homepage on desktop', 'desk')}${im('fe-mobile-home', 'Merci homepage on a phone', 'phone')}</div>
 </div></section>

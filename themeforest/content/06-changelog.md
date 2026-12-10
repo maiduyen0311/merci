@@ -18,7 +18,7 @@ Smart search with recent / popular searches and search by category
 Mega menu, announcement bar with countdown, mobile bottom bar, back to top
 Style panel with five shopper colour palettes; layout templates for header, collection and product
 Smooth page transitions and instant navigation
-31 storefront languages, currency and language selectors, display currency converter
+English, German and French translations (28 more languages ready for translation), currency and language selectors, display currency converter
 ```
 
 ## Template for the next update

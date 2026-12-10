@@ -29,7 +29,7 @@ feel like one product:
 |---|---|---|
 | Thumbnail | 80 × 80 PNG | “MERCI.” wordmark in white on rose, white “2.0” corner tag; no small text |
 | Main preview (inline preview) | 590 × 300 JPG | Left: MERCI wordmark + “Fashion & Accessories Shopify Theme OS 2.0” + 4 chips (Quick add · Cart rewards · Pre-order · 5 palettes). Right: homepage in a browser frame + product page on a phone. No price badge |
-| Theme preview zip | JPG, 1180 px wide | `01_preview.jpg` + the numbered screenshots below; they appear as the “Screenshots” gallery |
+| Theme preview zip | JPG | `01_preview.jpg` (590 × 300) + the numbered screenshots below: landscape exactly **1280 × 720** (16:9), portrait **420 × 860** (Envato: portrait 700–900 px high, at least two images); they appear as the “Screenshots” gallery |
 
 ## Description banners
 
@@ -38,8 +38,8 @@ Upload to `https://iphoenixthemes.com/themes/merci/themeforest/` with exactly th
 
 | File | Height | What it shows |
 |---|---|---|
-| `01-hero.jpg` | 900 | Blush hero: MERCI, “Fashion & Accessories Shopify Theme OS 2.0”, chips *Online Store 2.0 · No jQuery · 55+ sections · 31 languages · Free updates*; homepage in a browser frame + phone |
-| `02-highlights.jpg` | 500 | Stats bar: **55+** sections · **15+** built-in selling tools · **5** colour palettes · **31** languages |
+| `01-hero.jpg` | 900 | Blush hero: MERCI, “Fashion & Accessories Shopify Theme OS 2.0”, chips *Online Store 2.0 · No jQuery · 55+ sections · Translation-ready · Free updates*; homepage in a browser frame + phone |
+| `02-highlights.jpg` | 500 | Stats bar: **55+** sections · **15+** built-in selling tools · **5** colour palettes · **4** extras (try-on, videos, shop the look, notify me) |
 | `03-demo-home.jpg` | 1420 | The whole homepage in two browser frames (top half · bottom half), label “Fashion & accessories · live demo” |
 | `04-built-in.jpg` | 700 | 12 icon tiles (3 × 4), heading “Skip a dozen apps” — same list as the description |
 | `05-features.jpg` | 1960 | Feature collage with captions: quick add, cart drawer, delivery dates, Find my size, pre-order, smart search, mega menu, quick view |
@@ -48,25 +48,26 @@ Upload to `https://iphoenixthemes.com/themes/merci/themeforest/` with exactly th
 | `08-theme-editor.jpg` | 800 | Shopify theme editor screenshot with callouts |
 | `09-inner-pages.jpg` | 1400 | Grid of 12 page screenshots (3 × 4) with labels |
 | `10-mobile.jpg` | 900 | 4 phones on rose, caption “Made for *thumbs*” |
-| `11-addons.jpg` | 700 | 4 add-ons, tag “CUSTOMIZATION SERVICE · NOT IN THE DOWNLOAD” |
+| `11-addons.jpg` | 700 | “Also built in”: notify me, shoppable videos, shop the look, virtual try-on — all in the download |
 
 ## Theme preview screenshots (gallery)
 
-Numbered so they display in this order:
+Numbered so they display in this order (`themeforest/build.js` writes them):
 
 ```
-01_preview.jpg            06_product.jpg            11_style-panel.jpg        16_layout-header-inline.jpg
-02_home.jpg               07_quick-view.jpg         12_palette-sage.jpg       17_mobile.jpg
-03_collection.jpg         08_cart.jpg               13_palette-ocean.jpg      18_theme-editor.jpg
-04_collection-grid.jpg    09_mega-menu.jpg          14_palette-terracotta.jpg
-05_card-quick-add.jpg     10_search.jpg             15_layout-filter-drawer.jpg
+01_preview.jpg             590 × 300 (inline preview)
+02_home-1 … 07_home-6      the homepage cut into six 1280 × 720 slices, spread from the top to the footer
+08_collection … 21_layout-header-inline   1280 × 720 pages, features, palettes and layouts
+22_mobile                  four phones, 1280 × 720
+23_theme-editor            1280 × 720
+24_mobile-home-portrait, 25_mobile-product-portrait   420 × 860 portrait
 ```
 
 ## Rules
 
 - Demo photos must be licensed for the preview (see `design/IMAGE-CREDITS.md`); the description says
   images are not included (done in *Credits*).
-- Add-ons appear only in `11-addons.jpg`, always with the “not in the download” tag; every other image
-  is taken with the add-ons hidden (`themeforest/capture.js`).
+- Every feature on the demo ships in the download, so screenshots show the demo as it is (no section is
+  hidden while capturing). Lifestyle photos on the demo are Pexels photos; see `design/IMAGE-CREDITS.md`.
 - No fake ratings, sales numbers or “#1 best seller” badges on images — Envato rejects them.
 - Keep a 40 px safe margin; ThemeForest crops nothing but scales images down on mobile.
