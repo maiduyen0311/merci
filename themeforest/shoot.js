@@ -1,15 +1,14 @@
 /**
  * Shared screenshot helper for the demo store (themeforest/capture.js, scripts/docs-shots.js).
  *
- * Demo-only sections (Shoppable videos, Shop the look) and the "Notify me" form are always hidden: listing and
- * documentation images must only show what the buyer downloads. Popups are dismissed unless a shot asks for them
+ * Every section on the demo ships in the download, so nothing is hidden except the Shopify preview bar and the
+ * animations. Popups are dismissed unless a shot asks for them
  * (`popups: true`), the style panel stays hidden unless the shot adds the `keep` class to it.
  */
 const path = require('path');
 
 const BASE = 'https://merci-demo.myshopify.com';
-const HIDE_DEMO = `.shopify-section:has(.mc-reels), .shopify-section:has(.mc-look), [data-restock], .try-on__open,
-  #preview-bar-iframe, #PBarNextFrameWrapper { display: none !important; }
+const HIDE_DEMO = `#preview-bar-iframe, #PBarNextFrameWrapper { display: none !important; }
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; }`;
 const HIDE_POPUPS = `.tm-style-switcher:not(.keep), .cookie-banner, [data-sales-popup], .sales-popup,
   .shopify-section-group-overlay-group, .back-to-top { display: none !important; }`;
@@ -38,15 +37,14 @@ async function prepare(ctx, { palette, popups } = {}) {
  *   el              selector: screenshot only this element (with `pad` px around it, clipped to the viewport)
  *   clip            explicit clip rectangle
  *   type, quality   'png' (default) or 'jpeg'
- *   addons          show the customization add-ons (add-on manual only)
  */
-async function shot(browser, file, url, { vp = { width: 1440, height: 900 }, scale = 1, palette, popups = false, full = false, scrollTo, act, el, pad = 16, clip, type = 'png', quality = 82, addons = false } = {}) {
+async function shot(browser, file, url, { vp = { width: 1440, height: 900 }, scale = 1, palette, popups = false, full = false, scrollTo, act, el, pad = 16, clip, type = 'png', quality = 82 } = {}) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: scale, isMobile: vp.width < 600, hasTouch: vp.width < 600 });
   await prepare(ctx, { palette, popups });
   const page = await ctx.newPage();
   try {
     await page.goto(BASE + url, { waitUntil: 'load' });
-    await page.addStyleTag({ content: (addons ? HIDE_DEMO.replace(/^[\s\S]*?\}/, '#preview-bar-iframe, #PBarNextFrameWrapper { display: none !important; }') : HIDE_DEMO) + (popups ? '' : HIDE_POPUPS) });
+    await page.addStyleTag({ content: HIDE_DEMO + (popups ? '' : HIDE_POPUPS) });
     // lazy images: scroll through the page once so every image is loaded
     await page.evaluate(async () => {
       document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
@@ -58,6 +56,14 @@ async function shot(browser, file, url, { vp = { width: 1440, height: 900 }, sca
     await page.waitForTimeout(600);
     if (act) await act(page);
     await page.waitForTimeout(500);
+    // headless Chrome paints <video> blank in full-page shots → show each video's poster as an image instead
+    if (full) {
+      await page.evaluate(() => Promise.all([...document.querySelectorAll('video[poster]')].map((v) => new Promise((r) => {
+        const i = new Image(); i.className = v.className; i.alt = ''; i.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+        i.onload = i.onerror = r; i.src = v.poster; v.replaceWith(i);
+      }))));
+      await page.waitForTimeout(500);
+    }
     const opts = { path: file, fullPage: full, type, quality: type === 'jpeg' ? quality : undefined };
     if (el) {
       const box = await page.locator(el).first().boundingBox();

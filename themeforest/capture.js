@@ -5,9 +5,8 @@
  *   node themeforest/capture.js            → dist/.shots/*.png
  *   node themeforest/capture.js home cart  → only these shots
  *
- * Demo-only sections (Shoppable videos, Shop the look) and the "Notify me" form are hidden while capturing:
- * the listing must only show what the buyer downloads. Popups are dismissed, the style panel stays closed
- * unless a shot is about it.
+ * Everything on the demo ships in the download (videos, shop the look, notify me and try-on included). Popups are
+ * dismissed, the style panel stays closed unless a shot is about it.
  */
 const fs = require('fs');
 const path = require('path');

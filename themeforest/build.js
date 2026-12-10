@@ -158,7 +158,8 @@ const BUILT_IN = [
   let n = 2; const num = () => String(n++).padStart(2, '0');
   const homeH = Math.round((await imgHeight(page, 'home-full')) * W / 1440);
   const slices = Math.min(6, Math.ceil(homeH / H));
-  for (let i = 0; i < slices; i++) await landscape(img('home-full'), `${num()}_home-${i + 1}.jpg`, Math.max(0, Math.min(i * H, homeH - H)));
+  // slices spread over the whole page (top, …, footer), not just the first screens
+  for (let i = 0; i < slices; i++) await landscape(img('home-full'), `${num()}_home-${i + 1}.jpg`, Math.max(0, Math.round((i * (homeH - H)) / Math.max(1, slices - 1))));
   const GALLERY = [
     ['collection', 'collection'], ['collection-grid', 'collection-grid'], ['card-quick-add', 'card-hover'],
     ['product', 'product'], ['quick-view', 'quick-view'], ['cart', 'cart'], ['mega-menu', 'mega-menu'], ['search', 'search'],
