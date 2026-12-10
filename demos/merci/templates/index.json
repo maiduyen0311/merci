@@ -6,40 +6,43 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Slider_01.jpg",
+            "image": "shopify://shop_images/merci-demo-life-slide-1.jpg",
             "eyebrow": "New arrivals",
             "heading": "Enjoy this\nsummer trend 2026",
             "button_label": "Shop now",
             "link": "shopify://collections/all",
             "button_style": "outline",
             "text_position": "left",
-            "text_color": "#000000"
+            "text_color": "#000000",
+            "image_mobile": "shopify://shop_images/merci-demo-life-slide-1-mobile.jpg"
           }
         },
         "s2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Slider_02.png",
+            "image": "shopify://shop_images/merci-demo-life-slide-2.jpg",
             "eyebrow": "Hot trend summer",
             "heading": "Introducing our\nnew suit collection",
             "button_label": "Shop now",
             "link": "shopify://collections/all",
             "button_style": "outline",
             "text_position": "right",
-            "text_color": "#000000"
+            "text_color": "#000000",
+            "image_mobile": "shopify://shop_images/merci-demo-life-slide-2-mobile.jpg"
           }
         },
         "s3": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Image.png",
+            "image": "shopify://shop_images/merci-demo-life-slide-3.jpg",
             "eyebrow": "Stock limit top dress",
             "heading": "Sale 40% off",
             "button_label": "Shop now",
             "link": "shopify://collections/all",
             "button_style": "solid",
             "text_position": "center",
-            "text_color": "#000000"
+            "text_color": "#000000",
+            "image_mobile": "shopify://shop_images/merci-demo-life-slide-3-mobile.jpg"
           }
         }
       },
@@ -99,7 +102,7 @@
     "video": {
       "type": "mc-video-banner",
       "settings": {
-        "poster": "shopify://shop_images/banner.png",
+        "poster": "shopify://shop_images/merci-demo-life-video-poster.jpg",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "video_title": "Merci summer lookbook",
         "video_eyebrow": "Summer lookbook",
@@ -232,7 +235,7 @@
     "parallax": {
       "type": "mc-parallax-banner",
       "settings": {
-        "image": "shopify://shop_images/Banner_parallax_scrolling.png",
+        "image": "shopify://shop_images/merci-demo-life-parallax-v2.jpg",
         "parallax": true,
         "eyebrow": "Spring woman",
         "heading": "A summer ride",
@@ -243,7 +246,8 @@
         "height": 500,
         "height_mobile": 300,
         "padding_top": 72,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "image_mobile": "shopify://shop_images/merci-demo-life-parallax-mobile-v2.jpg"
       }
     },
     "banners": {
@@ -252,10 +256,10 @@
         "b1": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/222.png",
+            "image": "shopify://shop_images/merci-demo-life-tile-1.jpg",
             "eyebrow": "",
-            "title": "Plaid swimsuit",
-            "subtitle": "#maystore",
+            "title": "Pretty in pink",
+            "subtitle": "#summerdress",
             "link": "shopify://collections/all",
             "text_position": "middle-left",
             "text_color": "#000000"
@@ -264,10 +268,10 @@
         "b2": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/3333.png",
+            "image": "shopify://shop_images/merci-demo-life-tile-2.jpg",
             "eyebrow": "",
             "title": "Sale up to 50% off",
-            "subtitle": "#sweatshirt",
+            "subtitle": "#polkadot",
             "link": "shopify://collections/all",
             "text_position": "bottom-left",
             "text_color": "#000000"
@@ -364,42 +368,42 @@
         "g0": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-instagram-1.jpg",
+            "image": "shopify://shop_images/merci-demo-life-ig-1.jpg",
             "link": "https://instagram.com/"
           }
         },
         "g1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-instagram-2.jpg",
+            "image": "shopify://shop_images/merci-demo-life-ig-2.jpg",
             "link": "https://instagram.com/"
           }
         },
         "g2": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-instagram-3.jpg",
+            "image": "shopify://shop_images/merci-demo-life-ig-3.jpg",
             "link": "https://instagram.com/"
           }
         },
         "g3": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-instagram-4.jpg",
+            "image": "shopify://shop_images/merci-demo-life-ig-4.jpg",
             "link": "https://instagram.com/"
           }
         },
         "g4": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-instagram-5.jpg",
+            "image": "shopify://shop_images/merci-demo-life-ig-5.jpg",
             "link": "https://instagram.com/"
           }
         },
         "g5": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/merci-demo-instagram-6.jpg",
+            "image": "shopify://shop_images/merci-demo-life-ig-6.jpg",
             "link": "https://instagram.com/"
           }
         }

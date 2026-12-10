@@ -56,51 +56,6 @@
     }
   ],
   "images": {
-    "instagram-1": {
-      "file": "images/instagram-1.jpg"
-    },
-    "instagram-2": {
-      "file": "images/instagram-2.jpg"
-    },
-    "instagram-3": {
-      "file": "images/instagram-3.jpg"
-    },
-    "instagram-4": {
-      "file": "images/instagram-4.jpg"
-    },
-    "instagram-5": {
-      "file": "images/instagram-5.jpg"
-    },
-    "instagram-6": {
-      "file": "images/instagram-6.jpg"
-    },
-    "lookbook-1": {
-      "file": "images/lookbook-1.jpg"
-    },
-    "lookbook-2": {
-      "file": "images/lookbook-2.jpg"
-    },
-    "lookbook-3": {
-      "file": "images/lookbook-3.jpg"
-    },
-    "art-knit": {
-      "file": "images/art-knit.jpg"
-    },
-    "art-pink": {
-      "file": "images/art-pink.jpg"
-    },
-    "art-shirt": {
-      "file": "images/art-shirt.jpg"
-    },
-    "art-green": {
-      "file": "images/art-green.jpg"
-    },
-    "art-scarf": {
-      "file": "images/art-scarf.jpg"
-    },
-    "art-cardigan": {
-      "file": "images/art-cardigan.jpg"
-    },
     "stage-jacket": {
       "file": "images/stage-jacket.jpg"
     },
@@ -1657,69 +1612,78 @@
     },
     "logo-noir-light": {
       "file": "images/logo-noir-light.png"
+    },
+    "life-slide-1": {
+      "file": "images/life/slide-1.jpg"
+    },
+    "life-slide-1-mobile": {
+      "file": "images/life/slide-1-mobile.jpg"
+    },
+    "life-slide-2": {
+      "file": "images/life/slide-2.jpg"
+    },
+    "life-slide-2-mobile": {
+      "file": "images/life/slide-2-mobile.jpg"
+    },
+    "life-slide-3": {
+      "file": "images/life/slide-3.jpg"
+    },
+    "life-slide-3-mobile": {
+      "file": "images/life/slide-3-mobile.jpg"
+    },
+    "life-parallax": {
+      "file": "images/life/parallax.jpg"
+    },
+    "life-video-poster": {
+      "file": "images/life/video-poster.jpg"
+    },
+    "life-tile-1": {
+      "file": "images/life/tile-1.jpg"
+    },
+    "life-tile-2": {
+      "file": "images/life/tile-2.jpg"
+    },
+    "life-ig-1": {
+      "file": "images/life/ig-1.jpg"
+    },
+    "life-ig-2": {
+      "file": "images/life/ig-2.jpg"
+    },
+    "life-ig-3": {
+      "file": "images/life/ig-3.jpg"
+    },
+    "life-ig-4": {
+      "file": "images/life/ig-4.jpg"
+    },
+    "life-ig-5": {
+      "file": "images/life/ig-5.jpg"
+    },
+    "life-ig-6": {
+      "file": "images/life/ig-6.jpg"
+    },
+    "life-look-1": {
+      "file": "images/life/look-1.jpg"
+    },
+    "life-look-2": {
+      "file": "images/life/look-2.jpg"
+    },
+    "life-look-3": {
+      "file": "images/life/look-3.jpg"
+    },
+    "life-blog-1": {
+      "file": "images/life/blog-1.jpg"
+    },
+    "life-blog-2": {
+      "file": "images/life/blog-2.jpg"
+    },
+    "life-blog-3": {
+      "file": "images/life/blog-3.jpg"
+    },
+    "life-parallax-mobile": {
+      "file": "images/life/parallax-mobile.jpg"
     }
   },
   "files": [
-    {
-      "key": "instagram-1",
-      "filename": "merci-demo-instagram-1.jpg"
-    },
-    {
-      "key": "instagram-2",
-      "filename": "merci-demo-instagram-2.jpg"
-    },
-    {
-      "key": "instagram-3",
-      "filename": "merci-demo-instagram-3.jpg"
-    },
-    {
-      "key": "instagram-4",
-      "filename": "merci-demo-instagram-4.jpg"
-    },
-    {
-      "key": "instagram-5",
-      "filename": "merci-demo-instagram-5.jpg"
-    },
-    {
-      "key": "instagram-6",
-      "filename": "merci-demo-instagram-6.jpg"
-    },
-    {
-      "key": "lookbook-1",
-      "filename": "merci-demo-lookbook-1.jpg"
-    },
-    {
-      "key": "lookbook-2",
-      "filename": "merci-demo-lookbook-2.jpg"
-    },
-    {
-      "key": "lookbook-3",
-      "filename": "merci-demo-lookbook-3.jpg"
-    },
-    {
-      "key": "art-knit",
-      "filename": "merci-demo-art-knit.jpg"
-    },
-    {
-      "key": "art-pink",
-      "filename": "merci-demo-art-pink.jpg"
-    },
-    {
-      "key": "art-shirt",
-      "filename": "merci-demo-art-shirt.jpg"
-    },
-    {
-      "key": "art-green",
-      "filename": "merci-demo-art-green.jpg"
-    },
-    {
-      "key": "art-scarf",
-      "filename": "merci-demo-art-scarf.jpg"
-    },
-    {
-      "key": "art-cardigan",
-      "filename": "merci-demo-art-cardigan.jpg"
-    },
     {
       "key": "stage-jacket",
       "filename": "merci-demo-stage-jacket.jpg"
@@ -1819,6 +1783,98 @@
     {
       "key": "logo-noir-light",
       "filename": "merci-demo-logo-noir-light.png"
+    },
+    {
+      "key": "life-slide-1",
+      "filename": "merci-demo-life-slide-1.jpg"
+    },
+    {
+      "key": "life-slide-1-mobile",
+      "filename": "merci-demo-life-slide-1-mobile.jpg"
+    },
+    {
+      "key": "life-slide-2",
+      "filename": "merci-demo-life-slide-2.jpg"
+    },
+    {
+      "key": "life-slide-2-mobile",
+      "filename": "merci-demo-life-slide-2-mobile.jpg"
+    },
+    {
+      "key": "life-slide-3",
+      "filename": "merci-demo-life-slide-3.jpg"
+    },
+    {
+      "key": "life-slide-3-mobile",
+      "filename": "merci-demo-life-slide-3-mobile.jpg"
+    },
+    {
+      "key": "life-parallax",
+      "filename": "merci-demo-life-parallax-v2.jpg"
+    },
+    {
+      "key": "life-video-poster",
+      "filename": "merci-demo-life-video-poster.jpg"
+    },
+    {
+      "key": "life-tile-1",
+      "filename": "merci-demo-life-tile-1.jpg"
+    },
+    {
+      "key": "life-tile-2",
+      "filename": "merci-demo-life-tile-2.jpg"
+    },
+    {
+      "key": "life-ig-1",
+      "filename": "merci-demo-life-ig-1.jpg"
+    },
+    {
+      "key": "life-ig-2",
+      "filename": "merci-demo-life-ig-2.jpg"
+    },
+    {
+      "key": "life-ig-3",
+      "filename": "merci-demo-life-ig-3.jpg"
+    },
+    {
+      "key": "life-ig-4",
+      "filename": "merci-demo-life-ig-4.jpg"
+    },
+    {
+      "key": "life-ig-5",
+      "filename": "merci-demo-life-ig-5.jpg"
+    },
+    {
+      "key": "life-ig-6",
+      "filename": "merci-demo-life-ig-6.jpg"
+    },
+    {
+      "key": "life-look-1",
+      "filename": "merci-demo-life-look-1.jpg"
+    },
+    {
+      "key": "life-look-2",
+      "filename": "merci-demo-life-look-2.jpg"
+    },
+    {
+      "key": "life-look-3",
+      "filename": "merci-demo-life-look-3.jpg"
+    },
+    {
+      "key": "life-blog-1",
+      "filename": "merci-demo-life-blog-1.jpg"
+    },
+    {
+      "key": "life-blog-2",
+      "filename": "merci-demo-life-blog-2.jpg"
+    },
+    {
+      "key": "life-blog-3",
+      "filename": "merci-demo-life-blog-3.jpg"
+    },
+    {
+      "key": "life-parallax-mobile",
+      "filename": "merci-demo-life-parallax-mobile-v2.jpg"
     }
   ],
   "products": [

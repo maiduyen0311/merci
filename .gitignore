@@ -56,3 +56,5 @@ demos/merci/videos/
 
 # framed product images (71 MB) — rebuild: node scripts/demo/merci-image-tool.js (keys frame-*), already on the demo store
 demos/merci/images/derived/frame-*.png
+# Pexels sources for the lifestyle images — rebuild: node scripts/demo/merci-lifestyle.js
+demos/merci/images/px-life/

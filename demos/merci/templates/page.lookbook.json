@@ -18,43 +18,33 @@
         "spot1": {
           "type": "hotspot",
           "settings": {
-            "x": 52,
-            "y": 38,
+            "x": 55,
+            "y": 32,
             "show_card": true,
-            "product": "cotton-poplin-shirt-dress"
+            "product": "wide-brim-straw-boater"
           }
         },
         "spot2": {
           "type": "hotspot",
           "settings": {
-            "x": 46,
-            "y": 72,
+            "x": 47,
+            "y": 70,
             "show_card": true,
-            "product": "slub-v-neck-tee"
-          }
-        },
-        "spot3": {
-          "type": "hotspot",
-          "settings": {
-            "x": 60,
-            "y": 90,
-            "show_card": true,
-            "product": "high-rise-denim-shorts"
+            "product": "cotton-poplin-shirt-dress"
           }
         }
       },
       "block_order": [
         "spot1",
-        "spot2",
-        "spot3"
+        "spot2"
       ],
       "settings": {
         "layout": "split",
         "image_position": "left",
         "eyebrow": "Look 01",
-        "heading": "Soft tailoring",
-        "subheading": "A pale blue blazer over a crisp shirt and relaxed denim — easy polish for city days.",
-        "image": "shopify://shop_images/merci-demo-lookbook-1.jpg",
+        "heading": "Garden party",
+        "subheading": "A belted white shirt dress under a wide straw brim — easy polish for long summer days.",
+        "image": "shopify://shop_images/merci-demo-life-look-1.jpg",
         "cta_label": "Shop the look",
         "cta_url": "shopify://collections/all",
         "padding_top": 40,
@@ -67,28 +57,28 @@
         "spot1": {
           "type": "hotspot",
           "settings": {
-            "x": 30,
-            "y": 20,
+            "x": 72,
+            "y": 63,
             "show_card": true,
-            "product": "vintage-wash-trucker-jacket"
+            "product": "oversized-denim-jacket"
           }
         },
         "spot2": {
           "type": "hotspot",
           "settings": {
-            "x": 45,
-            "y": 50,
+            "x": 48,
+            "y": 54,
             "show_card": true,
-            "product": "distressed-cut-off-shorts"
+            "product": "ribbed-crop-tank"
           }
         },
         "spot3": {
           "type": "hotspot",
           "settings": {
-            "x": 42,
-            "y": 93,
+            "x": 50,
+            "y": 86,
             "show_card": true,
-            "product": "square-toe-leather-mules"
+            "product": "straight-leg-jeans"
           }
         }
       },
@@ -102,8 +92,8 @@
         "image_position": "right",
         "eyebrow": "Look 02",
         "heading": "Denim on denim",
-        "subheading": "Light wash on light wash: an oversized denim jacket, ripped straight-leg jeans and black mules.",
-        "image": "shopify://shop_images/merci-demo-lookbook-2.jpg",
+        "subheading": "An oversized denim jacket over a ribbed crop tank and light-wash straight-leg jeans.",
+        "image": "shopify://shop_images/merci-demo-life-look-2.jpg",
         "cta_label": "Shop the look",
         "cta_url": "shopify://collections/all",
         "padding_top": 40,
@@ -116,28 +106,28 @@
         "spot1": {
           "type": "hotspot",
           "settings": {
-            "x": 55,
-            "y": 8,
+            "x": 45,
+            "y": 39,
             "show_card": true,
-            "product": "cotton-twill-bucket-hat"
+            "product": "classic-panama-hat"
           }
         },
         "spot2": {
           "type": "hotspot",
           "settings": {
-            "x": 50,
-            "y": 40,
+            "x": 43,
+            "y": 57,
             "show_card": true,
-            "product": "camp-collar-shirt"
+            "product": "striped-chunky-sweater"
           }
         },
         "spot3": {
           "type": "hotspot",
           "settings": {
-            "x": 70,
-            "y": 80,
+            "x": 53,
+            "y": 81,
             "show_card": true,
-            "product": "canvas-shopper-tote"
+            "product": "slouchy-leather-tote"
           }
         }
       },
@@ -150,9 +140,9 @@
         "layout": "split",
         "image_position": "left",
         "eyebrow": "Look 03",
-        "heading": "Beach day",
-        "subheading": "A soft polo, a canvas cap and a striped towel to carry — everything for a slow day by the sea.",
-        "image": "shopify://shop_images/merci-demo-lookbook-3.jpg",
+        "heading": "By the pool",
+        "subheading": "A striped knit, a panama hat and a roomy leather tote for slow resort days.",
+        "image": "shopify://shop_images/merci-demo-life-look-3.jpg",
         "cta_label": "Shop the look",
         "cta_url": "shopify://collections/all",
         "padding_top": 40,

@@ -69,7 +69,14 @@ const addFile = (key) => {
   images[key] = { file: `images/${key}.jpg` };
   files.push({ key, filename: `${PREFIX}-${key}.jpg` });
 };
-['instagram-1', 'instagram-2', 'instagram-3', 'instagram-4', 'instagram-5', 'instagram-6', 'lookbook-1', 'lookbook-2', 'lookbook-3', 'art-knit', 'art-pink', 'art-shirt', 'art-green', 'art-scarf', 'art-cardigan', 'stage-jacket', 'stage-straw', 'stage-hat', 'stage-shirt', 'stage-tote', 'stage-tee'].forEach(addFile);
+// lifestyle photos (slideshow, banners, Instagram, lookbook, blog): Pexels, built by scripts/demo/merci-lifestyle.js
+const LIFE_REV = { parallax: 2, 'parallax-mobile': 2 };
+for (const k of Object.keys(require('./merci-lifestyle').JOBS)) {
+  images[`life-${k}`] = { file: `images/life/${k}.jpg` };
+  // a rebuilt image needs a new file name (the store keeps the first upload): bump REV
+  files.push({ key: `life-${k}`, filename: `${PREFIX}-life-${k}${LIFE_REV[k] ? `-v${LIFE_REV[k]}` : ''}.jpg` });
+}
+['stage-jacket', 'stage-straw', 'stage-hat', 'stage-shirt', 'stage-tote', 'stage-tee'].forEach(addFile);
 // homepage layered tiles: transparent cut-outs (PNG)
 // homepage video banner panel: cut-outs from scripts/demo/merci-image-tool.js
 for (const k of ['banner-dress', 'banner-hat', 'banner-tote']) {
@@ -244,7 +251,7 @@ for (const tpl of ['index.json', 'page.about.json']) {
   const ig = data.sections.instagram;
   if (ig) {
     ig.block_order.forEach((id, i) => {
-      ig.blocks[id].settings.image = shopImage(`instagram-${(i % 6) + 1}`);
+      ig.blocks[id].settings.image = shopImage(`life-ig-${(i % 6) + 1}`);
     });
   }
   writeJson(path.join(OUT, 'templates', tpl), data, head);
@@ -255,9 +262,9 @@ for (const tpl of ['index.json', 'page.about.json']) {
   const { head, data } = readJson(path.join(ROOT, 'templates', 'page.lookbook.json'));
   const looks = {
     // demo-merci products closest to what each photo shows (v1 products are drafted, 2026-11-18)
-    look1: ['lookbook-1', ['cotton-poplin-shirt-dress', 'slub-v-neck-tee', 'high-rise-denim-shorts']],
-    look2: ['lookbook-2', ['vintage-wash-trucker-jacket', 'distressed-cut-off-shorts', 'square-toe-leather-mules']],
-    look3: ['lookbook-3', ['cotton-twill-bucket-hat', 'camp-collar-shirt', 'canvas-shopper-tote']],
+    look1: ['life-look-1', ['wide-brim-straw-boater', 'cotton-poplin-shirt-dress']],
+    look2: ['life-look-2', ['oversized-denim-jacket', 'ribbed-crop-tank', 'straight-leg-jeans']],
+    look3: ['life-look-3', ['classic-panama-hat', 'striped-chunky-sweater', 'slouchy-leather-tote']],
   };
   for (const [id, [img, handles]] of Object.entries(looks)) {
     const s = data.sections[id];
@@ -286,15 +293,6 @@ for (const f of ['header-group.json', 'footer-group.json']) {
 
 writeJson(path.join(OUT, 'content.json'), content);
 writeJson(path.join(OUT, 'images.manifest.json'), {
-  note: 'Built by scripts/demo/merci-images.ps1 from ../instagram and ../banner (licence unknown — demo store only).',
-  'instagram-1': { src: 'instagram/1.jpg', square: 1080 },
-  'instagram-2': { src: 'instagram/3.jpg', square: 1080 },
-  'instagram-3': { src: 'instagram/5.jpg', square: 1080 },
-  'instagram-4': { src: 'instagram/7.jpg', square: 1080 },
-  'instagram-5': { src: 'instagram/8.jpg', square: 1080 },
-  'instagram-6': { src: 'instagram/9.jpg', square: 1080 },
-  'lookbook-1': { src: 'banner/15.jpg', max: 1200 },
-  'lookbook-2': { src: 'banner/7.jpg', max: 1200 },
-  'lookbook-3': { src: 'banner/9.jpg', max: 1200 },
+  note: 'Lifestyle photos: scripts/demo/merci-lifestyle.js (Pexels). Product stage images: scripts/demo/merci-images.ps1.',
 });
 console.log(`✔ demos/merci: ${files.length} files, ${content.products.length} products, ${content.pages.length} pages, ${content.menus.length} menus`);

@@ -1,6 +1,5 @@
-# Build demos/merci/images/ from the Merci source photos (../instagram, ../banner).
+# Build the product packshots / cut-outs / stage images in demos/merci/images/ from the Merci source photos (../product).
 #   powershell -ExecutionPolicy Bypass -File scripts/demo/merci-images.ps1
-# Instagram tiles: centre-cropped squares 1080px. Lookbook looks: max width 1200px (portrait kept).
 # Licence of these photos is unknown (design/IMAGE-CREDITS.md) — demo store only, never in the sale zip.
 Add-Type -AssemblyName System.Drawing
 
@@ -35,29 +34,8 @@ function Save-Resized($inPath, $outPath, $maxW, $square) {
   } finally { $img.Dispose() }
 }
 
-# key = output name, value = source (relative to the Merci folder)
-$instagram = [ordered]@{
-  'instagram-1' = 'instagram\1.jpg'
-  'instagram-2' = 'instagram\3.jpg'
-  'instagram-3' = 'instagram\5.jpg'
-  'instagram-4' = 'instagram\7.jpg'
-  'instagram-5' = 'instagram\8.jpg'
-  'instagram-6' = 'instagram\9.jpg'
-}
-$looks = [ordered]@{
-  'lookbook-1' = 'banner\15.jpg'
-  'lookbook-2' = 'banner\7.jpg'
-  'lookbook-3' = 'banner\9.jpg'
-  # layered banners (snippets/mc-art.liquid) — portrait photos on light backgrounds
-  'art-knit' = 'banner\1.jpg'
-  'art-pink' = 'banner\2.jpg'
-  'art-shirt' = 'banner\4.jpg'
-  'art-green' = 'banner\6a.jpg'
-  'art-scarf' = 'banner\10.jpg'
-  'art-cardigan' = 'banner\11.jpg'
-}
-foreach ($k in $instagram.Keys) { Save-Resized (Join-Path $src $instagram[$k]) (Join-Path $out "$k.jpg") 1080 $true }
-foreach ($k in $looks.Keys) { Save-Resized (Join-Path $src $looks[$k]) (Join-Path $out "$k.jpg") 1200 $false }
+# Lifestyle photos (Instagram, lookbook, slideshow, banners, blog) are Pexels photos now:
+# node scripts/demo/merci-lifestyle.js
 
 # Product packshots for the demo catalogue (scripts/demo/merci-catalogue.js) — products only,
 # no model photos (user 2026-11-17). PNG cut-outs are flattened onto white.
