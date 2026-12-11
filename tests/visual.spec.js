@@ -104,7 +104,7 @@ test('visual state: search dropdown', async ({ page }, info) => {
   if (await toggle.count()) await toggle.click();
   const input = page.locator('#HeaderMiddleSearchInput').filter({ visible: true }).first();
   await input.fill('tote');
-  await page.locator('#predictive-search-results, [data-predictive-search] [id^="predictive-search-results"]').filter({ visible: true }).first().waitFor({ timeout: 15_000 });
+  await page.locator('[data-search-panel] .mc-ps').filter({ visible: true }).first().waitFor({ timeout: 15_000 });
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(1200);
   await stateShot(page, 'state-search-dropdown');

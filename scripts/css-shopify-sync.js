@@ -21,7 +21,6 @@ if (!store) {
 
 const cssOutputs = [
   path.join(root, 'assets/styles.css'),
-  path.join(root, 'assets/component-localization-form.css'),
 ];
 
 const pendingFiles = new Set();

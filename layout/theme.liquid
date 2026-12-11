@@ -46,14 +46,6 @@
 
     {% render 'meta-tags' %}
 
-    {%- comment -%} Dawn Web Components (constants, pubsub, global) — theme features live in common.js {%- endcomment -%}
-    <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
-    {%- if settings.animations_reveal_on_scroll -%}
-      <script src="{{ 'animations.js' | asset_url }}" defer="defer"></script>
-    {%- endif -%}
-
     {{ content_for_header }}
 
     {%- comment -%}
@@ -86,20 +78,6 @@
         <link rel="preload" as="font" href="{{ settings.font_heading | font_url }}" type="font/woff2" crossorigin>
         {% comment %}theme-check-enable AssetPreload{% endcomment %}
       {%- endunless -%}
-    {%- endif -%}
-
-    {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
-      {{ 'component-localization-form.css' | asset_url | stylesheet_tag: preload: true }}
-      <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
-    {%- endif -%}
-
-    {%- if settings.predictive_search_enabled -%}
-      <link
-        rel="stylesheet"
-        href="{{ 'component-predictive-search.css' | asset_url }}"
-        media="print"
-        onload="this.media='all'"
-      >
     {%- endif -%}
 
     <script>
@@ -151,7 +129,6 @@
     {%- render 'social-proof-popup' -%}
 
     <script>
-      window.shopUrl = '{{ request.origin }}';
       window.routes = {
         cart_add_url: '{{ routes.cart_add_url }}',
         cart_change_url: '{{ routes.cart_change_url }}',
@@ -173,35 +150,8 @@
         maxError: tmDecode({{ 'sections.quick_order_list.max_error' | t: max: '[max]' | json }}),
         stepError: tmDecode({{ 'sections.quick_order_list.step_error' | t: step: '[step]' | json }}),
       };
-
-      window.variantStrings = {
-        addToCart: `{{ 'products.product.add_to_cart' | t }}`,
-        soldOut: `{{ 'products.product.sold_out' | t }}`,
-        unavailable: `{{ 'products.product.unavailable' | t }}`,
-        unavailable_with_option: `{{ 'products.product.value_unavailable' | t: option_value: '[value]' }}`,
-      };
-
-      window.accessibilityStrings = {
-        imageAvailable: `{{ 'products.product.media.image_available' | t: index: '[index]' }}`,
-        shareSuccess: `{{ 'general.share.success_message' | t }}`,
-        pauseSlideshow: `{{ 'sections.slideshow.pause_slideshow' | t }}`,
-        playSlideshow: `{{ 'sections.slideshow.play_slideshow' | t }}`,
-        recipientFormExpanded: `{{ 'recipient.form.expanded' | t }}`,
-        recipientFormCollapsed: `{{ 'recipient.form.collapsed' | t }}`,
-        countrySelectorSearchCount: `{{ 'localization.country_results_count' | t: count: '[count]' }}`,
-      };
     </script>
 
-    {%- if settings.predictive_search_enabled -%}
-      {%- comment -%}
-        `predictive-search.js` defines a custom element that `extends SearchForm`.
-        `search-form.js` must load first so the parent class is defined before the
-        subclass runs. Both use defer, so order in source = order of execution.
-      {%- endcomment -%}
-      <script src="{{ 'search-form.js' | asset_url }}" defer="defer"></script>
-      <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
-    {%- endif -%}
-    
     <script src="{{ 'common.js' | asset_url }}" defer="defer"></script>
   </body>
 </html>

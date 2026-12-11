@@ -86,9 +86,8 @@
 
     .header-top__disclosure { position: relative; }
 
-    // The drop-down rules in _top.scss are scoped to `.header-top`; here (header middle) the
-    // footer disclosure style from component-localization-form.css (bottom: 100%, loaded after
-    // styles.css) won and the list opened upwards, off the top of the screen.
+    // The drop-down rules in _top.scss are scoped to `.header-top`; in the header middle the pickers
+    // open downwards under their button with the centred header's own look.
     .header-top__dropdown {
       position: absolute;
       top: calc(100% + 1rem);
@@ -112,7 +111,7 @@
       letter-spacing: 0.02em;
       text-transform: none;
 
-      .disclosure__list {
+      .header-top__list {
         position: static;
         width: 100%;
         min-width: 100%;
@@ -123,9 +122,9 @@
         list-style: none;
       }
 
-      .disclosure__item { margin: 0; }
+      .header-top__item { margin: 0; }
 
-      .disclosure__link {
+      .header-top__option {
         display: flex;
         align-items: center;
         gap: 0.8rem;

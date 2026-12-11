@@ -1,0 +1,24 @@
+// Reveal on scroll — [data-reveal="rise"], driven by common/js/modules/reveal.js.
+// The element slides up 2rem into place; its opacity never changes (a see-through first paint makes Lighthouse
+// report false colour-contrast errors). .is-pending = parked below the fold; without it the entrance plays.
+// .is-static = theme editor: shown as is. Nothing moves for visitors who ask for reduced motion.
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="rise"].is-pending {
+    transform: translateY(2rem);
+  }
+
+  [data-reveal="rise"]:not(.is-pending):not(.is-static) {
+    animation: mc-reveal-rise 600ms cubic-bezier(0, 0, 0.3, 1) both;
+    animation-delay: calc(var(--reveal-index, 0) * 75ms);
+  }
+
+  @keyframes mc-reveal-rise {
+    0% {
+      transform: translateY(2rem);
+    }
+    100% {
+      transform: none;
+    }
+  }
+}

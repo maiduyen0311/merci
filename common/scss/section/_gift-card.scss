@@ -1,0 +1,176 @@
+// =============================================================================
+// Gift card page (templates/gift_card.liquid): store name or logo, the card (balance, expiry), the code with a copy
+// button, the QR code and the store link. Printing keeps the card, the code and the QR code only.
+// =============================================================================
+
+.mc-gift-card-page {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-bg-alt, #f7f3f0);
+}
+
+.mc-gift-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 5rem 2rem 6rem;
+  text-align: center;
+}
+
+.mc-gift-card__brand {
+  color: var(--color-heading, #231e17);
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.mc-gift-card__logo {
+  display: block;
+  width: auto;
+  max-width: 18rem;
+  height: auto;
+}
+
+.mc-gift-card__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  aspect-ratio: 1.6;
+  max-width: 44rem;
+  padding: 2.8rem 3rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  background: var(--color-accent, #bf7069);
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 1.6rem 4rem rgba(35, 30, 23, 0.16);
+
+  // soft circle in the corner, drawn with a gradient (no image)
+  &::after {
+    content: '';
+    position: absolute;
+    right: -6rem;
+    bottom: -8rem;
+    width: 24rem;
+    height: 24rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+  }
+
+  &.is-inactive {
+    background: #8a8580;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.mc-gift-card__label {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.mc-gift-card__balance {
+  margin: auto 0 0;
+  color: inherit;
+  font-size: clamp(3.6rem, 9vw, 5.2rem);
+  line-height: 1.05;
+}
+
+.mc-gift-card__expiry,
+.mc-gift-card__store {
+  font-size: 1.4rem;
+  opacity: 0.85;
+}
+
+.mc-gift-card__state {
+  align-self: flex-start;
+  padding: 0.3rem 1rem;
+  border-radius: 2rem;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mc-gift-card__how {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  color: var(--color-text, #4a4440);
+  font-size: 1.6rem;
+}
+
+.mc-gift-card__code-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.mc-gift-card__code {
+  margin: 0;
+  padding: 1rem 1.8rem;
+  border: 1px dashed rgba(35, 30, 23, 0.35);
+  background: #fff;
+  color: var(--color-heading, #231e17);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.8rem;
+  letter-spacing: 0.12em;
+}
+
+.mc-gift-card__copied {
+  min-height: 2rem;
+  margin: 0;
+  color: var(--color-accent-ink, #9c524c);
+  font-size: 1.4rem;
+}
+
+.mc-gift-card__qr {
+  padding: 1rem;
+  background: #fff;
+  line-height: 0;
+
+  &:empty { display: none; }
+
+  img,
+  canvas {
+    display: block;
+    width: 9.6rem;
+    height: 9.6rem;
+  }
+}
+
+.mc-gift-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.mc-gift-card__wallet img {
+  display: block;
+}
+
+@media print {
+  .mc-gift-card-page { background: none; }
+  .mc-gift-card__copy,
+  .mc-gift-card__copied,
+  .mc-gift-card__actions { display: none; }
+  .mc-gift-card__card { box-shadow: none; }
+}

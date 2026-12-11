@@ -21,7 +21,6 @@ const isProd = process.argv.includes('--prod');
 const src = process.env.TM_SRC ? path.resolve(process.env.TM_SRC) : root;
 const entries = [
   `"${path.join(src, 'common/scss/styles.scss')}":assets/styles.css`,
-  `"${path.join(src, 'common/scss/component/localization-form.scss')}":assets/component-localization-form.css`,
 ];
 // Customization add-ons: common/scss/addons/<name>.scss → assets/addon-<name>.css, loaded by the add-on's own
 // section / snippet (not in the theme package: scripts/release.js removes them, scripts/addons-build.js packs them)

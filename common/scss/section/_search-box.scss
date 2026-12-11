@@ -1,0 +1,75 @@
+// =============================================================================
+// Header search box: the dropdown panel and its states (common/js/modules/search-box.js)
+//   .mc-search-box            wrapper: .is-open / .is-loading / .has-results / .is-discovery
+//   .mc-search-box__panel     the dropdown (results: _mc-search.scss .mc-ps; suggestions: _search-discovery.scss)
+//   .mc-search-box__loading   spinner while results load
+// =============================================================================
+
+.mc-search-box__panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.1rem);
+  left: -0.1rem;
+  z-index: 3;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(var(--color-foreground), 0.1);
+  border-radius: 0;
+  background-color: rgb(var(--color-background));
+  box-shadow: 0 4px 5px rgba(var(--color-shadow), 0.05);
+
+  .is-open > form > &,
+  .is-loading > form > & {
+    display: block;
+  }
+
+  @media screen and (min-width: 750px) {
+    width: calc(100% + 0.2rem);
+    border-top: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    &--header {
+      top: 100%;
+      left: 0;
+      right: 0;
+    }
+  }
+}
+
+// Desktop bar and the full-width header search panel: the dropdown fits its box (no 1px page scroll) and
+// scrolls without a visible bar.
+.header-search-toggle__panel .mc-search-box__panel,
+.header-middle__search .mc-search-box__panel {
+  left: 0;
+  right: 0;
+  width: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+.header-search-toggle__panel { overflow-x: clip; }
+
+// Spinner: alone in the panel while the first results load; once results are shown they stay until the new
+// ones arrive, without the spinner.
+.mc-search-box__loading {
+  display: none;
+
+  .spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    line-height: 0;
+  }
+
+  .is-loading & {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .is-loading [data-search-groups] ~ & { display: none; }
+}
+
+.is-loading .mc-ps__footer { display: none; }
+.is-loading [data-search-groups] ~ .mc-ps__footer { display: block; }

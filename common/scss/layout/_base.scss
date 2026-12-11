@@ -586,8 +586,6 @@ details > * {
   --duration-extra-longer: 750ms;
   --duration-extended: 3s;
   --ease-out-slow: cubic-bezier(0, 0, 0.3, 1);
-  --animation-slide-in: slideIn var(--duration-extra-long) var(--ease-out-slow) forwards;
-  --animation-fade-in: fadeIn var(--duration-extra-long) var(--ease-out-slow);
 }
 
 .underlined-link,
@@ -957,17 +955,6 @@ summary::-webkit-details-marker {
     box-sizing: content-box;
     margin: 0;
   }
-
-  .slider.slider--tablet .scroll-trigger.animate--slide-in,
-  .slider.slider--mobile .scroll-trigger.animate--slide-in {
-    animation: none;
-    opacity: 1;
-    transform: inherit;
-  }
-
-  .scroll-trigger:not(.scroll-trigger--offscreen) .slider--tablet {
-    animation: var(--animation-slide-in);
-  }
 }
 
 @media screen and (min-width: 990px) {
@@ -994,16 +981,6 @@ summary::-webkit-details-marker {
   .grid--2-col-desktop .grid__item {
     width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2);
     max-width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2);
-  }
-
-  .slider.slider--desktop .scroll-trigger.animate--slide-in {
-    animation: none;
-    opacity: 1;
-    transform: inherit;
-  }
-
-  .scroll-trigger:not(.scroll-trigger--offscreen) .slider--desktop {
-    animation: var(--animation-slide-in);
   }
 }
 
@@ -1146,9 +1123,6 @@ summary::-webkit-details-marker {
   }
 }
 
-deferred-media {
-  display: block;
-}
 
 /* component-button */
 /* Button - default */
@@ -3201,100 +3175,6 @@ details-disclosure > details {
 .shape--round {
   clip-path: ellipse(45% 45% at 50% 50%);
 }
-
-/* Fixed background */
-.animate--fixed {
-  clip-path: inset(0);
-}
-
-.animate--fixed > img:not(.zoom):not(.deferred-media__poster-button),
-.animate--fixed > svg:not(.zoom):not(.deferred-media__poster-button) {
-  position: fixed;
-  height: 100vh;
-}
-
-/* Zoom in image on scroll */
-.animate--zoom-in {
-  --zoom-in-ratio: 1;
-}
-
-.animate--zoom-in > img,
-.animate--zoom-in > svg {
-  transition: scale var(--duration-short) linear;
-  scale: var(--zoom-in-ratio);
-}
-
-/* Animations */
-
-@media (prefers-reduced-motion: no-preference) {
-  .animate--ambient > img,
-  .animate--ambient > svg {
-    animation: animateAmbient 30s linear infinite;
-  }
-
-  @keyframes animateAmbient {
-    0% {
-      transform: rotate(0deg) translateX(1em) rotate(0deg) scale(1.2);
-    }
-    100% {
-      transform: rotate(360deg) translateX(1em) rotate(-360deg) scale(1.2);
-    }
-  }
-
-  .scroll-trigger.animate--fade-in,
-  .scroll-trigger.animate--slide-in {
-    opacity: 0.01;
-  }
-
-  .scroll-trigger.animate--slide-in {
-    transform: translateY(2rem);
-  }
-
-  .scroll-trigger:not(.scroll-trigger--offscreen).animate--fade-in {
-    opacity: 1;
-    animation: var(--animation-fade-in);
-  }
-
-  .scroll-trigger:not(.scroll-trigger--offscreen).animate--slide-in {
-    animation: var(--animation-slide-in);
-    animation-delay: calc(var(--animation-order) * 75ms);
-  }
-
-  .scroll-trigger.scroll-trigger--design-mode.animate--fade-in,
-  .scroll-trigger.scroll-trigger--design-mode.animate--slide-in,
-  .scroll-trigger.scroll-trigger--design-mode .slider,
-  .scroll-trigger:not(.scroll-trigger--offscreen).scroll-trigger--cancel {
-    opacity: 1;
-    animation: none;
-    transition: none;
-    transform: none;
-  }
-
-  .scroll-trigger.scroll-trigger--design-mode.animate--slide-in {
-    transform: translateY(0);
-  }
-
-  @keyframes slideIn {
-    from {
-      transform: translateY(2rem);
-      opacity: 0.01;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0.01;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-}
-
 /* Element Hovers: Vertical Lift, 3d Lift */
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {

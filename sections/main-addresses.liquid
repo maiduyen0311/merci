@@ -1,9 +1,7 @@
 {%- comment -%}
-  Customer addresses — Bootstrap: account sidebar (col-lg-3) + address cards
-  grid (row-cols) with inline add/edit forms. Toggling + country/province
-  selects are handled by Dawn's assets/customer.js (CustomerAddresses).
+  Customer addresses — account sidebar (col-lg-3) + address cards with inline add / edit forms.
+  Opening the forms, Cancel, Delete and the country / province selects: common/js/modules/address-book.js.
 {%- endcomment -%}
-<script src="{{ 'customer.js' | asset_url }}" defer></script>
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -24,7 +22,7 @@
 {% render 'page-breadcrumb', current: crumb, parent_title: account_title, parent_url: routes.account_url %}
 
 {%- paginate customer.addresses by 6 -%}
-  <div class="container tm-page tm-addresses section-{{ section.id }}-padding" data-customer-addresses>
+  <div class="container tm-page tm-addresses section-{{ section.id }}-padding" data-address-book>
     <div class="row g-4 g-lg-5">
       <div class="col-12 col-lg-3">
         {% render 'account-nav', active: 'addresses' %}
@@ -36,11 +34,11 @@
         </div>
 
         {%- comment -%} Add new address {%- endcomment -%}
-        <div class="tm-addresses__new" id="add-address" data-address>
-          <button type="button" class="tm-btn" aria-expanded="false" aria-controls="AddAddress" data-add-address-toggle>
+        <div class="tm-addresses__new" id="add-address">
+          <button type="button" class="tm-btn" aria-expanded="false" aria-controls="AddAddress" data-address-toggle>
             + {{ 'customer.addresses.add_new' | t }}
           </button>
-          <div id="AddAddress" class="tm-addresses__form tm-card">
+          <div id="AddAddress" class="tm-addresses__form tm-card" data-address-form>
             <h2 id="AddressNewHeading" class="tm-page__heading">{{ 'customer.addresses.add_new' | t }}</h2>
             {%- form 'customer_address', customer.new_address, aria-labelledBy: 'AddressNewHeading' -%}
               {%- if form.errors -%}
@@ -54,7 +52,7 @@
         {%- comment -%} Saved addresses {%- endcomment -%}
         <ul class="row row-cols-1 row-cols-md-2 g-4 list-unstyled mt-2" role="list">
           {%- for address in customer.addresses -%}
-            <li class="col" data-address>
+            <li class="col">
               <div class="tm-card tm-address{% if address == customer.default_address %} is-default{% endif %}">
                 {%- if address == customer.default_address -%}
                   <span class="tm-address__badge">{{ 'customer.addresses.default' | t }}</span>
@@ -68,7 +66,7 @@
                     aria-label="{{ 'customer.addresses.edit_address' | t }} {{ forloop.index }}"
                     aria-controls="EditAddress_{{ address.id }}"
                     aria-expanded="false"
-                    data-address-id="{{ address.id }}"
+                    data-address-toggle
                   >
                     {{ 'customer.addresses.edit' | t }}
                   </button>
@@ -76,13 +74,14 @@
                     type="button"
                     class="tm-link"
                     aria-label="{{ 'customer.addresses.delete' | t }} {{ forloop.index }}"
-                    data-target="{{ address.url }}"
-                    data-confirm-message="{{ 'customer.addresses.delete_confirm' | t }}"
+                    data-address-delete
+                    data-url="{{ address.url }}"
+                    data-confirm="{{ 'customer.addresses.delete_confirm' | t | escape }}"
                   >
                     {{ 'customer.addresses.delete' | t }}
                   </button>
                 </div>
-                <div id="EditAddress_{{ address.id }}" class="tm-addresses__form mt-4">
+                <div id="EditAddress_{{ address.id }}" class="tm-addresses__form mt-4" data-address-form>
                   <h2 class="tm-page__heading">{{ 'customer.addresses.edit_address' | t }}</h2>
                   {%- form 'customer_address', address -%}
                     {%- assign addr_suffix = '_' | append: form.id -%}
@@ -102,22 +101,6 @@
   </div>
 {%- endpaginate -%}
 
-<script>
-  window.addEventListener('load', () => {
-    typeof CustomerAddresses !== 'undefined' && new CustomerAddresses();
-    // Sidebar "Add address" link (…/addresses#add-address) opens the add form
-    const openAdd = () => {
-      const btn = document.querySelector('[data-add-address-toggle]');
-      if (location.hash === '#add-address' && btn && btn.getAttribute('aria-expanded') === 'false') {
-        btn.click();
-        document.getElementById('AddressFirstNameNew')?.focus({ preventScroll: true });
-        btn.closest('#add-address')?.scrollIntoView({ block: 'start' });
-      }
-    };
-    openAdd();
-    window.addEventListener('hashchange', openAdd);
-  });
-</script>
 
 {% schema %}
 {

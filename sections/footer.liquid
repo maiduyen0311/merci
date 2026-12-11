@@ -141,8 +141,8 @@
                 <h2 class="footer-main__heading">{{ block.settings.heading }}</h2>
               {%- endif -%}
               {%- if localization.available_languages.size > 1 -%}
-                <localization-form class="footer-main__locale-form">
-                  {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
+                <div class="footer-main__locale-form">
+                  {%- form 'localization', id: 'FooterLanguageForm', class: 'footer-main__locale-inner' -%}
                     <ul class="footer-main__list footer-main__list--locale">
                       {%- for lang in localization.available_languages -%}
                         <li>
@@ -158,7 +158,7 @@
                       {%- endfor -%}
                     </ul>
                   {%- endform -%}
-                </localization-form>
+                </div>
               {%- else -%}
                 {%- comment -%} Fallback: render static label list if merchant has no Shopify languages enabled {%- endcomment -%}
                 {%- if block.settings.fallback_labels != blank -%}

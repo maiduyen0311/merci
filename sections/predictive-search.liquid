@@ -1,12 +1,12 @@
 {%- comment -%}
-  Predictive search results (fetched by assets/predictive-search.js with ?section_id=predictive-search).
+  Live search results (fetched by common/js/modules/search-box.js with ?section_id=predictive-search).
   Merci layout: one panel as wide as the search bar
     left   suggestions (query chips) + collections + pages / articles
     right  product cards (image 4:5, title, price), same look as the search suggestions (search-discovery)
     bottom "View all results" (submits the header form, so the picked category goes along).
-  Category filter: every product carries data-collections=",handle,handle,"; predictive-search.js hides the
+  Category filter: every product carries data-collections=",handle,handle,"; search-box.js hides the
   products that are not in the category picked next to the box and shows [data-ps-category-empty] if none is left.
-  Keyboard: every result link is an a[role=option][tabindex=-1] in an li[role=none] (arrow keys in predictive-search.js).
+  Keyboard: every result link is an a[role=option][tabindex=-1] in an li[role=none] (arrow keys in search-box.js).
 {%- endcomment -%}
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {%- if predictive_search.performed -%}
@@ -15,21 +15,21 @@
     assign side_size = res.queries.size | plus: res.collections.size | plus: res.pages.size | plus: res.articles.size
     assign product_size = res.products.size
   -%}
-  <div id="predictive-search-results" class="mc-ps" role="listbox" aria-label="{{ 'templates.search.title' | t | escape }}">
+  <div id="SearchResults" class="mc-ps" role="listbox" aria-label="{{ 'templates.search.title' | t | escape }}">
     {%- if side_size > 0 or product_size > 0 -%}
       <div
-        id="predictive-search-results-groups-wrapper"
+        data-search-groups
         class="mc-ps__body{% if side_size == 0 %} mc-ps__body--products-only{% endif %}{% if product_size == 0 %} mc-ps__body--no-products{% endif %}"
       >
         {%- if side_size > 0 -%}
           <div class="mc-ps__side">
             {%- if res.queries.size > 0 -%}
               <div class="mc-ps__group">
-                <div id="predictive-search-queries" class="mc-ps__title">{{ 'templates.search.suggestions' | t }}</div>
-                <ul class="mc-ps__chips" role="group" aria-labelledby="predictive-search-queries">
+                <div id="SearchGroup-queries" class="mc-ps__title">{{ 'templates.search.suggestions' | t }}</div>
+                <ul class="mc-ps__chips" role="group" aria-labelledby="SearchGroup-queries">
                   {%- for query in res.queries -%}
                     <li role="none">
-                      <a id="predictive-search-option-query-{{ forloop.index }}" role="option" aria-selected="false" href="{{ query.url }}" class="mc-ps__chip" tabindex="-1" data-search-term="{{ query.text | escape }}" aria-label="{{ query.text | escape }}">
+                      <a id="SearchOption-query-{{ forloop.index }}" role="option" aria-selected="false" href="{{ query.url }}" class="mc-ps__chip" tabindex="-1" data-search-term="{{ query.text | escape }}" aria-label="{{ query.text | escape }}">
                         <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
                         <span>{{ query.styled_text }}</span>
                       </a>
@@ -41,11 +41,11 @@
 
             {%- if res.collections.size > 0 -%}
               <div class="mc-ps__group">
-                <div id="predictive-search-collections" class="mc-ps__title">{{ 'sections.search_discovery.collections' | t }}</div>
-                <ul class="mc-ps__links" role="group" aria-labelledby="predictive-search-collections">
+                <div id="SearchGroup-collections" class="mc-ps__title">{{ 'sections.search_discovery.collections' | t }}</div>
+                <ul class="mc-ps__links" role="group" aria-labelledby="SearchGroup-collections">
                   {%- for collection in res.collections -%}
                     <li role="none">
-                      <a id="predictive-search-option-collection-{{ forloop.index }}" role="option" aria-selected="false" href="{{ collection.url }}" class="mc-ps__link" tabindex="-1">
+                      <a id="SearchOption-collection-{{ forloop.index }}" role="option" aria-selected="false" href="{{ collection.url }}" class="mc-ps__link" tabindex="-1">
                         {{- collection.title | escape -}}
                         <span class="mc-ps__count">{{ collection.products_count }}</span>
                       </a>
@@ -57,16 +57,16 @@
 
             {%- if res.pages.size > 0 or res.articles.size > 0 -%}
               <div class="mc-ps__group">
-                <div id="predictive-search-pages" class="mc-ps__title">{{ 'templates.search.pages' | t }}</div>
-                <ul class="mc-ps__links" role="group" aria-labelledby="predictive-search-pages">
+                <div id="SearchGroup-pages" class="mc-ps__title">{{ 'templates.search.pages' | t }}</div>
+                <ul class="mc-ps__links" role="group" aria-labelledby="SearchGroup-pages">
                   {%- for page in res.pages -%}
                     <li role="none">
-                      <a id="predictive-search-option-page-{{ forloop.index }}" role="option" aria-selected="false" href="{{ page.url }}" class="mc-ps__link" tabindex="-1">{{ page.title | escape }}</a>
+                      <a id="SearchOption-page-{{ forloop.index }}" role="option" aria-selected="false" href="{{ page.url }}" class="mc-ps__link" tabindex="-1">{{ page.title | escape }}</a>
                     </li>
                   {%- endfor -%}
                   {%- for article in res.articles -%}
                     <li role="none">
-                      <a id="predictive-search-option-article-{{ forloop.index }}" role="option" aria-selected="false" href="{{ article.url }}" class="mc-ps__link" tabindex="-1">{{ article.title | escape }}</a>
+                      <a id="SearchOption-article-{{ forloop.index }}" role="option" aria-selected="false" href="{{ article.url }}" class="mc-ps__link" tabindex="-1">{{ article.title | escape }}</a>
                     </li>
                   {%- endfor -%}
                 </ul>
@@ -78,15 +78,15 @@
         {%- if product_size > 0 -%}
           <div class="mc-ps__main">
             <div class="mc-ps__head">
-              <div id="predictive-search-products" class="mc-ps__title">{{ 'templates.search.products' | t }}</div>
+              <div id="SearchGroup-products" class="mc-ps__title">{{ 'templates.search.products' | t }}</div>
               <span class="mc-ps__category" data-ps-category-label data-template="{{ 'sections.search_discovery.in_category' | t: category: '[category]' | escape }}" hidden></span>
             </div>
-            <ul id="predictive-search-results-products-list" class="mc-ps__grid" role="group" aria-labelledby="predictive-search-products">
+            <ul class="mc-ps__grid" role="group" aria-labelledby="SearchGroup-products">
               {%- for product in res.products -%}
                 {%- capture product_collections -%},{{ product.collections | map: 'handle' | join: ',' }},{%- endcapture -%}
                 <li class="mc-ps__item" role="none" data-collections="{{ product_collections | escape }}">
                   <a
-                    id="predictive-search-option-product-{{ forloop.index }}"
+                    id="SearchOption-product-{{ forloop.index }}"
                     href="{{ product.url }}"
                     class="mc-ps__product"
                     role="option"
@@ -121,16 +121,17 @@
       {%- render 'search-discovery', mode: 'no-results', terms: predictive_search.terms -%}
     {%- endif -%}
 
-    {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+    {%- render 'loading-spinner', class: 'mc-search-box__loading' -%}
 
-    <div id="predictive-search-option-search-keywords" class="mc-ps__footer predictive-search__search-for-button">
+    <div class="mc-ps__footer">
       <button
-        class="predictive-search__item predictive-search__item--term mc-ps__all"
+        id="SearchOption-search-keywords"
+        class="mc-ps__all"
         tabindex="-1"
         role="option"
         aria-selected="false"
       >
-        <span data-predictive-search-search-for-text>
+        <span data-search-for-text>
           {{- 'templates.search.search_for' | t: terms: predictive_search.terms -}}
         </span>
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
@@ -138,7 +139,7 @@
     </div>
   </div>
 
-  <span class="hidden" data-predictive-search-live-region-count-value>
+  <span class="hidden" data-search-count>
     {% liquid
       assign total_results = product_size | plus: side_size
       if total_results == 0

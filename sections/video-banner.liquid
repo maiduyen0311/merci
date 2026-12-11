@@ -117,7 +117,8 @@
               {{ block.shopify_attributes }}
             >
               <div class="video-banner__media video-banner__media--video">
-                <deferred-media
+                <div
+                  data-video-poster
                   class="video-banner__deferred deferred-media gradient global-media-settings{% if fix_ratio %} media-fit-cover{% endif %}"
                   data-media-id="{{ block.id }}-{{ video_id }}"
                   {% if poster != null %}
@@ -127,8 +128,9 @@
                   {% endif %}
                 >
                   <button
-                    id="Deferred-Poster-{{ block.id }}-{{ video_id }}"
+                    id="VideoPoster-{{ block.id }}-{{ video_id }}"
                     class="video-banner__poster media deferred-media__poster"
+                    data-video-poster-button
                     type="button"
                     aria-label="{{ alt }}"
                   >
@@ -185,7 +187,7 @@
                       }}
                     {%- endif -%}
                   </template>
-                </deferred-media>
+                </div>
               </div>
               <div class="video-banner__content d-flex flex-column">
                 {%- if block.settings.text_script != blank -%}

@@ -63,8 +63,14 @@
     gap: 6px;
 
     &--locale {
-      // locale list inside a <form>
+      // language list: each language is a submit button of Shopify's localization form
+      margin: 0;
     }
+  }
+
+  &__locale-inner {
+    margin: 0;
+    padding: 0;
   }
 
   &__link {

@@ -20,10 +20,10 @@
 -%}
 <header-top-dropdown class="header-top__localization {{ class }}">
     <div class="header-top__picker">
-      <div class="disclosure header-top__disclosure">
+      <div class="header-top__disclosure">
         <button
           type="button"
-          class="disclosure__button header-top__selector"
+          class="header-top__selector"
           data-dropdown-toggle
           aria-expanded="false"
           aria-controls="{{ list_id }}"
@@ -33,8 +33,8 @@
             {% render 'icon-caret' %}
           </span>
         </button>
-        <div class="disclosure__list-wrapper header-top__dropdown" data-dropdown-panel hidden>
-          <ul id="{{ list_id }}" role="list" class="disclosure__list list-unstyled">
+        <div class="header-top__dropdown" data-dropdown-panel hidden>
+          <ul id="{{ list_id }}" role="list" class="header-top__list list-unstyled">
             {%- for language in localization.available_languages -%}
               {%- liquid
                 if language.root_url == '/'
@@ -43,9 +43,9 @@
                   assign language_href = language.root_url | append: path_rest
                 endif
               -%}
-              <li class="disclosure__item">
+              <li class="header-top__item">
                 <a
-                  class="link disclosure__link focus-inset"
+                  class="header-top__option"
                   href="{{ language_href }}"
                   hreflang="{{ language.iso_code }}"
                   lang="{{ language.iso_code }}"

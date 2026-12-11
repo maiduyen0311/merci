@@ -178,44 +178,31 @@ $muted: rgba(0, 0, 0, 0.6);
 .mc-ps__all {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between; // "Search for …" on the left, the arrow on the right
   gap: 0.8rem;
   width: 100%;
   padding: 1.4rem 0;
   border: 0;
+  text-align: left;
   background: none;
   color: $ink;
   font: inherit;
   font-size: 1.3rem;
   font-weight: 600;
+  line-height: 1.4;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  word-break: break-all; // a long search term wraps inside the line
   cursor: pointer;
 
   &:hover,
-  &[aria-selected='true'] { color: $accent; }
+  &[aria-selected='true'] {
+    color: rgb(var(--color-foreground));
+    background-color: rgba(var(--color-foreground), 0.04);
+  }
   svg { transition: transform 0.2s ease; }
   &:hover svg { transform: translateX(3px); }
 }
-
-// No scrollbars when the dropdown opens: Dawn makes the panel 0.2rem wider than its box
-// (left: -0.1rem) → a 1px horizontal page scroll inside the full-width header search panel; and a tall result
-// list showed its own scrollbar. The panel now fits its box and still scrolls (wheel / touch / keys), without
-// a visible bar.
-.header-search-toggle__panel .predictive-search,
-.header-middle__search .predictive-search {
-  left: 0;
-  right: 0;
-  width: auto;
-  overflow-x: hidden;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar { display: none; }
-}
-.header-search-toggle__panel { overflow-x: clip; }
-
-// Dawn's styles for the old list markup that do not apply any more
-.predictive-search .mc-ps .predictive-search__item--term { padding: 1.4rem 0; }
 
 @media (max-width: 767.98px) {
   .mc-ps__body {

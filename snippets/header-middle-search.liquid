@@ -11,7 +11,7 @@
 
 <div class="header-middle__search">
   {%- if settings.predictive_search_enabled -%}
-    <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}"{% if settings.search_discovery_enable %} data-discovery-url="{{ routes.root_url | append: '?section_id=search-discovery' | replace: '//', '/' }}"{% endif %}>
+    <div class="mc-search-box" data-search-box data-loading-text="{{ 'accessibility.loading' | t }}"{% if settings.search_discovery_enable %} data-discovery-url="{{ routes.root_url | append: '?section_id=search-discovery' | replace: '//', '/' }}"{% endif %}>
   {%- endif -%}
   <form
     action="{{ routes.search_url }}"
@@ -81,14 +81,11 @@
         </span>
       </div>
 
-      {%- comment -%}
-        Dawn's SearchForm class queries `button[type="reset"]` and crashes if
-        absent (see search-form.js toggleResetButton). Hidden until input has
-        text — visually unobtrusive when not needed.
-      {%- endcomment -%}
+      {%- comment -%} Clears the box; shown while it holds text (common/js/modules/search-box.js) {%- endcomment -%}
       {%- if settings.predictive_search_enabled -%}
         <button
           type="reset"
+          data-search-reset
           class="header-middle__search-reset visually-hidden{% if search.terms == blank %} hidden{% endif %}"
           aria-label="{{ 'general.search.reset' | t | default: 'Clear search' }}"
         >×</button>
@@ -99,14 +96,14 @@
     </div>
 
     {%- if settings.predictive_search_enabled -%}
-      <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
-        {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+      <div class="mc-search-box__panel mc-search-box__panel--header" tabindex="-1" data-search-panel>
+        {%- render 'loading-spinner', class: 'mc-search-box__loading' -%}
       </div>
-      <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+      <span class="mc-search-box__status visually-hidden" role="status" aria-hidden="true" data-search-status></span>
     {%- endif -%}
   </form>
   {%- if settings.predictive_search_enabled -%}
-    </predictive-search>
+    </div>
   {%- endif -%}
 </div>
 

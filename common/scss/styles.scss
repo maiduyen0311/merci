@@ -22,6 +22,7 @@
 @use 'section/product-reviews';
 @use 'section/cart-drawer';
 @use 'component/spinner';
+@use 'component/reveal';
 @use 'section/home-hero';
 @use 'section/home-promo-grid';
 @use 'section/video-banner';
@@ -46,6 +47,7 @@
 @use 'section/size-finder';
 @use 'section/search-discovery';
 @use 'section/mc-search';
+@use 'section/search-box';
 @use 'section/announcement-bar';
 @use 'section/back-to-top';
 @use 'section/style-switcher';
@@ -76,6 +78,7 @@
 @use 'section/account';
 @use 'section/blog';
 @use 'section/password';
+@use 'section/gift-card';
 @use 'section/cookie-banner';
 @use 'section/newsletter-popup';
 @use 'section/trust-strip';

@@ -9,19 +9,6 @@ html {
   font-size: 62.5%;
 }
 
-// Dawn's base.css fades elements in via `.scroll-trigger.animate--*` (opacity
-// 0.01 until IntersectionObserver fires). Lighthouse audits the pre-paint
-// snapshot, sees text at opacity 0.01, and flags fake color-contrast failures
-// (e.g. "color: #fdfdfd on #ffffff = 1.01:1"). Defeat the initial 0.01 opacity
-// globally — keep the slide transform if we want motion without the
-// contrast hit.
-.scroll-trigger.animate--fade-in,
-.scroll-trigger.animate--slide-in,
-.scroll-trigger--offscreen.animate--fade-in,
-.scroll-trigger--offscreen.animate--slide-in {
-  opacity: 1 !important;
-}
-
 body {
   font-family: var(--font-body);
   font-size: var(--fs-body); // 14px

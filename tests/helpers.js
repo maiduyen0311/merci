@@ -32,7 +32,7 @@ const SELECTORS = {
   cartDrawer: '[data-mini-cart].active',
   searchToggle: '.header-search-toggle__btn',
   searchInput: '#HeaderMiddleSearchInput',
-  predictiveResults: '#predictive-search-results, [data-predictive-search] [id^="predictive-search-results"]',
+  predictiveResults: '[data-search-panel] .mc-ps',
   popupsToClose: ['.newsletter-popup__close', '[data-cookie-accept]', '[data-sales-close]'],
 };
 

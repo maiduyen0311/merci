@@ -82,14 +82,6 @@
   .row.facets-vertical--right > .facets-wrapper { order: 2; }
 }
 
-// Reveal-on-scroll never fires for some of these; keep them visible
-.product-grid-container.scroll-trigger,
-.product-grid .grid__item.scroll-trigger {
-  opacity: 1 !important;
-  transform: none !important;
-  animation: none !important;
-}
-
 // ---------------------------------------------------------------------------
 // Sidebar block titles — "Categories", "Colors"… with grey rule + orange 60px
 // ---------------------------------------------------------------------------

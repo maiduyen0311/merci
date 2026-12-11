@@ -41,6 +41,11 @@ import WishlistPage from './modules/wishlist-page.js';
 import ComparePage from './modules/compare-page.js';
 import McVideoPopup from './modules/mc-video-popup.js';
 import { McArt } from './modules/mc-art.js';
+import Reveal from './modules/reveal.js';
+import VideoPoster from './modules/video-poster.js';
+import RelatedProducts from './modules/related-products.js';
+import AddressBook from './modules/address-book.js';
+import SearchBox from './modules/search-box.js';
 import './modules/tm-scroller.js'; // defines <tm-scroller>
 import { formatMoney } from './modules/money.js';
 
@@ -90,6 +95,11 @@ const initThemeScripts = () => {
   ComparePage.init();
   McVideoPopup.init();
   McArt.init();
+  Reveal.init();
+  VideoPoster.init();
+  RelatedProducts.init();
+  AddressBook.init();
+  SearchBox.init();
 };
 
 const onReady = (fn) => {

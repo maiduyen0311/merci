@@ -2,6 +2,39 @@
 // --header-top-bg, --header-top-text: Theme Editor via header-top.liquid
 // Default bg (#dc5414) gives ~7.8:1 contrast vs white text → WCAG AAA pass.
 // Earlier #e85d04 was ~3.67:1 — failing WCAG AA at 13px small text.
+
+// Language / currency pickers: what every header layout shares (top bar, centred header, mobile drawer);
+// each layout below sets its own position, size and colours.
+.header-top__dropdown {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.header-top__list {
+  position: relative;
+  overflow-y: auto;
+  width: max-content;
+  min-width: 12rem;
+  max-width: 25.5rem;
+  max-height: 20.5rem;
+}
+
+.header-top__item {
+  position: relative;
+}
+
+// the language button is a 4rem-high target with room on both sides (the mobile drawer sets its own)
+.header-top__localization .header-top__selector {
+  height: 4rem;
+  padding: 0 1.5rem;
+}
+
+.header-top__option {
+  line-height: calc(1 + 0.8 / var(--font-body-scale, 1));
+  word-break: break-word;
+}
+
 .header-top {
   --header-top-gutter-x: 1.2rem;
   --header-top-gutter-y: 0.5rem;
@@ -118,13 +151,6 @@
     position: relative;
   }
 
-  .localization-form {
-    display: inline-flex;
-    margin: 0;
-    padding: 0;
-  }
-
-  .disclosure__button.localization-form__select,
   &__selector {
     position: relative;
     display: inline-flex;
@@ -166,29 +192,8 @@
       outline: none;
       box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.85);
     }
-
-    // Dawn's `.localization-form__select::after` paints a 1px dark ring
-    // (`box-shadow: 0 0 0 1px rgba(color-foreground, .55)`) intended as a
-    // form-input border on light backgrounds. On our orange header-top it
-    // reads as a stray black box around the picker. Suppress the ::after
-    // (and its `:hover` / `:focus-visible` variants) inside header-top.
-    &::after,
-    &::before {
-      display: none;
-    }
   }
 
-  // Also belt-and-braces for any `.localization-form__select` not caught by
-  // the selector above (currency disclosure button uses the same Dawn classes).
-  .localization-form__select::after,
-  .localization-form__select::before,
-  .localization-form__select:hover.localization-form__select::after,
-  .localization-form__select:focus-visible.localization-form__select::after {
-    display: none !important;
-    box-shadow: none !important;
-  }
-
-  .localization-form__select .icon-caret,
   &__chevron .icon-caret {
     position: static;
     right: auto;
@@ -225,7 +230,7 @@
     line-height: 0;
   }
 
-  .disclosure__list-wrapper#{&}__dropdown,
+  #{&}__dropdown,
   .header-top-currency__dropdown {
     position: absolute;
     bottom: auto;
@@ -248,7 +253,7 @@
     letter-spacing: 0;
     pointer-events: auto;
 
-    .disclosure__list {
+    .header-top__list {
       position: static;
       max-height: 240px;
       max-width: none;
@@ -259,11 +264,11 @@
       list-style: none;
     }
 
-    .disclosure__item {
+    .header-top__item {
       margin: 0;
     }
 
-    .disclosure__link {
+    .header-top__option {
       display: flex;
       align-items: center;
       gap: 8px;

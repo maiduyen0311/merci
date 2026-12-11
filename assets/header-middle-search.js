@@ -3,7 +3,7 @@
 // ignore q, so the shopper got the whole collection. The form now always goes to /search with
 // ?category=<handle>; the search page keeps only products of that collection
 // (common/js/modules/search-category.js) and the predictive dropdown filters the same way
-// (assets/predictive-search.js applyCategory). An empty category is left out of the URL.
+// (common/js/modules/search-box.js filterByCategory). An empty category is left out of the URL.
 // No keyword + a category → the collection page itself.
 (() => {
   document.querySelectorAll('.header-middle__search-form[data-search-url]').forEach((form) => {

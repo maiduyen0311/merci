@@ -542,7 +542,7 @@ $mobile-break: 991.98px;
 
     header-top-dropdown,
     .header-top__picker,
-    .disclosure {
+    .header-top__disclosure {
       display: block;
       margin: 0;
       padding: 0;
@@ -592,7 +592,7 @@ $mobile-break: 991.98px;
       transform: rotate(180deg);
     }
 
-    // Dawn's .disclosure__list-wrapper floats above the button — open inline instead
+    // the list opens inline in the drawer (not floating under the button)
     .header-top__dropdown {
       position: static;
       inset: auto;
@@ -606,12 +606,12 @@ $mobile-break: 991.98px;
       transform: none;
     }
 
-    .disclosure__list {
+    .header-top__list {
       margin: 0;
       padding: 0;
     }
 
-    .disclosure__link {
+    .header-top__option {
       display: flex;
       align-items: center;
       gap: 8px;

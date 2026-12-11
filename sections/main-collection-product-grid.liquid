@@ -196,13 +196,10 @@
       {%- endif -%}
 
       <div
-        class="product-grid-container{% if filter_type == 'vertical' %} col-12 col-lg{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        class="product-grid-container{% if filter_type == 'vertical' %} col-12 col-lg{% endif %}"
         id="ProductGridContainer"
         data-filters-part="results"
         style="--collection-cols: {{ section.settings.columns_desktop | default: 4 }};"
-        {% if settings.animations_reveal_on_scroll %}
-          data-cascade
-        {% endif %}
       >
 
         {%- comment -%}
@@ -312,11 +309,7 @@
                   {%- assign lazy_load = true -%}
                 {%- endif -%}
                 <li
-                  class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                  {% if settings.animations_reveal_on_scroll %}
-                    data-cascade
-                    style="--animation-order: {{ forloop.index }};"
-                  {% endif %}
+                  class="grid__item"
                 >
                   {% render 'card-product',
                     card_product: product,

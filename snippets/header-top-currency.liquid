@@ -101,7 +101,7 @@
       </button>
 
       <div
-        class="disclosure__list-wrapper header-top__dropdown header-top-currency__dropdown"
+        class="header-top__dropdown header-top-currency__dropdown"
         data-dropdown-panel
         data-currency-converter
         data-shop-currency="{{ shop_currency }}"
@@ -109,7 +109,7 @@
         data-note="{{ note | escape }}"
         hidden
       >
-        <ul id="{{ list_id }}" role="list" class="disclosure__list list-unstyled">
+        <ul id="{{ list_id }}" role="list" class="header-top__list list-unstyled">
           {%- for code in converter_codes -%}
             {%- liquid
               assign flag_country = ''
@@ -127,10 +127,10 @@
                 assign flag_country = shop_flag
               endif
             -%}
-            <li class="disclosure__item">
+            <li class="header-top__item">
               <button
                 type="button"
-                class="link disclosure__link focus-inset header-top-currency__option"
+                class="header-top__option header-top-currency__option"
                 data-convert-to="{{ code }}"
                 {% if flag_country != blank %}data-flag="https://cdn.shopify.com/static/images/flags/{{ flag_country }}.svg?width=36"{% endif %}
                 {% if code == shop_currency %}aria-current="true"{% endif %}
@@ -162,22 +162,22 @@
       </button>
 
       <div
-        class="disclosure__list-wrapper header-top__dropdown header-top-currency__dropdown"
+        class="header-top__dropdown header-top-currency__dropdown"
         data-dropdown-panel
         hidden
       >
         {%- assign form_id = list_id | append: '-form' -%}
         {%- form 'localization', id: form_id, class: 'header-top-currency__form' -%}
           <input type="hidden" name="return_to" value="{{ request.path }}">
-          <ul id="{{ list_id }}" role="list" class="disclosure__list list-unstyled">
+          <ul id="{{ list_id }}" role="list" class="header-top__list list-unstyled">
             {%- for c in localization.available_countries -%}
               {%- if picked_codes contains c.iso_code -%}
-                <li class="disclosure__item">
+                <li class="header-top__item">
                   <button
                     type="submit"
                     name="country_code"
                     value="{{ c.iso_code }}"
-                    class="link disclosure__link focus-inset header-top-currency__option"
+                    class="header-top__option header-top-currency__option"
                     {% if c.currency.iso_code == current_currency %}
                       aria-current="true"
                     {% endif %}

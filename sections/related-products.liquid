@@ -17,8 +17,9 @@
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <product-recommendations
-    class="related-products container d-block section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+  <div
+    data-related-products
+    class="related-products container d-block section-{{ section.id }}-padding isolate"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}
     data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}"
     data-section-id="{{ section.id }}"
     data-product-id="{{ product.id }}"
@@ -72,7 +73,7 @@
       </ul>
       </tm-scroller>
     {%- endif -%}
-  </product-recommendations>
+  </div>
   {% if section.settings.image_shape == 'arch' %}
     {% render 'mask-arch' %}
   {%- endif -%}

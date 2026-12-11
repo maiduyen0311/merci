@@ -1,7 +1,6 @@
 {%- comment -%}
   Address form fields (Bootstrap row) shared by the "add" and "edit" forms in
-  sections/main-addresses.liquid. IDs follow Dawn's customer.js contract:
-  AddressCountry{suffix} / AddressProvince{suffix} / AddressProvinceContainer{suffix}.
+  sections/main-addresses.liquid. The country select fills the province select (common/js/modules/address-book.js).
 
   Accepts:
     - form: {object} The customer_address form object
@@ -42,13 +41,14 @@
         name="address[country]"
         data-default="{{ form.country }}"
         autocomplete="country"
-        {% unless is_new %}data-address-country-select data-form-id="{{ form.id }}"{% endunless %}
+        data-address-country
+        data-province="AddressProvince{{ suffix }}"
       >
         {{ all_country_option_tags }}
       </select>
     </div>
   </div>
-  <div class="col-12 col-md-6" id="AddressProvinceContainer{{ suffix }}" style="display: none">
+  <div class="col-12 col-md-6" data-province-field hidden>
     <label class="tm-label" for="AddressProvince{{ suffix }}">{{ 'customer.addresses.province' | t }}</label>
     <div class="tm-select">
       <select class="tm-input" id="AddressProvince{{ suffix }}" name="address[province]" data-default="{{ form.province }}" autocomplete="address-level1"></select>
@@ -70,6 +70,6 @@
   </div>
   <div class="col-12 d-flex flex-wrap gap-3 mt-3">
     <button class="tm-btn">{% if is_new %}{{ 'customer.addresses.add' | t }}{% else %}{{ 'customer.addresses.update' | t }}{% endif %}</button>
-    <button type="reset" class="tm-btn tm-btn--outline">{{ 'customer.addresses.cancel' | t }}</button>
+    <button type="reset" class="tm-btn tm-btn--outline" data-address-cancel>{{ 'customer.addresses.cancel' | t }}</button>
   </div>
 </div>
