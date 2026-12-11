@@ -5,11 +5,10 @@
 
 @use 'bootstrap-subset'; // the Bootstrap modules the theme uses (common/scss/_bootstrap-subset.scss), via --load-path=node_modules
 
-// Dawn reset + component primitives (was assets/base.css). `as dawn` avoids
-// namespace clash with the theme `_base.scss` below (both filenames are "base").
-@use 'layout/base' as dawn;
+// Element defaults and helpers (common/scss/_foundation.scss)
+@use 'foundation';
 
-// Theme typography & resets — after Bootstrap + Dawn so our body/heading rules win
+// Theme typography & resets — after Bootstrap + the foundation so our body/heading rules win
 @use 'base';
 
 // Layout
@@ -73,7 +72,7 @@
 @use 'section/recently-viewed';
 @use 'section/wishlist-page';
 @use 'section/compare-page';
-@use 'section/generic-sections';
+@use 'section/mc-generic';
 @use 'section/pages';
 @use 'section/account';
 @use 'section/blog';
@@ -89,3 +88,6 @@
 @use 'section/faq';
 @use 'section/comparison-table';
 @use 'section/mc-pages';
+
+// Section padding settings (template sections) — keep last
+@use 'section-padding';

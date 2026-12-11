@@ -1,0 +1,49 @@
+{%- comment -%}
+  Merci — colour dots under a product card (snippets/card-product.liquid), first four colours of the product's
+  "Color" / "Colour" option. Each dot carries the first variant of that colour for
+  common/js/modules/swatch-hover.js: data-variant-image (card image to show), data-variant-price / -compare / -pct
+  (price line) and data-variant-available (sold-out state).
+  Parameter: product.
+{%- endcomment -%}
+{%- liquid
+  assign color_option = nil
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == 'color' or option_name == 'colour'
+      assign color_option = option
+      break
+    endif
+  endfor
+-%}
+{%- if color_option != nil -%}
+  {%- assign color_index = color_option.position | minus: 1 -%}
+  <div class="card-product__swatches" role="list" aria-label="{{ color_option.name | escape }}">
+    {%- for value in color_option.values limit: 4 -%}
+      {%- liquid
+        assign match = nil
+        for v in product.variants
+          if v.options[color_index] == value
+            assign match = v
+            break
+          endif
+        endfor
+      -%}
+      <span
+        class="card-product__swatch-item"
+        role="listitem"
+        data-value="{{ value | escape }}"
+        {%- if match != nil %}
+          {%- if match.featured_image != blank %} data-variant-image="{{ match.featured_image | image_url: width: 600 }}"{% endif %}
+          {%- assign match_price = match.price | money %} data-variant-price="{{ match_price | escape }}"
+          {%- if match.compare_at_price > match.price -%}
+            {%- assign match_was = match.compare_at_price | money -%}
+            {%- assign match_off = match.compare_at_price | minus: match.price | times: 100 | divided_by: match.compare_at_price %}
+            data-variant-compare="{{ match_was | escape }}" data-variant-pct="-{{ match_off }}%"
+          {%- endif %} data-variant-available="{{ match.available }}"
+        {%- endif -%}
+      >
+        {%- render 'swatch', swatch: value.swatch, shape: 'round', name: value -%}
+      </span>
+    {%- endfor -%}
+  </div>
+{%- endif -%}

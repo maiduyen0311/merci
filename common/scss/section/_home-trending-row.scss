@@ -124,7 +124,7 @@
     list-style: none;
   }
 
-  // Override Dawn's .grid__item width / max-width / flex which would otherwise
+  // Override the flex .grid__item width / max-width (_foundation.scss) which would otherwise
   // collapse the cards into ~50px-wide strips inside our CSS grid.
   .home-trending-row__product-item,
   .home-trending-row__product-grid > .grid__item {

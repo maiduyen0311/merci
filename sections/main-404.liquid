@@ -4,23 +4,13 @@
 {%- endcomment -%}
 
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
+  #shopify-section-{{ section.id }} { --section-pt: {{ section.settings.padding_top }}px; --section-pb: {{ section.settings.padding_bottom }}px; }
 {%- endstyle -%}
 
 {%- assign crumb = 'templates.404.title' | t -%}
 {% render 'page-breadcrumb', current: crumb %}
 
-<div class="container tm-page tm-404 section-{{ section.id }}-padding">
+<div class="container tm-page tm-404 mc-pad">
   <div class="row justify-content-center text-center">
     <div class="col-12 col-md-10 col-lg-7">
       <p class="tm-404__code" aria-hidden="true">{{ 'templates.404.subtext' | t }}</p>
@@ -122,7 +112,7 @@
     },
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "Section padding"
     },
     {
       "type": "range",
@@ -131,7 +121,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
+      "label": "Top padding",
       "default": 60
     },
     {
@@ -141,7 +131,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
+      "label": "Bottom padding",
       "default": 80
     }
   ]

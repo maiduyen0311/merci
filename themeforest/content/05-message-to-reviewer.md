@@ -18,8 +18,8 @@ Thank you for the detailed review. Every point is addressed in this upload:
 3. Features in the description — the back-in-stock form, virtual try-on, shoppable videos and shop the look are
    now part of the theme download (Theme settings → Back-in-stock form / Virtual try-on, sections "Shoppable
    videos" and "Shop the look"). Nothing in the description or documentation is sold separately.
-4. Obfuscated code — assets/common.js, assets/addon-*.js and every CSS file (incl.
-   assets/component-localization-form.css) are now built readable: not minified, with the original comments.
+4. Obfuscated code — assets/common.js, assets/addon-*.js and every CSS file are now built readable: not
+   minified, with the original comments.
 5. Add-on integration — documentation chapter "How the extra features plug in" (files, settings, where they
    render, the variant event), plus one set-up chapter per feature, all inside documentation/index.html.
 6. Troubleshooting — new documentation chapter (upload errors, theme preview errors, missing sections / blocks,
@@ -27,9 +27,19 @@ Thank you for the detailed review. Every point is addressed in this upload:
 7. Support — through the item's Support tab only. theme_support_url points to Envato, the documentation and the
    README send buyers to the Support tab; our own ticket page is no longer a support route.
 8. Paid services — removed from the documentation, the description and the theme files.
-9. Dawn licence — {{DAWN_ANSWER}}
-10. Languages — the documentation now lists the complete languages (English, German, French) and the 28
-    languages that are only partly translated / ready for translation, with the share translated for each.
+9. Dawn licence — the theme no longer contains any Dawn code, so the Dawn licence no longer applies and its file
+   is removed from the package. Everything that came from Dawn was rewritten as our own code with the same
+   look and features: the JavaScript (global.js, pubsub.js and all Dawn web components are gone; the theme runs
+   on its own vanilla modules in assets/common.js), the cart, filters and sort, search, product card, price,
+   pagination, password and gift card pages, the generic sections, the base stylesheet (Dawn's base.css and
+   component CSS are removed; common/scss/_foundation.scss replaces them), the theme settings (Dawn's
+   typography, badge, card and hover settings are removed) and the storefront text (see point 10). What
+   remains in common with Dawn is Shopify's platform itself: Liquid objects and filters, form field names,
+   JSON templates and the section / colour scheme schema format. Third-party code in the download: the
+   Bootstrap 5 grid and utilities (MIT) and the Mandali font (SIL OFL); both licences are in licenses/.
+10. Languages — the theme now ships three storefront languages, English, German and French, each complete and
+    written by us; the partly translated locale files were removed. The documentation and the description say so
+    and explain how a store adds any other language in Edit default theme content.
 11. Package — the main file contains merci-theme-v{{VERSION}}.zip (zipped), the documentation, licences and a
     README.txt with the package contents and installation steps; the documentation also explains what to do if a
     computer unzips the inner zip automatically.

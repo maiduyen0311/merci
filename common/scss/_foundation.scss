@@ -1,0 +1,307 @@
+// Merci — foundation: element defaults and small helpers the markup relies on.
+// Loaded after the Bootstrap subset and before _base.scss (typography, links, containers).
+// Colours come from the colour scheme variables written by snippets/theme-styles.liquid:
+// --color-foreground / --color-background as "r,g,b" lists, --gradient-background as a colour or gradient.
+
+$mc-fg: var(--color-foreground);
+$mc-bg: var(--color-background);
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+.hidden { display: none !important; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  word-wrap: normal !important;
+
+  &--inline { margin: 0; height: 1em; }
+}
+
+.overflow-hidden { overflow: hidden; }
+.isolate { position: relative; z-index: 0; }
+.list-unstyled { margin: 0; padding: 0; list-style: none; }
+.left { text-align: left; }
+.light { opacity: 0.7; }
+.focus-none { outline: 0 !important; box-shadow: none !important; }
+
+@media (prefers-reduced-motion) {
+  .motion-reduce { transition: none !important; animation: none !important; }
+}
+
+// Empty wrappers (a block whose setting is blank) take no room
+div:empty,
+p:empty,
+ul:empty { display: none; }
+
+// ── Skip link: hidden until it gets keyboard focus ────────────────────────
+.skip-to-content-link:focus {
+  z-index: 9999;
+  position: inherit;
+  width: auto;
+  height: auto;
+  padding: 1.2rem 2.4rem;
+  overflow: auto;
+  clip: auto;
+  background: #fff;
+  color: var(--color-text, #332c2c);
+  font-size: 1.6rem;
+}
+
+// ── Focus and selection ────────────────────────────────────────────────────
+*:focus { outline: 0; box-shadow: none; }
+
+*:focus-visible {
+  outline: 0.2rem solid rgba($mc-fg, 0.5);
+  outline-offset: 0.3rem;
+  box-shadow: 0 0 0 0.3rem rgb($mc-bg), 0 0 0.5rem 0.4rem rgba($mc-fg, 0.3);
+}
+
+::selection { background-color: rgba($mc-fg, 0.2); }
+
+// ── Text ───────────────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5,
+.h1, .h2, .h3, .h4, .h5 { word-break: break-word; }
+
+h5,
+.h5 {
+  font-size: 1.3rem;
+  @media screen and (min-width: 750px) { font-size: 1.4rem; }
+}
+
+.caption {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  letter-spacing: 0.07rem;
+  @media screen and (min-width: 750px) { font-size: 1.3rem; }
+}
+
+.caption-large { font-size: 1.4rem; line-height: 1.5; letter-spacing: 0.04rem; }
+
+blockquote {
+  padding-left: 1rem;
+  border-left: 0.2rem solid rgba($mc-fg, 0.2);
+  color: rgba($mc-fg, 0.75);
+  font-style: italic;
+  @media screen and (min-width: 750px) { padding-left: 1.5rem; }
+}
+
+table:not([class]) {
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-style: hidden;
+  box-shadow: 0 0 0 0.1rem rgba($mc-fg, 0.2);
+  font-size: 1.5rem;
+
+  td, th { padding: 1em; border: 0.1rem solid rgba($mc-fg, 0.2); }
+}
+
+// ── Links ──────────────────────────────────────────────────────────────────
+a:not([href]) { cursor: not-allowed; }
+
+.full-unstyled-link { display: block; color: currentColor; text-decoration: none; }
+
+.link {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgb(var(--color-link, #{$mc-fg}));
+  font-family: inherit;
+  font-size: 1.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+  cursor: pointer;
+}
+
+.underlined-link {
+  color: rgba(var(--color-link, #{$mc-fg}), 0.85);
+  text-underline-offset: 0.3rem;
+  text-decoration-thickness: 0.1rem;
+  transition: text-decoration-thickness 100ms ease;
+
+  &:hover { color: rgb(var(--color-link, #{$mc-fg})); text-decoration-thickness: 0.2rem; }
+}
+
+.icon-arrow { width: 1.5rem; }
+
+@media screen and (forced-colors: active) {
+  .icon { color: CanvasText; fill: CanvasText !important; }
+}
+
+// ── Disclosure and form bits ───────────────────────────────────────────────
+summary { position: relative; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+details > * { box-sizing: border-box; }
+
+input[type='checkbox'] { display: inline-block; width: auto; margin-right: 0.5rem; }
+
+// ── Rich text (product descriptions, pages, articles) ─────────────────────
+.rte {
+  &::after { content: ''; display: block; clear: both; }
+  > *:first-child { margin-top: 0; }
+  > *:last-child { margin-bottom: 0; }
+
+  table { table-layout: fixed; }
+  @media screen and (min-width: 750px) {
+    table td { padding-left: 1.2rem; padding-right: 1.2rem; }
+  }
+
+  ul { padding-left: 2rem; list-style-position: inside; }
+  li { list-style: inherit; }
+  li:last-child { margin-bottom: 0; }
+}
+
+// ── Colour scheme background on <body> ────────────────────────────────────
+.gradient {
+  background: rgb($mc-bg);
+  background: var(--gradient-background);
+  background-attachment: fixed;
+}
+
+// ── Media boxes (card images, galleries) ──────────────────────────────────
+.media {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background-color: rgba($mc-fg, 0.1);
+
+  &--transparent { background-color: transparent; }
+
+  > *:not(.zoom):not(.deferred-media__poster-button) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+  }
+
+  > img {
+    object-fit: cover;
+    object-position: center center;
+    transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+// Box that keeps an aspect ratio given as --ratio-percent (height / width × 100%)
+.ratio {
+  display: flex;
+  position: relative;
+  align-items: stretch;
+
+  &::before { content: ''; width: 0; height: 0; padding-bottom: var(--ratio-percent); }
+}
+
+// ── Product grids (collection, search, trending) ──────────────────────────
+// Gaps: Theme settings → Layout → grid spacing (--mc-grid-x / --mc-grid-y, halved on phones)
+.grid {
+  --mc-gap-x: calc(var(--mc-grid-x, 8px) / 2);
+  --mc-gap-y: calc(var(--mc-grid-y, 8px) / 2);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--mc-gap-x);
+  row-gap: var(--mc-gap-y);
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+
+  &:last-child { margin-bottom: 0; }
+
+  @media screen and (min-width: 750px) {
+    --mc-gap-x: var(--mc-grid-x, 8px);
+    --mc-gap-y: var(--mc-grid-y, 8px);
+  }
+}
+
+.grid__item {
+  flex: 1 0 auto;
+  width: calc(25% - var(--mc-gap-x) * 3 / 4);
+  max-width: calc(50% - var(--mc-gap-x) / 2);
+}
+
+// Column count classes from section settings: grid--<n>-col-tablet-down (1–2), grid--<n>-col-desktop (1–6)
+@media screen and (max-width: 989px) {
+  .grid--1-col-tablet-down .grid__item { width: 100%; max-width: 100%; }
+  .grid--2-col-tablet-down .grid__item { width: calc(50% - var(--mc-gap-x) / 2); }
+}
+
+@media screen and (min-width: 990px) {
+  @for $n from 1 through 6 {
+    .grid--#{$n}-col-desktop .grid__item {
+      width: calc(100% / #{$n} - var(--mc-gap-x) * #{$n - 1} / #{$n});
+      max-width: calc(100% / #{$n} - var(--mc-gap-x) * #{$n - 1} / #{$n});
+    }
+  }
+}
+
+// Collection grid without the sidebar: centred at the page width
+.collection--contained {
+  max-width: var(--mc-page-width, 120rem);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  @media screen and (min-width: 750px) { padding: 0 5rem; }
+}
+
+.collection-empty { margin-bottom: 3rem; text-align: center; }
+
+.collection-empty__title {
+  margin: 4rem 0;
+  @media screen and (min-width: 990px) { margin: 2rem 0; }
+}
+
+// ── Sections ───────────────────────────────────────────────────────────────
+// Theme settings → Layout → space between sections (--mc-section-gap, 70% on phones, at least 20px)
+.section + .section {
+  margin-top: var(--mc-section-gap-mobile, 0px);
+  @media screen and (min-width: 750px) { margin-top: var(--mc-section-gap, 0px); }
+}
+
+// Header group stacking: the header sits above everything after it, sections before it stay below
+.shopify-section-group-header-group { z-index: 4; }
+.section-header.shopify-section-group-header-group { z-index: 3; }
+.section-header ~ .shopify-section-group-header-group { z-index: initial; }
+
+.header-wrapper { display: block; position: relative; background-color: rgb($mc-bg); }
+
+// ── Badge (text pill) ──────────────────────────────────────────────────────
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1.3rem 0.6rem;
+  border: 1px solid rgba($mc-fg, 0.1);
+  border-radius: 4rem;
+  background-color: rgb($mc-bg);
+  color: rgb($mc-fg);
+  font-size: 1.3rem;
+  line-height: 1;
+  letter-spacing: 0.1rem;
+  text-align: center;
+  word-break: break-word;
+}
+
+// ── Loading spinner (snippets/loading-spinner.liquid, quick view) ─────────
+.spinner { animation: mc-spin 1.4s linear infinite; }
+
+.path {
+  transform-origin: center;
+  stroke: rgb($mc-fg);
+  stroke-dasharray: 280;
+  stroke-dashoffset: 0;
+  animation: mc-spinner-dash 1.4s ease-in-out infinite;
+  @media screen and (forced-colors: active) { stroke: CanvasText; }
+}
+
+@keyframes mc-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(270deg); }
+}
+
+@keyframes mc-spinner-dash {
+  0% { stroke-dashoffset: 280; }
+  50% { transform: rotate(135deg); stroke-dashoffset: 75; }
+  100% { transform: rotate(450deg); stroke-dashoffset: 280; }
+}

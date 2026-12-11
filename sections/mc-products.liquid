@@ -31,7 +31,6 @@
         {% render 'card-product',
           card_product: product,
           media_aspect_ratio: section.settings.image_ratio,
-          show_secondary_image: section.settings.show_secondary_image,
           show_rating: section.settings.show_rating,
           show_discount_badge: true,
           show_metafield_badge: true,
@@ -96,56 +95,169 @@
   "tag": "div",
   "class": "section-mc-products",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-    { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "Trending" },
-    { "type": "collection", "id": "collection", "label": "Collection" },
-    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 24, "step": 1, "default": 8 },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Heading",
+      "default": "Trending"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 8
+    },
     {
       "type": "select",
       "id": "layout",
       "label": "Layout",
       "options": [
-        { "value": "carousel", "label": "Carousel" },
-        { "value": "grid", "label": "Grid" }
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
       ],
       "default": "carousel"
     },
-    { "type": "range", "id": "columns_desktop", "label": "Products per row on desktop", "min": 2, "max": 6, "step": 1, "default": 4 },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Products per row on desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
     {
       "type": "select",
       "id": "columns_mobile",
       "label": "Products per row on mobile",
       "options": [
-        { "value": "1", "label": "1" },
-        { "value": "2", "label": "2" }
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
       ],
       "default": "2"
     },
-    { "type": "header", "content": "Product cards" },
+    {
+      "type": "header",
+      "content": "Product cards"
+    },
     {
       "type": "select",
       "id": "image_ratio",
       "label": "Image ratio",
       "options": [
-        { "value": "adapt", "label": "Adapt to image" },
-        { "value": "portrait", "label": "Portrait" },
-        { "value": "square", "label": "Square" }
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
       ],
       "default": "portrait"
     },
-    { "type": "checkbox", "id": "show_secondary_image", "label": "Show second image on hover", "default": false },
-    { "type": "checkbox", "id": "show_color_swatches", "label": "Show color swatches", "default": true },
-    { "type": "checkbox", "id": "show_rating", "label": "Show product rating", "default": false, "info": "Shows ratings from a product reviews app." },
-    { "type": "checkbox", "id": "show_auto_new", "label": "NEW badge on products added in the last 30 days", "default": true },
-    { "type": "header", "content": "Button" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Show more" },
-    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the collection." },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 60 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+    {
+      "type": "checkbox",
+      "id": "show_color_swatches",
+      "label": "Show color swatches",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show product rating",
+      "default": false,
+      "info": "Shows ratings from a product reviews app."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_auto_new",
+      "label": "NEW badge on products added in the last 30 days",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Show more"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Defaults to the collection."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
   ],
   "presets": [
-    { "name": "Merci product carousel", "settings": { "title": "Trending", "layout": "carousel" } },
-    { "name": "Merci product grid", "settings": { "title": "New arrival", "layout": "grid", "columns_desktop": 5, "products_to_show": 10 } }
+    {
+      "name": "Merci product carousel",
+      "settings": {
+        "title": "Trending",
+        "layout": "carousel"
+      }
+    },
+    {
+      "name": "Merci product grid",
+      "settings": {
+        "title": "New arrival",
+        "layout": "grid",
+        "columns_desktop": 5,
+        "products_to_show": 10
+      }
+    }
   ]
 }
 {% endschema %}

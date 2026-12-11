@@ -24,7 +24,7 @@ of the main reasons buyers choose one theme over another. Adapt names and links,
 > Yes, if you turn on the style panel: shoppers pick one of up to five palettes you set up (accent, bars, header, footer, logo). You can also keep it off and use one palette.
 
 **Is the theme translated / does it support multiple currencies?**
-> Storefront text is complete in English, German and French; 28 more languages are included partly translated and ready for you to finish in Edit default theme content. Currency / language selectors work with Shopify Markets. Single-currency stores can show converted prices with the built-in display converter.
+> Storefront text comes in English, German and French. Any other language can be added: publish it in Settings → Languages and translate the theme words in Edit default theme content. Currency / language selectors work with Shopify Markets. Single-currency stores can show converted prices with the built-in display converter.
 
 **Does it support product reviews and filters?**
 > Yes. Filters use the free Shopify Search & Discovery app; star ratings work with any reviews app that writes the standard rating metafields (for example Judge.me).

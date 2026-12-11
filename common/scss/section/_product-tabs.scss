@@ -254,7 +254,14 @@
 
 // Related products (sections/related-products.liquid) — <tm-scroller> carousel
 .related-products {
-  padding-block: 50px 30px;
+  // spacing from the section settings (#Related-<id>), three quarters of it on phones
+  padding-top: calc(var(--related-pt, 36px) * 0.75);
+  padding-bottom: calc(var(--related-pb, 36px) * 0.75);
+
+  @media screen and (min-width: 750px) {
+    padding-top: var(--related-pt, 36px);
+    padding-bottom: var(--related-pb, 36px);
+  }
 
   &__heading {
     margin: 0 0 40px;

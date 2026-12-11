@@ -1,5 +1,5 @@
 {% comment %}
-  Product detail. Replaces Dawn's stock main-product.
+  Product detail: gallery, buy box, details, sticky add-to-cart.
   Layout: 2-col (media | info). Settings drive every visible element.
 {% endcomment %}
 
@@ -959,7 +959,7 @@
     }
 
     // Unit price + pickup availability: re-render this section for the variant (Section
-    // Rendering API) and copy both blocks, the same way Dawn refreshes variant data.
+    // Rendering API) and copy both blocks into the page.
     var variantRequest = null;
     function updateVariantBlocks(variant) {
       var url = window.location.pathname + '?variant=' + variant.id + '&section_id={{ section.id }}';

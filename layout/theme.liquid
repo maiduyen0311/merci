@@ -1,50 +1,32 @@
 <!doctype html>
-<html class="js" lang="{{ request.locale.iso_code }}">
+<html lang="{{ request.locale.iso_code }}">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="">
-    <link rel="canonical" href="{{ canonical_url }}">
+    {%- render 'head-meta' -%}
 
-    {%- if settings.favicon != blank -%}
-      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
-    {%- else -%}
-      {%- comment -%} default Merci mark, so browsers do not request a missing /favicon.ico {%- endcomment -%}
-      <link rel="icon" type="image/svg+xml" href="{{ 'mc-favicon.svg' | asset_url }}">
+    {%- if settings.font_source != 'merci' -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endif -%}
 
-    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- endunless -%}
-
-    {%- comment -%}
-      Merci — default font Mandali is bundled (assets/mc-mandali-latin.woff2, preloaded below).
-      Theme settings → Merci — Typography → "Fonts selected below" switches to font_picker
-      fonts served by Shopify's font CDN (@font-face emitted in snippets/theme-styles.liquid).
-    {%- endcomment -%}
-
-
     {%- liquid
-      # Theme settings → Logo → "Store name on the storefront" can replace the store name
+      # Theme settings → Logo → "Store name on the storefront" can stand in for the store name
       assign store_name = settings.store_display_name | default: shop.name
-      assign title_text = page_title
-      if title_text == shop.name
-        assign title_text = store_name
+      assign tab_title = page_title
+      if tab_title == shop.name
+        assign tab_title = store_name
       endif
+      if current_tags
+        assign tag_text = current_tags | join: ', '
+        assign tab_title = tab_title | append: ' – ' | append: tag_text
+      endif
+      if current_page != 1
+        assign page_word = 'general.pagination.page' | t: number: current_page
+        assign tab_title = tab_title | append: ' – ' | append: page_word
+      endif
+      unless tab_title contains store_name
+        assign tab_title = tab_title | append: ' – ' | append: store_name
+      endunless
     -%}
-    <title>
-      {{ title_text }}
-      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless title_text contains store_name %} &ndash; {{ store_name }}{% endunless -%}
-    </title>
-
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
-
-    {% render 'meta-tags' %}
+    <title>{{ tab_title }}</title>
 
     {{ content_for_header }}
 
@@ -87,14 +69,13 @@
     </script>
   </head>
 
-  <body class="gradient{% if settings.corner_style == 'square' %} tm-corners-square{% endif %}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
-    <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+  <body class="gradient{% if settings.corner_style == 'square' %} tm-corners-square{% endif %}">
+    <a class="skip-to-content-link visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
 
     {%- comment -%}
-      Mini cart dropdown — Dawn's <cart-drawer> restyled
-      as a dropdown under the header cart icon. Not rendered on /cart itself.
+      Mini cart: a dropdown under the header cart icon (snippets/cart-drawer.liquid). Not rendered on /cart itself.
     {%- endcomment -%}
     {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
       {%- render 'cart-drawer' -%}
@@ -119,10 +100,6 @@
     {%- render 'back-to-top' -%}
     {%- render 'style-switcher' -%}
 
-    <ul hidden>
-      <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
-      <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>
-    </ul>
 
     {%- render 'quick-view-modal' -%}
     {%- render 'cookie-banner' -%}

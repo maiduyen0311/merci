@@ -1,0 +1,21 @@
+{%- comment -%}
+  Merci — line icons of the product card buttons (snippets/card-product.liquid).
+  name: 'eye' (quick view) | 'cart' (add to cart) | 'bag' (add to cart, hover bar) | 'compare'
+  size: px (default 20 — compare 18); stroke: line width (default 1.6 — compare 1.8)
+{%- endcomment -%}
+{%- liquid
+  assign px = size | default: 20
+  assign line = stroke | default: '1.6'
+  if name == 'compare'
+    assign px = size | default: 18
+    assign line = stroke | default: '1.8'
+  endif
+-%}
+<svg viewBox="0 0 24 24" width="{{ px }}" height="{{ px }}" fill="none" stroke="currentColor" stroke-width="{{ line }}" {% if name == 'cart' or name == 'compare' %}stroke-linecap="round" {% endif %}{% if name != 'eye' %}stroke-linejoin="round" {% endif %}aria-hidden="true">
+  {%- case name -%}
+    {%- when 'eye' -%}<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+    {%- when 'cart' -%}<path d="M3 4h2l2.4 11h11.2L21 8H6.2"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>
+    {%- when 'bag' -%}<path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l4-6 4 6M9 13v4M12 13v4M15 13v4"/>
+    {%- when 'compare' -%}<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>
+  {%- endcase -%}
+</svg>

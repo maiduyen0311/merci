@@ -882,7 +882,7 @@
 
 // =============================================================================
 // Cart page: steps strip + two-column layout (items | sticky summary card)
-// The two Dawn sections stay separate; `main` becomes the grid when the cart has items.
+// Items and footer are two sections; `main` becomes the grid when the cart has items.
 // =============================================================================
 .mc-cart-steps__list {
   display: flex;

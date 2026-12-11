@@ -4,8 +4,8 @@
 // `.home-hero__slider`. A single-row, single-visible, autoplay+dots+arrows
 // slider is ~120 lines of vanilla JS — pulling in a library would cost more
 // in bundle size than it saves in code. The former `.slideshow` selector
-// belonged to Dawn's own `<slideshow-component>` Web Component (which has
-// its own JS); our jQuery init was double-binding it. The former `.carousel`
+// belonged to an older slideshow element with its own script, which this
+// init was double-binding. The former `.carousel`
 // selector wasn't used in any Liquid markup. Both are now dropped.
 //
 // DOM contract (sections/home-hero.liquid):

@@ -4,8 +4,7 @@
 //
 
 // ---------------------------------------------------------------------------
-// Card layout — self-contained (the theme no longer loads Dawn's
-// component-card / price / rating / swatch CSS). Borderless card, product image centred on white,
+// Card layout — every card style lives here (card, price, rating, swatches). Borderless card, product image centred on white,
 // then stars → title → price (sale orange + struck compare) → colour dots.
 // ---------------------------------------------------------------------------
 .card-wrapper {
@@ -26,11 +25,11 @@
     border: 0;
   }
 
-  // Image box (Dawn .ratio trick: padding-bottom from --ratio-percent)
+  // Image box: height from padding-bottom = --ratio-percent (.ratio in _foundation.scss)
   .card__inner {
     position: relative;
     width: 100%;
-    background: transparent; // drop Dawn colour-scheme fill (grey side bars)
+    background: transparent; // no colour-scheme fill behind the image (grey side bars)
 
     &.ratio::before {
       content: '';
@@ -38,7 +37,7 @@
       padding-bottom: var(--ratio-percent, 100%);
     }
 
-    // Duplicate title/badge block Dawn renders inside the media box — not used
+    // Title/badge copy inside the media box — not used
     > .card__content { display: none; }
   }
 
@@ -517,7 +516,7 @@ $card-bar-gap: 14px; // space between the swatches and the bar
 
 .card-product__swatch-item {
   // Hover/click swatch → JS sets `[data-card-image] img` src to
-  // `data-variant-image`. Sit above Dawn's full-card link overlay
+  // `data-variant-image`. Sit above the card's full-size link overlay
   // (`a.full-unstyled-link::after` → z-index: 1) so the click hits the
   // swatch instead of bubbling up to the product-page link.
   position: relative;
@@ -718,4 +717,23 @@ $card-bar-gap: 14px; // space between the swatches and the bar
   transform: none;
   font-size: 1.3rem;
   font-weight: 400;
+}
+
+// Vendor line (show_vendor) and the editor's placeholder card (no product picked)
+.card-product__vendor {
+  color: var(--color-text-muted, #767676);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card-wrapper .card__media .media { background: transparent; }
+
+.card-product__placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.04);
+  fill: rgba(0, 0, 0, 0.25);
 }

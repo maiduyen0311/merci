@@ -20,7 +20,9 @@ const load = (p) => {
   return JSON.parse(raw.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
 };
 const schema = load('config/settings_schema.json');
-const tr = load('locales/en.default.schema.json');
+// Schema labels are plain English; a "t:" key only appears if a translated schema file is added later
+const trFile = 'locales/en.default.schema.json';
+const tr = fs.existsSync(path.join(ROOT, trFile)) ? load(trFile) : {};
 const info = schema.find((g) => g.name === 'theme_info') || {};
 const VERSION = info.theme_version || '1.0.0';
 const DEMO_ONLY_SECTIONS = [];
@@ -98,7 +100,7 @@ const sectionRef = sections.map((s) => `
 
 // ---------------------------------------------------------------------------------------------------------
 // Storefront languages: share of the theme's storefront strings that differ from English, per locale file
-const LANG_NAMES = { bg: 'Bulgarian', cs: 'Czech', da: 'Danish', de: 'German', el: 'Greek', es: 'Spanish', fi: 'Finnish', fr: 'French', hr: 'Croatian', hu: 'Hungarian', id: 'Indonesian', it: 'Italian', ja: 'Japanese', ko: 'Korean', lt: 'Lithuanian', nb: 'Norwegian (Bokmål)', nl: 'Dutch', pl: 'Polish', 'pt-BR': 'Portuguese (Brazil)', 'pt-PT': 'Portuguese (Portugal)', ro: 'Romanian', ru: 'Russian', sk: 'Slovak', sl: 'Slovenian', sv: 'Swedish', th: 'Thai', tr: 'Turkish', vi: 'Vietnamese', 'zh-CN': 'Chinese (Simplified)', 'zh-TW': 'Chinese (Traditional)' };
+const LANG_NAMES = { de: 'German', fr: 'French' };
 const flat = (o, p = '', a = {}) => { for (const [k, v] of Object.entries(o)) { const q = p ? `${p}.${k}` : k; if (v && typeof v === 'object') flat(v, q, a); else a[q] = v; } return a; };
 const EN = flat(load('locales/en.default.json'));
 const LANGS = fs.readdirSync(path.join(ROOT, 'locales')).filter((f) => /^[a-zA-Z-]+\.json$/.test(f)).map((file) => {
@@ -107,8 +109,6 @@ const LANGS = fs.readdirSync(path.join(ROOT, 'locales')).filter((f) => /^[a-zA-Z
   return { code, name: LANG_NAMES[code] || code, pct: Math.round((100 * done) / keys.length) };
 }).sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name));
 const COMPLETE = LANGS.filter((l) => l.pct >= 90); // the rest: same words as English for brand, size and unit names
-const PARTIAL = LANGS.filter((l) => l.pct < 90);
-const langList = (list) => list.map((l) => `${esc(l.name)} (${l.pct}%)`).join(', ');
 
 // ---------------------------------------------------------------------------------------------------------
 // Guide (written for store owners)
@@ -120,7 +120,7 @@ const GUIDE = [
       <ul class="facts">
         <li><b>Version</b> ${VERSION}</li>
         <li><b>Shopify</b> Online Store 2.0 — sections and blocks on every page, app blocks, metafields</li>
-        <li><b>Languages</b> storefront text complete in English, ${COMPLETE.map((l) => esc(l.name)).join(' and ')}; ${PARTIAL.length} more languages are partly translated and ready for you to finish — see <a href="#translations">Languages</a></li>
+        <li><b>Languages</b> storefront text in English, ${COMPLETE.map((l) => esc(l.name)).join(' and ')} — any other language can be added in the theme editor, see <a href="#translations">Languages</a></li>
         <li><b>Browsers</b> latest Chrome, Edge, Firefox, Safari (macOS + iOS), Samsung Internet</li>
       </ul>
       ${VIDEOS.embed('tour')}
@@ -135,7 +135,7 @@ const GUIDE = [
       <ul>
         <li><code>merci-theme-v${VERSION}.zip</code> — the theme, ready to upload to Shopify as it is.</li>
         <li><code>documentation/</code> — this guide (open <code>index.html</code>; it works offline).</li>
-        <li><code>licenses/</code> — third-party licences (Shopify Dawn, Mandali font).</li>
+        <li><code>licenses/</code> — third-party licences (Bootstrap, Mandali font).</li>
         <li><code>README.txt</code> — package contents and the installation steps.</li>
       </ul>
       <p>Some computers unzip files inside a download automatically. If you see a <code>merci-theme-v${VERSION}</code> <i>folder</i> instead of the zip, select the folders inside it (assets, config, layout, locales, sections, snippets, templates) and compress them into a new zip — those folders must be at the top level of the zip — then upload that zip.</p>
@@ -299,8 +299,8 @@ const GUIDE = [
     ['translations', 'Languages', `
       <p>The theme's own storefront words (buttons, labels, messages) come in these languages. Shopify picks the file that matches each language you publish in <b>Settings → Languages</b>.</p>
       <ul>
-        <li><b>Complete</b>: English (default), ${langList(COMPLETE)}. The remaining few strings are the same words in English (brand, size and unit names).</li>
-        <li><b>Ready for translation</b> (partly translated — the rest shows in English until you translate it): ${langList(PARTIAL)}.</li>
+        <li><b>Included</b>: English (default), ${COMPLETE.map((l) => esc(l.name)).join(' and ')} — every storefront string written for Merci.</li>
+        <li><b>Other languages</b>: publish the language in <b>Settings → Languages</b>, then translate the theme's words as below; until then they show in English.</li>
       </ul>
       <p>To translate or change any of them: <b>Online Store → Themes → … → Edit default theme content</b>, pick the language at the top and fill in the empty or English fields. For your own content (products, collections, pages, menus) use Shopify's free <i>Translate &amp; Adapt</i> app.</p>`],
     ['update', 'Updating the theme', `
@@ -334,7 +334,7 @@ const GUIDE = [
       <p>Before you write, please check <a href="#troubleshooting">Troubleshooting</a> and the <a href="#faq">FAQ</a>, and add your store address and a screenshot of the problem to your message.</p>`],
     ['credits', 'Credits and changelog', `
       <ul>
-        <li>Based on Shopify's Dawn theme — © Shopify Inc., licence in <code>licenses/Dawn-LICENSE.md</code>.</li>
+        <li>Bootstrap 5 grid and utilities — MIT, licence in <code>licenses/Bootstrap-LICENSE.txt</code>.</li>
         <li>Mandali font — SIL Open Font License (<code>licenses/Mandali-OFL.txt</code>).</li>
         <li>Icons drawn for this theme.</li>
       </ul>

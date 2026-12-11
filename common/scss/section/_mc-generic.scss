@@ -1,0 +1,159 @@
+// =============================================================================
+// Merci generic sections — the blocks a merchant can add to any page:
+//   sections/rich-text.liquid      .mc-text          eyebrow / heading / text / buttons column
+//   sections/newsletter.liquid     .mc-signup        heading + text + email field with arrow button
+//   sections/page.liquid           .mc-page-content  title + text of a chosen page
+//   sections/custom-liquid.liquid, sections/apps.liquid  (spacing / container only)
+// Shared: .mc-scheme paints a colour scheme (theme-styles.liquid writes the .color-<scheme> variables);
+// .mc-text__heading--small|medium|large are the three heading sizes.
+// =============================================================================
+
+.mc-scheme {
+  background: var(--gradient-background, rgb(var(--color-background)));
+  color: rgb(var(--color-foreground));
+}
+
+.mc-align-left { text-align: left; }
+.mc-align-center { text-align: center; }
+.mc-align-right { text-align: right; }
+
+// --- Heading sizes (text block, signup, page content) ------------------------
+.mc-text__heading--small,
+.mc-text__heading--medium,
+.mc-text__heading--large {
+  margin: 0;
+  color: var(--color-heading, #222);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.mc-text__heading--small { font-size: clamp(2.5rem, 2.6vw, 3.1rem); }
+.mc-text__heading--medium { font-size: clamp(2.9rem, 3.2vw, 3.9rem); }
+.mc-text__heading--large { font-size: clamp(3.5rem, 4vw, 4.9rem); }
+
+// --- Text block ---------------------------------------------------------------
+.mc-text {
+  &__column {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+
+    &--left { margin-left: 0; }
+    &--right { margin-right: 0; }
+
+    > * + * { margin-top: 1.8rem; }
+  }
+
+  &--wide &__column { max-width: none; }
+
+  &__eyebrow {
+    margin: 0;
+    color: var(--color-accent-ink, var(--color-accent));
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    &--small { font-size: 1.2rem; }
+    &--medium { font-size: 1.4rem; }
+    &--large { font-size: 1.6rem; }
+  }
+
+  &__body {
+    color: var(--color-text-muted, #666);
+    font-size: 1.7rem;
+    line-height: 1.8;
+
+    p { margin: 0 0 1.2rem; }
+    a { color: var(--color-accent-ink, var(--color-accent)); }
+  }
+
+  &__buttons {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+}
+
+// --- Page content ---------------------------------------------------------------
+.mc-page-content {
+  &__column {
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  &__title { margin-bottom: 2.4rem; }
+
+  &__empty svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 40rem;
+    background: rgba(0, 0, 0, 0.04);
+    fill: rgba(0, 0, 0, 0.25);
+  }
+}
+
+// --- Email signup ---------------------------------------------------------------
+.mc-signup {
+  text-align: center;
+
+  &__inner {
+    max-width: 64rem;
+    margin-inline: auto;
+
+    &--wide { max-width: 90rem; }
+  }
+
+  &__heading { margin-bottom: 1.2rem; }
+
+  &__text {
+    max-width: 56rem;
+    margin: 0 auto 2.8rem;
+    color: var(--color-text, #555);
+  }
+
+  &__field {
+    position: relative;
+    display: flex;
+    height: 5.2rem;
+  }
+
+  &__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 7rem 0 2rem;
+    border: 1px solid var(--color-border, #e5e5e5);
+    border-radius: 0;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    font-size: 1.6rem;
+
+    &::placeholder { color: #767676; }
+    &:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  }
+
+  &__submit {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 5.8rem;
+    border: 0;
+    background: var(--color-primary, #222);
+    color: #fff;
+    cursor: pointer;
+
+    svg { width: 1.8rem; height: auto; }
+    &:hover { background: var(--color-accent-dark, #111); }
+  }
+
+  &__message {
+    margin: 1.2rem 0 0;
+    font-size: 1.4rem;
+
+    &--error { color: #d9322c; }
+  }
+}

@@ -108,7 +108,7 @@ test('collection: sort changes product order', async ({ page }) => {
 
 test('collection: pagination reaches page 2', async ({ page }) => {
   await visit(page, PAGES.collection);
-  const next = page.locator('.pagination__item--prev').first(); // Dawn names the "next" arrow --prev
+  const next = page.locator('.pagination__item--prev').first(); // the "next" arrow carries --prev (snippets/pagination.liquid)
   test.skip(!(await next.count()), 'single page');
   await next.click();
   await expect(page).toHaveURL(/page=2/);

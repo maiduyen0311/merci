@@ -26,7 +26,7 @@ html.newsletter-popup-open {
     opacity: 1;
   }
 
-  // Empty div: needs 2-class specificity to beat Dawn's `div:empty { display: none }`
+  // Empty div: needs 2-class specificity to beat `div:empty { display: none }` (_foundation.scss)
   & > &__overlay {
     position: absolute;
     inset: 0;

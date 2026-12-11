@@ -1,10 +1,7 @@
-// Base typography & resets — loaded AFTER Bootstrap so its body rules win.
-// Wires the design tokens (--font-body / --font-heading / --font-script) onto the
-// actual elements; without this, Bootstrap reboot leaves body as system-ui and
-// Dawn's base.css resolves --font-body-family to whatever Shopify font_picker is set to.
+// Base typography — loaded after Bootstrap and _foundation.scss so its body and heading rules win.
+// Wires the design tokens (--font-body / --font-heading / --font-script) onto the elements.
 
-// Dawn ships its CSS authored against `html { font-size: 62.5% }` (1rem = 10px).
-// Keeping that so Dawn's rem-based sizing renders at the values its authors intended.
+// 1rem = 10px (scaled by Theme settings → Text size in snippets/theme-styles.liquid)
 html {
   font-size: 62.5%;
 }
@@ -69,7 +66,7 @@ button { font-family: inherit; }
   line-height: 1;
 }
 
-// Override Dawn's --font-*-family vars so any leftover Dawn CSS resolves to Jost
+// Family / weight aliases read by a few components (filters, hero); the Merci font mode overrides them
 :root {
   --font-body-family: var(--font-body);
   --font-heading-family: var(--font-heading);

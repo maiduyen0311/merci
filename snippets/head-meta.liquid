@@ -1,0 +1,17 @@
+{%- comment -%}
+  Merci — the start of <head> shared by layout/theme.liquid and layout/password.liquid: encoding, viewport,
+  canonical link, favicon (the bundled Merci mark when none is set, so browsers never ask for /favicon.ico),
+  meta description and the social sharing tags.
+{%- endcomment -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if settings.favicon != blank %}
+  <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+{%- else %}
+  <link rel="icon" type="image/svg+xml" href="{{ 'mc-favicon.svg' | asset_url }}">
+{%- endif %}
+{%- if page_description != blank %}
+  <meta name="description" content="{{ page_description | escape }}">
+{%- endif %}
+{% render 'meta-tags' %}

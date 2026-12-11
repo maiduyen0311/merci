@@ -1,294 +1,106 @@
-
-{% if section.settings.image_shape == 'blob' %}
-{%- endif -%}
-
+{%- comment -%}
+  Merci — "You may also like" on the product page. Cards in a <tm-scroller> carousel with the Merci line arrows.
+  The page renders products from the product's first collection; common/js/modules/related-products.js then asks
+  Shopify's recommendations for this section ([data-related-products] data-url / data-product-id / data-section-id)
+  and swaps them in when there are any. Styles: _product-tabs.scss (.related-products) + _mc-pages.scss (heading).
+{%- endcomment -%}
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
+  #Related-{{ section.id }} { --related-pt: {{ section.settings.padding_top }}px; --related-pb: {{ section.settings.padding_bottom }}px; }
 {%- endstyle -%}
-
-<div class="color-{{ section.settings.color_scheme }} gradient">
+{%- liquid
+  assign cards = nil
+  if recommendations.performed and recommendations.products_count > 0
+    assign cards = recommendations.products
+  else
+    assign same_collection = product.collections | first
+    if same_collection != nil and same_collection.products_count > 1
+      assign cards = same_collection.products
+    endif
+  endif
+-%}
+<div id="Related-{{ section.id }}" class="mc-scheme color-{{ section.settings.color_scheme }}">
   <div
+    class="related-products container"
     data-related-products
-    class="related-products container d-block section-{{ section.id }}-padding isolate"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}
     data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}"
     data-section-id="{{ section.id }}"
     data-product-id="{{ product.id }}"
+    {% if settings.animations_reveal_on_scroll %}data-reveal="rise"{% endif %}
   >
-    {%- liquid
-      assign related_list = nil
-      if recommendations.performed and recommendations.products_count > 0
-        assign related_list = recommendations.products
-      else
-        assign fallback_collection = product.collections | first
-        if fallback_collection != nil and fallback_collection.products_count > 1
-          assign related_list = fallback_collection.products
-        endif
-      endif
-    -%}
-
-    {%- if related_list != nil -%}
-      <h2 class="related-products__heading inline-richtext {{ section.settings.heading_size }}">
-        {{ section.settings.heading }}
-      </h2>
+    {%- if cards != nil -%}
+      <h2 class="related-products__heading">{{ section.settings.heading }}</h2>
       <tm-scroller
         class="tm-scroller tm-product-scroller related-products__scroller"
         style="--per-view: {{ section.settings.columns_desktop }}; --per-view-md: 3; --per-view-sm: {{ section.settings.columns_mobile }};"
       >
         {% render 'tm-scroller-nav', label: 'products' %}
-      <ul class="tm-scroller__track related-products__grid" role="list" data-scroller-track>
-        {%- assign skip_card_product_styles = false -%}
-        {%- assign shown = 0 -%}
-        {%- for recommendation in related_list -%}
-          {%- if recommendation.id == product.id -%}{%- continue -%}{%- endif -%}
-          {%- if shown >= section.settings.products_to_show -%}{%- break -%}{%- endif -%}
-          <li>
-            {% render 'card-product',
-              card_product: recommendation,
-              media_aspect_ratio: section.settings.image_ratio,
-              image_shape: section.settings.image_shape,
-              show_secondary_image: section.settings.show_secondary_image,
-              show_vendor: section.settings.show_vendor,
-              show_rating: section.settings.show_rating,
-              show_discount_badge: true,
-              show_metafield_badge: section.settings.show_metafield_badge,
-              show_wishlist: section.settings.show_wishlist,
-              show_color_swatches: true,
-              show_rating_placeholder: section.settings.show_rating,
-              skip_styles: skip_card_product_styles
-            %}
-          </li>
-          {%- assign skip_card_product_styles = true -%}
-          {%- assign shown = shown | plus: 1 -%}
-        {%- endfor -%}
-      </ul>
+        <ul class="tm-scroller__track related-products__grid" role="list" data-scroller-track>
+          {%- assign count = 0 -%}
+          {%- for item in cards -%}
+            {%- if item.id == product.id -%}{%- continue -%}{%- endif -%}
+            {%- if count >= section.settings.products_to_show -%}{%- break -%}{%- endif -%}
+            <li>
+              {% render 'card-product',
+                card_product: item,
+                media_aspect_ratio: section.settings.image_ratio,
+                show_vendor: section.settings.show_vendor,
+                show_rating: section.settings.show_rating,
+                show_rating_placeholder: section.settings.show_rating,
+                show_discount_badge: true,
+                show_metafield_badge: section.settings.show_metafield_badge,
+                show_wishlist: section.settings.show_wishlist,
+                show_color_swatches: true,
+                skip_styles: true
+              %}
+            </li>
+            {%- assign count = count | plus: 1 -%}
+          {%- endfor -%}
+        </ul>
       </tm-scroller>
     {%- endif -%}
   </div>
-  {% if section.settings.image_shape == 'arch' %}
-    {% render 'mask-arch' %}
-  {%- endif -%}
 </div>
 
 {% schema %}
 {
-  "name": "t:sections.related-products.name",
+  "name": "Related products",
   "tag": "section",
-  "class": "section",
+  "class": "section section-related-products",
   "settings": [
-    {
-      "type": "paragraph",
-      "content": "t:sections.related-products.settings.paragraph__1.content"
-    },
-    {
-      "type": "inline_richtext",
-      "id": "heading",
-      "default": "t:sections.related-products.settings.paragraph__1.default",
-      "label": "t:sections.related-products.settings.heading.label"
-    },
-    {
-      "type": "select",
-      "id": "heading_size",
-      "options": [
-        {
-          "value": "h2",
-          "label": "t:sections.all.heading_size.options__1.label"
-        },
-        {
-          "value": "h1",
-          "label": "t:sections.all.heading_size.options__2.label"
-        },
-        {
-          "value": "h0",
-          "label": "t:sections.all.heading_size.options__3.label"
-        },
-        {
-          "value": "hxl",
-          "label": "t:sections.all.heading_size.options__4.label"
-        },
-        {
-          "value": "hxxl",
-          "label": "t:sections.all.heading_size.options__5.label"
-        }
-      ],
-      "default": "h1",
-      "label": "t:sections.all.heading_size.label"
-    },
-    {
-      "type": "range",
-      "id": "products_to_show",
-      "min": 2,
-      "max": 10,
-      "step": 1,
-      "default": 4,
-      "label": "t:sections.related-products.settings.products_to_show.label"
-    },
-    {
-      "type": "range",
-      "id": "columns_desktop",
-      "min": 1,
-      "max": 6,
-      "step": 1,
-      "default": 4,
-      "label": "t:sections.related-products.settings.columns_desktop.label"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "info": "t:sections.all.colors.has_cards_info",
-      "default": "scheme-1"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.related-products.settings.header__2.content"
-    },
-    {
-      "type": "select",
-      "id": "image_ratio",
-      "options": [
-        {
-          "value": "adapt",
-          "label": "t:sections.related-products.settings.image_ratio.options__1.label"
-        },
-        {
-          "value": "portrait",
-          "label": "t:sections.related-products.settings.image_ratio.options__2.label"
-        },
-        {
-          "value": "square",
-          "label": "t:sections.related-products.settings.image_ratio.options__3.label"
-        }
-      ],
-      "default": "adapt",
-      "label": "t:sections.related-products.settings.image_ratio.label"
-    },
-    {
-      "type": "select",
-      "id": "image_shape",
-      "options": [
-        {
-          "value": "default",
-          "label": "t:sections.all.image_shape.options__1.label"
-        },
-        {
-          "value": "arch",
-          "label": "t:sections.all.image_shape.options__2.label"
-        },
-        {
-          "value": "blob",
-          "label": "t:sections.all.image_shape.options__3.label"
-        },
-        {
-          "value": "chevronleft",
-          "label": "t:sections.all.image_shape.options__4.label"
-        },
-        {
-          "value": "chevronright",
-          "label": "t:sections.all.image_shape.options__5.label"
-        },
-        {
-          "value": "diamond",
-          "label": "t:sections.all.image_shape.options__6.label"
-        },
-        {
-          "value": "parallelogram",
-          "label": "t:sections.all.image_shape.options__7.label"
-        },
-        {
-          "value": "round",
-          "label": "t:sections.all.image_shape.options__8.label"
-        }
-      ],
-      "default": "default",
-      "label": "t:sections.all.image_shape.label",
-      "info": "t:sections.all.image_shape.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_secondary_image",
-      "default": false,
-      "label": "t:sections.related-products.settings.show_secondary_image.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_vendor",
-      "default": false,
-      "label": "t:sections.related-products.settings.show_vendor.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_rating",
-      "default": false,
-      "label": "t:sections.related-products.settings.show_rating.label",
-      "info": "t:sections.related-products.settings.show_rating.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_metafield_badge",
-      "default": true,
-      "label": "Show product badge (NEW / HOT / SALE / BEST)",
-      "info": "Reads from product metafield custom.badge"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_wishlist",
-      "default": true,
-      "label": "Show wishlist heart icon"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.related-products.settings.header_mobile.content"
-    },
+    { "type": "paragraph", "content": "Shopify's product recommendations, learned from orders and product descriptions. Until it has some, products from the same collection are shown." },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 10, "step": 1, "default": 8 },
+    { "type": "range", "id": "columns_desktop", "label": "Cards per row on desktop", "min": 1, "max": 6, "step": 1, "default": 4 },
     {
       "type": "select",
       "id": "columns_mobile",
-      "default": "2",
-      "label": "t:sections.related-products.settings.columns_mobile.label",
+      "label": "Cards per row on phones",
       "options": [
-        {
-          "value": "1",
-          "label": "t:sections.related-products.settings.columns_mobile.options__1.label"
-        },
-        {
-          "value": "2",
-          "label": "t:sections.related-products.settings.columns_mobile.options__2.label"
-        }
-      ]
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
     },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colours", "default": "scheme-1" },
+    { "type": "header", "content": "Cards" },
     {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "adapt", "label": "Same as the image" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "square", "label": "Square" }
+      ],
+      "default": "portrait"
     },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
-    }
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    { "type": "checkbox", "id": "show_rating", "label": "Show rating", "info": "Needs a product reviews app that fills the reviews metafields.", "default": false },
+    { "type": "checkbox", "id": "show_metafield_badge", "label": "Show the product's badge metafield", "default": true },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show the wishlist heart", "default": true },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
   ]
 }
 {% endschema %}

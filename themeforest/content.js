@@ -68,7 +68,7 @@ module.exports = {
       'Accessibility checked against WCAG 2.2 AA (keyboard navigation, focus, labels, contrast)',
       'Smooth page transitions (the product photo flies into the product page) and instant page loads on hover — View Transitions + Speculation Rules',
       'Fast: one CSS and one JS bundle, lazy images with exact sizes, no jQuery',
-      'Storefront text complete in English, German and French; 28 more languages included partly translated, ready for you to finish',
+      'Storefront text in English, German and French; add any other language in the theme editor',
       'Detailed documentation and support',
     ]],
   ],

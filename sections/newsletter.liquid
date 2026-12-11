@@ -1,245 +1,121 @@
-
+{%- comment -%}
+  Merci — Email signup (any page, also the footer group). Heading, short text and an email field with an arrow
+  button that adds the customer to the store's marketing list (tag "newsletter"); app blocks allowed.
+  Styles: common/scss/section/_mc-generic.scss.
+{%- endcomment -%}
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
+  #McSignup-{{ section.id }} { --mc-pt: {{ section.settings.padding_top }}px; --mc-pb: {{ section.settings.padding_bottom }}px; }
 {%- endstyle -%}
-
-<div class="newsletter center {% if section.settings.full_width == false %}newsletter--narrow page-width{% endif %}">
-  <div class="newsletter__wrapper color-{{ section.settings.color_scheme }} gradient content-container isolate{% if section.settings.full_width %} content-container--full-width{% endif %} section-{{ section.id }}-padding">
-    {%- for block in section.blocks -%}
-      {%- case block.type -%}
-        {%- when '@app' -%}
-          {% render block %}
-        {%- when 'heading' -%}
-          <h2
-            class="inline-richtext {{ block.settings.heading_size }}"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}
-            {{ block.shopify_attributes }}
-            {% if settings.animations_reveal_on_scroll %}
-              data-reveal-step
-              style="--reveal-index: {{ forloop.index }};"
-            {% endif %}
-          >
-            {{ block.settings.heading }}
-          </h2>
-        {%- when 'paragraph' -%}
-          <div
-            class="newsletter__subheading rte"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}
-            {{ block.shopify_attributes }}
-            {% if settings.animations_reveal_on_scroll %}
-              data-reveal-step
-              style="--reveal-index: {{ forloop.index }};"
-            {% endif %}
-          >
-            {{ block.settings.text }}
-          </div>
-        {%- when 'email_form' -%}
-          <div {{ block.shopify_attributes }}>
-            {% form 'customer', class: 'newsletter-form' %}
-              <input type="hidden" name="contact[tags]" value="newsletter">
-              <div
-                class="newsletter-form__field-wrapper"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}
-                {% if settings.animations_reveal_on_scroll %}
-                  data-reveal-step
-                  style="--reveal-index: {{ forloop.index }};"
-                {% endif %}
-              >
-                <div class="field">
+{%- assign reveal = settings.animations_reveal_on_scroll -%}
+<div id="McSignup-{{ section.id }}" class="mc-section mc-scheme color-{{ section.settings.color_scheme }} mc-signup">
+  <div class="container">
+    <div class="mc-signup__inner{% if section.settings.full_width %} mc-signup__inner--wide{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- capture reveal_attrs -%}
+          {%- if reveal %} data-reveal="rise" data-reveal-step style="--reveal-index: {{ forloop.index }};"{% endif -%}
+        {%- endcapture -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+          {%- when 'heading' -%}
+            <h2 class="mc-signup__heading mc-text__heading--{{ block.settings.heading_size }}"{{ reveal_attrs }} {{ block.shopify_attributes }}>
+              {{- block.settings.heading -}}
+            </h2>
+          {%- when 'paragraph' -%}
+            <div class="mc-signup__text rte"{{ reveal_attrs }} {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'email_form' -%}
+            <div class="mc-signup__form-wrap"{{ reveal_attrs }} {{ block.shopify_attributes }}>
+              {%- liquid
+                assign form_id = 'McSignupForm-' | append: section.id
+                assign field_id = 'McSignupEmail-' | append: section.id
+                assign error_id = 'McSignupError-' | append: section.id
+                assign success_id = 'McSignupSuccess-' | append: section.id
+              -%}
+              {%- form 'customer', id: form_id, class: 'mc-signup__form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <label class="visually-hidden" for="{{ field_id }}">{{ 'newsletter.label' | t }}</label>
+                <div class="mc-signup__field">
                   <input
-                    id="NewsletterForm--{{ section.id }}"
+                    id="{{ field_id }}"
+                    class="mc-signup__input"
                     type="email"
                     name="contact[email]"
-                    class="field__input"
                     value="{{ form.email }}"
-                    aria-required="true"
-                    autocorrect="off"
-                    autocapitalize="off"
-                    autocomplete="email"
-                    {% if form.errors %}
-                      autofocus
-                      aria-invalid="true"
-                      aria-describedby="Newsletter-error--{{ section.id }}"
-                    {% elsif form.posted_successfully? %}
-                      aria-describedby="Newsletter-success--{{ section.id }}"
-                    {% endif %}
                     placeholder="{{ 'newsletter.label' | t }}"
+                    autocomplete="email"
+                    autocapitalize="off"
+                    autocorrect="off"
                     required
+                    {% if form.errors %}aria-invalid="true" aria-describedby="{{ error_id }}"{% elsif form.posted_successfully? %}aria-describedby="{{ success_id }}"{% endif %}
                   >
-                  <label class="field__label" for="NewsletterForm--{{ section.id }}">
-                    {{ 'newsletter.label' | t }}
-                  </label>
-                  <button
-                    type="submit"
-                    class="newsletter-form__button field__button"
-                    name="commit"
-                    id="Subscribe"
-                    aria-label="{{ 'newsletter.button_label' | t }}"
-                  >
-                    {% render 'icon-arrow' %}
+                  <button type="submit" class="mc-signup__submit" name="commit" aria-label="{{ 'newsletter.button_label' | t }}">
+                    {%- render 'icon-arrow' -%}
                   </button>
                 </div>
                 {%- if form.errors -%}
-                  <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
-                    {%- render 'icon-error' -%}
-                    {{- form.errors.translated_fields.email | capitalize }}
-                    {{ form.errors.messages.email -}}
-                  </small>
+                  <p class="mc-signup__message mc-signup__message--error" id="{{ error_id }}">
+                    {{- form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email -}}
+                  </p>
+                {%- elsif form.posted_successfully? -%}
+                  <p class="mc-signup__message" id="{{ success_id }}">{{ 'newsletter.success' | t }}</p>
                 {%- endif -%}
-              </div>
-              {%- if form.posted_successfully? -%}
-                <h3
-                  class="newsletter-form__message newsletter-form__message--success form__message"
-                  id="Newsletter-success--{{ section.id }}"
-                  tabindex="-1"
-                  autofocus
-                >
-                  {% render 'icon-success' -%}
-                  {{- 'newsletter.success' | t }}
-                </h3>
-              {%- endif -%}
-            {% endform %}
-          </div>
-      {%- endcase -%}
-    {%- endfor -%}
+              {%- endform -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
   </div>
 </div>
 
 {% schema %}
 {
-  "name": "t:sections.newsletter.name",
+  "name": "Email signup",
   "tag": "section",
-  "class": "section",
-  "disabled_on": {
-    "groups": ["header"]
-  },
+  "class": "section section-mc-signup",
+  "disabled_on": { "groups": ["header"] },
   "settings": [
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "default": "scheme-1"
-    },
-    {
-      "type": "checkbox",
-      "id": "full_width",
-      "default": true,
-      "label": "t:sections.newsletter.settings.full_width.label"
-    },
-    {
-      "type": "paragraph",
-      "content": "t:sections.newsletter.settings.paragraph.content"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 52
-    }
+    { "type": "paragraph", "content": "Subscribers are added to Customers with the tag \"newsletter\" and marketing consent." },
+    { "type": "checkbox", "id": "full_width", "label": "Wide form", "default": false },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colours", "default": "scheme-1" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 52 }
   ],
   "blocks": [
     {
       "type": "heading",
-      "name": "t:sections.newsletter.blocks.heading.name",
+      "name": "Heading",
       "limit": 1,
       "settings": [
-        {
-          "type": "inline_richtext",
-          "id": "heading",
-          "default": "t:sections.newsletter.blocks.heading.settings.heading.default",
-          "label": "t:sections.newsletter.blocks.heading.settings.heading.label"
-        },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Join our newsletter" },
         {
           "type": "select",
           "id": "heading_size",
+          "label": "Size",
           "options": [
-            {
-              "value": "h2",
-              "label": "t:sections.all.heading_size.options__1.label"
-            },
-            {
-              "value": "h1",
-              "label": "t:sections.all.heading_size.options__2.label"
-            },
-            {
-              "value": "h0",
-              "label": "t:sections.all.heading_size.options__3.label"
-            },
-            {
-              "value": "hxl",
-              "label": "t:sections.all.heading_size.options__4.label"
-            },
-            {
-              "value": "hxxl",
-              "label": "t:sections.all.heading_size.options__5.label"
-            }
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
           ],
-          "default": "h1",
-          "label": "t:sections.all.heading_size.label"
+          "default": "medium"
         }
       ]
     },
     {
       "type": "paragraph",
-      "name": "t:sections.newsletter.blocks.paragraph.name",
+      "name": "Text",
       "limit": 1,
       "settings": [
-        {
-          "type": "richtext",
-          "id": "text",
-          "default": "t:sections.newsletter.blocks.paragraph.settings.paragraph.default",
-          "label": "t:sections.newsletter.blocks.paragraph.settings.paragraph.label"
-        }
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>New arrivals, styling notes and members-only offers, once a week.</p>" }
       ]
     },
-    {
-      "type": "email_form",
-      "name": "t:sections.newsletter.blocks.email_form.name",
-      "limit": 1
-    },
-    {
-      "type": "@app"
-    }
+    { "type": "email_form", "name": "Email form", "limit": 1 },
+    { "type": "@app" }
   ],
   "presets": [
     {
-      "name": "t:sections.newsletter.presets.name",
-      "blocks": [
-        {
-          "type": "heading"
-        },
-        {
-          "type": "paragraph"
-        },
-        {
-          "type": "email_form"
-        }
-      ]
+      "name": "Email signup",
+      "blocks": [{ "type": "heading" }, { "type": "paragraph" }, { "type": "email_form" }]
     }
   ]
 }

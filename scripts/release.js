@@ -6,7 +6,7 @@
  * dist/merci-v<version>/
  *   merci-theme-v<version>.zip   ← the upload-ready Shopify theme (Online Store → Themes → Add theme → Upload zip)
  *   documentation/               ← buyer guide (open documentation/index.html)
- *   licenses/                    ← third-party licences (Dawn, Mandali font)
+ *   licenses/                    ← third-party licences (Bootstrap, Mandali font)
  *   README.txt
  * dist/merci-themeforest-v<version>.zip ← everything above = the ThemeForest "main file"
  * dist/themeforest-upload/              ← every file for the upload form (themeforest/build.js), same layout as
@@ -170,7 +170,6 @@ if (process.argv.includes('--theme-only')) process.exit(0);
 run('node scripts/docs-build.js');
 fs.cpSync(path.join(root, 'documentation'), path.join(out, 'documentation'), { recursive: true });
 fs.mkdirSync(path.join(out, 'licenses'), { recursive: true });
-fs.copyFileSync(path.join(root, 'LICENSE-DAWN.md'), path.join(out, 'licenses', 'Dawn-LICENSE.md'));
 for (const f of fs.readdirSync(path.join(root, 'licenses'))) fs.copyFileSync(path.join(root, 'licenses', f), path.join(out, 'licenses', f));
 const C = require('../themeforest/content.js');
 fs.writeFileSync(path.join(out, 'README.txt'), [
@@ -179,7 +178,7 @@ fs.writeFileSync(path.join(out, 'README.txt'), [
   'PACKAGE CONTENTS',
   `  ${slug}-theme-v${version}.zip   The theme. Upload this zip file to Shopify as it is.`,
   '  documentation/              The guide: open documentation/index.html in your browser (works offline).',
-  '  licenses/                   Licences of third-party parts (Dawn, Mandali font).',
+  '  licenses/                   Licences of third-party parts (Bootstrap grid, Mandali font).',
   '  README.txt                  This file.',
   '',
   'INSTALLATION',

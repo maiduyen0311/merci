@@ -6,21 +6,11 @@
 {%- endcomment -%}
 
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
+  #shopify-section-{{ section.id }} { --section-pt: {{ section.settings.padding_top }}px; --section-pb: {{ section.settings.padding_bottom }}px; }
 {%- endstyle -%}
 
 <div class="cart-page-footer{% if cart == empty %} is-empty{% endif %}" data-cart-root>
-  <div class="container section-{{ section.id }}-padding">
+  <div class="container mc-pad">
     <h2 class="mc-cart-summary__title">{{ 'sections.mc_cart_summary.title' | t }}</h2>
     {%- for block in section.blocks -%}
       {%- case block.type -%}
@@ -174,7 +164,7 @@
 
 {% schema %}
 {
-  "name": "t:sections.main-cart-footer.name",
+  "name": "Subtotal",
   "class": "cart__footer-wrapper",
   "settings": [
     { "type": "checkbox", "id": "show_terms", "label": "Require Terms & Conditions checkbox", "default": true },
@@ -189,7 +179,7 @@
     },
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "Section padding"
     },
     {
       "type": "range",
@@ -198,7 +188,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
+      "label": "Top padding",
       "default": 0
     },
     {
@@ -208,13 +198,13 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
+      "label": "Bottom padding",
       "default": 60
     }
   ],
   "blocks": [
-    { "type": "subtotal", "name": "t:sections.main-cart-footer.blocks.subtotal.name", "limit": 1 },
-    { "type": "buttons", "name": "t:sections.main-cart-footer.blocks.buttons.name", "limit": 1 },
+    { "type": "subtotal", "name": "Subtotal price", "limit": 1 },
+    { "type": "buttons", "name": "Checkout button", "limit": 1 },
     { "type": "@app" }
   ]
 }

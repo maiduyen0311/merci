@@ -122,7 +122,7 @@ function applyVariantInfo(swatch) {
   const pct = swatch.getAttribute('data-variant-pct') || '';
   const available = swatch.getAttribute('data-variant-available');
 
-  // Update price text in both regular + sale layouts (Dawn renders both,
+  // Update price text in both regular + sale layouts (snippets/price.liquid renders both,
   // CSS toggles visibility via `.price--on-sale` / `.price--sold-out`).
   const regularEls = card.querySelectorAll(
     '.price__regular .price-item--regular, .price__sale .price-item--sale'

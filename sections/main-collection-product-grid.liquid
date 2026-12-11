@@ -1,16 +1,6 @@
 
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
+  #shopify-section-{{ section.id }} { --section-pt: {{ section.settings.padding_top }}px; --section-pb: {{ section.settings.padding_bottom }}px; }
 {%- endstyle -%}
 
 {%- liquid
@@ -20,7 +10,7 @@
     assign filter_type = 'drawer'
   endif
 -%}
-<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} container" data-filters-section="{{ section.id }}">
+<div class="mc-pad gradient color-{{ section.settings.color_scheme }} container" data-filters-section="{{ section.id }}">
   {%- paginate collection.products by section.settings.products_per_page -%}
 
     <div class="{% if filter_type == 'vertical' %}row facets-vertical{% if section.settings.sidebar_position == 'right' %} facets-vertical--right{% endif %}{% endif %}">
@@ -277,9 +267,9 @@
 
         </div>
         {%- if collection.products.size == 0 -%}
-          <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
-            <div class="title-wrapper center">
-              <h2 class="title title--primary">
+          <div class="collection collection--empty collection--contained" id="product-grid" data-id="{{ section.id }}">
+            <div class="collection-empty">
+              <h2 class="collection-empty__title">
                 {{ 'sections.collection_template.empty' | t -}}
                 <br>
                 {{
@@ -291,16 +281,12 @@
           </div>
         {%- else -%}
           <div
-            class="collection{% if filter_type != 'vertical' %} page-width{% endif %}"
+            class="collection{% if filter_type != 'vertical' %} collection--contained{% endif %}"
           >
             <ul
               id="product-grid"
               data-id="{{ section.id }}"
-              class="
-                grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
-                grid--{{ section.settings.columns_desktop }}-col-desktop
-                
-              "
+              class="grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
             >
               {% assign skip_card_product_styles = false %}
               {%- for product in collection.products -%}
@@ -314,8 +300,6 @@
                   {% render 'card-product',
                     card_product: product,
                     media_aspect_ratio: section.settings.image_ratio,
-                    image_shape: section.settings.image_shape,
-                    show_secondary_image: section.settings.show_secondary_image,
                     show_vendor: section.settings.show_vendor,
                     show_rating: section.settings.show_rating,
                     show_rating_placeholder: section.settings.show_rating,
@@ -355,14 +339,11 @@
       </div>
     </div>
   {%- endpaginate -%}
-  {% if section.settings.image_shape == 'arch' %}
-    {% render 'mask-arch' %}
-  {%- endif -%}
 </div>
 
 {% schema %}
 {
-  "name": "t:sections.main-collection-product-grid.name",
+  "name": "Product grid",
   "class": "section",
   "settings": [
     {
@@ -372,7 +353,7 @@
       "max": 36,
       "step": 1,
       "default": 16,
-      "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+      "label": "Products per page"
     },
     {
       "type": "range",
@@ -381,28 +362,40 @@
       "max": 6,
       "step": 1,
       "default": 4,
-      "label": "t:sections.main-collection-product-grid.settings.columns_desktop.label"
+      "label": "Number of columns on desktop"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "info": "t:sections.all.colors.has_cards_info",
+      "label": "Color scheme",
+      "info": "To change the card color scheme, update your theme settings.",
       "default": "scheme-1"
     },
     {
       "type": "header",
-      "content": "t:sections.main-collection-product-grid.settings.header__3.content"
+      "content": "Product card"
     },
     {
       "type": "select",
       "id": "card_layout",
       "label": "Card style",
       "options": [
-        { "value": "", "label": "Theme setting (Product cards)" },
-        { "value": "merci", "label": "Merci" },
-        { "value": "classic", "label": "Classic" },
-        { "value": "minimal", "label": "Minimal" }
+        {
+          "value": "",
+          "label": "Theme setting (Product cards)"
+        },
+        {
+          "value": "merci",
+          "label": "Merci"
+        },
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        }
       ],
       "default": "",
       "info": "Use another card style on this collection template only."
@@ -413,79 +406,32 @@
       "options": [
         {
           "value": "adapt",
-          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__1.label"
+          "label": "Adapt to image"
         },
         {
           "value": "portrait",
-          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__2.label"
+          "label": "Portrait"
         },
         {
           "value": "square",
-          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__3.label"
+          "label": "Square"
         }
       ],
       "default": "adapt",
-      "label": "t:sections.main-collection-product-grid.settings.image_ratio.label"
-    },
-    {
-      "type": "select",
-      "id": "image_shape",
-      "options": [
-        {
-          "value": "default",
-          "label": "t:sections.all.image_shape.options__1.label"
-        },
-        {
-          "value": "arch",
-          "label": "t:sections.all.image_shape.options__2.label"
-        },
-        {
-          "value": "blob",
-          "label": "t:sections.all.image_shape.options__3.label"
-        },
-        {
-          "value": "chevronleft",
-          "label": "t:sections.all.image_shape.options__4.label"
-        },
-        {
-          "value": "chevronright",
-          "label": "t:sections.all.image_shape.options__5.label"
-        },
-        {
-          "value": "diamond",
-          "label": "t:sections.all.image_shape.options__6.label"
-        },
-        {
-          "value": "parallelogram",
-          "label": "t:sections.all.image_shape.options__7.label"
-        },
-        {
-          "value": "round",
-          "label": "t:sections.all.image_shape.options__8.label"
-        }
-      ],
-      "default": "default",
-      "label": "t:sections.all.image_shape.label",
-      "info": "t:sections.all.image_shape.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_secondary_image",
-      "default": false,
-      "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+      "label": "Image ratio"
     },
     {
       "type": "checkbox",
       "id": "show_vendor",
       "default": false,
-      "label": "t:sections.main-collection-product-grid.settings.show_vendor.label"
+      "label": "Show vendor"
     },
     {
       "type": "checkbox",
       "id": "show_rating",
       "default": false,
-      "label": "t:sections.main-collection-product-grid.settings.show_rating.label",
-      "info": "t:sections.main-collection-product-grid.settings.show_rating.info"
+      "label": "Show product rating",
+      "info": "To display a rating, add a product rating app. [Learn more](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-grid-section-settings)"
     },
     {
       "type": "checkbox",
@@ -605,14 +551,35 @@
       "id": "sidebar_banner_style",
       "label": "Sidebar banner style",
       "options": [
-        { "value": "image", "label": "Image (text on the photo)" },
-        { "value": "layered", "label": "Merci layered (photo in an arch + live layers)" }
+        {
+          "value": "image",
+          "label": "Image (text on the photo)"
+        },
+        {
+          "value": "layered",
+          "label": "Merci layered (photo in an arch + live layers)"
+        }
       ],
       "default": "layered"
     },
-    { "type": "text", "id": "sidebar_banner_word", "label": "Layered — outlined word", "default": "Sale" },
-    { "type": "text", "id": "sidebar_banner_sticker", "label": "Layered — sticker", "default": "-25%" },
-    { "type": "text", "id": "sidebar_banner_badge", "label": "Layered — rotating stamp", "info": "Leave empty to hide the stamp." },
+    {
+      "type": "text",
+      "id": "sidebar_banner_word",
+      "label": "Layered — outlined word",
+      "default": "Sale"
+    },
+    {
+      "type": "text",
+      "id": "sidebar_banner_sticker",
+      "label": "Layered — sticker",
+      "default": "-25%"
+    },
+    {
+      "type": "text",
+      "id": "sidebar_banner_badge",
+      "label": "Layered — rotating stamp",
+      "info": "Leave empty to hide the stamp."
+    },
     {
       "type": "image_picker",
       "id": "sidebar_banner_image",
@@ -660,14 +627,14 @@
     },
     {
       "type": "header",
-      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
+      "content": "Filtering and sorting"
     },
     {
       "type": "checkbox",
       "id": "enable_filtering",
       "default": true,
-      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
-      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+      "label": "Enable filtering",
+      "info": "Customize filters with the Search & Discovery app. [Learn more](https://help.shopify.com/manual/online-store/search-and-discovery/filters)"
     },
     {
       "type": "select",
@@ -675,8 +642,14 @@
       "label": "Sidebar position",
       "info": "Vertical filter layout on desktop. On mobile the filters open in a drawer.",
       "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "right", "label": "Right" }
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
       ],
       "default": "left"
     },
@@ -686,46 +659,46 @@
       "options": [
         {
           "value": "vertical",
-          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+          "label": "Vertical"
         },
         {
           "value": "drawer",
-          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
+          "label": "Drawer"
         }
       ],
       "default": "vertical",
-      "label": "t:sections.main-collection-product-grid.settings.filter_type.label",
-      "info": "t:sections.main-collection-product-grid.settings.filter_type.info"
+      "label": "Desktop filter layout",
+      "info": "Drawer is the default mobile layout."
     },
     {
       "type": "checkbox",
       "id": "enable_sorting",
       "default": true,
-      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+      "label": "Enable sorting"
     },
     {
       "type": "header",
-      "content": "t:sections.main-collection-product-grid.settings.header_mobile.content"
+      "content": "Mobile Layout"
     },
     {
       "type": "select",
       "id": "columns_mobile",
       "default": "2",
-      "label": "t:sections.main-collection-product-grid.settings.columns_mobile.label",
+      "label": "Number of columns on mobile",
       "options": [
         {
           "value": "1",
-          "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__1.label"
+          "label": "1 column"
         },
         {
           "value": "2",
-          "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__2.label"
+          "label": "2 columns"
         }
       ]
     },
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "Section padding"
     },
     {
       "type": "range",
@@ -734,19 +707,69 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
+      "label": "Top padding",
       "default": 36
     },
-    { "type": "header", "content": "Promo tile in the grid" },
-    { "type": "range", "id": "grid_promo_position", "label": "Show after product number", "info": "0 hides the tile. Shown on every page — set products per page to one less than a full grid (e.g. 11 for 3 or 4 columns) so rows stay even.", "min": 0, "max": 12, "step": 1, "default": 0 },
-    { "type": "text", "id": "grid_promo_eyebrow", "label": "Eyebrow", "default": "Members only" },
-    { "type": "inline_richtext", "id": "grid_promo_title", "label": "Title", "default": "Extra <em>15%</em> off knitwear" },
-    { "type": "image_picker", "id": "grid_promo_image", "label": "Photo" },
-    { "type": "text", "id": "grid_promo_word", "label": "Outlined word", "default": "Knit" },
-    { "type": "text", "id": "grid_promo_sticker", "label": "Sticker", "default": "-15%" },
-    { "type": "text", "id": "grid_promo_button", "label": "Link label", "default": "Shop knitwear" },
-    { "type": "url", "id": "grid_promo_link", "label": "Link" },
-    { "type": "color", "id": "grid_promo_background", "label": "Background", "default": "#f9f1ef" },
+    {
+      "type": "header",
+      "content": "Promo tile in the grid"
+    },
+    {
+      "type": "range",
+      "id": "grid_promo_position",
+      "label": "Show after product number",
+      "info": "0 hides the tile. Shown on every page — set products per page to one less than a full grid (e.g. 11 for 3 or 4 columns) so rows stay even.",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "grid_promo_eyebrow",
+      "label": "Eyebrow",
+      "default": "Members only"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "grid_promo_title",
+      "label": "Title",
+      "default": "Extra <em>15%</em> off knitwear"
+    },
+    {
+      "type": "image_picker",
+      "id": "grid_promo_image",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "grid_promo_word",
+      "label": "Outlined word",
+      "default": "Knit"
+    },
+    {
+      "type": "text",
+      "id": "grid_promo_sticker",
+      "label": "Sticker",
+      "default": "-15%"
+    },
+    {
+      "type": "text",
+      "id": "grid_promo_button",
+      "label": "Link label",
+      "default": "Shop knitwear"
+    },
+    {
+      "type": "url",
+      "id": "grid_promo_link",
+      "label": "Link"
+    },
+    {
+      "type": "color",
+      "id": "grid_promo_background",
+      "label": "Background",
+      "default": "#f9f1ef"
+    },
     {
       "type": "range",
       "id": "padding_bottom",
@@ -754,7 +777,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
+      "label": "Bottom padding",
       "default": 36
     }
   ]

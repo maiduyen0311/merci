@@ -1,77 +1,41 @@
-{% comment %}
-  Renders a set of links for paginated results. Must be used within paginate tags.
-
-  Usage:
-  {% paginate results by 2 %}
-    {% render 'pagination', paginate: paginate, anchor: '#yourID' %}
-  {% endpaginate %}
-
-  Accepts:
-  - paginate: {Object}
-  - anchor: {String} (optional) This can be added so that on page reload it takes you to wherever you've placed your anchor tag.
-{% endcomment %}
-
-
+{%- comment -%}
+  Merci — page links under a paginated list (collection, search, blog, comments, account orders / addresses,
+  collection lists). "Showing 1–12 of 48" on the left, then ‹ Prev · 1 2 … 4 · Next ›; the current page is not a link.
+  Parameters: paginate (from {% paginate %}), anchor (optional, e.g. '#Comments' to land back on the list).
+  Styles: common/scss/section/_main-collection.scss (.pagination*).
+{%- endcomment -%}
 {%- if paginate.parts.size > 0 -%}
+  {%- liquid
+    assign first_shown = paginate.current_offset | plus: 1
+    assign last_shown = paginate.current_offset | plus: paginate.page_size | at_most: paginate.items
+    assign page_word = 'general.pagination.page'
+  -%}
   <div class="pagination-wrapper">
-    {%- liquid
-      assign pg_from = paginate.current_offset | plus: 1
-      assign pg_to = paginate.current_offset | plus: paginate.page_size
-      if pg_to > paginate.items
-        assign pg_to = paginate.items
-      endif
-    -%}
-    <p class="pagination__count">{{ 'general.pagination.showing_html' | t: from: pg_from, to: pg_to, total: paginate.items }}</p>
-    <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+    <p class="pagination__count">{{ 'general.pagination.showing_html' | t: from: first_shown, to: last_shown, total: paginate.items }}</p>
+    <nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">
       <ul class="pagination__list list-unstyled" role="list">
         {%- if paginate.previous -%}
           <li>
-            <a
-              href="{{ paginate.previous.url }}{{ anchor }}"
-              class="pagination__item pagination__item--next pagination__item-arrow link motion-reduce"
-              aria-label="{{ 'general.pagination.previous' | t }}"
-            >
-              {% render 'icon-caret' %}
+            <a class="pagination__item pagination__item--next pagination__item-arrow link motion-reduce" href="{{ paginate.previous.url }}{{ anchor }}" aria-label="{{ 'general.pagination.previous' | t }}">
+              {%- render 'icon-caret' -%}
               <span class="pagination__word">{{ 'general.pagination.previous_short' | t }}</span>
             </a>
           </li>
         {%- endif -%}
-
         {%- for part in paginate.parts -%}
           <li>
             {%- if part.is_link -%}
-              <a
-                href="{{ part.url }}{{ anchor }}"
-                class="pagination__item link"
-                aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
-              >
-                {{- part.title -}}
-              </a>
+              <a class="pagination__item link" href="{{ part.url }}{{ anchor }}" aria-label="{{ page_word | t: number: part.title }}">{{ part.title }}</a>
+            {%- elsif part.title == paginate.current_page -%}
+              <a class="pagination__item pagination__item--current light" role="link" aria-disabled="true" aria-current="page" aria-label="{{ page_word | t: number: part.title }}">{{ part.title }}</a>
             {%- else -%}
-              {%- if part.title == paginate.current_page -%}
-                <a
-                  role="link"
-                  aria-disabled="true"
-                  class="pagination__item pagination__item--current light"
-                  aria-current="page"
-                  aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
-                >
-                  {{- part.title -}}
-                </a>
-              {%- else -%}
-                <span class="pagination__item">{{ part.title }}</span>
-              {%- endif -%}
+              <span class="pagination__item">{{ part.title }}</span>
             {%- endif -%}
           </li>
         {%- endfor -%}
-
         {%- if paginate.next -%}
           <li>
-            <a
-              href="{{ paginate.next.url }}{{ anchor }}"
-              class="pagination__item pagination__item--prev pagination__item-arrow link motion-reduce"
-              aria-label="{{ 'general.pagination.next' | t }}"
-            >
+            <a class="pagination__item pagination__item--prev pagination__item-arrow link motion-reduce" href="{{ paginate.next.url }}{{ anchor }}" aria-label="{{ 'general.pagination.next' | t }}">
               <span class="pagination__word">{{ 'general.pagination.next_short' | t }}</span>
               {%- render 'icon-caret' -%}
             </a>

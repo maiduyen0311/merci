@@ -643,7 +643,7 @@ $mobile-break: 991.98px;
     display: none;
   }
 
-  // Dawn's cart-drawer sets `body.overflow-hidden` when open. Same sticky-
+  // The mini cart sets `body.overflow-hidden` when open. Same sticky-
   // stacking problem as the mobile drawer — hide the sticky header so the
   // drawer paints from top:0 without being clipped behind the page chrome.
   body.overflow-hidden .header-mobile {

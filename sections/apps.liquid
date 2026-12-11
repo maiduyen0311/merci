@@ -1,4 +1,7 @@
-<div class="{% if section.settings.include_margins %}page-width{% endif %}"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}>
+{%- comment -%}
+  Merci — Apps (any page). A place for app blocks from installed apps, inside the page container or edge to edge.
+{%- endcomment -%}
+<div class="mc-apps{% if section.settings.include_margins %} container{% endif %}"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}>
   {%- for block in section.blocks -%}
     {% render block %}
   {%- endfor -%}
@@ -6,26 +9,13 @@
 
 {% schema %}
 {
-  "name": "t:sections.apps.name",
+  "name": "Apps",
   "tag": "section",
-  "class": "section",
+  "class": "section section-mc-apps",
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "include_margins",
-      "default": true,
-      "label": "t:sections.apps.settings.include_margins.label"
-    }
+    { "type": "checkbox", "id": "include_margins", "label": "Keep the page side margins", "default": true }
   ],
-  "blocks": [
-    {
-      "type": "@app"
-    }
-  ],
-  "presets": [
-    {
-      "name": "t:sections.apps.presets.name"
-    }
-  ]
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Apps" }]
 }
 {% endschema %}

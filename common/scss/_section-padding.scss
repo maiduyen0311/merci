@@ -1,0 +1,14 @@
+// Loaded last in styles.scss: the padding settings must win over a section's own spacing rules, as the
+// per-section <style> block they replace did.
+// Theme template sections (main-*, contact form…): spacing from their padding settings, written as
+// --section-pt / --section-pb on #shopify-section-<id>; three quarters of it on phones.
+.mc-pad {
+  padding-top: calc(var(--section-pt, 0px) * 0.75);
+  padding-bottom: calc(var(--section-pb, 0px) * 0.75);
+
+  @media screen and (min-width: 750px) {
+    padding-top: var(--section-pt, 0px);
+    padding-bottom: var(--section-pb, 0px);
+  }
+}
+

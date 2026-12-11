@@ -76,3 +76,21 @@ preview `?preview_theme_id=162853421127`). Next: step 3 facets (facets.liquid 81
   .footer-main__locale-inner. So computed style live vs preview (scratchpad cs-snap.js / cs-diff.js, phiên 11/12) = khớp.
   Gift card: templates/gift_card.liquid viết lại (styles.css + theme-styles, _gift-card.scss) — chưa xem được thật (cần mã gift card).
   Còn lại của Dawn: layout/_base.scss (CSS), Liquid dạng Dawn, locale (bước 5).
+- 2026-12-11 (chiều): Dawn rewrite bước 5 xong trong code (preview 162853421127; chờ QA rồi commit + LIVE):
+  * CSS: layout/_base.scss (Dawn base.css) bị xoá → common/scss/_foundation.scss (code riêng, chỉ rule thật sự dùng).
+    snippets/theme-styles.liquid: chỉ còn biến scheme (--color-background/foreground/link, --gradient-background) +
+    --font-body-scale, --mc-page-width, --mc-section-gap(-mobile), --mc-grid-x/y. So computed style 20 trang × 2 viewport
+    trước/sau = khớp (scratchpad page-snap.js + cs-diff2.js; pg-prev.json vs pg-prev2.json).
+  * Settings bỏ (Dawn, không còn tác dụng): type_header_font, type_body_font, heading_scale, card_text_alignment,
+    card_color_scheme, card_style (theme-level), badge_position, sale/sold_out_badge_color_scheme, animations_hover_elements,
+    role "shadow" của color scheme; body_scale → nhóm "Merci — Typography" ("Text size").
+  * Liquid riêng: section chung (rich-text "Text block", newsletter "Email signup", page, custom-liquid, apps), related-products,
+    card-product (+ card-icon, card-swatches), price, pagination, swatch, meta-tags, head-meta (mới, dùng chung theme + password),
+    layout/password, main-collection-banner, schema main-list-collections. Mọi "t:" schema → tiếng Anh. Padding section:
+    lớp .mc-pad + --section-pt/pb (_section-padding.scss). Đã xoá icon-error/success, mask-arch, sparkle.gif.
+  * Locale: chỉ en.default / de / fr, 484 key đang dùng; 253 key chung tên với Dawn viết lại chữ + tự dịch de/fr
+    (nguồn: scratchpad merci-strings.js); xoá 28 locale + mọi *.schema.json. docs-build chạy không cần schema locale.
+  * Giấy phép: LICENSE-DAWN.md xoá; licenses/ = Bootstrap-LICENSE.txt + Mandali-OFL.txt; 05-message-to-reviewer mục 9 (Dawn)
+    + 10 (ngôn ngữ) đã điền; Credits 02 + docs đã sửa; bỏ "28 ngôn ngữ" khỏi listing.
+  * Còn: QA đủ trên preview → commit/push → deploy live 161508261959 → QA live → npm run release + themeforest build
+    → chụp lại screenshot.

@@ -4,8 +4,8 @@ Tạo lại toàn bộ thư mục này bằng `npm run release` (ảnh chụp de
 
 ## 0. Việc cần làm trước khi gửi duyệt
 
-1. **Ảnh trong ảnh xem trước.** Ảnh lifestyle trên demo (slideshow, banner, Instagram, lookbook, blog) đã thay bằng ảnh Pexels (2026-12-10, `scripts/demo/merci-lifestyle.js`, ghi trong `design/IMAGE-CREDITS.md`). Ảnh sản phẩm của 57 sản phẩm demo vẫn cắt từ ảnh Merci v1 (chưa rõ giấy phép) — xem mục "Còn mở" trong `05-message-to-reviewer.md` / báo cáo cho user.
-2. **Giấy phép Dawn.** Envato yêu cầu giải thích (soft reject 2026-12). Đang viết lại phần code gốc Dawn; khi xong: bỏ `licenses/LICENSE-DAWN.md`, sửa dòng Credits trong `02-item-description.html`, điền `{{DAWN_ANSWER}}` trong `05-message-to-reviewer.md`.
+1. **Ảnh trong ảnh xem trước.** Ảnh trên demo và trong screenshot: ảnh design + ảnh sản phẩm Merci gốc (của user, xác nhận 2026-12-11) và ảnh Pexels — ghi trong `design/IMAGE-CREDITS.md`.
+2. **Giấy phép Dawn.** Đã xong (2026-12-11): theme không còn code Dawn (JS, section/snippet, CSS nền, settings, locale đều viết lại); `LICENSE-DAWN.md` đã bỏ, `licenses/` = Bootstrap + Mandali; câu trả lời reviewer ở mục 9 của `05-message-to-reviewer.md`.
 3. **Demo phải mở công khai.** Store `merci-demo.myshopify.com` không được có trang mật khẩu trong lúc Envato duyệt và trong lúc bán. Demo đang bật panel đổi màu ở chế độ "Theme demo".
 4. **Trang intro.** `supportContact` đã là `support@iphoenixthemes.com` (giống Top Market / Occasion). Sau khi item được duyệt: điền `buyUrl` trong `themeforest/content.js`, rồi chạy lại `build.js`.
 5. **Video.** Quay bằng `node themeforest/record-videos.js` → `dist/videos/*.webm` (không tiếng, có con trỏ và chú thích). Upload lên YouTube (nên để *Unlisted* hoặc *Public*, Made for kids = No, category Science & Technology) — tiêu đề, mô tả, tag của từng video nằm trong `themeforest/videos.js` (`title` / `description` / `tags`), in ra để copy: `node themeforest/videos.js` (hoặc `node themeforest/videos.js tour`); dán ID video (phần sau `watch?v=`) vào `themeforest/videos.js`, rồi chạy lại `node scripts/docs-build.js`, `node themeforest/build.js`. Video có ID mới hiện trong docs và trang intro; mô tả ThemeForest chỉ có link (Envato không cho nhúng iframe).
@@ -47,7 +47,7 @@ Thư mục `dist/themeforest-upload/` theo đúng khuôn của Top Market / Occa
 
 - `merci-theme-v1.0.0.zip`: theme để upload lên Shopify. Đã qua Theme Check, không lỗi.
 - `documentation/index.html`: hướng dẫn cho người mua.
-- `licenses/`: giấy phép Dawn và font Mandali.
+- `licenses/`: giấy phép Bootstrap (MIT) và font Mandali (OFL).
 - `README.txt`
 
 Mọi tính năng trên demo đều có trong file tải, gồm cả Notify me, Shoppable videos, Shop the look, Virtual try-on (bật/tắt trong Theme settings). Chỉ bỏ ảnh kính thử `assets/tryon-*.png` của demo (người mua dùng ảnh của mình qua metafield).

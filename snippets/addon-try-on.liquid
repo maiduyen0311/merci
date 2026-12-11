@@ -152,7 +152,7 @@
             {%- endif -%}
 
             <div class="try-on__actions">
-              <button type="button" class="button try-on__add" data-try-on-add>{% if tryon_kind == 'glasses' %}{{ 'sections.try_on.add' | t }}{% else %}{{ 'sections.try_on.add_shade' | t }}{% endif %}</button>
+              <button type="button" class="tm-btn try-on__add" data-try-on-add>{% if tryon_kind == 'glasses' %}{{ 'sections.try_on.add' | t }}{% else %}{{ 'sections.try_on.add_shade' | t }}{% endif %}</button>
               <label class="try-on__photo">
                 <input type="file" accept="image/*" class="visually-hidden" data-try-on-file>
                 <span>{{ 'sections.try_on.use_photo' | t }}</span>

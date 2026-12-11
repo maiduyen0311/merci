@@ -1,34 +1,21 @@
-
+{%- comment -%}
+  Merci — Page content (any page). Shows the title and text of a page picked in the editor, in a narrow reading
+  column. Styles: common/scss/section/_mc-generic.scss.
+{%- endcomment -%}
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
+  #McPage-{{ section.id }} { --mc-pt: {{ section.settings.padding_top }}px; --mc-pb: {{ section.settings.padding_bottom }}px; }
 {%- endstyle -%}
-
-<div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width page-width--narrow section-{{ section.id }}-padding">
-    <h2 class="page-title {{ section.settings.heading_size }}"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}>
-      {%- if section.settings.page.title != blank -%}
-        {{ section.settings.page.title | escape }}
+{%- assign picked = section.settings.page -%}
+<div id="McPage-{{ section.id }}" class="mc-section mc-scheme color-{{ section.settings.color_scheme }} mc-page-content">
+  <div class="container">
+    <div class="mc-page-content__column"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}>
+      <h2 class="mc-page-content__title mc-text__heading--{{ section.settings.heading_size }}">
+        {%- if picked.title != blank -%}{{ picked.title | escape }}{%- else -%}{{ 'sections.page.title' | t }}{%- endif -%}
+      </h2>
+      {%- if picked.content != blank -%}
+        <div class="rte">{{ picked.content }}</div>
       {%- else -%}
-        {{ 'sections.page.title' | t }}
-      {%- endif -%}
-    </h2>
-    <div class="rte"{% if settings.animations_reveal_on_scroll %} data-reveal="rise"{% endif %}>
-      {%- if section.settings.page.content != blank -%}
-        {{ section.settings.page.content }}
-      {%- else -%}
-        <div class="page-placeholder-wrapper placeholder">
-          {{ 'page' | placeholder_svg_tag: 'page-placeholder' }}
-        </div>
+        <div class="mc-page-content__empty">{{ 'page' | placeholder_svg_tag: 'mc-page-content__placeholder' }}</div>
       {%- endif -%}
     </div>
   </div>
@@ -36,81 +23,28 @@
 
 {% schema %}
 {
-  "name": "t:sections.page.name",
+  "name": "Page content",
   "tag": "section",
-  "class": "section",
-  "disabled_on": {
-    "groups": ["header", "footer"]
-  },
+  "class": "section section-mc-page-content",
+  "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    {
-      "type": "page",
-      "id": "page",
-      "label": "t:sections.page.settings.page.label"
-    },
+    { "type": "page", "id": "page", "label": "Page" },
     {
       "type": "select",
       "id": "heading_size",
+      "label": "Title size",
       "options": [
-        {
-          "value": "h2",
-          "label": "t:sections.all.heading_size.options__1.label"
-        },
-        {
-          "value": "h1",
-          "label": "t:sections.all.heading_size.options__2.label"
-        },
-        {
-          "value": "h0",
-          "label": "t:sections.all.heading_size.options__3.label"
-        },
-        {
-          "value": "hxl",
-          "label": "t:sections.all.heading_size.options__4.label"
-        },
-        {
-          "value": "hxxl",
-          "label": "t:sections.all.heading_size.options__5.label"
-        }
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
       ],
-      "default": "h1",
-      "label": "t:sections.all.heading_size.label"
+      "default": "medium"
     },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "default": "scheme-1"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
-    }
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colours", "default": "scheme-1" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 36 }
   ],
-  "presets": [
-    {
-      "name": "t:sections.page.presets.name"
-    }
-  ]
+  "presets": [{ "name": "Page content" }]
 }
 {% endschema %}

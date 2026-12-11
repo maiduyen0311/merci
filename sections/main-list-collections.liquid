@@ -1,3 +1,13 @@
+    # Sort: by name, date or product count; *_reversed and products_high run largest first
+    assign order = section.settings.sort
+    if order contains 'products'
+      assign collections = collections | sort: 'all_products_count'
+    elsif order contains 'date'
+      assign collections = collections | sort: 'published_at'
+    endif
+    if order == 'products_high' or order contains '_reversed'
+      assign collections = collections | reverse
+    endif
 {%- comment -%}
   Collections list — breadcrumb + Bootstrap row-cols grid of collection cards
   (image, title, product count). Styles: .tm-collections in _pages.scss.
@@ -86,117 +96,145 @@
 
 {% schema %}
 {
-  "name": "t:sections.main-list-collections.name",
+  "name": "Collections list page",
   "class": "section",
   "settings": [
     {
-      "type": "text",
-      "id": "exclude_prefix",
-      "label": "Hide collections whose handle starts with",
-      "default": "tm-",
-      "info": "Helper collections used by homepage sections. Leave empty to show all."
-    },
-    {
-      "type": "checkbox",
-      "id": "hide_empty",
-      "label": "Hide empty collections",
-      "default": true
-    },
-    {
       "type": "inline_richtext",
       "id": "title",
-      "label": "t:sections.main-list-collections.settings.title.label",
-      "default": "t:sections.main-list-collections.settings.title.default"
+      "label": "Heading",
+      "default": "Collections"
     },
     {
       "type": "select",
       "id": "sort",
+      "label": "Order",
       "options": [
         {
           "value": "alphabetical",
-          "label": "t:sections.main-list-collections.settings.sort.options__1.label"
+          "label": "Name, A to Z"
         },
         {
           "value": "alphabetical_reversed",
-          "label": "t:sections.main-list-collections.settings.sort.options__2.label"
+          "label": "Name, Z to A"
         },
         {
           "value": "date_reversed",
-          "label": "t:sections.main-list-collections.settings.sort.options__3.label"
+          "label": "Newest first"
         },
         {
           "value": "date",
-          "label": "t:sections.main-list-collections.settings.sort.options__4.label"
+          "label": "Oldest first"
         },
         {
           "value": "products_high",
-          "label": "t:sections.main-list-collections.settings.sort.options__5.label"
+          "label": "Most products first"
         },
         {
           "value": "products_low",
-          "label": "t:sections.main-list-collections.settings.sort.options__6.label"
+          "label": "Fewest products first"
         }
       ],
-      "default": "alphabetical",
-      "label": "t:sections.main-list-collections.settings.sort.label"
+      "default": "alphabetical"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_empty",
+      "label": "Hide collections without products",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "exclude_prefix",
+      "label": "Hide collections whose handle starts with",
+      "info": "For helper collections that only feed home page sections. Empty = show all.",
+      "default": "tm-"
+    },
+    {
+      "type": "header",
+      "content": "Cards"
     },
     {
       "type": "select",
       "id": "image_ratio",
+      "label": "Image shape",
+      "info": "The collection image, or the first product image when the collection has none.",
       "options": [
         {
           "value": "adapt",
-          "label": "t:sections.main-list-collections.settings.image_ratio.options__1.label"
+          "label": "Same as the image"
         },
         {
           "value": "portrait",
-          "label": "t:sections.main-list-collections.settings.image_ratio.options__2.label"
+          "label": "Portrait"
         },
         {
           "value": "square",
-          "label": "t:sections.main-list-collections.settings.image_ratio.options__3.label"
+          "label": "Square"
         },
         {
           "value": "landscape",
-          "label": "Landscape (banner)"
+          "label": "Landscape"
         }
       ],
-      "default": "adapt",
-      "label": "t:sections.main-list-collections.settings.image_ratio.label",
-      "info": "t:sections.main-list-collections.settings.image_ratio.info"
+      "default": "adapt"
     },
-    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
-    { "type": "checkbox", "id": "show_description", "label": "Show short description", "default": true },
-    { "type": "range", "id": "description_words", "label": "Description length (words)", "min": 8, "max": 40, "step": 1, "default": 18 },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now", "info": "Leave empty to hide the button." },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show the number of products",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show the start of the description",
+      "default": true
+    },
     {
       "type": "range",
-      "id": "columns_desktop",
-      "min": 1,
-      "max": 6,
+      "id": "description_words",
+      "label": "Words of description",
+      "min": 8,
+      "max": 40,
       "step": 1,
-      "default": 3,
-      "label": "t:sections.main-list-collections.settings.columns_desktop.label"
+      "default": 18
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "info": "Empty = no button.",
+      "default": "Shop now"
     },
     {
       "type": "header",
-      "content": "t:sections.main-list-collections.settings.header_mobile.content"
+      "content": "Columns"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
     },
     {
       "type": "select",
       "id": "columns_mobile",
+      "label": "Phones",
       "options": [
         {
           "value": "1",
-          "label": "t:sections.main-list-collections.settings.columns_mobile.options__1.label"
+          "label": "1"
         },
         {
           "value": "2",
-          "label": "t:sections.main-list-collections.settings.columns_mobile.options__2.label"
+          "label": "2"
         }
       ],
-      "default": "2",
-      "label": "t:sections.main-list-collections.settings.columns_mobile.label"
+      "default": "2"
     }
   ]
 }

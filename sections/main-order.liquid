@@ -4,24 +4,14 @@
 {%- endcomment -%}
 
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
+  #shopify-section-{{ section.id }} { --section-pt: {{ section.settings.padding_top }}px; --section-pb: {{ section.settings.padding_bottom }}px; }
 {%- endstyle -%}
 
 {%- assign crumb = 'customer.order.title' | t: name: order.name -%}
 {%- assign account_title = 'customer.account.title' | t -%}
 {% render 'page-breadcrumb', current: crumb, parent_title: account_title, parent_url: routes.account_url %}
 
-<div class="container tm-page tm-order section-{{ section.id }}-padding">
+<div class="container tm-page tm-order mc-pad">
   <div class="row g-4 g-lg-5">
     <div class="col-12 col-lg-3">
       {% render 'account-nav', active: 'dashboard' %}
@@ -215,11 +205,11 @@
 
 {% schema %}
 {
-  "name": "t:sections.main-order.name",
+  "name": "Order",
   "settings": [
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "Section padding"
     },
     {
       "type": "range",
@@ -228,7 +218,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
+      "label": "Top padding",
       "default": 60
     },
     {
@@ -238,7 +228,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
+      "label": "Bottom padding",
       "default": 80
     }
   ]

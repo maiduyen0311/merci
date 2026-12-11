@@ -1,28 +1,18 @@
 {%- comment -%}
   Blog article — centred reading column (Bootstrap col-lg-10 / col-xl-8),
   then prev/next links, related posts (row-cols, snippets/news-card) and
-  comments. Block types/settings are kept from Dawn for template compatibility.
+  comments. Blocks: title, featured image, content, share (plus app blocks).
 {%- endcomment -%}
 
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
+  #shopify-section-{{ section.id }} { --section-pt: {{ section.settings.padding_top }}px; --section-pb: {{ section.settings.padding_bottom }}px; }
 {%- endstyle -%}
 
 {%- assign blog_title = blog.title | escape -%}
 {%- assign crumb = article.title | escape | truncate: 60 -%}
 {% render 'page-breadcrumb', current: crumb, parent_title: blog_title, parent_url: blog.url %}
 
-<article class="tm-page tm-article section-{{ section.id }}-padding">
+<article class="tm-page tm-article mc-pad">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 col-lg-10 col-xl-8">
@@ -277,7 +267,7 @@
 
 {% schema %}
 {
-  "name": "t:sections.main-article.name",
+  "name": "Blog post",
   "tag": "section",
   "class": "section",
   "settings": [
@@ -322,7 +312,7 @@
     },
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "Section padding"
     },
     {
       "type": "range",
@@ -331,7 +321,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
+      "label": "Top padding",
       "default": 48
     },
     {
@@ -341,7 +331,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
+      "label": "Bottom padding",
       "default": 80
     }
   ],
@@ -351,7 +341,7 @@
     },
     {
       "type": "featured_image",
-      "name": "t:sections.main-article.blocks.featured_image.name",
+      "name": "Featured image",
       "limit": 1,
       "settings": [
         {
@@ -360,69 +350,69 @@
           "options": [
             {
               "value": "adapt",
-              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__1.label"
+              "label": "Adapt to image"
             },
             {
               "value": "small",
-              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__2.label"
+              "label": "Small"
             },
             {
               "value": "medium",
-              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__3.label"
+              "label": "Medium"
             },
             {
               "value": "large",
-              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__4.label"
+              "label": "Large"
             }
           ],
           "default": "adapt",
-          "label": "t:sections.main-article.blocks.featured_image.settings.image_height.label",
-          "info": "t:sections.main-article.blocks.featured_image.settings.image_height.info"
+          "label": "Featured image height",
+          "info": "For best results, use an image with a 16:9 aspect ratio. [Learn more](https://help.shopify.com/manual/shopify-admin/productivity-tools/image-editor#understanding-image-aspect-ratio)"
         }
       ]
     },
     {
       "type": "title",
-      "name": "t:sections.main-article.blocks.title.name",
+      "name": "Title",
       "limit": 1,
       "settings": [
         {
           "type": "checkbox",
           "id": "blog_show_date",
           "default": true,
-          "label": "t:sections.main-article.blocks.title.settings.blog_show_date.label"
+          "label": "Show date"
         },
         {
           "type": "checkbox",
           "id": "blog_show_author",
           "default": false,
-          "label": "t:sections.main-article.blocks.title.settings.blog_show_author.label"
+          "label": "Show author"
         }
       ]
     },
     {
       "type": "content",
-      "name": "t:sections.main-article.blocks.content.name",
+      "name": "Content",
       "limit": 1
     },
     {
       "type": "share",
-      "name": "t:sections.main-article.blocks.share.name",
+      "name": "Share",
       "limit": 2,
       "settings": [
         {
           "type": "text",
           "id": "share_label",
-          "label": "t:sections.main-article.blocks.share.settings.text.label",
-          "default": "t:sections.main-article.blocks.share.settings.text.default"
+          "label": "Text",
+          "default": "Share"
         },
         {
           "type": "paragraph",
-          "content": "t:sections.main-article.blocks.share.settings.featured_image_info.content"
+          "content": "If you include a link in social media posts, the page’s featured image will be shown as the preview image. [Learn more](https://help.shopify.com/manual/online-store/images/showing-social-media-thumbnail-images)."
         },
         {
           "type": "paragraph",
-          "content": "t:sections.main-article.blocks.share.settings.title_info.content"
+          "content": "A store title and description are included with the preview image. [Learn more](https://help.shopify.com/manual/promoting-marketing/seo/adding-keywords#set-a-title-and-description-for-your-online-store)."
         }
       ]
     }

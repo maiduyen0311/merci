@@ -16,7 +16,7 @@
   border: 1px solid rgba(var(--color-foreground), 0.1);
   border-radius: 0;
   background-color: rgb(var(--color-background));
-  box-shadow: 0 4px 5px rgba(var(--color-shadow), 0.05);
+  box-shadow: 0 4px 5px rgba(18, 18, 18, 0.05);
 
   .is-open > form > &,
   .is-loading > form > & {

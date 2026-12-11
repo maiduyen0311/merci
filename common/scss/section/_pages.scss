@@ -249,7 +249,7 @@ textarea.tm-input { min-height: 140px; resize: vertical; }
 }
 
 // ---------------------------------------------------------------------------
-// Pagination (Dawn `pagination` snippet — class names --prev/--next swapped)
+// Pagination (snippets/pagination.liquid — --next is the previous-page arrow, --prev the next-page arrow)
 // ---------------------------------------------------------------------------
 .tm-page .pagination-wrapper { margin-top: 40px; }
 

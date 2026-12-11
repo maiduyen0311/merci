@@ -16,7 +16,7 @@
   }
 }
 
-// Empty div: 2 classes beat Dawn's `div:empty { display: none }`
+// Empty div: 2 classes beat `div:empty { display: none }` (_foundation.scss)
 .quick-view-modal__backdrop.quick-view-modal__backdrop {
   position: absolute;
   inset: 0;
@@ -594,7 +594,7 @@
 
 // -- Card quick-view trigger button (overlays the product image on hover) --
 
-// Dawn ships `.full-unstyled-link::after { position:absolute; inset:0 }`
+// A card link may stretch an `::after` over the whole card
 // — an overlay that makes the entire card title-area clickable, BUT it
 // also captures clicks on our quick-view button. Cancelling `pointer-
 // events` on the ::after lets the button take its clicks back while
@@ -610,12 +610,10 @@
 // `.card__content` comes later in DOM, it paints OVER `.card__media`.
 // Result: clicks on the button hit `.card__content` first.
 //
-// Lift `.card__media` above `.card__content` with z-index. Dawn defines
-// `.card .card__inner .card__media { z-index: 0 }` (3-class specificity)
-// in component-card.css, which loads AFTER our styles.css; match the
-// chain plus one more class so we win on specificity alone.
+// Lift `.card__media` above `.card__content` with z-index (4 classes, so it
+// wins over the card rules in _card-product.scss).
 //
-// IMPORTANT: keep `position: absolute` (Dawn's default). Changing it to
+// IMPORTANT: keep `position: absolute`. Changing it to
 // `relative` collapses the media to its intrinsic width.
 .card-wrapper .card .card__inner .card__media {
   z-index: 3;

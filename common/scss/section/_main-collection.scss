@@ -1,7 +1,7 @@
 // Collection page
 // Sections: main-collection-banner (breadcrumb bar + title/description) and
 // main-collection-product-grid (sidebar filters + toolbar + product grid).
-// Self-contained: Dawn's component-facets / pagination CSS is not loaded.
+// Self-contained: filters, toolbar, grid and pagination styles all live here.
 // Product cards use the shared styles in _card-product.scss.
 
 // ---------------------------------------------------------------------------
@@ -37,6 +37,11 @@
 .collection-hero {
   &__inner {
     padding-block: 28px 12px;
+  }
+
+  // collection image under the text on phones: room below it
+  @media screen and (max-width: 749px) {
+    &--with-image &__inner { padding-bottom: 24px; }
   }
 
   &__breadcrumb { display: none; } // legacy markup — replaced by .page-breadcrumb
@@ -583,14 +588,14 @@
     &:hover { color: #fff; }
   }
 
-  &.light { opacity: 1; } // Dawn marks the current page `.light` (0.7 opacity)
+  &.light { opacity: 1; } // the current page carries `.light` (0.7 opacity)
 
   svg {
     width: 12px;
     height: 12px;
   }
 
-  // Dawn's snippet names them backwards: --next is the "previous page" link
+  // snippets/pagination.liquid: --next sits on the "previous page" arrow, --prev on "next page"
   &--next svg { transform: rotate(90deg); }
   &--prev svg { transform: rotate(-90deg); }
 }

@@ -20,8 +20,7 @@
             "text": "#121212",
             "button": "#121212",
             "button_label": "#FFFFFF",
-            "secondary_button_label": "#121212",
-            "shadow": "#121212"
+            "secondary_button_label": "#121212"
           }
         },
         "scheme-2": {
@@ -31,8 +30,7 @@
             "text": "#121212",
             "button": "#121212",
             "button_label": "#F3F3F3",
-            "secondary_button_label": "#121212",
-            "shadow": "#121212"
+            "secondary_button_label": "#121212"
           }
         },
         "scheme-3": {
@@ -42,8 +40,7 @@
             "text": "#FFFFFF",
             "button": "#FFFFFF",
             "button_label": "#000000",
-            "secondary_button_label": "#FFFFFF",
-            "shadow": "#121212"
+            "secondary_button_label": "#FFFFFF"
           }
         },
         "scheme-4": {
@@ -53,8 +50,7 @@
             "text": "#FFFFFF",
             "button": "#FFFFFF",
             "button_label": "#121212",
-            "secondary_button_label": "#FFFFFF",
-            "shadow": "#121212"
+            "secondary_button_label": "#FFFFFF"
           }
         },
         "scheme-5": {
@@ -64,14 +60,10 @@
             "text": "#FFFFFF",
             "button": "#FFFFFF",
             "button_label": "#334FB4",
-            "secondary_button_label": "#FFFFFF",
-            "shadow": "#121212"
+            "secondary_button_label": "#FFFFFF"
           }
         }
       },
-      "type_header_font": "jost_n6",
-      "heading_scale": 100,
-      "type_body_font": "jost_n5",
       "font_heading": "jost_n6",
       "font_body": "jost_n5",
       "body_scale": 100,
@@ -80,13 +72,6 @@
       "spacing_grid_horizontal": 8,
       "spacing_grid_vertical": 8,
       "animations_reveal_on_scroll": true,
-      "animations_hover_elements": "none",
-      "card_style": "standard",
-      "card_text_alignment": "center",
-      "card_color_scheme": "scheme-2",
-      "badge_position": "bottom left",
-      "sale_badge_color_scheme": "scheme-4",
-      "sold_out_badge_color_scheme": "scheme-3",
       "brand_headline": "",
       "brand_description": "<p></p>",
       "brand_image_width": 100,

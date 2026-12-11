@@ -5,17 +5,7 @@
 {%- endcomment -%}
 
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
+  #shopify-section-{{ section.id }} { --section-pt: {{ section.settings.padding_top }}px; --section-pb: {{ section.settings.padding_bottom }}px; }
 {%- endstyle -%}
 
 {%- liquid
@@ -36,7 +26,7 @@
 {%- endif -%}
 
 {%- paginate blog.articles by section.settings.articles_per_page -%}
-  <div class="container tm-page tm-blog section-{{ section.id }}-padding">
+  <div class="container tm-page tm-blog mc-pad">
     <div class="row g-5{% if section.settings.sidebar_position == 'left' %} flex-lg-row-reverse{% endif %}">
       <div class="col-12{% if has_sidebar %} col-lg-9{% endif %}">
         <header class="tm-blog__header">
@@ -145,7 +135,7 @@
 
 {% schema %}
 {
-  "name": "t:sections.main-blog.name",
+  "name": "Blog posts",
   "tag": "section",
   "class": "section",
   "settings": [
@@ -156,7 +146,7 @@
     },
     {
       "type": "header",
-      "content": "t:sections.main-blog.settings.header.content"
+      "content": "Blog post card"
     },
     {
       "type": "select",
@@ -164,15 +154,15 @@
       "options": [
         {
           "value": "grid",
-          "label": "t:sections.main-blog.settings.layout.options__1.label"
+          "label": "Grid"
         },
         {
           "value": "collage",
-          "label": "t:sections.main-blog.settings.layout.options__2.label"
+          "label": "Collage"
         }
       ],
       "default": "collage",
-      "label": "t:sections.main-blog.settings.layout.label",
+      "label": "Desktop layout",
       "info": "Collage: the newest post spans the full row on page 1."
     },
     {
@@ -209,19 +199,19 @@
       "type": "checkbox",
       "id": "show_image",
       "default": true,
-      "label": "t:sections.main-blog.settings.show_image.label"
+      "label": "Show featured image"
     },
     {
       "type": "checkbox",
       "id": "show_date",
       "default": true,
-      "label": "t:sections.main-blog.settings.show_date.label"
+      "label": "Show date"
     },
     {
       "type": "checkbox",
       "id": "show_author",
       "default": false,
-      "label": "t:sections.main-blog.settings.show_author.label"
+      "label": "Show author"
     },
     {
       "type": "checkbox",
@@ -282,7 +272,7 @@
     },
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "Section padding"
     },
     {
       "type": "range",
@@ -291,7 +281,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
+      "label": "Top padding",
       "default": 48
     },
     {
@@ -301,7 +291,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
+      "label": "Bottom padding",
       "default": 80
     }
   ]
