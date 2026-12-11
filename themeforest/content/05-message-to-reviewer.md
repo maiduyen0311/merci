@@ -36,8 +36,9 @@ Thank you for the detailed review. Every point is addressed in this upload:
 12. Template comments — internal notes (design file names, spec references) removed from every Liquid, JS and
     CSS file; the release script now fails if one comes back.
 13. Demo links / screenshots — documentation demo links go to the demo store (merci-demo.myshopify.com), which
-    stays online and open; the photos of unclear origin were replaced on the demo with Pexels photos (Pexels
-    licence) and all screenshots were taken again.
+    stays online and open. Every photo on the demo and in the screenshots is either our own design material
+    (product, banner and lookbook photos made for Merci) or a Pexels photo (Pexels licence); no demo photo is
+    included in the download. Screenshots were taken again from the current demo.
 14. README — README.txt added to the root of the download.
 
 Live demo: https://merci-demo.myshopify.com/ (open, no password)
