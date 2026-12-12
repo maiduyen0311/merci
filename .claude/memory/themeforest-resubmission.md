@@ -103,3 +103,8 @@ preview `?preview_theme_id=162853421127`). Next: step 3 facets (facets.liquid 81
 - 2026-12-12 (chiều): ảnh admin docs chụp lại (user đã login, profile dist/.admin-profile-chrome trên máy này);
   addon-admin-product (manual add-on cũ) timeout → giữ ảnh 3/12. Đổi tên class kiểu Dawn còn sót sang mc-* (style giữ nguyên,
   visual preview khớp), LIVE. Gói + docs dựng lại. Còn duy nhất: host intro/docs/banner trên iphoenixthemes.com → nộp lại.
+- 2026-12-12 (tối): dọn nốt dấu Dawn: 5 colour scheme = bảng màu Merci (scheme-1 trang #FFF/#332C2C/link #0C0C0C,
+  2 xám #F9F9F9, 3 blush #F2D0D0 link #9C524C, 4 espresso #231E17, 5 rose #BF7069); định nghĩa scheme chỉ còn
+  background / background_gradient / text / link (bỏ button, button_label, secondary_button_label — không CSS nào đọc).
+  Form liên hệ: id `mc-contact-<section.id>-*`, trường chuẩn Shopify contact[name|email|phone|body]. Preview 58/58 + visual
+  khớp, LIVE, smoke+matrix live 48 pass, gói dựng lại (Dawn check pass; --ref chỉ còn templates/search.json = tên setting).

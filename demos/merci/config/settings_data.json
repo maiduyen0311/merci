@@ -17,50 +17,40 @@
           "settings": {
             "background": "#FFFFFF",
             "background_gradient": "",
-            "text": "#121212",
-            "button": "#121212",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#121212"
+            "text": "#332C2C",
+            "link": "#0C0C0C"
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#F3F3F3",
+            "background": "#F9F9F9",
             "background_gradient": "",
-            "text": "#121212",
-            "button": "#121212",
-            "button_label": "#F3F3F3",
-            "secondary_button_label": "#121212"
+            "text": "#332C2C",
+            "link": "#0C0C0C"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#242833",
+            "background": "#F2D0D0",
             "background_gradient": "",
-            "text": "#FFFFFF",
-            "button": "#FFFFFF",
-            "button_label": "#000000",
-            "secondary_button_label": "#FFFFFF"
+            "text": "#332C2C",
+            "link": "#9C524C"
           }
         },
         "scheme-4": {
           "settings": {
-            "background": "#121212",
+            "background": "#231E17",
             "background_gradient": "",
             "text": "#FFFFFF",
-            "button": "#FFFFFF",
-            "button_label": "#121212",
-            "secondary_button_label": "#FFFFFF"
+            "link": "#FFFFFF"
           }
         },
         "scheme-5": {
           "settings": {
-            "background": "#334FB4",
+            "background": "#BF7069",
             "background_gradient": "",
             "text": "#FFFFFF",
-            "button": "#FFFFFF",
-            "button_label": "#334FB4",
-            "secondary_button_label": "#FFFFFF"
+            "link": "#FFFFFF"
           }
         }
       },

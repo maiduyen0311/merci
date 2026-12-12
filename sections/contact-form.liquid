@@ -57,78 +57,53 @@
             <p class="tm-page__subtitle">{{ section.settings.form_text }}</p>
           {%- endif -%}
 
-          {%- form 'contact', id: 'ContactForm' -%}
+          {%- assign uid = 'mc-contact-' | append: section.id -%}
+          {%- form 'contact', id: uid, class: 'mc-contact-form' -%}
+            {%- liquid
+              assign email_invalid = false
+              if form.errors contains 'email'
+                assign email_invalid = true
+              endif
+            -%}
             {%- if form.posted_successfully? -%}
-              <p class="tm-alert tm-alert--success" tabindex="-1" autofocus>{{ 'templates.contact.form.post_success' | t }}</p>
+              <p class="tm-alert tm-alert--success" role="status" tabindex="-1" autofocus>{{ 'templates.contact.form.post_success' | t }}</p>
             {%- elsif form.errors -%}
               <div class="tm-alert tm-alert--error" role="alert">
                 <strong class="tm-alert__title" tabindex="-1" autofocus>{{ 'templates.contact.form.error_heading' | t }}</strong>
-                <a href="#ContactForm-email">
-                  {{ form.errors.translated_fields.email | capitalize }}
-                  {{ form.errors.messages.email }}
-                </a>
+                <a href="#{{ uid }}-email">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</a>
               </div>
             {%- endif -%}
 
             <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <label class="tm-label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
-                <input
-                  class="tm-input"
-                  autocomplete="name"
-                  type="text"
-                  id="ContactForm-name"
-                  name="contact[{{ 'templates.contact.form.name' | t }}]"
-                  value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
-                >
+              <div class="col-12 col-md-6 mc-contact-form__field">
+                <label class="tm-label" for="{{ uid }}-name">{{ 'templates.contact.form.name' | t }}</label>
+                <input class="tm-input" type="text" id="{{ uid }}-name" name="contact[name]" autocomplete="name"
+                  value="{{ form.name | default: customer.name }}">
               </div>
-              <div class="col-12 col-md-6">
-                <label class="tm-label" for="ContactForm-email">{{ 'templates.contact.form.email' | t }} <span class="required">*</span></label>
-                <input
-                  autocomplete="email"
-                  type="email"
-                  id="ContactForm-email"
-                  class="tm-input"
-                  name="contact[email]"
-                  spellcheck="false"
-                  autocapitalize="off"
-                  value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
-                  aria-required="true"
-                  required
-                  {% if form.errors contains 'email' %}
-                    aria-invalid="true"
-                    aria-describedby="ContactForm-email-error"
-                  {% endif %}
-                >
-                {%- if form.errors contains 'email' -%}
-                  <small class="tm-field-error" id="ContactForm-email-error">
-                    {{ form.errors.translated_fields.email | capitalize }}
-                    {{ form.errors.messages.email }}
+              <div class="col-12 col-md-6 mc-contact-form__field">
+                <label class="tm-label" for="{{ uid }}-email">
+                  {{- 'templates.contact.form.email' | t }} <span class="required">*</span>
+                </label>
+                <input class="tm-input" type="email" id="{{ uid }}-email" name="contact[email]" autocomplete="email"
+                  spellcheck="false" autocapitalize="off" required aria-required="true"
+                  value="{{ form.email | default: customer.email }}"
+                  {% if email_invalid %} aria-invalid="true" aria-describedby="{{ uid }}-email-error"{% endif %}>
+                {%- if email_invalid -%}
+                  <small class="tm-field-error" id="{{ uid }}-email-error">
+                    {{- form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email -}}
                   </small>
                 {%- endif -%}
               </div>
-              <div class="col-12">
-                <label class="tm-label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
-                <input
-                  type="tel"
-                  id="ContactForm-phone"
-                  class="tm-input"
-                  autocomplete="tel"
-                  name="contact[{{ 'templates.contact.form.phone' | t }}]"
-                  pattern="[0-9\-]*"
-                  value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
-                >
+              <div class="col-12 mc-contact-form__field">
+                <label class="tm-label" for="{{ uid }}-phone">{{ 'templates.contact.form.phone' | t }}</label>
+                <input class="tm-input" type="tel" id="{{ uid }}-phone" name="contact[phone]" autocomplete="tel"
+                  pattern="[0-9+()\-\s]*" value="{{ form.phone | default: customer.phone }}">
               </div>
-              <div class="col-12">
-                <label class="tm-label" for="ContactForm-body">{{ 'templates.contact.form.comment' | t }}</label>
-                <textarea
-                  rows="6"
-                  id="ContactForm-body"
-                  class="tm-input"
-                  name="contact[{{ 'templates.contact.form.comment' | t }}]"
-                >{{- form.body -}}</textarea>
+              <div class="col-12 mc-contact-form__field">
+                <label class="tm-label" for="{{ uid }}-message">{{ 'templates.contact.form.comment' | t }}</label>
+                <textarea class="tm-input" id="{{ uid }}-message" name="contact[body]" rows="6">{{ form.body }}</textarea>
               </div>
-              <div class="col-12">
+              <div class="col-12 mc-contact-form__field">
                 <button type="submit" class="tm-btn">{{ 'templates.contact.form.send' | t }}</button>
               </div>
             </div>

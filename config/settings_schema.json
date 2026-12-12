@@ -62,25 +62,13 @@
             "type": "color",
             "id": "text",
             "label": "Text",
-            "default": "#121212"
+            "default": "#332C2C"
           },
           {
             "type": "color",
-            "id": "button",
-            "label": "Button",
-            "default": "#121212"
-          },
-          {
-            "type": "color",
-            "id": "button_label",
-            "label": "Button text",
-            "default": "#FFFFFF"
-          },
-          {
-            "type": "color",
-            "id": "secondary_button_label",
-            "label": "Links and outline buttons",
-            "default": "#121212"
+            "id": "link",
+            "label": "Links",
+            "default": "#0C0C0C"
           }
         ],
         "role": {
@@ -89,14 +77,14 @@
             "solid": "background",
             "gradient": "background_gradient"
           },
-          "links": "secondary_button_label",
+          "links": "link",
           "icons": "text",
-          "primary_button": "button",
-          "on_primary_button": "button_label",
-          "primary_button_border": "button",
+          "primary_button": "text",
+          "on_primary_button": "background",
+          "primary_button_border": "text",
           "secondary_button": "background",
-          "on_secondary_button": "secondary_button_label",
-          "secondary_button_border": "secondary_button_label"
+          "on_secondary_button": "link",
+          "secondary_button_border": "link"
         }
       }
     ]

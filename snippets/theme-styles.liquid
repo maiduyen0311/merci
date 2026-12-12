@@ -67,7 +67,7 @@
       --color-background: {{ c.background.red }},{{ c.background.green }},{{ c.background.blue }};
       --gradient-background: {% if c.background_gradient != empty %}{{ c.background_gradient }}{% else %}{{ c.background }}{% endif %};
       --color-foreground: {{ c.text.red }},{{ c.text.green }},{{ c.text.blue }};
-      --color-link: {{ c.secondary_button_label.red }},{{ c.secondary_button_label.green }},{{ c.secondary_button_label.blue }};
+      --color-link: {{ c.link.red }},{{ c.link.green }},{{ c.link.blue }};
     }
   {%- endfor %}
 
