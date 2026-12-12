@@ -283,9 +283,14 @@ const BUILT_IN = [
       ${PAGES.map(([s, t]) => `<div class="tile"><img src="${doc(s)}" style="height:212px"><div style="padding:12px 16px"><b style="font-size:19px">${t}</b></div></div>`).join('')}</div></div>`;
   B['10-mobile.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Mobile first', 'Made for <em>thumbs</em>', 'Bottom navigation bar, full-screen menu, filter drawer, sticky add to cart and swipe galleries.')}
       ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s, i) => `<div style="position:absolute;left:${110 + i * 250}px;top:${320 + (i % 2) * 40}px">${phone(img(s), 220, 520)}</div>`).join('')}</div>`;
+  // 11-addons: no try-on picture (user 2026-12-12) — the quick add card with size chips takes its place
+  const BANNER_EXTRAS = [
+    ...EXTRAS.filter((x) => x.doc !== 'try-on').map((x) => ({ title: x.title, pic: `<img src="${doc(x.img)}" style="display:block;width:100%;height:280px;object-fit:cover;object-position:top">` })),
+    { title: 'Quick add with size chips', pic: crop('fe-card-merci', 248, 280, 425, 392, 300, 1440) },
+  ];
   B['11-addons.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Also built in', 'More ways <em>to sell</em>', 'In the download and set up in the theme editor — no apps.')}
       <div style="position:absolute;left:60px;right:60px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
-      ${EXTRAS.map((a) => `<div><img src="${doc(a.img)}" style="display:block;width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px">
+      ${BANNER_EXTRAS.map((a) => `<div><div style="border-radius:12px;overflow:hidden">${a.pic}</div>
         <div style="margin-top:14px;color:#fff;font-size:19px;line-height:1.3">${esc(a.title)}</div></div>`).join('')}</div></div>`;
   for (const [file, height] of BANNERS) {
     await render(page, `<div style="position:relative;width:1180px;height:${height}px;overflow:hidden">${B[file]}</div>`, path.join(banners, file), { width: 1180, height });
