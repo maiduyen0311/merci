@@ -141,15 +141,8 @@ const SHOTS = {
     await admin(p, `/products/${product.id}`); await reveal(p, 'Theme template');
   },
   'admin-theme-content': async (p) => { await admin(p, `/themes/${THEME}/language`); },
-  // add-on manual (documentation-addons/images, names starting with addon-)
-  'addon-admin-code': async (p) => { await p.goto(`${ADMIN}/themes/${THEME}?key=snippets/merci-addons.liquid`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(25000); },
-  'addon-admin-metafields': async (p) => { await admin(p, '/settings/custom_data/product/metafields'); },
-  'addon-admin-product': async (p) => {
-    const { product } = await (await fetch('https://merci-demo.myshopify.com/products/square-shield-sunglasses.json')).json();
-    await admin(p, `/products/${product.id}`); await reveal(p, /Try-on eye line|Metafields/);
-  },
 };
-const outFor = (name) => (name.startsWith('addon-') ? path.join(__dirname, '..', 'documentation-addons', 'images', name.slice(6)) : path.join(OUT, name));
+const outFor = (name) => path.join(OUT, name);
 
 (async () => {
   if (!fs.existsSync(path.join(PROFILE, 'LOGGED_IN'))) { console.log('✖ Not logged in yet — run node themeforest/admin-login.js'); process.exit(1); }

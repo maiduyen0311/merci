@@ -7,8 +7,8 @@ const path = require('path');
 // demo-only code); the bundle is still written to ./assets.
 const src = process.env.TM_SRC ? path.resolve(process.env.TM_SRC) : __dirname;
 
-// Customization add-ons: common/js/addons/<name>.js → assets/addon-<name>.js, loaded by the add-on's own
-// section / snippet (not in the theme package: scripts/release.js removes them, scripts/addons-build.js packs them)
+// Extra features: common/js/addons/<name>.js → assets/addon-<name>.js, loaded by the feature's own
+// section / snippet (part of the theme package, like every other asset)
 const fs = require('fs');
 const addonDir = path.join(src, 'common/js/addons');
 const addons = fs.existsSync(addonDir)

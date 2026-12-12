@@ -273,8 +273,8 @@ Phase mới so với kit cũ: **00R**, **02D**, **09S** (nộp, sửa soft-rejec
 | `/scope-check` | 📦 | P0 | Marker demo-only ↔ `release.js` ↔ `capture.js` ↔ `packaging-scope` → mở zip, grep file / setting / locale sót |
 | `/license-audit` | 📦 | P0 | Ảnh (demo, screenshot, banner, video), font, thư viện JS, code nền → đối chiếu IMAGE-CREDITS / NOTICE; báo mục chưa rõ |
 | `/release-kit <version>` | 📦🔒 | P0 (sửa) | Sửa đường dẫn (`content.js`, `docs-build.js`); gọi `/scope-check` + `/license-audit` trước |
-| `/listing-refresh` | 📦 | P1 | docs-build → capture → themeforest/build → videos → addons-build |
-| `/host-site` | 📦🔒 | P1 | Đưa intro / docs / banner / docs add-on lên iphoenixthemes.com, kiểm 404 |
+| `/listing-refresh` | 📦 | P1 | docs-build → capture → themeforest/build → videos |
+| `/host-site` | 📦🔒 | P1 | Đưa intro / docs / banner lên iphoenixthemes.com, kiểm 404 |
 | `/submit-themeforest` | 📦🔒 | P1 | Checklist nộp (demo public, link, video id, tag git) → ghi ngày nộp vào memory |
 
 ### 7.6 Sau khi bán
@@ -284,7 +284,7 @@ Phase mới so với kit cũ: **00R**, **02D**, **09S** (nộp, sửa soft-rejec
 | `/review-fix` | 📦 | P1 | Soft-reject → tách từng ý → sửa → message cho reviewer → nộp lại |
 | `/buyer-support` | 📦 | P1 | Tái hiện trên demo → trả lời / trỏ docs → bug thì ghi backlog |
 | `/theme-update <version>` | 📦🔒 | P1 | Bump version, changelog (docs + listing), release, ghi chú update / migration |
-| `/addon` | 📦 | sửa | Thêm bước đóng gói add-on customize (`addons-build`, shots, manual) |
+| `/addon` | 📦 | sửa | Add-on là tính năng trong gói theme (Envato: mọi tính năng quảng cáo phải có trong file tải) — không đóng gói / bán riêng |
 | `/install-addon <client>` | 📦🔒 | P1 | Cài gói add-on vào theme của khách: copy file, dán dòng render, metafield, test, bàn giao |
 
 ### 7.7 Phiên làm việc

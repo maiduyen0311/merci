@@ -22,8 +22,8 @@ const src = process.env.TM_SRC ? path.resolve(process.env.TM_SRC) : root;
 const entries = [
   `"${path.join(src, 'common/scss/styles.scss')}":assets/styles.css`,
 ];
-// Customization add-ons: common/scss/addons/<name>.scss → assets/addon-<name>.css, loaded by the add-on's own
-// section / snippet (not in the theme package: scripts/release.js removes them, scripts/addons-build.js packs them)
+// Extra features: common/scss/addons/<name>.scss → assets/addon-<name>.css, loaded by the feature's own
+// section / snippet (part of the theme package, like every other asset)
 const fs = require('fs');
 const addonDir = path.join(src, 'common/scss/addons');
 if (fs.existsSync(addonDir)) {

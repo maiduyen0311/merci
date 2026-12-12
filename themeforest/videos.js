@@ -1,7 +1,7 @@
 /**
  * Demo videos (themeforest/record-videos.js → dist/videos/*.webm). After uploading a video to YouTube, paste its
  * id (the part after watch?v= or youtu.be/) in `youtube`, then rebuild: node scripts/docs-build.js,
- * node scripts/addons-build.js, node themeforest/build.js. An empty id = the video is simply not shown.
+ * node themeforest/build.js. An empty id = the video is simply not shown.
  *
  * `description` + `tags` = what to paste on YouTube when uploading: `node themeforest/videos.js` prints them all
  * (YouTube settings: Made for kids = No, category Science & Technology, Unlisted or Public).
