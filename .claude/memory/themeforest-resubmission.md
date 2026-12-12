@@ -94,3 +94,9 @@ preview `?preview_theme_id=162853421127`). Next: step 3 facets (facets.liquid 81
     + 10 (ngôn ngữ) đã điền; Credits 02 + docs đã sửa; bỏ "28 ngôn ngữ" khỏi listing.
   * Còn: QA đủ trên preview → commit/push → deploy live 161508261959 → QA live → npm run release + themeforest build
     → chụp lại screenshot.
+- 2026-12-12: bước 5 QA preview 7 project (114 + 141 pass, 0 fail, visual khớp baseline) → ĐÃ LIVE 161508261959 → QA live
+  smoke/flows/a11y/visual desktop+mobile 99 pass. `npm run release` lại: zip sạch (không chữ Dawn, chỉ en/de/fr, licenses
+  Bootstrap + Mandali, đủ 4 add-on). Screenshot listing (capture.js) + ảnh docs storefront (docs-shots.js) chụp lại từ demo
+  hiện tại; dist/themeforest-upload dựng lại. Còn: ảnh admin docs (capture-admin.js) cần user đăng nhập trên máy này
+  (`node themeforest/admin-login.js`; profile chưa có) — admin-product-cards / admin-editor / admin-theme-content còn hiện
+  setting Dawn đã xoá + 31 ngôn ngữ; host intro/docs/banner lên iphoenixthemes.com; rồi nộp lại.
