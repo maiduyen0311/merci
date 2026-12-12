@@ -13,8 +13,9 @@ Hello,
 Thank you for the detailed review. Every point is addressed in this upload:
 
 1. Title — now "Merci | Shopify Theme" (BrandName | Item Classification), no niche word or feature list.
-2. Preview screenshots — re-exported: 22 landscape images at exactly 1280x720 (16:9; the full homepage is
-   cut into six 1280x720 slices) and 2 portrait phone screenshots at 420x860, plus the 590x300 preview.
+2. Preview screenshots — re-exported: 26 landscape images at exactly 1280x720 (16:9; the full homepage is
+   cut into six 1280x720 slices, and four slides show the built-in extras with real screenshots) and 2 portrait
+   phone screenshots at 420x860, plus the 590x300 preview.
 3. Features in the description — the back-in-stock form, virtual try-on, shoppable videos and shop the look are
    now part of the theme download (Theme settings → Back-in-stock form / Virtual try-on, sections "Shoppable
    videos" and "Shop the look"). Nothing in the description or documentation is sold separately.

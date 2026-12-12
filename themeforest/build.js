@@ -138,17 +138,32 @@ const BUILT_IN = [
 
   // 3. Theme preview: 01_preview.jpg (inline preview) + gallery ---------------------------------------------
   const stage = dir('.preview');
-  await render(page, `<div style="position:relative;width:590px;height:300px;overflow:hidden;background:radial-gradient(55% 75% at 100% 100%,rgba(191,112,105,.28),transparent 70%),${BLUSH};color:#5b534e">
-      <div style="position:absolute;left:28px;top:26px;color:#231e17;font-size:34px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
-      <div style="position:absolute;left:28px;top:72px;padding:3px 10px;border-radius:30px;background:#bf7069;color:#fff;font-size:10px;letter-spacing:.14em">SHOPIFY ONLINE STORE 2.0</div>
-      <div style="position:absolute;left:28px;top:100px;width:270px;color:#231e17;font-size:24px;line-height:1.15">Fashion &amp; Accessories <span style="color:#bf7069;font-style:italic">Shopify Theme</span></div>
-      <p style="position:absolute;left:28px;top:160px;width:250px;margin:0;font-size:11.5px;line-height:1.5">Quick add, cart rewards, delivery dates, pre-order and a size finder — built in, no apps.</p>
-      <div style="position:absolute;left:28px;bottom:26px;width:270px;display:flex;flex-wrap:wrap;gap:6px">
-        ${['Quick add', 'Cart rewards', 'Pre-order', '5 palettes'].map((x, i) => `<span style="padding:4px 10px;border-radius:30px;border:1px solid ${i ? 'rgba(35,30,23,.2)' : '#bf7069'};background:${i ? 'rgba(255,255,255,.65)' : '#bf7069'};color:${i ? '#231e17' : '#fff'};font-size:10px">${x}</span>`).join('')}</div>
-      <div style="position:absolute;left:330px;top:52px;width:230px;transform:rotate(6deg)">${frame(img('collection'), 150, 'sm')}</div>
-      <div style="position:absolute;left:300px;top:22px;width:240px;z-index:2">${frame(img('home-full'), 260, 'sm')}</div>
-      <div style="position:absolute;left:498px;top:118px;z-index:3">${phone(img('mobile-product'), 78, 166, 'sm')}</div>
-    </div>`, path.join(stage, '01_preview.jpg'), { width: 590, height: 300, quality: 90 });
+  // The listing's first image: what makes Merci different, readable at 590 × 300 — close-ups of the try-on, a
+  // shoppable video and shop the look (cropped from the docs screenshots, shown at ≤ 3× reduction, never a whole
+  // page shrunk 6×), big text in a sturdy system face (Mandali has one thin weight that blurs at small sizes), JPEG 100.
+  const crop = (file, w, h, sx, sy, sw, iw) => { const k = w / sw; return `<div style="width:${w}px;height:${h}px;background:url(${doc(file)}) ${Math.round(-sx * k)}px ${Math.round(-sy * k)}px/${Math.round(iw * k)}px auto no-repeat"></div>`; };
+  const SANS = "'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif";
+  const tag = (t, x, y, dark) => `<span style="position:absolute;left:${x}px;top:${y}px;padding:4px 9px;border-radius:30px;background:${dark ? '#231e17' : '#fff'};color:${dark ? '#fff' : '#231e17'};font:700 10.5px/1 ${SANS};letter-spacing:.06em;box-shadow:0 4px 12px -4px rgba(35,30,23,.35);white-space:nowrap">${t}</span>`;
+  const PREVIEW_FEATURES = [['Virtual try-on', 'glasses & lipstick'], ['Shoppable videos', 'add to cart from a clip'], ['Shop the look', 'one tap, whole outfit'], ['Notify me', 'back-in-stock alerts']];
+  await render(page, `<div style="position:relative;width:590px;height:300px;overflow:hidden;background:radial-gradient(60% 80% at 100% 0%,rgba(191,112,105,.30),transparent 70%),${BLUSH};color:#231e17">
+      <div style="position:absolute;left:24px;top:20px;font-size:30px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
+      <div style="position:absolute;left:24px;top:58px;font:700 10px/1 ${SANS};letter-spacing:.16em;color:#9c524c">SHOPIFY THEME · ONLINE STORE 2.0</div>
+      <div style="position:absolute;left:24px;top:74px;width:240px;font-size:23px;line-height:1.12">Fashion &amp; beauty,<br><span style="color:#bf7069;font-style:italic;white-space:nowrap">try-on built in</span></div>
+      <ul style="position:absolute;left:24px;top:134px;width:236px;margin:0;padding:0;list-style:none;font-family:${SANS}">
+        ${PREVIEW_FEATURES.map(([t, d]) => `<li style="position:relative;height:28px;padding-left:14px"><span style="position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:50%;background:#bf7069"></span><b style="display:block;font-size:13.5px;line-height:15px">${t}</b><span style="display:block;font-size:11px;line-height:12px;color:#6b6461">${d}</span></li>`).join('')}
+      </ul>
+      <div style="position:absolute;left:24px;bottom:18px;width:236px;font:600 11px/1.35 ${SANS};color:#5b534e">+ quick add, cart rewards, pre-order, size finder &amp; 5 palettes — <span style="color:#9c524c">no apps</span></div>
+
+      <div style="position:absolute;left:270px;top:18px;border-radius:14px;overflow:hidden;box-shadow:0 18px 34px -16px rgba(35,30,23,.55)">${crop('fe-tryon', 150, 262, 170, 62, 230, 980)}</div>
+      ${tag('VIRTUAL TRY-ON', 280, 30, true)}
+      <div style="position:absolute;left:280px;top:240px;display:flex;gap:5px">${['#b3122e', '#c2185b', '#6b2346', '#5a3127', '#c07a68'].map((c, i) => `<i style="width:17px;height:17px;border-radius:50%;background:${c};box-shadow:0 0 0 2px ${i === 2 ? '#231e17' : '#fff'}"></i>`).join('')}</div>
+
+      <div style="position:absolute;left:436px;top:14px;padding:4px;border-radius:16px;background:#17120e;box-shadow:0 18px 34px -16px rgba(0,0,0,.6)"><div style="border-radius:12px;overflow:hidden">${crop('fe-reels', 96, 168, 255, 50, 450, 1440)}</div></div>
+      ${tag('SHOPPABLE VIDEO', 430, 160)}
+
+      <div style="position:absolute;left:404px;top:192px;border-radius:12px;overflow:hidden;box-shadow:0 18px 34px -16px rgba(35,30,23,.5)">${crop('fe-look', 172, 92, 140, 222, 660, 1440)}</div>
+      ${tag('SHOP THE LOOK', 416, 268, true)}
+    </div>`, path.join(stage, '01_preview.jpg'), { width: 590, height: 300, quality: 100 });
 
   // Envato preview rules (soft rejection, December 2026): landscape screenshots exactly 1280 × 720 (16:9), portrait
   // screenshots 700–900 px high, at least two images. The full homepage is cut into 1280 × 720 slices.
@@ -159,7 +174,33 @@ const BUILT_IN = [
   const homeH = Math.round((await imgHeight(page, 'home-full')) * W / 1440);
   const slices = Math.min(6, Math.ceil(homeH / H));
   // slices spread over the whole page (top, …, footer), not just the first screens
-  for (let i = 0; i < slices; i++) await landscape(img('home-full'), `${num()}_home-${i + 1}.jpg`, Math.max(0, Math.round((i * (homeH - H)) / Math.max(1, slices - 1))));
+  // what sets Merci apart, right after the first homepage screen: one 1280 × 720 slide per extra (real screenshots)
+  const card = (inner, x, y) => `<div style="position:absolute;left:${x}px;top:${y}px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px rgba(35,30,23,.5)">${inner}</div>`;
+  const slide = (file, eyebrow, title, lines, visual) => render(page, `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:radial-gradient(55% 70% at 100% 100%,rgba(191,112,105,.25),transparent 70%),${BLUSH}">
+      <div style="position:absolute;left:72px;top:0;bottom:0;width:360px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font:700 15px/1 ${SANS};letter-spacing:.18em;color:#9c524c">${eyebrow}</div>
+        <div style="margin-top:18px;font-size:50px;line-height:1.08;color:#231e17">${title}</div>
+        <ul style="margin:26px 0 0;padding:0;list-style:none;font:500 19px/1.45 ${SANS};color:#4a4340">${lines.map((l) => `<li style="position:relative;padding-left:22px;margin-bottom:10px"><span style="position:absolute;left:0;top:10px;width:9px;height:9px;border-radius:50%;background:#bf7069"></span>${l}</li>`).join('')}</ul>
+        <div style="margin-top:22px;display:inline-flex;align-self:flex-start;padding:9px 18px;border-radius:99px;background:#231e17;color:#fff;font:700 14px/1 ${SANS};letter-spacing:.08em">IN THE DOWNLOAD · NO APP</div>
+      </div>${visual}</div>`, path.join(stage, file), { width: W, height: H, quality: 90 });
+  const featureSlides = async () => {
+    await slide(`${num()}_virtual-try-on.jpg`, 'BUILT IN', 'Virtual <em style="color:#bf7069">try-on</em>',
+      ['Glasses and lipstick on the shopper’s own face', 'Live camera or a photo — runs in the browser, nothing is uploaded', 'Pick a shade, add it to the cart'],
+      card(crop('fe-tryon', 760, 382, 0, 0, 980, 980), 470, 54) + card(crop('fe-tryon-lips', 520, 261, 0, 0, 980, 980), 430, 404));
+    await slide(`${num()}_shoppable-videos.jpg`, 'BUILT IN', 'Shoppable <em style="color:#bf7069">videos</em>',
+      ['Short vertical clips with the products in them', 'Watch with sound, swipe to the next clip', 'Choose a size and add to cart from the video'],
+      card(crop('fe-reels', 720, 619, 255, 50, 930, 1440), 488, 50));
+    await slide(`${num()}_shop-the-look.jpg`, 'BUILT IN', 'Shop the <em style="color:#bf7069">look</em>',
+      ['A styled photo with a dot on each product', 'Pick each item’s size or colour on the spot', '“Add the whole look” in one tap'],
+      card(crop('fe-look', 760, 476, 135, 60, 1170, 1440), 470, 122));
+    await slide(`${num()}_notify-me.jpg`, 'BUILT IN', 'Notify me <em style="color:#bf7069">when back</em>',
+      ['Email form on sold-out sizes and colours', 'Requests reach your inbox or your Customers list', 'Pre-order and delivery dates built in too'],
+      card(crop('fe-restock', 600, 555, 0, 0, 780, 780), 560, 82));
+  };
+  for (let i = 0; i < slices; i++) {
+    await landscape(img('home-full'), `${num()}_home-${i + 1}.jpg`, Math.max(0, Math.round((i * (homeH - H)) / Math.max(1, slices - 1))));
+    if (i === 0) await featureSlides();
+  }
   const GALLERY = [
     ['collection', 'collection'], ['collection-grid', 'collection-grid'], ['card-quick-add', 'card-hover'],
     ['product', 'product'], ['quick-view', 'quick-view'], ['cart', 'cart'], ['mega-menu', 'mega-menu'], ['search', 'search'],

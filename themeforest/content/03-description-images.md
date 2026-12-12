@@ -55,12 +55,15 @@ Upload to `https://iphoenixthemes.com/themes/merci/themeforest/` with exactly th
 Numbered so they display in this order (`themeforest/build.js` writes them):
 
 ```
-01_preview.jpg             590 × 300 (inline preview)
-02_home-1 … 07_home-6      the homepage cut into six 1280 × 720 slices, spread from the top to the footer
-08_collection … 21_layout-header-inline   1280 × 720 pages, features, palettes and layouts
-22_mobile                  four phones, 1280 × 720
-23_theme-editor            1280 × 720
-24_mobile-home-portrait, 25_mobile-product-portrait   420 × 860 portrait
+01_preview.jpg             590 × 300 (inline preview): the four extras as close-ups (try-on, shoppable video,
+                           shop the look) + the feature list — big text, JPEG 100, readable at listing size
+02_home-1                  first homepage screen, 1280 × 720
+03_virtual-try-on … 06_notify-me   what sets Merci apart, one 1280 × 720 slide each: real screenshot + 3 lines
+07_home-2 … 11_home-6      the rest of the homepage, 1280 × 720 slices down to the footer
+12_collection … 25_layout-header-inline   1280 × 720 pages, features, palettes and layouts
+26_mobile                  four phones, 1280 × 720
+27_theme-editor            1280 × 720
+28_mobile-home-portrait, 29_mobile-product-portrait   420 × 860 portrait
 ```
 
 ## Rules
