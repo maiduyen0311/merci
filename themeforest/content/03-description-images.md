@@ -55,15 +55,17 @@ Upload to `https://iphoenixthemes.com/themes/merci/themeforest/` with exactly th
 Numbered so they display in this order (`themeforest/build.js` writes them):
 
 ```
-01_preview.jpg             590 × 300 (inline preview): the four extras as close-ups (try-on, shoppable video,
-                           shop the look) + the feature list — big text, JPEG 100, readable at listing size
+01_preview.jpg             590 × 300 (inline preview): name, one line, three chips; homepage in a browser frame +
+                           a shoppable video on a phone. Little text. Drawn at 2× and scaled down (renderSharp)
 02_home-1                  first homepage screen, 1280 × 720
-03_virtual-try-on … 06_notify-me   what sets Merci apart, one 1280 × 720 slide each: real screenshot + 3 lines
-07_home-2 … 11_home-6      the rest of the homepage, 1280 × 720 slices down to the footer
-12_collection … 25_layout-header-inline   1280 × 720 pages, features, palettes and layouts
-26_mobile                  four phones, 1280 × 720
-27_theme-editor            1280 × 720
-28_mobile-home-portrait, 29_mobile-product-portrait   420 × 860 portrait
+03_shoppable-videos, 04_shop-the-look, 05_notify-me   one 1280 × 720 slide each: title only + real screenshot
+06_home-2 … 10_home-6      the rest of the homepage, 1280 × 720 slices down to the footer
+11_collection … 24_layout-header-inline   1280 × 720 pages, features, palettes and layouts
+25_mobile                  four phones, 1280 × 720
+26_theme-editor            1280 × 720
+27_mobile-home-portrait, 28_mobile-product-portrait   420 × 860 portrait
+
+User 2026-12-12: keep preview images light on text; no virtual try-on picture in the preview.
 ```
 
 ## Rules
