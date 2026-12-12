@@ -600,7 +600,7 @@
 // events` on the ::after lets the button take its clicks back while
 // keeping the title text itself a real link (clicking the title still
 // navigates to the product page via the underlying anchor element).
-.card-wrapper .full-unstyled-link::after {
+.card-wrapper .mc-block-link::after {
   pointer-events: none;
 }
 

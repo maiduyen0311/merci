@@ -10,7 +10,7 @@
       "login_form_password_placeholder": "Store password",
       "login_form_error": "That password is not right.",
       "login_form_submit": "Enter",
-      "admin_link_html": "Own this store? <a href=\"/admin\" class=\"link underlined-link\">Log in to the admin</a>",
+      "admin_link_html": "Own this store? <a href=\"/admin\" class=\"link mc-text-link\">Log in to the admin</a>",
       "powered_by_shopify_html": "Store runs on {{ shopify }}"
     },
     "social": {
@@ -321,7 +321,7 @@
         "quantity": "Qty"
       },
       "login": {
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log in</a> for a quicker checkout."
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link mc-text-link\">Log in</a> for a quicker checkout."
       }
     },
     "footer": {

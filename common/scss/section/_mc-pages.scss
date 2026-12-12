@@ -639,7 +639,6 @@
 
 // form fields: square, thin border, 40px 
 .tm-input,
-.field__input,
 .customer input:not([type='checkbox']):not([type='radio']):not([type='submit']),
 .customer select,
 .customer textarea {
@@ -1176,7 +1175,7 @@
 
 // --- WCAG AA text contrast -------------------------------------
 // links / highlights in the accent colour use the deeper "accent ink" (#a95b55, 4.9:1 on white)
-.underlined-link,
+.mc-text-link,
 .customer a,
 .tm-search__terms { color: var(--color-accent-ink, var(--color-primary)); }
 

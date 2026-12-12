@@ -100,3 +100,6 @@ preview `?preview_theme_id=162853421127`). Next: step 3 facets (facets.liquid 81
   hiện tại; dist/themeforest-upload dựng lại. Còn: ảnh admin docs (capture-admin.js) cần user đăng nhập trên máy này
   (`node themeforest/admin-login.js`; profile chưa có) — admin-product-cards / admin-editor / admin-theme-content còn hiện
   setting Dawn đã xoá + 31 ngôn ngữ; host intro/docs/banner lên iphoenixthemes.com; rồi nộp lại.
+- 2026-12-12 (chiều): ảnh admin docs chụp lại (user đã login, profile dist/.admin-profile-chrome trên máy này);
+  addon-admin-product (manual add-on cũ) timeout → giữ ảnh 3/12. Đổi tên class kiểu Dawn còn sót sang mc-* (style giữ nguyên,
+  visual preview khớp), LIVE. Gói + docs dựng lại. Còn duy nhất: host intro/docs/banner trên iphoenixthemes.com → nộp lại.

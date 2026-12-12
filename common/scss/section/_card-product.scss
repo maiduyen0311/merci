@@ -108,7 +108,7 @@
     a {
       color: inherit;
       text-decoration: none;
-      // The link is a block (.full-unstyled-link) → it must carry the ellipsis itself
+      // The link is a block (.mc-block-link) → it must carry the ellipsis itself
       overflow: hidden;
       text-overflow: ellipsis;
 
@@ -129,7 +129,7 @@
   .rating-text,
   .rating-count,
   .card__badge,
-  .caption-large:empty,
+  .mc-caption:empty,
   .price__badge-sale,
   .price__badge-sold-out,
   .unit-price.hidden { display: none; }
@@ -517,7 +517,7 @@ $card-bar-gap: 14px; // space between the swatches and the bar
 .card-product__swatch-item {
   // Hover/click swatch → JS sets `[data-card-image] img` src to
   // `data-variant-image`. Sit above the card's full-size link overlay
-  // (`a.full-unstyled-link::after` → z-index: 1) so the click hits the
+  // (`a.mc-block-link::after` → z-index: 1) so the click hits the
   // swatch instead of bubbling up to the product-page link.
   position: relative;
   z-index: 3;

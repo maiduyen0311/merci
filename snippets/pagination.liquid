@@ -16,7 +16,7 @@
       <ul class="pagination__list list-unstyled" role="list">
         {%- if paginate.previous -%}
           <li>
-            <a class="pagination__item pagination__item--next pagination__item-arrow link motion-reduce" href="{{ paginate.previous.url }}{{ anchor }}" aria-label="{{ 'general.pagination.previous' | t }}">
+            <a class="pagination__item pagination__item--next pagination__item-arrow link mc-no-motion" href="{{ paginate.previous.url }}{{ anchor }}" aria-label="{{ 'general.pagination.previous' | t }}">
               {%- render 'icon-caret' -%}
               <span class="pagination__word">{{ 'general.pagination.previous_short' | t }}</span>
             </a>
@@ -35,7 +35,7 @@
         {%- endfor -%}
         {%- if paginate.next -%}
           <li>
-            <a class="pagination__item pagination__item--prev pagination__item-arrow link motion-reduce" href="{{ paginate.next.url }}{{ anchor }}" aria-label="{{ 'general.pagination.next' | t }}">
+            <a class="pagination__item pagination__item--prev pagination__item-arrow link mc-no-motion" href="{{ paginate.next.url }}{{ anchor }}" aria-label="{{ 'general.pagination.next' | t }}">
               <span class="pagination__word">{{ 'general.pagination.next_short' | t }}</span>
               {%- render 'icon-caret' -%}
             </a>

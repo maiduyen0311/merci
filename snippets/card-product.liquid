@@ -343,7 +343,7 @@
       <div class="card__content">
         <div class="card__information">
           <h3 class="card__heading h5" id="title-{{ section_id }}-{{ item.id }}">
-            <a class="full-unstyled-link" id="CardLink-{{ section_id }}-{{ item.id }}" href="{{ item.url }}">{{ title }}</a>
+            <a class="mc-block-link" id="CardLink-{{ section_id }}-{{ item.id }}" href="{{ item.url }}">{{ title }}</a>
           </h3>
           <div class="card-information">
             {%- if show_vendor -%}
@@ -447,7 +447,7 @@
       <div class="card__content">
         <div class="card__information">
           <h3 class="card__heading h5">
-            <a class="full-unstyled-link" role="link" aria-disabled="true">{{ 'onboarding.product_title' | t }}</a>
+            <a class="mc-block-link" role="link" aria-disabled="true">{{ 'onboarding.product_title' | t }}</a>
           </h3>
           <div class="card-information">
             {%- if show_vendor -%}

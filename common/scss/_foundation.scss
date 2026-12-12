@@ -31,7 +31,7 @@ $mc-bg: var(--color-background);
 .focus-none { outline: 0 !important; box-shadow: none !important; }
 
 @media (prefers-reduced-motion) {
-  .motion-reduce { transition: none !important; animation: none !important; }
+  .mc-no-motion { transition: none !important; animation: none !important; }
 }
 
 // Empty wrappers (a block whose setting is blank) take no room
@@ -81,7 +81,7 @@ h5,
   @media screen and (min-width: 750px) { font-size: 1.3rem; }
 }
 
-.caption-large { font-size: 1.4rem; line-height: 1.5; letter-spacing: 0.04rem; }
+.mc-caption { font-size: 1.4rem; line-height: 1.5; letter-spacing: 0.04rem; }
 
 blockquote {
   padding-left: 1rem;
@@ -104,7 +104,7 @@ table:not([class]) {
 // ── Links ──────────────────────────────────────────────────────────────────
 a:not([href]) { cursor: not-allowed; }
 
-.full-unstyled-link { display: block; color: currentColor; text-decoration: none; }
+.mc-block-link { display: block; color: currentColor; text-decoration: none; }
 
 .link {
   display: inline-block;
@@ -120,7 +120,7 @@ a:not([href]) { cursor: not-allowed; }
   cursor: pointer;
 }
 
-.underlined-link {
+.mc-text-link {
   color: rgba(var(--color-link, #{$mc-fg}), 0.85);
   text-underline-offset: 0.3rem;
   text-decoration-thickness: 0.1rem;
@@ -174,7 +174,7 @@ input[type='checkbox'] { display: inline-block; width: auto; margin-right: 0.5re
 
   &--transparent { background-color: transparent; }
 
-  > *:not(.zoom):not(.deferred-media__poster-button) {
+  > *:not(.zoom):not(.mc-video-play) {
     display: block;
     width: 100%;
     max-width: 100%;

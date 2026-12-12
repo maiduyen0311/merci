@@ -119,7 +119,7 @@
               <div class="video-banner__media video-banner__media--video">
                 <div
                   data-video-poster
-                  class="video-banner__deferred deferred-media gradient global-media-settings{% if fix_ratio %} media-fit-cover{% endif %}"
+                  class="video-banner__deferred gradient{% if fix_ratio %} media-fit-cover{% endif %}"
                   data-media-id="{{ block.id }}-{{ video_id }}"
                   {% if poster != null %}
                     style="--ratio-percent: {{ 1 | divided_by: poster.aspect_ratio | times: 100 }}%;"
@@ -129,7 +129,7 @@
                 >
                   <button
                     id="VideoPoster-{{ block.id }}-{{ video_id }}"
-                    class="video-banner__poster media deferred-media__poster"
+                    class="video-banner__poster media mc-video-poster"
                     data-video-poster-button
                     type="button"
                     aria-label="{{ alt }}"
@@ -146,7 +146,7 @@
                     {%- else -%}
                       {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
                     {%- endif -%}
-                    <span class="deferred-media__poster-button motion-reduce">
+                    <span class="mc-video-play mc-no-motion">
                       {%- render 'icon-play' -%}
                     </span>
                   </button>
