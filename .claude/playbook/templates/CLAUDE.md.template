@@ -23,7 +23,7 @@ Quy trình đầy đủ ở `.claude/playbook/` (README + `phases/00…11`). Ch�
 ## Stack
 
 Kế thừa nguyên từ theme nền — xem CLAUDE.md của `{{BASE_PATH}}` cho chi tiết pipeline CSS / JS architecture:
-- Shopify OS 2.0 (Dawn-based, JSON templates), SCSS (`common/scss/styles.scss` → `assets/styles.css`), Webpack 5 (`common/js/common.js` → `assets/common.js`).
+- Shopify OS 2.0 (JSON templates, code riêng — không code Dawn), SCSS (`common/scss/styles.scss` → `assets/styles.css`), Webpack 5 (`common/js/common.js` → `assets/common.js`).
 - Vanilla JS module trong `common/js/modules/`, mỗi module `init()` idempotent, gọi lại trên `shopify:section:load`.
 - Bootstrap 5 chỉ grid/utility. Không jQuery / Slick / Bootstrap JS.
 
@@ -58,6 +58,7 @@ Kế thừa nguyên từ theme nền — xem CLAUDE.md của `{{BASE_PATH}}` cho
 - KHÔNG bỏ qua schema settings; KHÔNG hard-code cho riêng 1 demo.
 - KHÔNG add lại jQuery / Slick / Bootstrap JS.
 - KHÔNG copy code/ảnh của theme/app thương mại khác; KHÔNG dùng ảnh không rõ license.
+- KHÔNG chép code Dawn / Skeleton / Horizon (giấy phép chỉ cho Shopify Theme Store), KHÔNG kèm `LICENSE-DAWN`; `npm run check:dawn` phải pass.
 - KHÔNG tự chạy `shopify theme push --live`, `shopify theme publish`, xoá dữ liệu store.
 
 ## URL công khai

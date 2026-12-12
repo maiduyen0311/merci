@@ -1,6 +1,8 @@
 # Theme Factory — bộ prompt + workflow dựng 1 Shopify theme từ 0 đến lúc bán
 
-Bộ kit rút ra từ 2 dự án đã làm: **Top Market v1.1.0** (`../Top-market/top-market`) và **Occasion 2.0** (`../Occasion/source`).
+Bộ kit rút ra từ các dự án đã làm: **Top Market v1.1.0**, **Occasion 2.0** và **Merci 2.0** (`D:\Duyen_Project\shopify\merci`).
+
+> **Theme nền cho mọi theme mới = Merci** (từ 2026-12-12). Merci đã viết lại toàn bộ phần gốc Dawn thành code riêng và qua `npm run check:dawn`. Top Market và Occasion **vẫn còn code Dawn** → không clone từ hai theme này (xem §4 mục 8).
 Mục tiêu: lần sau làm theme mới chỉ cần chạy 1 lệnh tạo project, dán 1 prompt vào Claude Code, rồi đi theo từng phase có cổng duyệt.
 
 ```
@@ -57,9 +59,9 @@ Hai option chỉ khác nhau ở phase 02 (và phần ảnh ở phase 05). Mọi 
 powershell -ExecutionPolicy Bypass -File D:\DuyenNguyen\Shopify\theme-factory\scripts\setup-windows.ps1
 powershell -ExecutionPolicy Bypass -File D:\DuyenNguyen\Shopify\theme-factory\scripts\doctor.ps1
 
-# 2. Tạo project theme mới từ theme nền (mặc định: Occasion source)
+# 2. Tạo project theme mới từ theme nền = Merci (luôn truyền -Base: mặc định cũ của script là Occasion, còn code Dawn)
 powershell -ExecutionPolicy Bypass -File D:\DuyenNguyen\Shopify\theme-factory\scripts\new-theme.ps1 `
-  -Name "Bloomy" -Prefix "bl" -Option B
+  -Name "Bloomy" -Prefix "bl" -Option B -Base D:\Duyen_Project\shopify\merci
 
 # 3. Đặt design vào D:\DuyenNguyen\Shopify\Bloomy\source\design\  (PSD / JPG / Figma link)
 # 4. Mở terminal ở project, chạy Claude Code
@@ -74,11 +76,12 @@ Sau đó mỗi phase gọi `/phase 03`, `/phase 04`… Claude đọc file phase 
 
 1. **Design là nguồn sự thật.** Option A: đo, không đoán hex/size. Option B: mọi thứ Claude tự thiết kế phải được user duyệt trước khi code.
 2. **Mọi thứ merchant có thể muốn đổi = setting** (text, màu, ảnh, link, layout option). Demo khác nhau chỉ bằng JSON (template + settings_data), không hard-code theo demo.
-3. **Stack cố định**: OS 2.0 dựa trên Dawn, SCSS → 1 `styles.css`, webpack → `common.js`, vanilla JS module idempotent, Bootstrap 5 chỉ grid/utility. Không jQuery/Slick/Bootstrap JS.
+3. **Stack cố định**: OS 2.0 (JSON template, section/block) bằng code riêng — không dựa trên Dawn, SCSS → 1 `styles.css`, webpack → `common.js`, vanilla JS module idempotent, Bootstrap 5 chỉ grid/utility. Không jQuery/Slick/Bootstrap JS.
 4. **Commit theo từng việc** `[YYYY-MM-DD HH:MM] …` rồi push. Memory dự án nằm trong `.claude/memory/` (git-tracked) để đổi máy làm tiếp.
 5. **An toàn store**: chỉ `shopify theme dev` / push lên theme unpublished. Push theme live, publish, xoá sản phẩm, import nội dung lên store thật → hỏi user (trừ store demo đã được cho phép trong memory).
 6. **License**: không copy code/ảnh từ theme thương mại khác (Shella, Riode, Brator, Merci… trong `../` chỉ để tham khảo tính năng). Ảnh demo phải có nguồn + license ghi trong `design/IMAGE-CREDITS.md`.
 7. **URL công khai**: `https://iphoenixthemes.com/themes/<theme-slug>/` (intro), `/documentation/`, `/themeforest/`.
+8. **Không dùng code Dawn** (cả Skeleton / Horizon của Shopify): giấy phép Dawn chỉ cho phân phối qua Shopify Theme Store — *"All other uses of the Software are strictly prohibited"*. ThemeForest đã soft reject Merci 1.0.0 vì `global.js`, `pubsub.js`, web component Dawn và file `LICENSE-DAWN` trong gói (12/2026). Không có ngưỡng % an toàn: dòng nào chép/sửa từ Dawn là chịu giấy phép Dawn. Được: đọc Dawn để hiểu API Shopify; dùng những gì của nền tảng (Liquid objects/filters, định dạng schema, JSON template, tên trường form chuẩn, Cart AJAX / Section Rendering API); thư viện MIT/OFL kèm giấy phép. Không được: chép file/hàm/CSS Dawn, lấy Dawn (hay theme còn Dawn: Top Market, Occasion) làm nền, kèm `LICENSE-DAWN`. Kiểm tra: `npm run check:dawn` (`scripts/dawn-check.js`; `npm run release` tự chạy và dừng nếu còn dấu vết; `--ref <bản Dawn tải về thư mục tạm>` để đo % dòng trùng).
 
 ## 5. Agents & commands trong kit
 

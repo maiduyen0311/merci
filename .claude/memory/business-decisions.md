@@ -31,3 +31,13 @@ User 2026-11-18: all font sizes +0.1rem (+1px) — body 14px, small 13px, tiny 1
 User 2026-11-23 (layout feedback): card labels top-left; card images show the whole product (`card_image_fit: contain`); brand strip uses only our own invented wordmarks (no third-party logos); collection hero = compact band (about 1/3 of the old height); collection sidebar on the RIGHT; side banner next to the video must look different from the layered tiles (editorial style); PDP needs several images + carousel, wishlist button sits with Size guide / Compare.
 **Why:** user review of the live demo.
 **How to apply:** keep these as the demo defaults (settings exist for the alternatives). Currency switching needs extra currencies enabled in Settings → Markets (store has USD only); the theme lists real markets and posts the localization form.
+
+User 2026-12-12: **every new theme is cloned from Merci** (no Dawn code left), never from Top Market / Occasion (they still
+carry Dawn's global.js / pubsub / web components + LICENSE-DAWN). Playbook updated (README §4 #8, MASTER-PROMPT,
+phases 01/07/09, templates, /theme-start). `scripts/dawn-check.js` (`npm run check:dawn`) runs inside `npm run release`
+and fails on Dawn asset names, licence file, custom elements, pub/sub, `t:sections.*` schema keys, Dawn CSS vars or the
+word "Dawn"; `--ref <dawnDir>` adds a ≥50 % line-overlap warning (Dawn copy in a scratch folder only).
+**Why:** Dawn's licence allows distribution through the Shopify Theme Store only; ThemeForest soft-rejected Merci for it,
+while Top Market passed with the same code (reviewer-dependent — a latent risk for TM/OC updates).
+**How to apply:** port features from TM/OC only from their own code (common/js/modules, SCSS, tm-/oc- sections); when
+TM or OC gets an update, offer to replace their Dawn core with Merci's modules.

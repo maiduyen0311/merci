@@ -37,6 +37,8 @@
 
 → Ghi quyết định vào `.claude/memory/business-decisions.md`. Nếu chọn A, **phase C0 "Core"** (§4.4) là việc đầu tiên trước theme tiếp theo.
 
+> **Đã quyết (2026-12-10 → 12-12): hướng A, làm trên chính Merci.** ThemeForest soft reject Merci 1.0.0 vì Dawn; Merci viết lại hết phần gốc Dawn (5 bước, cùng giao diện) và bỏ `LICENSE-DAWN`. Merci = lõi sạch, **nền cho mọi theme mới**. `scripts/dawn-check.js` (`npm run check:dawn`) chạy trong `npm run release`. Top Market / Occasion vẫn còn Dawn: lần cập nhật tới nên thay lõi bằng module của Merci.
+
 ### 1.2 Kiến trúc: theme blocks
 
 - Shopify đang chuyển sang **theme blocks**: thư mục `blocks/`, block lồng nhau (Horizon cho tới 8 cấp), `{% doc %}` LiquidDoc, `content_for 'blocks'`. Horizon là theme mặc định cho store mới. Skeleton viết theo kiểu block-first.

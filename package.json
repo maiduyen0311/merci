@@ -9,6 +9,7 @@
     "package": "npm run build && shopify theme package",
     "release": "node scripts/release.js",
     "check": "shopify theme check",
+    "check:dawn": "node scripts/dawn-check.js",
     "sass:build": "node scripts/sass-build.js",
     "sass:build:prod": "node scripts/sass-build.js --prod",
     "sass:watch": "node scripts/sass-build.js --watch",

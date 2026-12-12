@@ -12,7 +12,7 @@ documentation/
 ├── pages.html            # Template trang con: product, collection, blog, contact, wishlist, compare, FAQ…
 ├── <demo>.html           # Mỗi demo 1 trang: ảnh, cách dựng lại đúng demo (sinh bởi scripts/docs-demo-pages.js)
 ├── help.html             # FAQ, lỗi thường gặp, cập nhật theme (giữ settings), support policy, changelog
-├── licenses/             # Dawn MIT, font, icon, ảnh (IMAGE-CREDITS)
+├── licenses/             # Bootstrap MIT, font, icon, ảnh (IMAGE-CREDITS) — KHÔNG Dawn
 └── assets/ images/
 ```
 

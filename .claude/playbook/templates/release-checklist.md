@@ -10,7 +10,8 @@
 ## Gói (`dist/`)
 - [ ] Mỗi demo 1 zip theme, upload thử lên store test thành công, trang chủ giống demo sau khi set nội dung
 - [ ] Không có `.env`, `node_modules`, `design/`, PSD, `.shopify/`, `qa/`, `tests/`, source SCSS/JS (trừ khi chủ ý bán kèm source)
-- [ ] Ảnh trong zip: chỉ ảnh được phép phân phối; còn lại placeholder; `licenses/` có Dawn MIT + font + icon + IMAGE-CREDITS
+- [ ] Ảnh trong zip: chỉ ảnh được phép phân phối; còn lại placeholder; `licenses/` chỉ có thư viện bên thứ ba (Bootstrap MIT, font OFL, icon) + IMAGE-CREDITS — KHÔNG Dawn
+- [ ] `npm run check:dawn` pass (release tự chạy; dừng nếu còn dấu vết Dawn)
 - [ ] Documentation mở offline được, không link hỏng
 
 ## Listing

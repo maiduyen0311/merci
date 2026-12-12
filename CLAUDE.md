@@ -67,6 +67,7 @@ Kế thừa nguyên từ theme nền — xem CLAUDE.md của `D:\DuyenNguyen\Sho
 | `npm run dev` | SCSS + JS watch + `shopify theme dev` (http://127.0.0.1:9293) |
 | `npm run build` | Build production |
 | `npm run check` | Theme check |
+| `npm run check:dawn` | Dò dấu vết Dawn (file, custom element, schema key, giấy phép); `npm run release` tự chạy |
 | `npm run qa` | Theme check + Playwright + Lighthouse (sau phase 06) |
 | `npm run release` | Gói bán trong `dist/` |
 
@@ -92,6 +93,7 @@ Kế thừa nguyên từ theme nền — xem CLAUDE.md của `D:\DuyenNguyen\Sho
 - KHÔNG add lại jQuery / Slick / Bootstrap JS.
 - KHÔNG copy code/ảnh của theme/app thương mại khác; KHÔNG dùng ảnh không rõ license.
 - KHÔNG tự chạy `shopify theme push --live`, `shopify theme publish`, xoá dữ liệu store.
+- KHÔNG chép code Dawn / Skeleton / Horizon (giấy phép chỉ cho Shopify Theme Store); Merci là nền cho theme mới (playbook README §4 mục 8).
 
 ## URL công khai
 

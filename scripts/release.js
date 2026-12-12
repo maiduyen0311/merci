@@ -24,7 +24,8 @@
  * built from (TM_SRC). The working tree is never modified. CSS / JS are built readable (not minified).
  *
  * Each step is checked: Shopify Theme Check on the staged theme (errors stop the release) and a scan for any
- * internal note (design files, specs) left in the shipped files.
+ * internal note (design files, specs) left in the shipped files, and scripts/dawn-check.js on the staged theme and
+ * on the package (no Dawn file, licence, custom element, schema key or theme variable).
  *
  * Requires: Shopify CLI (`shopify`, otherwise `npx @shopify/cli` is used), `tar` (bundled with Windows 10+,
  * macOS and Linux) for the zips (`zip` on macOS / Linux).
@@ -32,6 +33,7 @@
 const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const dawnCheck = require('./dawn-check');
 
 const root = path.join(__dirname, '..');
 const run = (cmd, opts = {}) => execSync(cmd, { cwd: root, stdio: 'inherit', ...opts });
@@ -145,6 +147,9 @@ try {
   });
   if (leftovers.length) throw new Error(`internal notes left in the package:\n  ${leftovers.join('\n  ')}`);
 
+  // no Dawn code: its licence allows distribution through the Shopify Theme Store only (scripts/dawn-check.js)
+  failOnDawn([stage]);
+
   // 3. Validate the exact files that ship, then package
   run(`${shopify} theme check --path "${stage}" --fail-level error`);
   const seen = (dir) => new Set(fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.zip')) : []);
@@ -196,6 +201,9 @@ fs.writeFileSync(path.join(out, 'README.txt'), [
   '',
 ].join('\r\n'));
 
+// the guide, licences and read-me name no Dawn file or licence either
+failOnDawn([out]);
+
 // 5. Final ThemeForest zip
 const finalZip = path.join(dist, `${slug}-themeforest-v${version}.zip`);
 zipDir(dist, finalZip, path.basename(out));
@@ -203,6 +211,12 @@ console.log(`\n✔ Package ready: ${path.relative(root, finalZip)}`);
 
 // 6. ThemeForest upload folder: main file, thumbnail, theme preview, description, upload guide
 run(`node themeforest/build.js "${finalZip}"`);
+
+function failOnDawn(dirs) {
+  const found = dawnCheck.scan(dirs);
+  if (found.length) throw new Error(`Dawn traces in the package (Dawn code may only ship through the Shopify Theme Store):\n  ${found.map((x) => `${x.file} — ${x.what}: ${x.sample}`).join('\n  ')}`);
+  console.log(`✔ Dawn check: ${dirs.map((d) => path.relative(root, d)).join(', ')}`);
+}
 
 /** Zip the folder `entry` (a name inside `cwd`) into `dest`. */
 function zipDir(cwd, dest, entry) {

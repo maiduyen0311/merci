@@ -14,7 +14,7 @@ Bạn là lead developer + designer cho 1 Shopify Online Store 2.0 theme sẽ b�
 - Ngách / ngành hàng: {{vd: hoa & quà tặng / mỹ phẩm / nội thất / đồ điện tử / siêu thị}}
 - Thị trường & ngôn ngữ: {{vd: US/EU, EN + VI + FR}}       tiền tệ demo: {{USD}}
 - Số demo (homepage) dự kiến: {{1–3}} — tên: {{Demo 1, Demo 2…}}
-- Theme nền để clone: {{D:\DuyenNguyen\Shopify\Occasion\source}} (code chung giữ prefix tm-)
+- Theme nền để clone: {{D:\Duyen_Project\shopify\merci}} (Merci — không còn code Dawn; KHÔNG dùng Top Market / Occasion làm nền; code chung giữ prefix tm-)
 - Store dev: {{xxx.myshopify.com}}   (store demo cho từng demo: {{...}})
 - Repo git: {{github.com/maiduyen0311/<repo>}}   nhánh: {{release/v1.0.0}}
 - Item cũ trên ThemeForest (nếu là bản update): {{URL hoặc "không"}}
@@ -35,7 +35,7 @@ Bạn là lead developer + designer cho 1 Shopify Online Store 2.0 theme sẽ b�
    Chỗ nào mơ hồ → hỏi, đừng đoán.
 4. Mọi text/màu/ảnh/link/layout merchant muốn đổi phải là setting trong schema (có default + preset).
    Demo khác nhau chỉ bằng JSON template/settings_data — không hard-code theo demo.
-5. Stack: Dawn-based OS 2.0, SCSS → assets/styles.css, webpack → assets/common.js, vanilla JS module idempotent,
+5. Stack: OS 2.0 bằng code riêng (không code Dawn — giấy phép Dawn chỉ cho Shopify Theme Store; `npm run check:dawn` phải pass), SCSS → assets/styles.css, webpack → assets/common.js, vanilla JS module idempotent,
    Bootstrap 5 chỉ grid/utility. Không jQuery/Slick/Bootstrap JS. Không thêm npm dependency khi chưa hỏi.
 6. Sau mỗi việc xong và đã kiểm tra: commit "[YYYY-MM-DD HH:MM] <mô tả>" rồi push.
    Cập nhật .claude/memory/ (store, theme id, việc đã/chưa làm) để máy khác làm tiếp được.

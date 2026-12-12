@@ -1,5 +1,7 @@
 # Top Market — Shopify Theme
 
+> **Lịch sử, không dùng làm nền nữa (2026-12-12).** File này mô tả kiến trúc Top Market, theme vẫn còn code Dawn (`global.js`, `pubsub.js`, web component, CSS nền port từ Dawn). Theme mới clone từ **Merci** (`D:\Duyen_Project\shopify\merci`, xem CLAUDE.md của Merci): cùng pipeline SCSS / webpack / module JS, nhưng giỏ hàng, bộ lọc, tìm kiếm, CSS nền (`_foundation.scss`), locale đều là code riêng. Quy tắc giấy phép Dawn: `README.md` §4 mục 8.
+
 Đang convert mockup `design/index.jpg` (PSD nguồn: `design/Web_TopMarket_Full.psd`) thành một Shopify Online Store 2.0 theme.
 
 ## Nguồn sự thật

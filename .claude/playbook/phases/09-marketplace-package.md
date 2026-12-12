@@ -15,7 +15,7 @@ dist/
     ├── preview-images/ (screenshots) # theo yêu cầu category
     └── main-file.zip
 ```
-Kiểm tra: zip theme upload thử lên store test không lỗi; không có `.env`, `node_modules`, `design/`, PSD, ảnh không license (thay placeholder nếu license không cho phân phối).
+Kiểm tra: `npm run release` tự chạy `scripts/dawn-check.js` trên theme đã stage và trên gói (dừng nếu còn file / custom element / schema key / biến CSS / giấy phép / chữ "Dawn"); zip theme upload thử lên store test không lỗi; không có `.env`, `node_modules`, `design/`, PSD, ảnh không license (thay placeholder nếu license không cho phân phối).
 
 ## 2. Nội dung listing (`themeforest/content/`)
 | File | Nội dung |
