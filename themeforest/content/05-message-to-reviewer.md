@@ -40,7 +40,7 @@ Thank you for the detailed review. Every point is addressed in this upload:
 10. Languages — the theme now ships three storefront languages, English, German and French, each complete and
     written by us; the partly translated locale files were removed. The documentation and the description say so
     and explain how a store adds any other language in Edit default theme content.
-11. Package — the main file contains merci-theme-v{{VERSION}}.zip (zipped), the documentation, licences and a
+11. Package — the main file contains merci-theme-v1.0.0.zip (zipped), the documentation, licences and a
     README.txt with the package contents and installation steps; the documentation also explains what to do if a
     computer unzips the inner zip automatically.
 12. Template comments — internal notes (design file names, spec references) removed from every Liquid, JS and
