@@ -55,8 +55,10 @@ Upload to `https://iphoenixthemes.com/themes/merci/themeforest/` with exactly th
 Numbered so they display in this order (`themeforest/build.js` writes them):
 
 ```
-01_preview.jpg             590 × 300 (inline preview): name, one line, three chips; homepage in a browser frame +
-                           a shoppable video on a phone. Little text. Drawn at 2× and scaled down (renderSharp)
+01_preview.jpg             590 × 300 (inline preview), marketplace style: rose block with MERCI in heavy white
+                           type (Poppins 800), FASHION STORE / SHOPIFY THEME, OS 2.0 pill; the demo model (themeforest/art,
+                           slider photo) in an arch; four page screenshots running off the right edge; a "15+ built-in"
+                           badge. Drawn at 2× and scaled down (renderSharp)
 02_home-1                  first homepage screen, 1280 × 720
 03_shoppable-videos, 04_shop-the-look, 05_notify-me   one 1280 × 720 slide each: title only + real screenshot
 06_home-2 … 10_home-6      the rest of the homepage, 1280 × 720 slices down to the footer

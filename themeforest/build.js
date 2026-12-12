@@ -157,17 +157,28 @@ const BUILT_IN = [
 
   // 3. Theme preview: 01_preview.jpg (inline preview) + gallery ---------------------------------------------
   const stage = dir('.preview');
-  // The listing's first image, 590 × 300: little text, one homepage screen in a browser frame and a shoppable video on
-  // a phone. Drawn at 2× and scaled down (sharp text, smooth photos), saved as JPEG 95.
+  // The listing's first image, 590 × 300 (marketplace style): a bold rose block with the name in heavy white type,
+  // the demo's model photo in an arch, a wall of real page screenshots running off the right edge, one round badge.
+  // Little text. Drawn at 2× and scaled down (renderSharp). Model photo: themeforest/art (the demo's own slider image).
   const crop = (file, w, h, sx, sy, sw, iw) => { const k = w / sw; return `<div style="width:${w}px;height:${h}px;background:url(${doc(file)}) ${Math.round(-sx * k)}px ${Math.round(-sy * k)}px/${Math.round(iw * k)}px auto no-repeat"></div>`; };
   const SANS = "'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif";
-  const chip = (t, on) => `<span style="padding:6px 12px;border-radius:30px;background:${on ? '#bf7069' : 'rgba(255,255,255,.75)'};border:1px solid ${on ? '#bf7069' : 'rgba(35,30,23,.15)'};color:${on ? '#fff' : '#231e17'};font:600 11px/1 ${SANS}">${t}</span>`;
-  await renderSharp(browser, `<div style="position:relative;width:590px;height:300px;overflow:hidden;background:radial-gradient(55% 80% at 100% 100%,rgba(191,112,105,.28),transparent 70%),${BLUSH}">
-      <div style="position:absolute;left:34px;top:64px;color:#231e17;font-size:44px;letter-spacing:.06em;line-height:1">MERCI<span style="color:#bf7069">.</span></div>
-      <div style="position:absolute;left:36px;top:122px;color:#231e17;font-size:21px;line-height:1.2">Fashion <span style="color:#bf7069;font-style:italic">Shopify Theme</span></div>
-      <div style="position:absolute;left:36px;top:176px;width:210px;display:flex;flex-wrap:wrap;gap:7px">${chip('Shoppable videos', true)}${chip('Shop the look')}${chip('Quick add')}</div>
-      <div style="position:absolute;left:262px;top:36px;width:300px">${frame(img('home'), 186, 'sm')}</div>
-      <div style="position:absolute;left:478px;top:112px;padding:4px;border-radius:16px;background:#17120e;box-shadow:0 18px 30px -14px rgba(0,0,0,.55)"><div style="border-radius:12px;overflow:hidden">${crop('fe-reels', 88, 156, 255, 50, 450, 1440)}</div></div>
+  const BOLD = "Poppins,'Segoe UI',Arial,sans-serif";
+  const tile = (src, x, y, w, h, pos = 'top') => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 10px 24px -10px rgba(35,30,23,.45)"><img src="${src}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:${pos}"></div>`;
+  const model = jpg(path.join(__dirname, 'art', 'merci-slider-01.jpg')); // 1600 × 701
+  await renderSharp(browser, `<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=block" rel="stylesheet">
+    <div style="position:relative;width:590px;height:300px;overflow:hidden;background:linear-gradient(160deg,#fbefec 0%,#f3d9d4 100%)">
+      ${tile(img('home-full'), 322, 16, 146, 150)}
+      ${tile(img('collection-grid'), 322, 176, 146, 140, '50% 30%')}
+      ${tile(img('product'), 478, -18, 150, 160)}
+      ${tile(doc('fe-look'), 478, 152, 150, 160, '20% 50%')}
+      <div style="position:absolute;left:0;top:0;bottom:0;width:262px;background:linear-gradient(150deg,#c98079 0%,#b0655e 55%,#8f4a45 100%);border-radius:0 140px 0 0"></div>
+      <div style="position:absolute;left:28px;top:36px;color:#fff;font:800 40px/1 ${BOLD};letter-spacing:.04em">MERCI<span style="color:#fde3de">.</span></div>
+      <div style="position:absolute;left:30px;top:94px;color:#fff;font:600 14px/1.45 ${BOLD};letter-spacing:.04em">FASHION STORE<br>SHOPIFY THEME</div>
+      <div style="position:absolute;left:30px;top:150px;padding:6px 14px;border-radius:30px;background:#fff;color:#9c524c;font:700 13px/1 ${BOLD}">OS 2.0</div>
+      <div style="position:absolute;left:30px;bottom:26px;color:#fde3de;font:600 11px/1.4 ${BOLD};letter-spacing:.06em">NO APPS NEEDED</div>
+      <div style="position:absolute;left:190px;top:40px;width:136px;height:260px;border-radius:68px 68px 0 0;border:4px solid #fff;border-bottom:0;overflow:hidden;box-shadow:0 18px 36px -14px rgba(35,30,23,.55);background:url(${model}) -408px -36px/668px auto no-repeat #f3cfd0"></div>
+      <div style="position:absolute;left:434px;top:132px;width:74px;height:74px;border-radius:50%;background:#231e17;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);border:3px solid #fff">
+        <b style="font:800 23px/1 ${BOLD}">15+</b><span style="margin-top:3px;font:600 9.5px/1 ${BOLD};letter-spacing:.04em">built-in</span></div>
     </div>`, path.join(stage, '01_preview.jpg'), { width: 590, height: 300 });
 
   // Envato preview rules (soft rejection, December 2026): landscape screenshots exactly 1280 × 720 (16:9), portrait
