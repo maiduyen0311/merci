@@ -175,7 +175,6 @@ const BUILT_IN = [
       <div style="position:absolute;left:28px;top:36px;color:#fff;font:800 40px/1 ${BOLD};letter-spacing:.04em">MERCI<span style="color:#fde3de">.</span></div>
       <div style="position:absolute;left:30px;top:94px;color:#fff;font:600 14px/1.45 ${BOLD};letter-spacing:.04em">FASHION STORE<br>SHOPIFY THEME</div>
       <div style="position:absolute;left:30px;top:150px;padding:6px 14px;border-radius:30px;background:#fff;color:#9c524c;font:700 13px/1 ${BOLD}">OS 2.0</div>
-      <div style="position:absolute;left:30px;bottom:26px;color:#fde3de;font:600 11px/1.4 ${BOLD};letter-spacing:.06em">NO APPS NEEDED</div>
       <div style="position:absolute;left:190px;top:40px;width:136px;height:260px;border-radius:68px 68px 0 0;border:4px solid #fff;border-bottom:0;overflow:hidden;box-shadow:0 18px 36px -14px rgba(35,30,23,.55);background:url(${model}) -408px -36px/668px auto no-repeat #f3cfd0"></div>
       <div style="position:absolute;left:434px;top:132px;width:74px;height:74px;border-radius:50%;background:#231e17;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);border:3px solid #fff">
         <b style="font:800 23px/1 ${BOLD}">15+</b><span style="margin-top:3px;font:600 9.5px/1 ${BOLD};letter-spacing:.04em">built-in</span></div>
@@ -285,7 +284,8 @@ const BUILT_IN = [
       ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s, i) => `<div style="position:absolute;left:${110 + i * 250}px;top:${320 + (i % 2) * 40}px">${phone(img(s), 220, 520)}</div>`).join('')}</div>`;
   // 11-addons: no try-on picture (user 2026-12-12) — the quick add card with size chips takes its place
   const BANNER_EXTRAS = [
-    ...EXTRAS.filter((x) => x.doc !== 'try-on').map((x) => ({ title: x.title, pic: `<img src="${doc(x.img)}" style="display:block;width:100%;height:280px;object-fit:cover;object-position:top">` })),
+    // notify me: out-of-stock note, email + button, size chips from the close-up screenshot, centred on white
+    ...EXTRAS.filter((x) => x.doc !== 'try-on').map((x) => ({ title: x.title, pic: x.doc === 'restock' ? `<div style="height:280px;background:#fff;display:flex;align-items:center">${crop('fe-restock', 248, 160, 18, 225, 750, 780)}</div>` : `<img src="${doc(x.img)}" style="display:block;width:100%;height:280px;object-fit:cover;object-position:top">` })),
     { title: 'Quick add with size chips', pic: crop('fe-card-merci', 248, 280, 425, 392, 300, 1440) },
   ];
   B['11-addons.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Also built in', 'More ways <em>to sell</em>', 'In the download and set up in the theme editor — no apps.')}
