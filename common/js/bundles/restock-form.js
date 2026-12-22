@@ -1,7 +1,7 @@
-// Entry for assets/addon-restock.js (webpack). Loaded only on pages that use it, by its own section / snippet.
-import Addon from '../modules/restock.js';
+// Entry for assets/restock-form.js (webpack). Loaded only on pages that use it, by snippets/restock-form.liquid.
+import Feature from '../modules/restock.js';
 
-const run = () => Addon.init();
+const run = () => Feature.init();
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
 else run();
 // theme editor: the section was re-rendered

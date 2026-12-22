@@ -48,8 +48,8 @@ ${LINKS}
 Portraits: Pexels (free licence).`,
     tags: ['virtual try-on', 'shopify try on', 'lipstick try on', 'glasses try on', 'AR shopify', 'beauty store shopify', 'merci theme'],
   },
-  addons: {
-    file: 'merci-addons.webm',
+  extras: {
+    file: 'merci-more-built-in.webm',
     title: 'Merci — shoppable videos, shop the look, back-in-stock form',
     youtube: '',
     description: `Built into the Merci Shopify theme:

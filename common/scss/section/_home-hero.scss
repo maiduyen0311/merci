@@ -287,7 +287,7 @@
     }
   }
 
-  // Image slides (design artwork 930×431): stage follows the image ratio
+  // Image slides (artwork about 930×431): stage follows the image ratio
   // instead of the 360–420px minimum, so phones don't get a tall blank area.
   &__main:has(.home-hero__slide-image:not(.home-hero__slide-image--placeholder)) {
     &,

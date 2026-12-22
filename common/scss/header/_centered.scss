@@ -286,7 +286,7 @@
 
 }
 
-// --- Mobile bar (centered layout): smaller logo, centred between menu and icons (v1 home-mobile.png)
+// --- Mobile bar (centered layout): smaller logo, centred between menu and icons
 @media screen and (max-width: 991.98px) {
   .header-wrapper:has(.mc-header) {
     .header-mobile__logo-link { justify-self: center; }

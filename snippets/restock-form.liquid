@@ -1,9 +1,10 @@
 {%- comment -%}
   Back-in-stock "Notify me" form for sold-out variants, no app needed (Theme settings → Back-in-stock form).
-  Rendered by snippets/merci-addons.liquid; script assets/addon-restock.js, styles assets/addon-restock.css.
+  Rendered by sections/main-product.liquid above the stock line; script assets/restock-form.js, styles
+  assets/restock-form.css (sources: common/js/modules/restock.js, common/scss/bundles/restock-form.scss).
   Texts: locales → sections.restock.*
 
-  Rendered once per product page when any variant is sold out; assets/addon-restock.js shows it for sold-out
+  Rendered once per product page when any variant is sold out; assets/restock-form.js shows it for sold-out
   variants and rewrites the hidden variant fields — the form element is never replaced, so Shopify's bot
   protection (hCaptcha on contact / customer forms) keeps working. Normal POST, no AJAX: Shopify blocks
   contact / customer posts without the captcha token.
@@ -12,7 +13,7 @@
                      (Shopify's customer form = email marketing sign-up → consent note)
   The theme cannot email shoppers when stock returns: the merchant sends it (Shopify Email or any email app).
 
-  Accepts: position, product, variant (selected), section (the product section)
+  Accepts: product, variant (selected), section (the product section)
 {%- endcomment -%}
 {%- liquid
   # Theme settings → Back-in-stock form; texts from the language files (sections.restock.*)
@@ -61,9 +62,9 @@
 {%- endcapture -%}
 
 
-{%- if position == 'product-before-stock' and has_sold_out and settings.restock_enable != false -%}
-{{ 'addon-restock.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'addon-restock.js' | asset_url }}" defer="defer"></script>
+{%- if has_sold_out and settings.restock_enable != false -%}
+{{ 'restock-form.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'restock-form.js' | asset_url }}" defer="defer"></script>
 <div class="main-product__restock" data-restock {% if variant.available %}hidden{% endif %}>
   <p class="main-product__restock-text">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

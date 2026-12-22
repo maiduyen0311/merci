@@ -1,7 +1,7 @@
-// Entry for assets/addon-video-reels.js (webpack). Loaded only on pages that use it, by its own section / snippet.
-import Addon from '../modules/mc-video-reels.js';
+// Entry for assets/video-reels.js (webpack). Loaded only on pages that use it, by sections/mc-video-reels.liquid.
+import Feature from '../modules/mc-video-reels.js';
 
-const run = () => Addon.init();
+const run = () => Feature.init();
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
 else run();
 // theme editor: the section was re-rendered

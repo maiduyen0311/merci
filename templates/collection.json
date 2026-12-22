@@ -44,7 +44,6 @@
         "show_rating": false,
         "show_metafield_badge": true,
         "show_wishlist": true,
-        "quick_add": "none",
         "enable_filtering": true,
         "filter_type": "vertical",
         "enable_sorting": true,

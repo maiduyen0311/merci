@@ -1,4 +1,4 @@
-// Back-in-stock "Notify me" form (snippets/addon-restock.liquid) — Theme settings → Back-in-stock form.
+// Back-in-stock "Notify me" form (snippets/restock-form.liquid) — Theme settings → Back-in-stock form.
 //
 // The form is rendered once per product page; it is shown for sold-out variants only and its hidden fields
 // follow the selection (`merci:variant-change` from sections/main-product.liquid). It is updated in place, never

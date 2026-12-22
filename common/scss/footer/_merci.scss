@@ -133,7 +133,7 @@
   }
 }
 
-// Mobile: keep the two menus side by side (v1 render home-mobile.png)
+// Mobile: keep the two menus side by side
 @media screen and (max-width: 600px) {
   .footer-main--merci .footer-main__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

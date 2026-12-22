@@ -222,7 +222,7 @@
             <a href="{{ routes.cart_url }}" class="mini-cart__btn mini-cart__btn--dark">{{ 'general.cart.view_empty_cart' | t }}</a>
           </div>
 
-          {%- comment -%} Slide-up panels (design: white sheet over the drawer bottom) {%- endcomment -%}
+          {%- comment -%} Slide-up panels: a white sheet over the bottom of the drawer (note, shipping estimate, discount) {%- endcomment -%}
           {%- if show_note -%}
             <div class="mini-cart__panel" data-mini-panel="note" hidden>
               <p class="mini-cart__panel-title">

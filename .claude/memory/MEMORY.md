@@ -4,4 +4,4 @@
 - [Restock feature](restock-feature.md) - back-in-stock = theme form (no auto email), app paused; merci-demo is in Partner org PhoenixCorp
 - [Design direction](design-direction.md) - differ from Top Market/Occasion; ThemeForest refs for hover + undesigned pages, Merci style
 - [Packaging scope](packaging-scope.md) - 2026-12-10 ThemeForest reject: ALL 4 add-ons ship in the download (no paid-service wording), rewrite Dawn code, Envato support, Pexels instead of v1 photos
-- [ThemeForest resubmission](themeforest-resubmission.md) - Dec 2026 soft reject: done vs open (Dawn rewrite, v1 product photos, hosting)
+- [ThemeForest resubmission](themeforest-resubmission.md) - soft reject 1 (10/12) + 2 (22/12, item 66240187): what was fixed, what the user must upload/remove before resubmitting

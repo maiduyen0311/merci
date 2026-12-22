@@ -78,7 +78,7 @@
     text-align: center;
   }
 
-  // Flatten wrapper so stars can sit above the title (design order)
+  // Flatten wrapper so stars can sit above the title
   .card-information { display: contents; }
 
   .rating { order: 0; }

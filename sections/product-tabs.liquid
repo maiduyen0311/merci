@@ -56,7 +56,7 @@
               {%- when 'description' -%}
                 <div class="product-tabs__body rte">
                   {%- if block.settings.use_product_description and product.description != blank -%}
-                    {%- comment -%} Merci v1 data kept extra tab content after a "[des]" shortcode — show only the real description {%- endcomment -%}
+                    {%- comment -%} Text after a "[des]" marker in the description is left out of this tab (handy for imported product data) {%- endcomment -%}
                     {{ product.description | split: '[des]' | first }}
                   {%- else -%}
                     {{ block.settings.content }}

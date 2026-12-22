@@ -61,7 +61,7 @@
 
   <div class="news-card__content">
     {%- if card_style == 'merci' -%}
-      {%- comment -%} Merci (v1 blog): date · author line above the title, square "Read more" button {%- endcomment -%}
+      {%- comment -%} Merci style: date · author line above the title, square "Read more" button {%- endcomment -%}
       <p class="news-card__byline">
         {%- unless show_date == false -%}
           <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time>

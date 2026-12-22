@@ -22,13 +22,13 @@ const src = process.env.TM_SRC ? path.resolve(process.env.TM_SRC) : root;
 const entries = [
   `"${path.join(src, 'common/scss/styles.scss')}":assets/styles.css`,
 ];
-// Extra features: common/scss/addons/<name>.scss → assets/addon-<name>.css, loaded by the feature's own
+// Separate bundles: common/scss/bundles/<name>.scss → assets/<name>.css, loaded by the feature's own
 // section / snippet (part of the theme package, like every other asset)
 const fs = require('fs');
-const addonDir = path.join(src, 'common/scss/addons');
-if (fs.existsSync(addonDir)) {
-  for (const f of fs.readdirSync(addonDir).filter((n) => /^[^_].*\.scss$/.test(n))) {
-    entries.push(`"${path.join(addonDir, f)}":assets/addon-${f.replace(/\.scss$/, '')}.css`);
+const bundleDir = path.join(src, 'common/scss/bundles');
+if (fs.existsSync(bundleDir)) {
+  for (const f of fs.readdirSync(bundleDir).filter((n) => /^[^_].*\.scss$/.test(n))) {
+    entries.push(`"${path.join(bundleDir, f)}":assets/${f.replace(/\.scss$/, '')}.css`);
   }
 }
 

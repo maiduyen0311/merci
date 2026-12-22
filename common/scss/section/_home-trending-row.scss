@@ -139,7 +139,7 @@
 
   // --- Desktop ≥ 768px ----------------------------------------------------
   @media screen and (min-width: 768px) {
-    // Design: 258px feature card + 4 products, ~38px gutters
+    // 258px feature card + 4 products, ~38px gutters
     .home-trending-row__grid {
       grid-template-columns: 258px minmax(0, 1fr);
       column-gap: 38px;

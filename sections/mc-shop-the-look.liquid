@@ -1,14 +1,14 @@
 {%- comment -%}
   Shop the look with hotspots (homepage or any page): a photo with product dots and a quick-add list beside it.
-  Files: this section, assets/addon-shop-the-look.js, assets/addon-shop-the-look.css
-  (sources: common/js/modules/mc-shop-the-look.js + common/js/addons/shop-the-look.js, common/scss/addons/shop-the-look.scss).
+  Files: this section, assets/shop-the-look.js, assets/shop-the-look.css
+  (sources: common/js/modules/mc-shop-the-look.js + common/js/bundles/shop-the-look.js, common/scss/bundles/shop-the-look.scss).
 
   Image with numbered dots (blocks: product + x/y %) and the list of those products beside it:
   hovering / focusing a dot highlights its product, clicking a dot opens a small card on the image;
   each product has a quick add (variant select when needed) and "Add the whole look".
 {%- endcomment -%}
-{{ 'addon-shop-the-look.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'addon-shop-the-look.js' | asset_url }}" defer="defer"></script>
+{{ 'shop-the-look.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'shop-the-look.js' | asset_url }}" defer="defer"></script>
 {%- style -%}
   #McLook-{{ section.id }} {
     --mc-pt: {{ section.settings.padding_top }}px;

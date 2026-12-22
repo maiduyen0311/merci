@@ -24,7 +24,7 @@
   }
 
   // ---------- Media column ----------
-  // Design: 545×655 frame, 1px #ddd border, image on white
+  // 545×655 frame, 1px #ddd border, image on white
   &__media {
     &-main {
       position: relative;
@@ -92,7 +92,7 @@
     }
   }
 
-  // Thumbs: <tm-scroller>, 5 visible (97×110, 15px gap — design), grey arrows over the edges
+  // Thumbs: <tm-scroller>, 5 visible (97×110, 15px gap), grey arrows over the edges
   &__thumbs-scroller { margin-top: 15px; }
 
   &__thumbs-nav.tm-scroller__nav {
@@ -183,7 +183,7 @@
     gap: 12px;
   }
 
-  // Design: small teal rectangle "In stock"
+  // small teal rectangle "In stock"
   &__info-pill {
     display: inline-block;
     padding: 3px 7px;
@@ -371,7 +371,7 @@
     margin: 0;
   }
 
-  // ---------- Variant pickers (design: 40px bordered buttons, dark border when selected) ----------
+  // ---------- Variant pickers: 40px bordered buttons, dark border when selected ----------
   &__options {
     display: flex;
     flex-direction: column;
@@ -442,7 +442,7 @@
         color: #111;
       }
 
-      // Sold-out value: faded text + thin red diagonal (design "M")
+      // Sold-out value: faded text + thin red diagonal
       &.is-disabled {
         color: #b5b5b5;
         cursor: not-allowed;
@@ -535,7 +535,7 @@
     &:disabled { background: #bdbdbd; cursor: not-allowed; }
   }
 
-  // Wishlist = 46px bordered circle; share = bare "network" icon 18px after it (design)
+  // Wishlist = 46px bordered circle; share = bare "network" icon 18px after it
   &__wishlist {
     display: inline-grid;
     flex: 0 0 46px;
@@ -716,7 +716,7 @@
     &:hover { color: $color-accent-ink; }
   }
 
-  // Design: 450×46 light-grey pill, spaced caps
+  // 450×46 light-grey pill, spaced caps
   &__buy-now {
     width: 100%;
     max-width: 450px;

@@ -16,7 +16,7 @@
     padding-bottom: 28px;
   }
 
-  // Design column starts ≈ 257 / 516 / 797 / 1041 / 1288 (newsletter 372px wide)
+  // Columns start at ≈ 257 / 516 / 797 / 1041 / 1288 (newsletter 372px wide)
   &__grid {
     display: grid;
     grid-template-columns: var(--footer-cols, 1fr 1.1fr 0.95fr 0.95fr 1.45fr);
@@ -190,7 +190,7 @@
     height: 24px;
     width: auto;
     display: block;
-    // Design shows the card logos in full colour on white tiles
+    // The card logos show in full colour on white tiles
     transition: filter 0.15s ease, opacity 0.15s ease;
 
   }
@@ -205,7 +205,7 @@
   &__field {
     display: flex;
     align-items: stretch;
-    // Design: white pill 370×40 with a round green submit inside on the right
+    // white pill 370×40 with a round green submit inside on the right
     position: relative;
     max-width: 370px;
     background: #fff;

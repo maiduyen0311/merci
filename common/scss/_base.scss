@@ -87,10 +87,8 @@ button { font-family: inherit; }
   padding-inline: var(--container-padding);
 }
 
-// Sticky header is enabled via `common/scss/header/_wrapper.scss`
-// which pins the whole header-group as one sticky block. (The earlier
-// "release the pin" override has been removed at the user's request — they
-// want the header to stay anchored at the top while scrolling.)
+// Sticky header is enabled via `common/scss/header/_wrapper.scss`,
+// which pins the whole header-group as one sticky block.
 
 // Theme settings → Product cards → Corner style "Square": no rounded corners,
 // except counters, dots, avatars and round icon buttons

@@ -227,7 +227,7 @@
   .pagination__count { width: 100%; text-align: center; }
 }
 
-// --- Product tabs (v1: grey band, active tab lifted with a primary top rule) --
+// --- Product tabs: grey band, active tab lifted with a primary top rule --
 .product-tabs {
   &__nav {
     gap: 0;
@@ -261,7 +261,7 @@
   &__body { font-size: 1.6rem; line-height: 1.8; }
 }
 
-// --- Related / recently viewed headings: left, uppercase (v1 "YOU MAY ALSO LIKE")
+// --- Related / recently viewed headings: left, uppercase ("YOU MAY ALSO LIKE")
 .related-products__heading,
 .recently-viewed__heading {
   font-size: 2.3rem;
@@ -652,7 +652,7 @@
   &:focus { border-color: var(--color-heading, #000); outline: 0; box-shadow: none; }
 }
 
-// square variant of .mc-btn (v1 "READ MORE")
+// square variant of .mc-btn ("READ MORE")
 .mc-btn--square { border-radius: 0; }
 
 // --- Blog -------------------------------------------------------------------
@@ -683,7 +683,7 @@
     }
   }
 
-  // tag cloud: square bordered chips (v1)
+  // tag cloud: square bordered chips
   &__tags {
     gap: 0.8rem;
 

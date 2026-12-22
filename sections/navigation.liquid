@@ -2,7 +2,7 @@
   Navigation bar: Shop by categories (mega menu) | main menu | promotion
 {% endcomment %}
 
-{%- comment -%} Off (e.g. Merci's centered header): not rendered at all — it was ~830 hidden elements on every page {%- endcomment -%}
+{%- comment -%} Off (e.g. Merci's centered header): the bar is not rendered at all, so the page carries no hidden menu markup {%- endcomment -%}
 {%- if section.settings.show_desktop_bar != false -%}
   {% render 'header-bottom', section: section %}
 {%- endif -%}

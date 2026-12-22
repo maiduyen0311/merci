@@ -1,6 +1,7 @@
 {%- comment -%}
   Virtual try-on for lipstick and glasses (Theme settings → Virtual try-on). Rendered by
-  snippets/merci-addons.liquid; script assets/addon-try-on.js, styles assets/addon-try-on.css.
+  sections/main-product.liquid; script assets/try-on.js, styles assets/try-on.css (sources:
+  common/js/modules/try-on.js, common/scss/bundles/try-on.scss).
   Texts: locales → sections.try_on.*
 
   Which products get the "Try it on" button:
@@ -13,16 +14,10 @@
   The camera picture is processed in the browser (MediaPipe Face Landmarker, Apache-2.0, loaded from a CDN only
   when the shopper opens the try-on); nothing is uploaded.
 
-  Accepts: position ('product-after-variants' → button, 'product-end' → dialog), product, section
+  Accepts: part ('button' under the variant picker | 'dialog' at the end of the section), product, section
 {%- endcomment -%}
 {%- liquid
   assign section_id = section.id
-  assign part = ''
-  if position == 'product-after-variants'
-    assign part = 'button'
-  elsif position == 'product-end'
-    assign part = 'dialog'
-  endif
   assign tryon_on = false
   assign tryon_kind = 'lips'
   if product.type contains 'Lipstick' or product.tags contains 'try-on-lips'
@@ -54,13 +49,13 @@
 -%}
 {%- if tryon_on -%}
   {%- if part == 'button' -%}
-    {{ 'addon-try-on.css' | asset_url | stylesheet_tag }}
+    {{ 'try-on.css' | asset_url | stylesheet_tag }}
     <button type="button" class="try-on__open" data-try-on-open aria-haspopup="dialog" aria-controls="TryOn-{{ section_id }}">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8.5 14.5c1 .8 2.2 1.2 3.5 1.2s2.5-.4 3.5-1.2c-1-.6-2.2-.9-3.5-.9s-2.5.3-3.5.9z"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
       <span><strong>{{ 'sections.try_on.open' | t }}</strong> <small>{{ 'sections.try_on.live_camera' | t }} · {% if tryon_kind == 'glasses' %}{{ 'sections.try_on.hint_glasses' | t }}{% else %}{{ 'sections.try_on.hint_lips' | t }}{% endif %}</small></span>
     </button>
   {%- else -%}
-    <script src="{{ 'addon-try-on.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'try-on.js' | asset_url }}" defer="defer"></script>
     <dialog id="TryOn-{{ section_id }}" class="main-product-modal try-on" aria-labelledby="TryOnTitle-{{ section_id }}" data-try-on data-kind="{{ tryon_kind }}"
       data-msg-move-face="{{ 'sections.try_on.move_face' | t | escape }}"
       data-msg-no-face-photo="{{ 'sections.try_on.no_face_photo' | t | escape }}"

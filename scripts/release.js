@@ -7,14 +7,16 @@
  *   merci-theme-v<version>.zip   ← the upload-ready Shopify theme (Online Store → Themes → Add theme → Upload zip)
  *   documentation/               ← buyer guide (open documentation/index.html)
  *   licenses/                    ← third-party licences (Bootstrap, Mandali font)
+ *   source/                      ← SCSS + JavaScript sources of the assets, with a build set-up
  *   README.txt
  * dist/merci-themeforest-v<version>.zip ← everything above = the ThemeForest "main file"
  * dist/themeforest-upload/              ← every file for the upload form (themeforest/build.js), same layout as
  *                                         Top Market / Occasion: 1-main-file, 2-thumbnail, 3-theme-preview,
  *                                         4-description-images, 5-listing (themeforest/content/), UPLOAD-GUIDE.md
  *
- * Buyers are store owners, not developers: the package holds only what goes into Shopify plus the guide —
- * no source, package.json, webpack or build tooling.
+ * Buyers are store owners: the theme zip holds only what goes into Shopify. For developers (Envato: original,
+ * readable source) source/ holds the SCSS / JavaScript the assets are built from, with a minimal package.json +
+ * webpack.config.js (writeSourceFolder).
  *
  * Every feature of the demo ships in the theme, including the back-in-stock form, shoppable videos, shop the look
  * and the virtual try-on (Envato: all advertised features must be in the download). Only demo content is left out:
@@ -62,7 +64,7 @@ const DROP_FILES = [];
 const DROP_ASSETS = /^tryon-/; // the demo products' glasses overlays
 const DROP_SECTION_TYPES = [];
 // Internal notes that must not reach buyers (Envato review: comments about design files)
-const LEFTOVER = /design\/|SPEC §|SPEC Appendix|Top ?Market|TopMarket|\.psd\b|Nhóm \d|[Uu]ser 20\d\d-\d\d|demo-only|documentation-addons|customization service/;
+const LEFTOVER = /design\/|design #|\(design\b|\bDesign:|SPEC §|SPEC Appendix|Top ?Market|TopMarket|\.psd\b|Nhóm \d|[Uu]ser 20\d\d-\d\d|user's request|demo-only|documentation-addons|customization service|\bv1\b(?!\.\d)|add-?ons?\b|merci-addons|ThemeForest buyers|(?<![a-z])scripts\/|(?<![a-z])tests\//i;
 
 /** Remove demo-only blocks / lines from a text file. */
 function stripDemoOnly(text) {
@@ -107,6 +109,7 @@ try {
     if (/\.(js|scss)$/.test(p)) fs.writeFileSync(p, stripDemoOnly(fs.readFileSync(p, 'utf8')));
   });
   run('npm run build', { env: { ...process.env, TM_SRC: src } });
+  writeSourceFolder(path.join(src, 'common'), path.join(out, 'source'));
 
   // 2. Stage the theme
   fs.rmSync(stage, { recursive: true, force: true });
@@ -138,14 +141,8 @@ try {
   current.style_switcher = 'off';
   writeJson(dataFile, settingsData);
 
-  // no internal notes in the shipped files
-  const leftovers = [];
-  walk(stage, (p) => {
-    if (!/\.(liquid|json|js|css)$/.test(p)) return;
-    const text = fs.readFileSync(p, 'utf8');
-    if (LEFTOVER.test(text)) leftovers.push(`${path.relative(stage, p)}: ${text.match(LEFTOVER)[0]}`);
-  });
-  if (leftovers.length) throw new Error(`internal notes left in the package:\n  ${leftovers.join('\n  ')}`);
+  // no internal notes in the shipped files (theme + source/)
+  failOnLeftovers([stage, path.join(out, 'source')]);
 
   // no Dawn code: its licence allows distribution through the Shopify Theme Store only (scripts/dawn-check.js)
   failOnDawn([stage]);
@@ -181,9 +178,12 @@ fs.writeFileSync(path.join(out, 'README.txt'), [
   `${name} — Shopify theme v${version} by iPhoenix Themes`,
   '',
   'PACKAGE CONTENTS',
-  `  ${slug}-theme-v${version}.zip   The theme. Upload this zip file to Shopify as it is.`,
+  `  ${`${slug}-theme-v${version}.zip`.padEnd(28)}The theme. Upload this zip file to Shopify as it is.`,
   '  documentation/              The guide: open documentation/index.html in your browser (works offline).',
-  '  licenses/                   Licences of third-party parts (Bootstrap grid, Mandali font).',
+  '  licenses/                   Licences of third-party parts: Bootstrap-LICENSE.txt (Bootstrap 5 grid and',
+  '                              utilities, MIT) and Mandali-OFL.txt (Mandali font, SIL Open Font License).',
+  '  source/                     Original source of the stylesheet and scripts (SCSS + JavaScript) for developers;',
+  '                              not needed to use the theme. See source/README.txt.',
   '  README.txt                  This file.',
   '',
   'INSTALLATION',
@@ -211,6 +211,102 @@ console.log(`\n✔ Package ready: ${path.relative(root, finalZip)}`);
 
 // 6. ThemeForest upload folder: main file, thumbnail, theme preview, description, upload guide
 run(`node themeforest/build.js "${finalZip}"`);
+
+/**
+ * source/ in the download: the original SCSS + JavaScript (the same demo-free copy the assets are built from) and a
+ * small build set-up, so a developer can change them and rebuild assets/styles.css, assets/common.js and the
+ * separate bundles. Plain configs written here (not the workspace's own scripts, which deploy to the demo store).
+ */
+function writeSourceFolder(common, dest) {
+  fs.rmSync(dest, { recursive: true, force: true });
+  fs.mkdirSync(dest, { recursive: true });
+  // images are already in assets/; only the code goes in
+  for (const dir of ['js', 'scss']) fs.cpSync(path.join(common, dir), path.join(dest, 'common', dir), { recursive: true });
+  const dev = require('../package.json').devDependencies;
+  const bundlesCss = fs.readdirSync(path.join(common, 'scss/bundles')).filter((f) => /^[^_].*\.scss$/.test(f))
+    .map((f) => `common/scss/bundles/${f}:assets/${f.replace(/\.scss$/, '.css')}`);
+  const pkg = {
+    name: `${slug}-theme-source`,
+    version,
+    private: true,
+    description: `Source of the ${name} theme stylesheet and scripts. Copy this folder's contents into the unzipped theme folder, then npm install and npm run build.`,
+    scripts: {
+      build: 'npm run build:css && npm run build:js',
+      'build:css': `sass common/scss/styles.scss:assets/styles.css ${bundlesCss.join(' ')} --style=expanded --no-source-map --load-path=node_modules --quiet-deps`,
+      'build:js': 'webpack --config webpack.config.js',
+      'watch:css': 'npm run build:css -- --watch',
+      'watch:js': 'webpack --config webpack.config.js --watch',
+    },
+    devDependencies: Object.fromEntries(['bootstrap', 'sass', 'webpack', 'webpack-cli'].map((d) => [d, dev[d]])),
+  };
+  fs.writeFileSync(path.join(dest, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
+  fs.writeFileSync(path.join(dest, 'webpack.config.js'), `// Builds assets/common.js (common/js/common.js) and one script per file in common/js/bundles/
+// (assets/<name>.js). Readable output: not minified, module names kept.
+const fs = require('fs');
+const path = require('path');
+
+const bundles = Object.fromEntries(
+  fs.readdirSync(path.join(__dirname, 'common/js/bundles'))
+    .filter((f) => f.endsWith('.js'))
+    .map((f) => [f.slice(0, -3), './common/js/bundles/' + f]),
+);
+
+module.exports = {
+  mode: 'production',
+  context: __dirname,
+  entry: { common: './common/js/common.js', ...bundles },
+  output: { path: path.join(__dirname, 'assets'), filename: '[name].js' },
+  devtool: false,
+  optimization: { minimize: false, concatenateModules: false, moduleIds: 'named', splitChunks: false },
+  performance: { hints: false },
+};
+`);
+  fs.writeFileSync(path.join(dest, 'README.txt'), [
+    `${name} v${version} — source of the stylesheet and scripts`,
+    '',
+    'You do not need this folder to use the theme. The theme zip already contains the compiled, readable files:',
+    '  assets/styles.css       built from common/scss/styles.scss',
+    '  assets/common.js        built from common/js/common.js (+ common/js/modules/)',
+    '  assets/<name>.js|css    built from common/js/bundles/<name>.js and common/scss/bundles/<name>.scss',
+    '                          (restock-form, try-on, video-reels, shop-the-look: loaded only by their own',
+    '                          snippet / section)',
+    '',
+    'FOLDERS',
+    '  common/scss/            SCSS: _tokens.scss (default colours, sizes), _foundation.scss (base styles),',
+    '                          section/, header/, footer/, nav/ (one partial per part of the theme),',
+    '                          _bootstrap-subset.scss (the Bootstrap 5 grid and utilities the theme uses)',
+    '  common/js/              common.js (entry: starts every module), modules/ (one vanilla JavaScript module per',
+    '                          feature, each with an idempotent init() that also runs after a theme editor change),',
+    '                          bundles/ (entries of the separately loaded scripts)',
+    '',
+    'REBUILD AFTER A CHANGE (needs Node.js 18 or newer)',
+    `  1. Unzip ${slug}-theme-v${version}.zip into a folder (assets/, config/, layout/ … at its top level).`,
+    '  2. Copy the contents of this source/ folder into that same folder (common/, package.json, webpack.config.js).',
+    '  3. In that folder run:  npm install',
+    '                          npm run build        (or npm run watch:css / npm run watch:js while you work)',
+    '  4. Upload the changed files in assets/ (Online Store → Themes → … → Edit code → assets), or zip',
+    '     assets/ config/ layout/ locales/ sections/ snippets/ templates/ and upload the zip as a new theme.',
+    '',
+    'Keep a copy of the original theme before you change code. Code changes are not part of item support.',
+    '',
+  ].join('\r\n'));
+  console.log(`✔ source/: ${pkg.scripts.build}`);
+}
+
+function failOnLeftovers(dirs) {
+  const leftovers = [];
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) continue;
+    walk(dir, (p) => {
+      if (!/\.(liquid|json|js|css|scss|txt)$/.test(p)) return;
+      const text = fs.readFileSync(p, 'utf8');
+      const m = text.match(LEFTOVER);
+      if (m) leftovers.push(`${path.relative(root, p)}: ${m[0]} — ${text.split(/\r?\n/).find((l) => LEFTOVER.test(l)).trim().slice(0, 120)}`);
+    });
+  }
+  if (leftovers.length) throw new Error(`internal notes left in the package:\n  ${leftovers.join('\n  ')}`);
+  console.log(`✔ No internal notes: ${dirs.map((d) => path.relative(root, d)).join(', ')}`);
+}
 
 function failOnDawn(dirs) {
   const found = dawnCheck.scan(dirs);

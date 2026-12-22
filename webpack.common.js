@@ -7,18 +7,20 @@ const path = require('path');
 // demo-only code); the bundle is still written to ./assets.
 const src = process.env.TM_SRC ? path.resolve(process.env.TM_SRC) : __dirname;
 
-// Extra features: common/js/addons/<name>.js → assets/addon-<name>.js, loaded by the feature's own
+// Separate bundles: common/js/bundles/<name>.js → assets/<name>.js, loaded by the feature's own
 // section / snippet (part of the theme package, like every other asset)
 const fs = require('fs');
-const addonDir = path.join(src, 'common/js/addons');
-const addons = fs.existsSync(addonDir)
-  ? Object.fromEntries(fs.readdirSync(addonDir).filter((f) => f.endsWith('.js')).map((f) => [`addon-${f.slice(0, -3)}`, path.join(addonDir, f)]))
+const bundleDir = path.join(src, 'common/js/bundles');
+const bundles = fs.existsSync(bundleDir)
+  ? Object.fromEntries(fs.readdirSync(bundleDir).filter((f) => f.endsWith('.js')).map((f) => [f.slice(0, -3), path.join(bundleDir, f)]))
   : {};
 
 module.exports = {
+  // module names in the readable bundle read "./common/js/modules/…" (the source path), whichever copy is built
+  context: src,
   entry: {
     common: path.join(src, 'common/js/common.js'),
-    ...addons,
+    ...bundles,
   },
   output: {
     path: path.join(__dirname, 'assets'),

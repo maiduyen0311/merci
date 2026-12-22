@@ -48,7 +48,7 @@ Upload to `https://iphoenixthemes.com/themes/merci/themeforest/` with exactly th
 | `08-theme-editor.jpg` | 800 | Shopify theme editor screenshot with callouts |
 | `09-inner-pages.jpg` | 1400 | Grid of 12 page screenshots (3 × 4) with labels |
 | `10-mobile.jpg` | 900 | 4 phones on rose, caption “Made for *thumbs*” |
-| `11-addons.jpg` | 700 | “Also built in”: notify me, shoppable videos, shop the look, virtual try-on — all in the download |
+| `11-built-in.jpg` | 700 | “Also built in”: notify me, shoppable videos, shop the look, virtual try-on — all in the download |
 
 ## Theme preview screenshots (gallery)
 

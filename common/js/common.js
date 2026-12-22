@@ -50,7 +50,7 @@ import './modules/tm-scroller.js'; // defines <tm-scroller>
 import { formatMoney } from './modules/money.js';
 
 window.TmMoney = { formatMoney }; // for inline section scripts (PDP)
-// for the separate bundles (assets/addon-*.js) and inline section scripts
+// for the separate bundles (assets/restock-form.js, try-on.js, video-reels.js, shop-the-look.js) and inline section scripts
 window.TmCart = { addToCart, toast, open: openDrawer, close: closeDrawer };
 
 const initThemeScripts = () => {

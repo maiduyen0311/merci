@@ -1,9 +1,9 @@
 {%- comment -%}
-  Merci product facts (main-product → Style "Merci"), v1 order:
+  Merci product facts (main-product → Style "Merci"), in this order:
     rating · "N sold in last H hours"   (metafields custom.sold_count + custom.sold_hours, off by default)
     SKU / Availability / Vendor / Product type   (two-column facts table)
-    "Limited-time offer, ends in" countdown       (metafield custom.offer_ends — fixes the v1 NaN bug:
-                                                   nothing renders when the date is missing or in the past)
+    "Limited-time offer, ends in" countdown       (metafield custom.offer_ends: nothing renders when
+                                                   the date is missing or in the past)
   Nothing here is invented: every number comes from the product or its metafields.
 {%- endcomment -%}
 {%- liquid

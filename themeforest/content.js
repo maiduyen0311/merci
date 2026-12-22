@@ -7,10 +7,12 @@
  */
 const VERSION = require('../config/settings_schema.json').find((g) => g.name === 'theme_info').theme_version;
 
-// Envato item id: fill in once ThemeForest shows it (Author dashboard → the item), then rebuild. Until then the
-// support links go to the author page, where buyers reach the item and its Support tab.
-const ITEM_ID = '';
-const ITEM_URL = ITEM_ID ? `https://themeforest.net/item/merci/${ITEM_ID}` : 'https://themeforest.net/user/i-phoenix';
+// Envato item id (Author dashboard → the item). Envato redirects any slug to the right one, the id is what counts.
+const ITEM_ID = '66240187';
+const ITEM_URL = `https://themeforest.net/item/merci-shopify-theme/${ITEM_ID}`;
+// The item page is public only once the item is approved: until then the Buy buttons of the intro page go to the
+// author profile. Set ITEM_LIVE = true after approval and rebuild (intro + docs).
+const ITEM_LIVE = false;
 
 module.exports = {
   version: VERSION,
@@ -22,11 +24,11 @@ module.exports = {
   intro: 'https://iphoenixthemes.com/themes/merci/',
   docs: 'https://iphoenixthemes.com/themes/merci/documentation/',
   // Support = the Support tab of the item on ThemeForest (Envato policy); theme_support_url in config/settings_schema.json
-  support: ITEM_ID ? `${ITEM_URL}/support` : ITEM_URL,
+  support: `${ITEM_URL}/support`,
   itemUrl: ITEM_URL,
   bannerBase: 'https://iphoenixthemes.com/themes/merci/themeforest/',
-  supportContact: ITEM_ID ? `${ITEM_URL}/support` : ITEM_URL,
-  buyUrl: ITEM_URL,
+  supportContact: `${ITEM_URL}/support`,
+  buyUrl: ITEM_LIVE ? ITEM_URL : 'https://themeforest.net/user/i-phoenix',
   tags: ['shopify', 'shopify theme', 'fashion', 'clothing', 'accessories', 'apparel', 'boutique', 'online store 2.0', 'minimal', 'mega menu', 'quick view', 'wishlist', 'pre-order', 'multi language', 'responsive'],
   highlights: [
     ['Sells like it has apps', 'Quick add with size chips, cart recommendations, a 3-step rewards bar, delivery dates with a dispatch countdown, pre-order, Find my size, a back-in-stock form and virtual try-on — built into the theme, no monthly app fees.'],

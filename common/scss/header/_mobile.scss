@@ -136,14 +136,6 @@ $mobile-break: 991.98px;
     display: block;
   }
 
-  .header-mobile__logo-mark {
-    --logo-script-color: var(--mobile-header-text, #fff);
-
-    display: block;
-    width: 14rem;
-
-    svg { display: block; width: 100%; height: auto; }
-  }
 
   .header-mobile__logo-text {
     display: inline-flex;

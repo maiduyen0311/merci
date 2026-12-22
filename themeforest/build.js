@@ -10,7 +10,7 @@
  *   2-thumbnail/thumbnail.png                        "Thumbnail"      80 × 80
  *   3-theme-preview/merci-preview-v<version>.zip     "Theme Preview"  01_preview.jpg (590 × 300) + gallery screenshots
  *   3-theme-preview/inline-preview-590x300.jpg       the same 01_preview.jpg, to check it
- *   4-description-images/01-hero.jpg … 11-addons.jpg banners used by the description, 1180 px wide
+ *   4-description-images/01-hero.jpg … 11-built-in.jpg banners used by the description, 1180 px wide
  *                                                    (host them at iphoenixthemes.com/themes/merci/themeforest/)
  *   5-listing/                                       copies of themeforest/content/: name, description HTML, tags,
  *                                                    reviewer message, changelog, pre-sale FAQ
@@ -46,7 +46,7 @@ const jpg = (file) => dataUrl(file);
 const BANNERS = [
   ['01-hero.jpg', 900], ['02-highlights.jpg', 500], ['03-demo-home.jpg', 1420], ['04-built-in.jpg', 700],
   ['05-features.jpg', 1960], ['06-palettes.jpg', 900], ['07-layouts.jpg', 900], ['08-theme-editor.jpg', 800],
-  ['09-inner-pages.jpg', 1400], ['10-mobile.jpg', 900], ['11-addons.jpg', 700],
+  ['09-inner-pages.jpg', 1400], ['10-mobile.jpg', 900], ['11-built-in.jpg', 700],
 ];
 const description = fs.readFileSync(path.join(CONTENT, '02-item-description.html'), 'utf8');
 const used = [...description.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]);
@@ -282,13 +282,13 @@ const BUILT_IN = [
       ${PAGES.map(([s, t]) => `<div class="tile"><img src="${doc(s)}" style="height:212px"><div style="padding:12px 16px"><b style="font-size:19px">${t}</b></div></div>`).join('')}</div></div>`;
   B['10-mobile.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Mobile first', 'Made for <em>thumbs</em>', 'Bottom navigation bar, full-screen menu, filter drawer, sticky add to cart and swipe galleries.')}
       ${['mobile-home', 'mobile-collection', 'mobile-product', 'mobile-menu'].map((s, i) => `<div style="position:absolute;left:${110 + i * 250}px;top:${320 + (i % 2) * 40}px">${phone(img(s), 220, 520)}</div>`).join('')}</div>`;
-  // 11-addons: no try-on picture (user 2026-12-12) — the quick add card with size chips takes its place
+  // 11-built-in: no try-on picture (user 2026-12-12) — the quick add card with size chips takes its place
   const BANNER_EXTRAS = [
     // notify me: out-of-stock note, email + button, size chips from the close-up screenshot, centred on white
     ...EXTRAS.filter((x) => x.doc !== 'try-on').map((x) => ({ title: x.title, pic: x.doc === 'restock' ? `<div style="height:280px;background:#fff;display:flex;align-items:center">${crop('fe-restock', 248, 160, 18, 225, 750, 780)}</div>` : `<img src="${doc(x.img)}" style="display:block;width:100%;height:280px;object-fit:cover;object-position:top">` })),
     { title: 'Quick add with size chips', pic: crop('fe-card-merci', 248, 280, 425, 392, 300, 1440) },
   ];
-  B['11-addons.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Also built in', 'More ways <em>to sell</em>', 'In the download and set up in the theme editor — no apps.')}
+  B['11-built-in.jpg'] = `<div class="dark" style="position:absolute;inset:0;background:${ROSE}">${head('Also built in', 'More ways <em>to sell</em>', 'Included in the theme download, set up in the theme editor — no apps.')}
       <div style="position:absolute;left:60px;right:60px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
       ${BANNER_EXTRAS.map((a) => `<div><div style="border-radius:12px;overflow:hidden">${a.pic}</div>
         <div style="margin-top:14px;color:#fff;font-size:19px;line-height:1.3">${esc(a.title)}</div></div>`).join('')}</div></div>`;
@@ -456,9 +456,9 @@ function introPage() {
   .fcard img{aspect-ratio:16/10;object-fit:cover;object-position:top} .fcard>div{padding:20px 22px 22px} .fcard h3{font-size:19px} .fcard p{margin:.4em 0}
   .flinks{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;font-weight:600} .flinks a{text-decoration:none}
   .dark{background:var(--ink);color:#fff} .dark .lead,.dark .muted{color:#d9d2cd} .dark .eyebrow{color:var(--pink)}
-  .card.addon{display:flex;flex-direction:column;gap:6px;padding:0 0 22px;overflow:hidden;background:#2f2923;box-shadow:none}
-  .card.addon img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;margin-bottom:12px} .card.addon .tag{white-space:nowrap;font-size:11px} .card.addon>:not(img){margin-inline:22px} .card.addon .tag{align-self:flex-start}
-  .card.addon a{color:var(--pink)} .dark .btn{background:#fff;color:var(--ink)!important} .dark .btn:hover{background:var(--pink)}
+  .card.extra{display:flex;flex-direction:column;gap:6px;padding:0 0 22px;overflow:hidden;background:#2f2923;box-shadow:none}
+  .card.extra img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;margin-bottom:12px} .card.extra .tag{white-space:nowrap;font-size:11px} .card.extra>:not(img){margin-inline:22px} .card.extra .tag{align-self:flex-start}
+  .card.extra a{color:var(--pink)} .dark .btn{background:#fff;color:var(--ink)!important} .dark .btn:hover{background:var(--pink)}
   .vids{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px} .dark .video figcaption{color:#d9d2cd}
   ${VIDEOS.VIDEO_CSS}
   footer{padding:36px 0;color:var(--muted);font-size:14px} footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
@@ -474,7 +474,7 @@ function introPage() {
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#">MERCI.<small>by iPhoenix Themes</small></a>
-  <nav aria-label="Page"><a href="#features">Features</a><a href="#all-features">All features</a><a href="#layouts">Layouts</a><a href="#customization">More built in</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a>
+  <nav aria-label="Page"><a href="#features">Features</a><a href="#all-features">All features</a><a href="#layouts">Layouts</a><a href="#built-in">More built in</a><a href="${C.docs}">Documentation</a><a href="#support">Support</a>
   <a class="btn sm" href="${C.demo}">Live demo</a></nav>
 </div></header>
 
@@ -540,12 +540,12 @@ ${VIDEOS.embed('tour') ? `<section id="tour"><div class="wrap narrow"><div class
   <div class="cols">${C.included.map(([h, items]) => `<div><h3>${esc(h)}</h3>${list(items)}</div>`).join('')}</div>
 </div></section>
 
-<section id="customization" class="dark"><div class="wrap">
+<section id="built-in" class="dark"><div class="wrap">
   <div class="center"><div class="eyebrow">Also built in</div><h2>More ways to sell</h2>
   <p class="lead">A back-in-stock form, shoppable videos, shop the look and a virtual try-on — all in the theme download, set up in the theme editor.</p></div>
-  <div class="custom">${EXTRAS.map((a) => `<article class="card addon">${im(a.img, a.title)}<span class="tag">INCLUDED</span><h3>${esc(a.title)}</h3><p class="muted">${esc(a.text)}</p>
+  <div class="custom">${EXTRAS.map((a) => `<article class="card extra">${im(a.img, a.title)}<span class="tag">INCLUDED</span><h3>${esc(a.title)}</h3><p class="muted">${esc(a.text)}</p>
     <p class="flinks"><a href="${C.demo}${a.demo}">See it on the demo →</a><a href="${C.docs}#${a.doc}">Set-up guide</a></p></article>`).join('')}</div>
-  ${['tryon', 'addons'].map((k) => VIDEOS.embed(k)).filter(Boolean).length ? `<div class="vids">${['tryon', 'addons'].map((k) => VIDEOS.embed(k)).join('')}</div>` : ''}
+  ${['tryon', 'extras'].map((k) => VIDEOS.embed(k)).filter(Boolean).length ? `<div class="vids">${['tryon', 'extras'].map((k) => VIDEOS.embed(k)).join('')}</div>` : ''}
 </div></section>
 
 <section class="soft" id="support"><div class="wrap">

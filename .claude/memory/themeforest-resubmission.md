@@ -108,3 +108,18 @@ preview `?preview_theme_id=162853421127`). Next: step 3 facets (facets.liquid 81
   background / background_gradient / text / link (bỏ button, button_label, secondary_button_label — không CSS nào đọc).
   Form liên hệ: id `mc-contact-<section.id>-*`, trường chuẩn Shopify contact[name|email|phone|body]. Preview 58/58 + visual
   khớp, LIVE, smoke+matrix live 48 pass, gói dựng lại (Dawn check pass; --ref chỉ còn templates/search.json = tên setting).
+
+- 2026-12-22: **soft reject lần 2** (8 điểm). Reviewer nhận xét đúng nội dung gói CŨ ngày 3/12 (common.js 1 dòng,
+  component-localization-form.css, chương add-on trả phí, support iphoenixthemes) → nhiều khả năng lần nộp trước upload
+  nhầm zip cũ. Luôn kiểm tra ngày của `dist/themeforest-upload/1-main-file/merci-themeforest-v1.0.0.zip` trước khi nộp.
+  Đã sửa (commit 2026-12-22): item ID **66240187** (`themeforest/content.js` ITEM_ID; `ITEM_LIVE=false` → nút Buy của
+  intro trỏ trang tác giả tới khi item được duyệt), theme_support_url = .../item/merci-shopify-theme/66240187/support;
+  gói có `source/` (SCSS + JS gốc đã cắt demo-only, package.json + webpack.config.js + README; build lại ra asset giống
+  từng byte); bỏ mọi chữ "addon": `common/js|scss/bundles/`, asset `restock-form|try-on|video-reels|shop-the-look.js|css`,
+  snippet `restock-form` / `try-on` (tham số `part: button|dialog`), xoá `snippets/merci-addons.liquid`; banner
+  `11-built-in.jpg`; docs: chương "Troubleshooting and support" (4 phần) + FAQ mới; comment nội bộ (design, v1, Top Market
+  logo-mark thừa) dọn sạch; release.js `failOnLeftovers` quét cả theme + source/ (mẫu rộng hơn); templates collection bỏ
+  setting `quick_add` (theme check báo lỗi). Thư reviewer: mục "Second resubmission" trong 05-message-to-reviewer.md.
+  Đã push preview 162853421127 + test 65 pass + extras check. Live 161508261959 CHƯA deploy bản đổi tên (chạy vẫn đúng).
+  User phải: upload lại docs + intro + banner lên iphoenixthemes.com, GỠ trang /themes/merci/addons/ (+ documentation-addons
+  nếu còn), rồi nộp: main file mới + preview zip + description mới + thư reviewer.

@@ -25,7 +25,7 @@ palettes / layouts → inner pages → package / support → changelog.
 | Main File(s) | `1-main-file/merci-themeforest-v1.0.0.zip` (theme zip, documentation/, licenses/, README.txt) |
 | Thumbnail (80 × 80) | `2-thumbnail/thumbnail.png` |
 | Theme Preview (ZIP) | `3-theme-preview/merci-preview-v1.0.0.zip` — `01_preview.jpg` (590 × 300 inline preview) + 17 screenshots |
-| Description banners | `4-description-images/01-hero.jpg` … `11-addons.jpg` (1180 px; host them, see below) |
+| Description banners | `4-description-images/01-hero.jpg` … `11-built-in.jpg` (1180 px; host them, see below) |
 | Name, tags, attributes, URLs · Description · Message to the reviewer | `5-listing/` (copies of this folder) |
 
 `UPLOAD-GUIDE.md` in that folder repeats this table. The thumbnail, inline preview and banners are

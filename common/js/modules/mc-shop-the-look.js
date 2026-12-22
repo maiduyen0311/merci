@@ -1,5 +1,5 @@
 // Shop the look with hotspots (sections/mc-shop-the-look.liquid).
-// Built into assets/addon-*.js (common/js/addons/), loaded only by its own section.
+// Built into assets/shop-the-look.js (common/js/bundles/shop-the-look.js), loaded only by its own section.
 //
 // Dot hover/focus ↔ list item highlight; dot click opens its small product card on the image;
 // quick add per product (variant select updates the id + price) and "Add the whole look".

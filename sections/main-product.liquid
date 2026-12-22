@@ -70,7 +70,7 @@
   {%- endif -%}
 
   <div class="container main-product__container">
-    {%- comment -%} Bootstrap grid: media 5/12 · info 7/12 (design 545 | 30 | 835) {%- endcomment -%}
+    {%- comment -%} Bootstrap grid: media 5/12 · info 7/12 {%- endcomment -%}
     <div class="row main-product__grid">
       {%- comment -%} ============ MEDIA COLUMN ============ {%- endcomment -%}
       <div class="col-12 col-lg-5 main-product__media">
@@ -278,8 +278,8 @@
           </p>
         {%- endif -%}
 
-        {%- comment -%} Back-in-stock form + virtual try-on (snippets/merci-addons.liquid) {%- endcomment -%}
-        {%- render 'merci-addons', position: 'product-before-stock', product: product, variant: current_variant, section: section -%}
+        {%- comment -%} Back-in-stock "Notify me" form for sold-out variants (Theme settings → Back-in-stock form) {%- endcomment -%}
+        {%- render 'restock-form', product: product, variant: current_variant, section: section -%}
         <div class="main-product__stock" data-stock-block>
         {%- if section.settings.show_low_stock -%}
           {%- liquid
@@ -391,7 +391,8 @@
             </div>
           {%- endunless -%}
 
-          {%- render 'merci-addons', position: 'product-after-variants', product: product, variant: current_variant, section: section -%}
+          {%- comment -%} "Try it on" button for lipstick / glasses (Theme settings → Virtual try-on) {%- endcomment -%}
+          {%- render 'try-on', part: 'button', product: product, section: section -%}
 
           {%- if product.selling_plan_groups.size > 0 -%}
             {%- comment -%} Subscriptions / selling plans (apps such as Shopify Subscriptions) {%- endcomment -%}
@@ -780,7 +781,7 @@
 
 {%- if section.settings.show_action_row -%}
   {%- render 'size-finder', product: product, section_id: section.id, part: 'dialog' -%}
-  {%- render 'merci-addons', position: 'product-end', product: product, variant: current_variant, section: section -%}
+  {%- render 'try-on', part: 'dialog', product: product, section: section -%}
 {%- endif -%}
 
 {%- if section.settings.show_action_row and section.settings.action_size_guide_label != blank -%}
@@ -885,7 +886,7 @@
         updateAvailability(variant);
         var stockBlock = root.querySelector('[data-stock-block]');
         if (stockBlock) stockBlock.hidden = !variant; // no such combination: no stale stock line
-        // add-ons (and apps) follow the selection: event on the section root, bubbles to document
+        // the Notify me form, the try-on (and apps) follow the selection: event on the section root, bubbles to document
         root.dispatchEvent(new CustomEvent('merci:variant-change', { bubbles: true, detail: { variant: variant || null, sectionId: {{ section.id | json }} } }));
         if (!variant) return;
         updateVariantBlocks(variant);

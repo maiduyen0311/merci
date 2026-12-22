@@ -1,4 +1,4 @@
-// Virtual try-on: lipstick and glasses (snippets/addon-try-on.liquid → assets/addon-try-on.js). Theme settings → Virtual try-on.
+// Virtual try-on: lipstick and glasses (snippets/try-on.liquid → assets/try-on.js). Theme settings → Virtual try-on.
 //
 // MediaPipe Face Landmarker (Apache-2.0) is imported from jsDelivr the first time the dialog opens — nothing is
 // added to the theme bundle and pages that never open the try-on download nothing. The camera frame is drawn
@@ -73,7 +73,7 @@ function setup(dialog) {
   let landmarker = null;
 
   const say = (text) => { status.textContent = text || ''; status.hidden = !text; };
-  // Messages come from the theme language files (snippets/addon-try-on.liquid → data-msg-*)
+  // Messages come from the theme language files (snippets/try-on.liquid → data-msg-*)
   const msg = (key, fallback) => dialog.dataset[`msg${key}`] || fallback;
   const current = () => shades.find((b) => b.getAttribute('aria-pressed') === 'true') || shades[0];
   const pickShade = (btn) => {

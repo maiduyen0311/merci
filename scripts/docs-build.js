@@ -124,7 +124,7 @@ const GUIDE = [
         <li><b>Browsers</b> latest Chrome, Edge, Firefox, Safari (macOS + iOS), Samsung Internet</li>
       </ul>
       ${VIDEOS.embed('tour')}
-      <p>Need help? Use the <b>Support</b> tab on the Merci item page on ThemeForest — see <a href="#support">Support</a>.</p>`],
+      <p>Something not working? See <a href="#troubleshooting">Troubleshooting</a>. Need help? Use the <b>Support</b> tab on the Merci item page on ThemeForest — see <a href="#support">Support</a>.</p>`],
     ['overview', 'Features at a glance', `
       <p>Everything below is <b>included in the theme</b>. Click <i>Set up</i> for the guide, or <i>Demo</i> to see it on the live store.</p>
       <table class="ref feat"><thead><tr><th>Feature</th><th>What it does</th><th></th></tr></thead><tbody>
@@ -136,6 +136,7 @@ const GUIDE = [
         <li><code>merci-theme-v${VERSION}.zip</code> — the theme, ready to upload to Shopify as it is.</li>
         <li><code>documentation/</code> — this guide (open <code>index.html</code>; it works offline).</li>
         <li><code>licenses/</code> — third-party licences (Bootstrap, Mandali font).</li>
+        <li><code>source/</code> — the original, uncompiled source of the theme's stylesheet and scripts (SCSS and JavaScript), for developers. You do not need it to use the theme: the theme zip already holds the compiled, readable <code>assets/styles.css</code> and <code>assets/common.js</code>. <code>source/README.txt</code> explains how to rebuild them after a change.</li>
         <li><code>README.txt</code> — package contents and the installation steps.</li>
       </ul>
       <p>Some computers unzip files inside a download automatically. If you see a <code>merci-theme-v${VERSION}</code> <i>folder</i> instead of the zip, select the folders inside it (assets, config, layout, locales, sections, snippets, templates) and compress them into a new zip — those folders must be at the top level of the zip — then upload that zip.</p>
@@ -282,19 +283,19 @@ const GUIDE = [
     ['blog', 'Blog and Lookbook', `<p>Blog pages use the <i>Blog</i> and <i>Blog post</i> sections. The <b>Lookbook</b> template (<code>page.lookbook</code>) shows a large photo with product hotspots and a product list beside it.</p>`],
   ]],
   ['More', [
-    ['extras', 'How the extra features plug in', `
-      <p>The back-in-stock form, virtual try-on, shoppable videos and shop the look are part of the theme — nothing to install or paste. A summary of how they connect, for you or your developer:</p>
+    ['extras', 'How the built-in extras work', `
+      <p>The back-in-stock form, virtual try-on, shoppable videos and shop the look are ordinary parts of the theme, like the cart drawer or the size finder: they are in the theme zip, with nothing to install, buy or paste. A summary of the files, for you or your developer:</p>
       <table class="ref two"><thead><tr><th>Feature</th><th>Where it is switched on · files</th></tr></thead><tbody>
-        <tr><td><b>Back-in-stock form</b></td><td>Theme settings → Back-in-stock form · <code>snippets/addon-restock.liquid</code>, <code>assets/addon-restock.js</code>, <code>assets/addon-restock.css</code></td></tr>
-        <tr><td><b>Virtual try-on</b></td><td>Theme settings → Virtual try-on + product type / tags / metafields · <code>snippets/addon-try-on.liquid</code>, <code>assets/addon-try-on.js</code>, <code>assets/addon-try-on.css</code></td></tr>
-        <tr><td><b>Shoppable videos</b></td><td>Add section → Shoppable videos · <code>sections/mc-video-reels.liquid</code>, <code>assets/addon-video-reels.js</code>, <code>assets/addon-video-reels.css</code></td></tr>
-        <tr><td><b>Shop the look</b></td><td>Add section → Shop the look · <code>sections/mc-shop-the-look.liquid</code>, <code>assets/addon-shop-the-look.js</code>, <code>assets/addon-shop-the-look.css</code></td></tr>
+        <tr><td><b>Back-in-stock form</b></td><td>Theme settings → Back-in-stock form · <code>snippets/restock-form.liquid</code>, <code>assets/restock-form.js</code>, <code>assets/restock-form.css</code></td></tr>
+        <tr><td><b>Virtual try-on</b></td><td>Theme settings → Virtual try-on + product type / tags / metafields · <code>snippets/try-on.liquid</code>, <code>assets/try-on.js</code>, <code>assets/try-on.css</code></td></tr>
+        <tr><td><b>Shoppable videos</b></td><td>Add section → Shoppable videos · <code>sections/mc-video-reels.liquid</code>, <code>assets/video-reels.js</code>, <code>assets/video-reels.css</code></td></tr>
+        <tr><td><b>Shop the look</b></td><td>Add section → Shop the look · <code>sections/mc-shop-the-look.liquid</code>, <code>assets/shop-the-look.js</code>, <code>assets/shop-the-look.css</code></td></tr>
       </tbody></table>
       <ul>
-        <li>The product page draws the two product extras through <code>snippets/merci-addons.liquid</code> at three places: under the variant picker (try-on button), above the stock line (Notify me form) and at the end of the section (try-on window). Each extra checks its setting and the product, and draws nothing otherwise.</li>
+        <li>The product section (<code>sections/main-product.liquid</code>) renders the Notify me form above the stock line, and the try-on button under the variant picker with its window at the end of the section. Each one checks its setting and the product, and renders nothing otherwise.</li>
         <li>Their scripts and styles load only on pages that use them, so the rest of the store stays as fast as before.</li>
-        <li>When the shopper picks another variant the product section fires the browser event <code>merci:variant-change</code> (detail: <code>{ variant, sectionId }</code>); the extras follow it to show the right size or shade.</li>
-        <li>To remove one completely, switch it off in Theme settings (or remove the section from your pages); no file needs to be deleted.</li>
+        <li>When the shopper picks another variant the product section fires the browser event <code>merci:variant-change</code> (detail: <code>{ variant, sectionId }</code>); the form and the try-on follow it to show the right size or shade.</li>
+        <li>To turn one off, switch it off in Theme settings (or remove the section from your pages); no file needs to be deleted.</li>
       </ul>`],
     ['translations', 'Languages', `
       <p>The theme's own storefront words (buttons, labels, messages) come in these languages. Shopify picks the file that matches each language you publish in <b>Settings → Languages</b>.</p>
@@ -310,24 +311,53 @@ const GUIDE = [
         <li>Publish the new theme. Keep the old one for a few days as a backup.</li>
       </ol>`],
     ['faq', 'FAQ', `
+      <p>Something not working? <a href="#troubleshooting">Troubleshooting</a> covers upload, preview, theme editor, storefront and app problems.</p>
       <dl>
         <dt>My homepage shows grey pictures.</dt><dd>These are placeholders: choose your own images in Customize. Demo photos are not included.</dd>
+        <dt>Can my store look like the demo?</dt><dd>Yes: the theme opens with the demo's page layouts. Add your products, collections, menus and pages, then your images — see <a href="#demo-setup">Set it up like the demo</a>.</dd>
+        <dt>Do I need any app?</dt><dd>No. Wishlist, compare, quick view, size finder, pre-order, the back-in-stock form, shoppable videos, shop the look and the virtual try-on are built in. Product filters use Shopify's free <i>Search &amp; Discovery</i> app; reviews use the review app of your choice (see <a href="#reviews">Product reviews</a>).</dd>
         <dt>The category box in search is empty.</dt><dd>Choose a menu in <b>Header → Category menu (collections)</b>, or create collections — without a menu the box lists your collections.</dd>
-        <dt>Cart rewards say I unlocked a discount but checkout does not apply it.</dt><dd>Create the automatic discount in Admin → Discounts with the same minimum amount.</dd>
+        <dt>Cart rewards say I unlocked a discount but checkout does not apply it.</dt><dd>The bar only shows the progress: create the automatic discount in Admin → Discounts with the same minimum amount.</dd>
+        <dt>Will my settings be kept when I update the theme?</dt><dd>A new version arrives as a new theme. Copy your settings across as described in <a href="#update">Updating the theme</a>.</dd>
         <dt>Can I use the theme on several stores?</dt><dd>A Regular licence covers one store (one end product). Buy a licence per store.</dd>
       </dl>`],
-    ['troubleshooting', 'Troubleshooting', `
+  ]],
+  ['Troubleshooting and support', [
+    ['troubleshooting', 'Installing and previewing', `
+      <p>The common Shopify problems and how to fix them, grouped by where they happen. Still stuck? Write to us through the item's Support tab (see <a href="#support">Support</a>).</p>
       <dl>
-        <dt>Uploading the zip fails (“missing template” or “zip file is invalid”).</dt><dd>Upload <code>merci-theme-v${VERSION}.zip</code> itself, not the ThemeForest download. If your computer unzipped it, compress the folders <i>assets, config, layout, locales, sections, snippets, templates</i> so they sit at the top level of the new zip (not inside another folder). The zip must be under 50 MB.</dd>
-        <dt>The theme preview shows an error or a blank page.</dt><dd>Open the preview from <b>Online Store → Themes → … → Preview</b> while logged in to the admin. If the store has a password page, previews still work for you, but visitors see the password page until you remove it in <b>Online Store → Preferences</b>. A <i>Liquid error</i> line usually comes from code added later (an app snippet or an edit in Edit code): check the file and line it names, or upload a fresh copy of the theme.</dd>
-        <dt>A section or block I expected is missing from “Add section” / “Add block”.</dt><dd>Some sections only exist on certain templates (e.g. the product grid on collection pages, the product information on product pages) or in the header / footer area — check the right page in the theme editor's top bar. A block that has reached its limit (for example 12 videos, 8 hotspots) disappears from the list. App blocks appear under <b>Add block → Apps</b> only after the app is installed and enabled.</dd>
+        <dt>Uploading the zip fails (“missing template”, “zip file is invalid” or “missing layout/theme.liquid”).</dt><dd>Upload <code>merci-theme-v${VERSION}.zip</code> itself, not the whole ThemeForest download. If your computer unzipped it, compress the folders <i>assets, config, layout, locales, sections, snippets, templates</i> so they sit at the top level of the new zip (not inside another folder). The zip must be under 50 MB.</dd>
+        <dt>The upload stops because the theme library is full.</dt><dd>A store keeps up to 20 themes. Remove a theme you no longer use (<b>Online Store → Themes → … → Remove</b>), then upload again.</dd>
+        <dt>The theme preview shows an error or a blank page.</dt><dd>Wait until the upload has finished processing, then open the preview from <b>Online Store → Themes → … → Preview</b> while logged in to the admin. If the store has a password page, previews still work for you, but visitors see the password page until you remove it in <b>Online Store → Preferences</b>. A <i>Liquid error</i> line usually comes from code added later (an app snippet or an edit in Edit code): check the file and line it names, restore the file in <b>Edit code → the file → Older versions</b>, or upload a fresh copy of the theme.</dd>
+        <dt>A preview link I sent someone opens the live theme instead.</dt><dd>Use <b>Online Store → Themes → … → Share preview</b>: that link shows the unpublished theme to people who are not logged in. It expires after 14 days.</dd>
+        <dt>“Liquid error: Could not find asset snippets/… .liquid”.</dt><dd>A file was deleted or renamed in Edit code. Restore it from <b>Older versions</b>, or upload the theme again and copy your settings across (see <a href="#update">Updating the theme</a>).</dd>
+      </dl>`],
+    ['trouble-editor', 'Theme editor: sections and blocks', `
+      <dl>
+        <dt>A section or block I expected is missing from “Add section” / “Add block”.</dt><dd>Some sections only exist on certain templates (the product grid on collection pages, the product information on product pages) or in the header / footer area: open the right page with the page picker in the theme editor's top bar. A block that has reached its limit (for example 12 videos, 8 hotspots) disappears from the list. App blocks appear under <b>Add block → Apps</b> only after the app is installed and enabled.</dd>
+        <dt>I cannot add more sections to a page.</dt><dd>Shopify allows 25 sections per template and 50 blocks per section. Remove sections you do not use, or move some content to another template.</dd>
+        <dt>The theme editor shows “There was a problem loading this section” or keeps loading.</dt><dd>Reload the editor. If it comes back, turn the app embeds off one by one in <b>Customize → App embeds</b>: an app script is often the cause. A section with a Liquid error (after an edit in Edit code) also fails to load; restore it from <b>Older versions</b>.</dd>
+        <dt>Blocks and settings are gone after uploading a new version.</dt><dd>Your settings live in the theme you edited. Copy <code>config/settings_data.json</code> and the templates you changed from the old theme (see <a href="#update">Updating the theme</a>).</dd>
+        <dt>My page does not use the Lookbook / Wishlist / Compare / About layout.</dt><dd>Open the page in <b>Online Store → Pages</b>, pick the matching <b>Theme template</b> (page.lookbook, page.wishlist, page.compare, page.about, page.faq, page.contact) in the right column and save.</dd>
+        <dt>A product or collection page looks different from the demo.</dt><dd>The demo uses the default templates; the layout examples (collection.sidebar-left, collection.filter-drawer, product.classic…) are alternatives. Check the <b>Theme template</b> chosen on the product or collection in the admin.</dd>
+      </dl>`],
+    ['trouble-storefront', 'On the storefront', `
+      <dl>
         <dt>A section shows on the demo but not on my store.</dt><dd>Sections that need content stay empty until it exists: product rows need products in the chosen collection, the blog section needs posts, the mega menu needs nested links in the Main menu, filters need Shopify's <i>Search &amp; Discovery</i> app with filters added.</dd>
+        <dt>Products do not appear in a section or a collection.</dt><dd>The product must be <i>Active</i> and available on the <b>Online Store</b> sales channel (Products → the product → Sales channels). Draft products never show.</dd>
+        <dt>The mega menu does not open.</dt><dd>The Main menu link needs sub-links (drag a link under another in <b>Online Store → Navigation</b>), and the mega menu block in the Header section must have that link's exact title in <i>Menu link title</i>. See <a href="#mega-menu">Menus and the mega menu</a>.</dd>
+        <dt>There is no currency or language selector.</dt><dd>The language selector appears when the store has more than one published language (Settings → Languages). The currency selector needs several currencies in <b>Settings → Markets</b>, or the display-only converter in the Header section. See <a href="#currency">Currencies and languages</a>.</dd>
         <dt>My changes don't show on the live store.</dt><dd>Make sure you edited the published theme (or publish the one you edited), click <b>Save</b> in the theme editor, then reload the store (Shift + reload clears your browser's copy).</dd>
         <dt>“Translation missing” appears on the storefront.</dt><dd>A text field is empty in your language: <b>Edit default theme content</b>, choose the language and fill it in (see <a href="#translations">Languages</a>).</dd>
+        <dt>Images look blurry or cut off.</dt><dd>Upload images at least 2000 px wide for full-width banners and 1000 px for product photos. Product cards can show the whole photo: <b>Theme settings → Product cards → Product image fit</b>.</dd>
+      </dl>`],
+    ['trouble-features', 'Apps and theme features', `
+      <dl>
         <dt>The cart drawer, quick view or wishlist stop working after installing an app.</dt><dd>Some apps add their own cart scripts. Turn the app's theme embed off in <b>Customize → App embeds</b> to check; if the theme works again, ask the app's support for a Merci-compatible setup.</dd>
+        <dt>Filters are missing on the collection page.</dt><dd>Install Shopify's free <i>Search &amp; Discovery</i> app and add filters in it (availability, price, product type, options such as Size and Color); the theme shows them automatically.</dd>
         <dt>The Notify me form does not appear.</dt><dd>It only shows on products with at least one sold-out variant, and only when <b>Theme settings → Back-in-stock form</b> is on. Products set to <i>Continue selling when out of stock</i> become pre-orders instead.</dd>
         <dt>The try-on camera does not start.</dt><dd>The shopper must allow the camera in the browser; the store must open over https (every Shopify domain does). <i>Use a photo instead</i> works on every device.</dd>
-        <dt>The homepage shows grey pictures.</dt><dd>These are placeholders: choose your own images in Customize. Demo photos and videos are not included.</dd>
+        <dt>The newsletter popup or the cookie banner no longer shows.</dt><dd>Both remember a visitor who closed or answered them. Test in a private browser window, or clear the store's site data in your browser.</dd>
       </dl>`],
     ['support', 'Support', `
       <p>Support is given through ThemeForest: open the Merci item page and use its <b>Support</b> tab (${ext(C.support, C.support.replace('https://', ''))}). Item support covers questions about the theme's features and settings, help with bugs, and the theme updates. Installing third-party apps and custom changes to the code are not part of item support (Envato item support policy).</p>

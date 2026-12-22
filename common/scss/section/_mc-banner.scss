@@ -973,7 +973,7 @@
 
     // stack the summary rows inside the narrow card
     .cart-page-footer .row > [class*='col-md-6'] { flex: 0 0 100%; max-width: 100%; text-align: start !important; }
-    .cart-page-footer__addons > [class*='col-lg-6'] { flex: 0 0 100%; max-width: 100%; }
+    .cart-page-footer__extras > [class*='col-lg-6'] { flex: 0 0 100%; max-width: 100%; }
     .cart-page-footer__buttons .tm-btn,
     .cart-page-footer__buttons button,
     .cart-page-footer__buttons a { width: 100%; }

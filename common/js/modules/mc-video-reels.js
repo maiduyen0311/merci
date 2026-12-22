@@ -1,5 +1,5 @@
 // Shoppable video reels (sections/mc-video-reels.liquid).
-// Built into assets/addon-*.js (common/js/addons/), loaded only by its own section.
+// Built into assets/video-reels.js (common/js/bundles/video-reels.js), loaded only by its own section.
 //
 // Cards: muted clips play only while on screen (and not for prefers-reduced-motion).
 // Viewer (<dialog>): the clip large with a sound toggle + progress, prev / next (buttons, arrow keys,

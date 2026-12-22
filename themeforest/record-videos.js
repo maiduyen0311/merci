@@ -7,7 +7,7 @@
  *
  * Recorded from the live demo in headless Chrome. Playwright does not draw the mouse, so a fake cursor (with a
  * click ring) and a caption bar are injected into every page. After uploading, put the YouTube ids in
- * themeforest/videos.js: the documentation, the add-on manual, the intro page and the ThemeForest description
+ * themeforest/videos.js: the documentation, the intro page and the ThemeForest description
  * embed them from there.
  */
 const fs = require('fs');
@@ -52,7 +52,7 @@ const OVERLAY = () => {
   if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
 };
 
-async function start(browser, name, { vp = SIZE, mobile = false, hideAddons = false } = {}) {
+async function start(browser, name, { vp = SIZE, mobile = false } = {}) {
   const ctx = await browser.newContext({
     viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile,
     recordVideo: { dir: path.join(OUT, '.tmp'), size: vp },
@@ -65,14 +65,6 @@ async function start(browser, name, { vp = SIZE, mobile = false, hideAddons = fa
     } catch (e) { /* ignore */ }
   });
   await ctx.addInitScript(OVERLAY);
-  // videos of the theme itself never show the customization add-ons
-  if (hideAddons) {
-    await ctx.addInitScript(() => {
-      const css = '.shopify-section:has(.mc-reels), .shopify-section:has(.mc-look), [data-restock], .try-on__open { display: none !important; }';
-      const add = () => { const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); };
-      if (document.head) add(); else document.addEventListener('DOMContentLoaded', add);
-    });
-  }
   const page = await ctx.newPage();
   let last = { x: 640, y: 360 };
   const h = {
@@ -126,7 +118,7 @@ async function start(browser, name, { vp = SIZE, mobile = false, hideAddons = fa
 const SCRIPTS = {
   // ~90 s: what is in the theme
   async tour(b) {
-    const v = await start(b, 'tour', { hideAddons: true });
+    const v = await start(b, 'tour');
     await v.go('/');
     await v.caption('Merci — a Shopify theme for fashion & accessories');
     await v.wait(2500);
@@ -184,7 +176,7 @@ const SCRIPTS = {
 
   // ~25 s: View Transitions + instant navigation
   async transitions(b) {
-    const v = await start(b, 'transitions', { hideAddons: true });
+    const v = await start(b, 'transitions');
     await v.go('/collections/all');
     await v.scroll('#product-grid');
     await v.caption('Smooth page transitions: the photo flies into the product page');
@@ -203,7 +195,7 @@ const SCRIPTS = {
     await v.finish();
   },
 
-  // ~45 s: virtual try-on (add-on)
+  // ~45 s: virtual try-on (built in)
   async tryon() {
     // a browser whose camera plays a swaying portrait (themeforest/faces/make-camera.py)
     const cam = path.join(OUT, '.camera.y4m');
@@ -217,7 +209,7 @@ const SCRIPTS = {
     const b = await chromium.launch({ channel: 'chrome', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${cam}`] });
     const v = await start(b, 'tryon');
     await v.go('/products/velvet-matte-lipstick');
-    await v.caption('Virtual try-on (add-on): see the lipstick shade on your face');
+    await v.caption('Virtual try-on — built in: see the lipstick shade on your face');
     await v.wait(1500);
     await v.click('[data-try-on-open]');
     await v.page.waitForFunction(() => window.__tryOnLoadMs, null, { timeout: 60000 });
@@ -250,12 +242,12 @@ const SCRIPTS = {
     await b.close();
   },
 
-  // ~45 s: shoppable videos, shop the look, back-in-stock (add-ons)
-  async addons(b) {
-    const v = await start(b, 'addons');
+  // ~45 s: shoppable videos, shop the look, back-in-stock (built in)
+  async extras(b) {
+    const v = await start(b, 'extras');
     await v.go('/');
     await v.scroll('.mc-reels', 2200);
-    await v.caption('Shoppable videos (add-on): short clips with products');
+    await v.caption('Shoppable videos — built in: short clips with products');
     await v.wait(2500);
     await v.click('.mc-reel__shop >> nth=1');
     await v.wait(2500);
@@ -266,11 +258,11 @@ const SCRIPTS = {
     await v.caption(''); // no video caption over the product rows on the way down
     await v.wait(600);
     await v.scroll('.mc-look', 1800);
-    await v.caption('Shop the look (add-on): hotspots on a styled photo');
+    await v.caption('Shop the look — built in: hotspots on a styled photo');
     for (let i = 0; i < 3; i++) { await v.click(`[data-look-dot] >> nth=${i}`); await v.wait(1300); }
     await v.caption('“Add the whole look” in one click');
     await v.to('.mc-look [data-look-add-all], .mc-look__add-all'); await v.wait(1800);
-    await v.go('/products/ribbed-knit-tank', 'Back-in-stock form (add-on): shoppers ask to be notified');
+    await v.go('/products/ribbed-knit-tank', 'Back-in-stock form — built in: shoppers ask to be notified');
     await v.wait(1200);
     await v.click('.main-product__option-pill.is-disabled');
     await v.wait(1500);

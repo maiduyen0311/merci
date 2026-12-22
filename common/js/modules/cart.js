@@ -92,7 +92,7 @@ async function postJson(url, body) {
 }
 
 // ---------------------------------------------------------------------------
-// Add (product cards, product page, quick view, add-ons)
+// Add (product cards, product page, quick view, shoppable videos, shop the look, try-on)
 // ---------------------------------------------------------------------------
 // items: [{ id, quantity, properties?, selling_plan? }] or a FormData of a product form
 export async function addToCart(items) {

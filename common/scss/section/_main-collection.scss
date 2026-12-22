@@ -67,11 +67,11 @@
 }
 
 // ---------------------------------------------------------------------------
-// Two-column layout: 260px sidebar + product column (design 260 | 30 | 1110)
+// Two-column layout: 260px sidebar + 30px gutter + product column
 // ---------------------------------------------------------------------------
 // Columns come from Bootstrap in the markup:
 //   .container > .row.facets-vertical > aside.col-12.col-lg-auto + .col-12.col-lg
-// Here we only set the design's 30px gutter and the fixed 260px sidebar.
+// Here we only set the 30px gutter and the fixed 260px sidebar.
 .row.facets-vertical {
   --bs-gutter-x: 30px;
   align-items: flex-start;
@@ -328,7 +328,7 @@
   }
 }
 
-// Toolbar box: views | "Showing N products" | Sort by (design 1110×46)
+// Toolbar box: views | "Showing N products" | Sort by (46px tall)
 .collection-toolbar {
   display: flex;
   align-items: center;
@@ -539,7 +539,7 @@
 
 
 // ---------------------------------------------------------------------------
-// Pagination — 40px squares, active = orange fill (design)
+// Pagination — 40px squares, active = accent fill
 // ---------------------------------------------------------------------------
 .pagination-wrapper {
   margin-top: 50px;

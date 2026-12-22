@@ -315,7 +315,7 @@
 .cart-page.is-busy .cart-page__items { pointer-events: none; opacity: 0.6; }
 
 // ---------------------------------------------------------------------------
-// Footer: totals, buttons, gift wrap, addons
+// Footer: totals, buttons, gift wrap, extras
 // ---------------------------------------------------------------------------
 .cart-page-footer {
   color: var(--color-text);
@@ -410,9 +410,9 @@
     color: #d9322c;
   }
 
-  &__addons { padding-top: 8px; }
+  &__extras { padding-top: 8px; }
 
-  // Wider checkout pill (design: 320px)
+  // Wider checkout pill (320px)
   #checkout { min-width: 320px; }
 
   &__field + &__field { margin-top: 24px; }

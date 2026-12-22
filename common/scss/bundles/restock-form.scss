@@ -1,5 +1,5 @@
 // =============================================================================
-// Back-in-stock "Notify me" form (snippets/addon-restock.liquid) → assets/addon-restock.css
+// Back-in-stock "Notify me" form (snippets/restock-form.liquid) → assets/restock-form.css
 // =============================================================================
 @use '../tokens' as *;
 
@@ -100,5 +100,5 @@
 
 .main-product--merci .main-product__restock { margin-block: 0 1.6rem; }
 
-// the add-on's box already says the variant is sold out → no second "sold out" line
+// the form's box already says the variant is sold out → no second "sold out" line
 .main-product__info:has([data-restock]:not([hidden])) .main-product__low-stock--sold_out { display: none; }

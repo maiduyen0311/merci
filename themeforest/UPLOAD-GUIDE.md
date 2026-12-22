@@ -15,7 +15,7 @@ Tạo lại toàn bộ thư mục này bằng `npm run release` (ảnh chụp de
    | `merci-theme-tour.webm` | Merci Shopify theme — quick tour | docs (Welcome), intro (Video tour), mô tả |
    | `merci-page-transitions.webm` | Merci — smooth page transitions and instant navigation | docs (Page transitions), intro |
    | `merci-virtual-try-on.webm` | Merci — virtual try-on for lipstick and glasses | docs (Virtual try-on), intro |
-   | `merci-addons.webm` | Merci — shoppable videos, shop the look, back-in-stock form | docs, intro |
+   | `merci-more-built-in.webm` | Merci — shoppable videos, shop the look, back-in-stock form | docs, intro |
 
 ## 1. Đưa trang intro, banner và docs lên iphoenixthemes.com
 
