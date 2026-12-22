@@ -310,7 +310,7 @@ const BUILT_IN = [
 | Thumbnail (80 × 80) | \`2-thumbnail/thumbnail.png\` |
 | Theme Preview (ZIP) | \`3-theme-preview/merci-preview-v${C.version}.zip\` (01_preview.jpg 590 × 300 + ${galleryCount - 1} screenshots: landscape 1280 × 720, portrait 420 × 860) |
 | Name, Key features, Tags, Price, Attributes, URLs | \`5-listing/01-item-details.md\` |
-| Description | \`5-listing/02-item-description.html\` (paste the HTML between START and END) |
+| Description | \`5-listing/02-item-description.html\` (paste the whole file) |
 | Message to the reviewer | \`5-listing/05-message-to-reviewer.md\` |
 
 Before submitting, upload \`4-description-images/*.jpg\` to

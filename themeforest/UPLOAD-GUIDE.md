@@ -36,7 +36,7 @@ Thư mục `dist/themeforest-upload/` theo đúng khuôn của Top Market / Occa
 | Ô trong form | File / nội dung |
 |---|---|
 | Name, Key Features, Category, Tags, Price, Attributes, URLs | `5-listing/01-item-details.md` |
-| Description | `5-listing/02-item-description.html` (dán phần giữa START và END) |
+| Description | `5-listing/02-item-description.html` (dán toàn bộ file) |
 | Thumbnail | `2-thumbnail/thumbnail.png` (80×80) |
 | Theme preview | `3-theme-preview/merci-preview-v1.0.0.zip` (01_preview.jpg 590×300 + 17 screenshot) |
 | Main file(s) | `1-main-file/merci-themeforest-v1.0.0.zip` |

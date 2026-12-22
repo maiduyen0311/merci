@@ -8,7 +8,7 @@ palettes / layouts → inner pages → package / support → changelog.
 | File | Goes into (upload form field) |
 |---|---|
 | [01-item-details.md](01-item-details.md) | **Name**, **Key Features**, **Category**, **Tags**, **Price**, **Attributes**, **Live preview URL** |
-| [02-item-description.html](02-item-description.html) | **Description** (paste the HTML between START and END) |
+| [02-item-description.html](02-item-description.html) | **Description** (paste the whole file) |
 | [03-description-images.md](03-description-images.md) | Banner images referenced by the description, thumbnail, preview images |
 | [04-seo-keywords.md](04-seo-keywords.md) | Keyword strategy: what buyers type on ThemeForest and where each keyword is placed |
 | [05-message-to-reviewer.md](05-message-to-reviewer.md) | **Message to the reviewer** (first submission and updates) |
