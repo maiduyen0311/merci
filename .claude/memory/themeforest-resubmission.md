@@ -120,6 +120,6 @@ preview `?preview_theme_id=162853421127`). Next: step 3 facets (facets.liquid 81
   `11-built-in.jpg`; docs: chương "Troubleshooting and support" (4 phần) + FAQ mới; comment nội bộ (design, v1, Top Market
   logo-mark thừa) dọn sạch; release.js `failOnLeftovers` quét cả theme + source/ (mẫu rộng hơn); templates collection bỏ
   setting `quick_add` (theme check báo lỗi). Thư reviewer: mục "Second resubmission" trong 05-message-to-reviewer.md.
-  Đã push preview 162853421127 + test 65 pass + extras check. Live 161508261959 CHƯA deploy bản đổi tên (chạy vẫn đúng).
+  Đã push preview 162853421127 + test 65 pass + extras check. Live 161508261959 đã deploy bản đổi tên (22/12, user cho phép): smoke/flows/restock/reels 53 pass + extras check OK.
   User phải: upload lại docs + intro + banner lên iphoenixthemes.com, (trang /themes/merci/addons/ chưa từng được host — link chỉ có trong gói cũ 3/12
   nếu còn), rồi nộp: main file mới + preview zip + description mới + thư reviewer.
