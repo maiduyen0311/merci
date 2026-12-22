@@ -29,7 +29,8 @@ Thank you for the second review. Please review the main file uploaded with this 
    no longer named as a support route anywhere in the download.
 
 3. Paid add-ons in the documentation — removed. There is no "Customization services and add-ons" section, no
-   "Ask for a quote" and no link to iphoenixthemes.com/themes/merci/addons/ (that page is taken down).
+   "Ask for a quote" and no link to iphoenixthemes.com/themes/merci/addons/ (that link was only in an outdated
+   build; the page does not exist).
    The back-in-stock form, virtual try-on, shoppable videos and shop the look are part of the theme download,
    and the documentation describes them as theme features (section "How the built-in extras work").
    snippets/merci-addons.liquid is removed: sections/main-product.liquid renders snippets/restock-form.liquid

@@ -121,5 +121,5 @@ preview `?preview_theme_id=162853421127`). Next: step 3 facets (facets.liquid 81
   logo-mark thừa) dọn sạch; release.js `failOnLeftovers` quét cả theme + source/ (mẫu rộng hơn); templates collection bỏ
   setting `quick_add` (theme check báo lỗi). Thư reviewer: mục "Second resubmission" trong 05-message-to-reviewer.md.
   Đã push preview 162853421127 + test 65 pass + extras check. Live 161508261959 CHƯA deploy bản đổi tên (chạy vẫn đúng).
-  User phải: upload lại docs + intro + banner lên iphoenixthemes.com, GỠ trang /themes/merci/addons/ (+ documentation-addons
+  User phải: upload lại docs + intro + banner lên iphoenixthemes.com, (trang /themes/merci/addons/ chưa từng được host — link chỉ có trong gói cũ 3/12
   nếu còn), rồi nộp: main file mới + preview zip + description mới + thư reviewer.
